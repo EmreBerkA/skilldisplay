@@ -1,0 +1,259 @@
+---
+// Generic gallery card: knows about "items", not skills.
+// Shows a still poster; the preview video (if any) plays on hover or keyboard focus.
+import type { CardData } from './card-data';
+
+interface Props {
+  item: CardData;
+}
+
+const { item } = Astro.props;
+---
+
+<article class="card" data-card style={`--cat: ${item.label.color}`}>
+  <div class="thumb">
+    {
+      item.poster ? (
+        <img src={item.poster} alt="" width="640" height="360" loading="lazy" decoding="async" />
+      ) : (
+        <span class="fallback mono" aria-hidden="true">
+          {item.label.text}
+        </span>
+      )
+    }
+    {
+      item.video && (
+        <video src={item.video} poster={item.poster} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
+      )
+    }
+    <span class="clip" aria-hidden="true"></span>
+  </div>
+
+  <div class="body">
+    <div class="row1">
+      <h3>
+        <a class="stretch" href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a>
+      </h3>
+      {
+        item.stat && (
+          <span class="stat mono" title={item.stat.label}>
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+              <path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z" />
+            </svg>
+            {item.stat.value}
+          </span>
+        )
+      }
+    </div>
+    {item.description && <p>{item.description}</p>}
+    {
+      item.tags.length > 0 && (
+        <ul class="tags" aria-label="Tags">
+          {item.tags.map((t) => (
+            <li class="tag mono">{t}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+
+  <div class="foot mono">
+    <span class="label"><span class="sq" aria-hidden="true"></span>{item.label.text}</span>
+    {item.meta && <span>{item.meta}</span>}
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--border-strong);
+  }
+
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--stage);
+  }
+
+  .thumb img,
+  .thumb video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .thumb video {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .thumb video.playing {
+    opacity: 1;
+  }
+
+  .fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--faint);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center;
+  }
+
+  .clip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--cat);
+  }
+
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px 16px;
+  }
+
+  .row1 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+
+  /* the title link covers the whole card */
+  .stretch::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .stretch:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.stretch:focus-visible) {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  .stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag {
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text);
+  }
+
+  .sq {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--cat);
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const card of document.querySelectorAll<HTMLElement>('[data-card]')) {
+    const video = card.querySelector('video');
+    if (!video) continue;
+
+    const play = () => {
+      if (reduceMotion.matches) return;
+      video
+        .play()
+        .then(() => video.classList.add('playing'))
+        .catch(() => {});
+    };
+    const stop = () => {
+      video.pause();
+      video.currentTime = 0;
+      video.classList.remove('playing');
+    };
+
+    card.addEventListener('pointerenter', play);
+    card.addEventListener('pointerleave', stop);
+    card.addEventListener('focusin', play);
+    card.addEventListener('focusout', stop);
+  }
+</script>

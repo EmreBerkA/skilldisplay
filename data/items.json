@@ -1,0 +1,63 @@
+[
+  {
+    "id": "hyperframes",
+    "title": "HyperFrames",
+    "repo": "heygen-com/hyperframes",
+    "description": "Write videos as HTML: scaffold, animate, preview and render compositions to MP4.",
+    "category": "video",
+    "tags": ["generation", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg"],
+    "installCommand": "npx skills add heygen-com/hyperframes",
+    "previewStatus": "none"
+  },
+  {
+    "id": "ffmpeg-skill",
+    "title": "FFmpeg Skill",
+    "repo": "kajisho5/ffmpeg-skill",
+    "description": "Cut, convert, compress and process video and audio with local FFmpeg.",
+    "category": "video",
+    "tags": ["editing", "conversion"],
+    "requiresApiKey": false,
+    "dependencies": ["ffmpeg"],
+    "installCommand": "npx ffmpeg-skill",
+    "previewStatus": "none"
+  },
+  {
+    "id": "threejs-skills",
+    "title": "Three.js Skills",
+    "repo": "CloudAI-X/threejs-skills",
+    "description": "A set of Three.js skills: materials, animation, loaders, post-processing and React Three Fiber.",
+    "category": "3d",
+    "tags": ["rendering", "animation", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "npx skills add CloudAI-X/threejs-skills",
+    "previewStatus": "none"
+  },
+  {
+    "id": "remotion",
+    "title": "Remotion",
+    "repo": "remotion-dev/skills",
+    "description": "Official Remotion skills for building motion graphics and videos in React.",
+    "category": "motion",
+    "tags": ["animation", "rendering", "captions"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "npx skills add remotion-dev/skills --skill remotion-best-practices",
+    "previewStatus": "none"
+  },
+  {
+    "id": "frontend-design",
+    "title": "Frontend Design",
+    "repo": "anthropics/skills",
+    "path": "skills/frontend-design",
+    "description": "Anthropic's skill for distinctive, production-grade frontend interfaces that avoid generic AI aesthetics.",
+    "category": "design",
+    "tags": ["ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "npx skills add anthropics/skills --skill frontend-design",
+    "previewStatus": "none"
+  }
+]

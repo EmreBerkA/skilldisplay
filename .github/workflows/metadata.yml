@@ -1,0 +1,67 @@
+name: Refresh GitHub metadata
+
+on:
+  schedule:
+    - cron: '17 5 * * *' # daily at 05:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: metadata
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the updated metadata file
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+
+      # The script only uses Node built-ins: no npm install, no third-party code
+      # runs while the write token is available.
+      - name: Fetch metadata
+        run: node scripts/fetch-metadata.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # built-in, expires with the job
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git add data/generated/metadata.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Only ever commit the metadata file.
+          unexpected="$(git status --porcelain | grep -v ' data/generated/metadata.json$' || true)"
+          if [ -n "$unexpected" ]; then
+            echo "Unexpected changes, refusing to commit:"
+            echo "$unexpected"
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update GitHub metadata'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: fetch
+    if: needs.fetch.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

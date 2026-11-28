@@ -1,0 +1,434 @@
+---
+// Large featured card that rotates through a few items. Generic: takes CardData.
+// Rotation is driven by the progress bar's CSS animation: when it ends, the next
+// slide shows. Hovering or focusing pauses it; reduced motion disables it.
+import type { CardData } from './card-data';
+
+interface Props {
+  items: CardData[];
+}
+
+const { items } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+{
+  items.length > 0 && (
+    <section class="featured" aria-roledescription="carousel" aria-label="Featured" data-featured>
+      {items.map((item, i) => (
+        <div
+          class="slide"
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${items.length}`}
+          style={`--cat: ${item.label.color}`}
+          hidden={i !== 0}
+          data-slide
+        >
+          <div class="media">
+            {item.poster ? (
+              <img src={item.poster} alt="" width="1280" height="720" loading={i === 0 ? 'eager' : 'lazy'} />
+            ) : (
+              <span class="fallback mono" aria-hidden="true">
+                {item.label.text}
+              </span>
+            )}
+            {item.video && (
+              <video src={item.video} poster={item.poster} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
+            )}
+            <span class="clip" aria-hidden="true" />
+          </div>
+
+          <div class="info">
+            <div class="top mono">
+              <span class="label">
+                <span class="sq" aria-hidden="true" />
+                {item.label.text}
+              </span>
+              {items.length > 1 && (
+                <div class="pager">
+                  <span>
+                    {pad(i + 1)} / {pad(items.length)}
+                  </span>
+                  <button type="button" data-prev aria-label="Previous">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                      <path d="M15 6l-6 6 6 6" />
+                    </svg>
+                  </button>
+                  <button type="button" data-next aria-label="Next">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                      <path d="M9 6l6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <h2>{item.title}</h2>
+            {item.description && <p>{item.description}</p>}
+            {item.tags.length > 0 && (
+              <ul class="tags" aria-label="Tags">
+                {item.tags.map((t) => (
+                  <li class="tag mono">{t}</li>
+                ))}
+              </ul>
+            )}
+            <div class="meta mono">
+              {item.stat && (
+                <span>
+                  {item.stat.value} {item.stat.label}
+                </span>
+              )}
+              {item.meta && <span>{item.meta}</span>}
+            </div>
+
+            {item.command && (
+              <div class="command mono">
+                <code>{item.command}</code>
+                <button type="button" class="copy" data-copy={item.command}>
+                  Copy
+                </button>
+              </div>
+            )}
+
+            <div class="actions">
+              <a class="btn-solid" href={item.href} target="_blank" rel="noopener noreferrer">
+                View on GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+      {items.length > 1 && (
+        <div class="progress" aria-hidden="true">
+          <span data-progress />
+        </div>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .featured {
+    margin: 0;
+  }
+
+  .slide {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .slide[hidden] {
+    display: none;
+  }
+
+  .media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--stage);
+    border-right: 1px solid var(--border);
+  }
+
+  .media img,
+  .media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--faint);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center;
+  }
+
+  .clip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--cat);
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 32px;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text);
+  }
+
+  .sq {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--cat);
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pager button {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+  }
+
+  .pager button:hover {
+    background: var(--raised);
+  }
+
+  h2 {
+    margin: 4px 0 0;
+    font-size: 40px;
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    margin: 0;
+    max-width: 44ch;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag {
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .command {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 40px;
+    padding: 0 6px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--stage);
+    font-size: 12.5px;
+  }
+
+  .command code {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .command code::before {
+    content: '$ ';
+    color: var(--faint);
+  }
+
+  .copy {
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    color: var(--text);
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .btn-solid {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: var(--radius);
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  .btn-solid:hover {
+    background: #fff;
+  }
+
+  .progress {
+    position: relative;
+    height: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .progress span {
+    position: absolute;
+    inset: 0;
+    transform-origin: left;
+    transform: scaleX(0);
+    background: var(--muted);
+  }
+
+  .progress span.run {
+    animation: fill 8s linear forwards;
+  }
+
+  .featured:hover .progress span,
+  .featured:focus-within .progress span {
+    animation-play-state: paused;
+  }
+
+  @keyframes fill {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress span.run {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .slide {
+      grid-template-columns: 1fr;
+    }
+
+    .media {
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info {
+      padding: 24px;
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-featured]')) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const progress = root.querySelector<HTMLElement>('[data-progress]');
+    let current = 0;
+
+    const playVideo = (slide: HTMLElement, on: boolean) => {
+      const video = slide.querySelector('video');
+      if (!video) return;
+      if (on && !reduceMotion.matches) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    const restartProgress = () => {
+      if (!progress) return;
+      progress.classList.remove('run');
+      void progress.offsetWidth; // restart the CSS animation
+      progress.classList.add('run');
+    };
+
+    const show = (index: number) => {
+      playVideo(slides[current], false);
+      slides[current].hidden = true;
+      current = (index + slides.length) % slides.length;
+      slides[current].hidden = false;
+      playVideo(slides[current], true);
+      restartProgress();
+    };
+
+    root.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('[data-prev]')) show(current - 1);
+      if (target.closest('[data-next]')) show(current + 1);
+
+      const copy = target.closest<HTMLButtonElement>('[data-copy]');
+      if (copy && navigator.clipboard) {
+        navigator.clipboard.writeText(copy.dataset.copy ?? '').then(() => {
+          copy.textContent = 'Copied';
+          setTimeout(() => (copy.textContent = 'Copy'), 1500);
+        });
+      }
+    });
+
+    progress?.addEventListener('animationend', () => show(current + 1));
+
+    playVideo(slides[0], true);
+    restartProgress();
+  }
+</script>

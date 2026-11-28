@@ -1,0 +1,35 @@
+{
+  "categories": [
+    { "id": "video", "label": "Video", "color": "#e07b45" },
+    { "id": "image", "label": "Image", "color": "#4fae7b" },
+    { "id": "design", "label": "Design", "color": "#d0659c" },
+    { "id": "motion", "label": "Motion", "color": "#9079e6" },
+    { "id": "3d", "label": "3D", "color": "#3f9fcc" }
+  ],
+  "featured": ["hyperframes", "remotion", "threejs-skills"],
+  "tags": [
+    { "id": "editing", "label": "Editing" },
+    { "id": "generation", "label": "Generation" },
+    { "id": "conversion", "label": "Conversion" },
+    { "id": "animation", "label": "Animation" },
+    { "id": "rendering", "label": "Rendering" },
+    { "id": "compositing", "label": "Compositing" },
+    { "id": "captions", "label": "Captions" },
+    { "id": "web", "label": "Web" },
+    { "id": "ui", "label": "UI" }
+  ],
+  "dependencies": [
+    { "id": "nodejs", "label": "Node.js" },
+    { "id": "ffmpeg", "label": "FFmpeg" },
+    { "id": "python", "label": "Python" },
+    { "id": "blender", "label": "Blender" }
+  ],
+  "sortOptions": [
+    { "id": "stars", "label": "Most stars", "field": "stars", "direction": "desc" },
+    { "id": "updated", "label": "Recently updated", "field": "pushedAt", "direction": "desc" },
+    { "id": "name", "label": "Name", "field": "title", "direction": "asc" }
+  ],
+  "defaultSort": "stars",
+  "starThresholds": [0, 100, 1000],
+  "commercialLicenses": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0", "Unlicense"]
+}

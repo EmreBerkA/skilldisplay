@@ -1,0 +1,137 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Skill Showcase',
+  description = 'A visual gallery of creative Claude skills.',
+} = Astro.props;
+
+// BASE_URL may or may not end with a slash; normalize to no trailing slash.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repoUrl = 'https://github.com/EmreBerkA/skilldisplay';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <title>{title}</title>
+  </head>
+  <body style={`--grain: url('${base}/grain.svg')`}>
+    <header class="site-header">
+      <div class="container">
+        <!-- Placeholder mark; the real logo is BACKLOG task 17. -->
+        <a class="brand" href={`${base}/`}><span class="brand-mark" aria-hidden="true"></span>Skill Showcase</a>
+        <a class="header-link" href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span>Independent project, not affiliated with or endorsed by Anthropic.</span>
+        <a href={`${repoUrl}/issues`} target="_blank" rel="noopener noreferrer">Request removal</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(26, 25, 24, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header .container {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-mark {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--text);
+    border-radius: 3px;
+  }
+
+  .brand-mark::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--text);
+  }
+
+  .header-link {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-weight: 500;
+  }
+
+  .header-link:hover {
+    background: var(--raised);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .site-footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .site-footer a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

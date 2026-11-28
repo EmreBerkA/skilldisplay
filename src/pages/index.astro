@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Featured from '../components/Featured.astro';
+import Gallery from '../components/Gallery.astro';
+import type { Facet, GalleryItem } from '../components/card-data';
+import { config, items, metadata, previewFiles } from '../data';
+import type { Item } from '../types';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const categories = new Map(config.categories.map((c) => [c.id, c]));
+const tagLabels = new Map(config.tags.map((t) => [t.id, t.label.toLowerCase()]));
+const depLabels = new Map(config.dependencies.map((d) => [d.id, d.label]));
+
+const commercial = new Set(config.commercialLicenses);
+
+// 1234 -> "1.2k", 201894 -> "202k"
+const compact = (n: number) =>
+  n < 1000 ? String(n) : n < 10_000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${Math.round(n / 1000)}k`;
+
+// Map skill items onto the generic gallery view model.
+function toCard(item: Item): GalleryItem {
+  // GitHub metadata may be missing (fetch not run, or failed): treat as unknown.
+  const meta = metadata.get(item.id);
+  const stars = meta?.stars ?? null;
+  const license = meta?.license ?? null;
+  const pushedAt = meta?.pushedAt ?? null;
+
+  const category = categories.get(item.category)!;
+  const files = previewFiles(item.id);
+  const deps = item.dependencies.map((d) => depLabels.get(d) ?? d);
+  const requirements = [
+    ...(item.requiresApiKey ? [] : ['no-api-key']),
+    ...(license && commercial.has(license) ? ['commercial'] : []),
+  ];
+  return {
+    facets: {
+      category: [item.category],
+      tag: item.tags,
+      dep: item.dependencies,
+      req: requirements,
+    },
+    sortValues: { title: item.title, stars, pushedAt },
+    thresholdValue: stars,
+    id: item.id,
+    title: item.title,
+    href: `https://github.com/${item.repo}${item.path ? `/tree/HEAD/${item.path}` : ''}`,
+    description: item.description ?? meta?.description ?? undefined,
+    poster: files.poster && `${base}/${files.poster}`,
+    video: files.video && `${base}/${files.video}`,
+    label: { text: category.label, color: category.color },
+    tags: item.tags.map((t) => tagLabels.get(t) ?? t),
+    stat: { value: stars === null ? '—' : compact(stars), label: 'GitHub stars' },
+    meta: [deps.length ? deps.join(' · ') : 'No dependencies', item.requiresApiKey ? 'API key' : 'No API key'].join(' · '),
+    command: item.installCommand,
+  };
+}
+
+const cards = items.map(toCard).sort((a, b) => a.title.localeCompare(b.title));
+const featured = config.featured.map((id) => cards.find((c) => c.id === id)!);
+const usedCategories = new Set(items.map((i) => i.category)).size;
+
+const countFor = (facet: string, id: string) => cards.filter((c) => c.facets[facet]?.includes(id)).length;
+const facets: Facet[] = [
+  {
+    id: 'category',
+    label: 'Category',
+    mode: 'any',
+    options: config.categories.map((c) => ({ id: c.id, label: c.label, color: c.color, count: countFor('category', c.id) })),
+  },
+  {
+    id: 'tag',
+    label: 'Capability',
+    mode: 'all',
+    options: config.tags.map((t) => ({ id: t.id, label: t.label, count: countFor('tag', t.id) })),
+  },
+  {
+    id: 'dep',
+    label: 'Runs with',
+    mode: 'all',
+    options: config.dependencies.map((d) => ({ id: d.id, label: d.label, count: countFor('dep', d.id) })),
+  },
+  {
+    id: 'req',
+    label: 'Requirements',
+    mode: 'all',
+    options: [
+      { id: 'no-api-key', label: 'No API key needed', count: countFor('req', 'no-api-key') },
+      { id: 'commercial', label: 'Commercial use allowed', count: countFor('req', 'commercial') },
+    ],
+  },
+];
+---
+
+<BaseLayout>
+  <section class="intro container">
+    <div>
+      <h1>Creative skills for Claude</h1>
+      <p>A curated library of skills for video, image, design, motion and 3D work.</p>
+    </div>
+    <dl class="stats">
+      <div><dt>skills</dt><dd class="mono">{items.length}</dd></div>
+      <div><dt>categories</dt><dd class="mono">{usedCategories}</dd></div>
+    </dl>
+  </section>
+
+  <div class="container featured-wrap">
+    <Featured items={featured} />
+  </div>
+
+  <section class="container gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" class="sr-only">Gallery</h2>
+    <Gallery
+      items={cards}
+      facets={facets}
+      sortChoices={config.sortOptions}
+      defaultSort={config.defaultSort}
+      threshold={{ label: 'Minimum stars', values: config.starThresholds }}
+      noun={['skill', 'skills']}
+    />
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 40px;
+    padding-bottom: 28px;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .intro p {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 32px;
+    margin: 0;
+  }
+
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+  }
+
+  .stats dt {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .stats dd {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .featured-wrap {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .gallery {
+    padding-top: 28px;
+    padding-bottom: 72px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

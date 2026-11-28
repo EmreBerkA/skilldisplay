@@ -1,0 +1,37 @@
+{
+  "ffmpeg-skill": {
+    "stars": 12260,
+    "description": "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+    "license": "MIT",
+    "pushedAt": "2026-11-28T21:00:49.000Z",
+    "archived": false
+  },
+  "frontend-design": {
+    "stars": 201894,
+    "description": "Public repository for Agent Skills",
+    "license": null,
+    "pushedAt": "2026-09-03T16:37:13.000Z",
+    "archived": false
+  },
+  "hyperframes": {
+    "stars": 92029,
+    "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+    "license": "Apache-2.0",
+    "pushedAt": "2026-11-28T21:11:17.000Z",
+    "archived": false
+  },
+  "remotion": {
+    "stars": 8262,
+    "description": "Agent Skills",
+    "license": null,
+    "pushedAt": "2026-11-24T17:19:19.000Z",
+    "archived": false
+  },
+  "threejs-skills": {
+    "stars": 4529,
+    "description": null,
+    "license": "MIT",
+    "pushedAt": "2026-10-19T05:17:24.000Z",
+    "archived": false
+  }
+}
