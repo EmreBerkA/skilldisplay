@@ -1,7 +1,7 @@
 # The Long Hour (HyperFrames source)
 
 Source of the HyperFrames sample film used for `public/previews/hyperframes*.webm` and `hyperframes.jpg`
-(run 4: the run-3 film, rebuilt at 1920x1080). Read `SPEC.md` for the brief, look and shot list.
+(run 4: the run-3 film, rebuilt at 1920x1080; run 5: the push into 59 is one continuous camera move across the cut). Read `SPEC.md` for the brief, look and shot list.
 
 Kept here: `index.html`, `compositions/` (clock, minute, title), `assets/longhour.css`, `SPEC.md`,
 `build.sh`, `make-textures.sh`, `hyperframes.json`, `meta.json` (as written by `hyperframes init`).

@@ -5,6 +5,7 @@ premiering 14 March. A flip clock in the dark turns from 03:59 to 04:00, then fl
 
 Rebuilt in run 4 at 1920x1080 from the run-3 commit message and a frame-by-frame study of the run-3 card
 video (the run-3 source was not kept). Same story, timing, look.
+Run 5: the push into 59 made one continuous move across the clock/minute cut (it used to overshoot, snap back 34 % and stop dead at the cut).
 
 ## Look
 
@@ -24,8 +25,8 @@ video (the run-3 source was not kept). Same story, timing, look.
 | Time | Scene | What happens |
 |---|---|---|
 | 0–2.45 s | `clock` | Wide: 03:59 on the wall, board turned 29° → 25° (camera eases round from the left, sine.inOut). The lamp rakes left → right across the four cards (x 230 → 1900 px, 2.5 s). Poster at 1.0 s: the light between the 0 and the 3. |
-| 2.45–3.0 s | `clock` | Push in on the minutes (z −190 → 1080, power3.in); the hours fall out of focus (blur to 16 px), the minutes blur to 9 px with the speed. |
-| 3.0–3.4 s | `minute` | Cut close on 59; focus resolves (9 → 0 px, 0.4 s). Lamp upper left of the 5. Slow creep 0.985 → 1.04. |
+| 2.45–3.0 s | `clock` | Push in on the minutes, one camera move with `minute` (`camScale`, shared): the camera squares up to the wall (29°/25° → 0°, sine.inOut) and closes in, its speed peaking at the cut, with the 59 arriving centred at x 1040. The hours fall out of focus (blur to 16 px) and into the dark (fade out 2.6–3.0 s); the minutes blur to 9 px with the speed. |
+| 3.0–3.4 s | `minute` | Cut close on 59 at the same size, place and speed; focus resolves (9 → 0 px, 0.4 s) as the push decelerates, landing at 3.5 s on the slow creep (to 1.04, power1.out, centred on the 59). Lamp upper left of the 5. |
 | 3.92 s / 4.0 s | `minute` | The 5's top flap falls through the split line (−180°, 0.24 s, power1.in), darkening as it turns away from the lamp; the 9 follows 0.08 s later. 04:00. |
 | 5.2–5.47 s | `title` | The whole board flips on the split line: the upper half folds down to −90° (0.15 s), then the title's lower half comes down over the clock's (90° → 0, 0.12 s). |
 | 5.47–6.0 s | `title` | THE / LONG HOUR, unlit, grey on the dark wall. |

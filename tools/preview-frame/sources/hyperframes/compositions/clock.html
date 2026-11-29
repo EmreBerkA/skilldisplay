@@ -41,11 +41,46 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // the camera eases round from the left, then pushes in on the minutes
+    // the camera eases round from the left (then pushes in on the minutes, below)
     tl.fromTo("#c-plane", { rotationY: 29, x: 200, z: -200 }, { rotationY: 25, x: 50, z: -190, duration: 2.45, ease: "sine.inOut" }, 0);
-    tl.to("#c-plane", { rotationY: 15, x: -700, z: 1080, duration: 0.55, ease: "power3.in" }, 2.45);
+
+    // The push into the minutes is ONE camera move from 2.45 s to 3.5 s, shared by clock.html and minute.html
+    // (same function in both). s(t) is the on-screen scale of the 59, in minute-scene units (0.985 = minute
+    // scene at 3.0 s in v4). Its speed (in log scale, so the zoom feels even) is a smooth bump that peaks at
+    // the cut (3.0 s) and lands at 3.5 s with the exact speed of the slow creep (power1.out, 0.985 -> 1.04),
+    // so position, scale and speed all match across the cut.
+    const CAM_S0 = 1500 / (1500 + 190 + 477 * Math.sin(25 * Math.PI / 180)) * 620 / 875; // 59 at 2.45 s
+    const creep = (t) => { const u = (t - 3) / 2.2; return 0.985 + 0.055 * (1 - (1 - u) * (1 - u)); };
+    function camScale(t) {
+      if (t <= 2.45) return CAM_S0;
+      if (t >= 3.5) return creep(t);
+      const T = 1.05, u = (t - 2.45) / T, l0 = Math.log(CAM_S0), l1 = Math.log(creep(3.5));
+      const vEnd = (0.11 * (1 - 0.5 / 2.2) / 2.2) / creep(3.5);   // creep speed at 3.5 s, d(ln s)/dt
+      const A = 140 * ((l1 - l0) / T - vEnd * 0.5);              // height of the bump u^3 (1-u)^3
+      const iS = u ** 6 - 3 * u ** 5 + 2.5 * u ** 4;              // integral of the quintic smoothstep
+      const iB = u ** 4 / 4 - 3 * u ** 5 / 5 + u ** 6 / 2 - u ** 7 / 7;
+      return Math.exp(l0 + T * (vEnd * iS + A * iB));
+    }
+    // Clock side (2.45-3.0 s): the camera squares up to the wall (rotationY 25 -> 0, sine.inOut, so it is
+    // frontal and still in rotation at the cut, like the minute scene) while x and z are solved every
+    // frame so the 59 sits exactly at s(t), arriving, with zero sideways speed, where the minute scene holds it (x 1040).
+    const sineIO = (u) => (1 - Math.cos(Math.PI * u)) / 2, rad = Math.PI / 180;
+    const camAt = (t) => {
+      const u = Math.min(Math.max((t - 2.45) / 0.55, 0), 1), r = 25 * (1 - sineIO(u)) * rad;
+      const s = camScale(t), m = s * 875 / 620;                 // 59's magnification in clock-plane px
+      const k0 = (50 + 477 * Math.cos(25 * rad)) * (CAM_S0 * 875 / 620);
+      const k = k0 + (80 - k0) * sineIO(u);                     // 59's centre: 960 + k on screen
+      return { x: k / m - 477 * Math.cos(r), z: 1500 - 1500 / m + 477 * Math.sin(r) };
+    };
+    const C0 = camAt(2.45), C1 = camAt(3.0);
+    const along = (key) => (u) => (camAt(2.45 + 0.55 * u)[key] - C0[key]) / (C1[key] - C0[key]);
+    tl.fromTo("#c-plane", { rotationY: 25 }, { rotationY: 0, duration: 0.55, ease: "sine.inOut", immediateRender: false }, 2.45);
+    tl.fromTo("#c-plane", { x: C0.x }, { x: C1.x, duration: 0.55, ease: along("x"), immediateRender: false }, 2.45);
+    tl.fromTo("#c-plane", { z: C0.z }, { z: C1.z, duration: 0.55, ease: along("z"), immediateRender: false }, 2.45);
     // depth of field: the hours fall out of focus as the camera closes in
     tl.fromTo(["#c-h1", "#c-h2"], { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.55, ease: "power2.in" }, 2.45);
+    // ...and sink into the dark, so they are gone by the cut (the close-up has only the minutes)
+    tl.fromTo(["#c-h1", "#c-h2"], { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "sine.in" }, 2.6);
     tl.fromTo(["#c-m1", "#c-m2"], { filter: "blur(0px)" }, { filter: "blur(9px)", duration: 0.3, ease: "power2.in" }, 2.7);
     // the sodium lamp rakes across 03:59, left to right
     tl.fromTo("#c-plane", { "--lx": "230px", "--ly": "170px" }, { "--lx": "1900px", "--ly": "140px", duration: 2.5, ease: "sine.inOut" }, 0);
