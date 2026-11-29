@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #m-plane { --lx: 560px; --ly: 40px; --li: 1; }
+  </style>
+  <!-- Shot 2 (3-5.2 s): close on the minutes. Focus resolves on 59; at 4.0 s the 5 drops to 0,
+       the 9 follows a beat later. 04:00. The camera keeps creeping in. -->
+  <div id="root" data-composition-id="minute" data-width="1920" data-height="1080">
+    <div class="lh-stage" id="m-stage">
+      <div class="lh-plane" id="m-plane">
+        <div class="lh-wall"></div>
+        <div class="lh-falloff"></div>
+        <div class="lh-card" id="m-m1" style="--x0:420px;--y0:103px;--w:600px;--h:875px;--cx:720px;--cy:540px;--r:16px;--fs:750px;">
+          <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+          <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>5</span></div>
+          <div class="lh-flap" id="m-m1-flap">
+            <div class="lh-face front"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>5</span><i class="lh-fshade" id="m-m1-fs1"></i></div>
+            <div class="lh-face back"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span><i class="lh-fshade" id="m-m1-fs2"></i></div>
+          </div>
+          <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+          <div class="lh-shade"></div>
+        </div>
+        <div class="lh-card" id="m-m2" style="--x0:1060px;--y0:103px;--w:600px;--h:875px;--cx:1360px;--cy:540px;--r:16px;--fs:750px;">
+          <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+          <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>9</span></div>
+          <div class="lh-flap" id="m-m2-flap">
+            <div class="lh-face front"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>9</span><i class="lh-fshade" id="m-m2-fs1"></i></div>
+            <div class="lh-face back"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span><i class="lh-fshade" id="m-m2-fs2"></i></div>
+          </div>
+          <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+          <div class="lh-shade"></div>
+        </div>
+        <div class="lh-pool"></div>
+      </div>
+    </div>
+    <div class="lh-vignette"></div>
+    <div class="lh-grain" id="m-grain"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the push carries on from shot 1, slowing to a creep; focus resolves on the minutes
+    tl.fromTo("#m-plane", { scale: 0.985 }, { scale: 1.04, duration: 2.2, ease: "power1.out" }, 0);
+    tl.fromTo(["#m-m1", "#m-m2"], { filter: "blur(9px)" }, { filter: "blur(0px)", duration: 0.4, ease: "power2.out" }, 0);
+    // 03:59 -> 04:00: each top flap falls through the split line, darkening as it turns from the lamp
+    function flip(id, at) {
+      tl.fromTo(`#${id}-flap`, { rotationX: 0 }, { rotationX: -180, duration: 0.24, ease: "power1.in" }, at);
+      tl.fromTo(`#${id}-fs1`, { opacity: 0 }, { opacity: 0.6, duration: 0.12, ease: "power1.in" }, at);
+      tl.fromTo(`#${id}-fs2`, { opacity: 0.6 }, { opacity: 0, duration: 0.12, ease: "power1.out" }, at + 0.12);
+    }
+    flip("m-m1", 0.92);
+    flip("m-m2", 1.0);
+    // grain on twos
+    tl.fromTo("#m-grain", { backgroundPosition: "211px 487px" }, { backgroundPosition: `${211 + 397 * 33}px ${487 + 611 * 33}px`, duration: 2.2, ease: "steps(33)" }, 0);
+    window.__timelines["minute"] = tl;
+  </script>
+</template>

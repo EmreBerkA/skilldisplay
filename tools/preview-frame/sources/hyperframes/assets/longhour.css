@@ -1,0 +1,77 @@
+/* The Long Hour: shared look for every scene (wall, lamp, split-flap cards, grain, vignette).
+   All lighting is pure CSS driven by custom properties that the scene timelines tween:
+     --lx, --ly  lamp position in the scene's wall-plane pixels (lamp sits above the frame, off left)
+     --li        lamp intensity (0..1)
+   Cards carry their own --x0/--y0 (top-left) and --cx/--cy (centre) in the same plane pixels. */
+
+@font-face { font-family: "Big Shoulders"; font-weight: 600; src: url("fonts/big-shoulders-display-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Big Shoulders"; font-weight: 800; src: url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 400; src: url("fonts/fraunces-latin-400-italic.woff2") format("woff2"); }
+
+:root {
+  --graphite: #3b322a;   /* the wall in shadow */
+  --plaster: #3a332c;    /* the wall where the lamp reaches */
+  --card: #25211d;
+  --card-lo: #201c19;
+  --ivory: #ebdfc5;
+  --amber: #f0a23b;      /* only the light and the date */
+  --split: #0c0a09;
+}
+
+.lh-stage { position: absolute; inset: 0; overflow: hidden; background: #161310; perspective: 1500px; }
+.lh-plane { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 50% 50%;
+  --lx: 600px; --ly: -120px; --li: 1; }
+
+/* the wall: base colour, plaster texture, then the lamp's pool and the falloff into the dark */
+.lh-wall { position: absolute; left: -1920px; top: -1080px; width: 5760px; height: 3240px; background: var(--graphite); }
+.lh-wall::after { content: ""; position: absolute; inset: 0; background: url("plaster.jpg") center / 3840px 2160px repeat;
+  mix-blend-mode: soft-light; opacity: 0.22; }
+.lh-pool { position: absolute; left: -1920px; top: -1080px; width: 5760px; height: 3240px; pointer-events: none;
+  background:
+    radial-gradient(ellipse 980px 720px at calc(var(--lx) + 1920px) calc(var(--ly) + 1080px),
+      rgba(240, 162, 59, calc(0.72 * var(--li))) 0%, rgba(240, 162, 59, calc(0.30 * var(--li))) 40%, rgba(240, 162, 59, 0) 100%),
+    radial-gradient(ellipse 1800px 1300px at calc(var(--lx) + 1920px) calc(var(--ly) + 1080px),
+      rgba(215, 175, 120, calc(0.32 * var(--li))) 0%, rgba(120, 100, 80, calc(0.08 * var(--li))) 50%, rgba(0, 0, 0, 0) 100%);
+  mix-blend-mode: screen; }
+.lh-falloff { position: absolute; left: -1920px; top: -1080px; width: 5760px; height: 3240px; pointer-events: none;
+  background: radial-gradient(ellipse 2500px 1800px at calc(var(--lx) + 1920px) calc(var(--ly) + 1080px),
+    rgba(6, 5, 4, 0) 0%, rgba(6, 5, 4, 0.36) 40%, rgba(6, 5, 4, 0.78) 85%); }
+
+/* a split-flap card. Static top half shows the NEW digit, static bottom half the OLD one;
+   the flap carries the old top on its front and the new bottom on its back. */
+.lh-card { position: absolute; left: var(--x0); top: var(--y0); width: var(--w); height: var(--h);
+  border-radius: var(--r, 12px); background: var(--card); perspective: 2600px;
+  box-shadow:
+    calc((var(--cx) - var(--lx)) * 0.045) calc((var(--cy) - var(--ly)) * 0.04 + 10px) calc(var(--h) * 0.09) rgba(4, 3, 2, 0.8),
+    calc((var(--cx) - var(--lx)) * 0.012) calc((var(--cy) - var(--ly)) * 0.012 + 2px) 6px rgba(4, 3, 2, 0.6),
+    inset 0 1px 0 rgba(255, 225, 180, 0.05); }
+.lh-half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; }
+.lh-half.top { top: 0; background: var(--card); border-radius: var(--r, 12px) var(--r, 12px) 0 0; }
+.lh-half.bot { bottom: 0; background: var(--card-lo); border-radius: 0 0 var(--r, 12px) var(--r, 12px); }
+.lh-dg { position: absolute; left: 0; top: 0; width: 100%; height: 200%; display: flex; align-items: center; justify-content: center;
+  font: 800 var(--fs) / 1 "Big Shoulders", sans-serif; color: var(--ivory); padding-top: var(--dy, 0px); }
+.lh-half.bot .lh-dg, .lh-face.back .lh-dg { top: -100%; }
+.lh-flap { position: absolute; left: 0; top: 0; width: 100%; height: 50%; transform-origin: 50% 100%; transform-style: preserve-3d; }
+.lh-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
+.lh-face.front { background: var(--card); border-radius: var(--r, 12px) var(--r, 12px) 0 0; }
+.lh-face.back { background: var(--card-lo); border-radius: 0 0 var(--r, 12px) var(--r, 12px); transform: rotateX(180deg); }
+.lh-split { position: absolute; left: -10px; right: -10px; top: 50%; height: calc(var(--h) * 0.005 + 1.5px); transform: translateY(-50%);
+  background: var(--split); box-shadow: 0 1px 0 rgba(255, 220, 170, 0.06); }
+.lh-pin { position: absolute; top: 50%; width: calc(var(--h) * 0.022); height: calc(var(--h) * 0.03); transform: translateY(-50%);
+  background: #100e0c; border-radius: 2px; }
+.lh-pin.l { left: calc(var(--h) * -0.022 - 4px); }
+.lh-pin.r { right: calc(var(--h) * -0.022 - 4px); }
+/* the lamp on the card: warm where it is near, falling away into graphite */
+.lh-shade { position: absolute; inset: 0; border-radius: var(--r, 12px); pointer-events: none;
+  background:
+    radial-gradient(ellipse 900px 820px at calc(var(--lx) - var(--x0)) calc(var(--ly) - var(--y0)),
+      rgba(255, 180, 90, calc(0.22 * var(--li))) 0%, rgba(255, 180, 90, 0) 55%),
+    radial-gradient(ellipse 1150px 980px at calc(var(--lx) - var(--x0)) calc(var(--ly) - var(--y0)),
+      rgba(8, 6, 5, 0) 18%, rgba(8, 6, 5, 0.45) 55%, rgba(8, 6, 5, 0.74) 100%); }
+.lh-fshade { position: absolute; inset: 0; background: #070605; opacity: 0; pointer-events: none; }
+
+/* the lens: vignette and grain sit on top of every scene */
+.lh-vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 78% 82% at 50% 46%, rgba(0, 0, 0, 0) 55%, rgba(5, 4, 3, 0.55) 100%); }
+.lh-grain { position: absolute; inset: 0; pointer-events: none; background: url("grain.png") 0 0 / 1024px 1024px repeat;
+  mix-blend-mode: overlay; opacity: 0.16; }

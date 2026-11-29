@@ -14,20 +14,20 @@
     "codeTitle": "compositions/title.html",
     "code": [
       "// the whole board flips on the clock's split line",
-      "tl.fromTo(\"#title-flapA\", { rotationX: 0 }, { rotationX: -90, … }, 0.02);",
-      "tl.fromTo(\"#title-flapB\", { rotationX: 90 }, { rotationX: 0, … }, 0.36);",
+      "tl.fromTo(\"#t-flapA\", { rotationX: 0 }, { rotationX: -90, … }, 0);",
+      "tl.fromTo(\"#t-flapB\", { rotationX: 90 }, { rotationX: 0, … }, 0.15);",
       "// the lamp finds the title, then keeps drifting …",
-      "tl.fromTo(L, { x: -1100, y: 300 }, { x: 700, … onUpdate: light }, 0.4);",
+      "tl.fromTo(L, { \"--lx\": \"-1100px\" }, { \"--lx\": \"900px\", … }, 0.75);",
       "window.__timelines[\"title\"] = tl;"
     ],
     "renderTitle": "Render",
     "command": "$ npx hyperframes render -o renders/longhour.mp4 -q delivery",
     "counter": {
-      "template": "Capturing frame {n}/300",
+      "template": "Streaming frame {n}/300 (2 workers)",
       "from": 1,
       "to": 300
     },
-    "done": "Render complete · 40.4 MB · 10.0s video · rendered in 2m 41.1s"
+    "done": "Render complete · 18.3 MB · 10.0s video · rendered in 1m 6.1s"
   },
   "timing": {
     "typeCps": 40,

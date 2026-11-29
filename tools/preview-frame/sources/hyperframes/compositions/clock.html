@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <!-- Shot 1 (0-3 s): the whole clock on the wall, 03:59. The camera eases round from the left while the
+       lamp rakes across the cards; then it pushes in on the minutes and the hours fall out of focus. -->
+  <div id="root" data-composition-id="clock" data-width="1920" data-height="1080">
+    <div class="lh-stage" id="c-stage">
+      <div class="lh-plane" id="c-plane">
+        <div class="lh-wall"></div>
+        <div class="lh-falloff"></div>
+        <div class="lh-card" id="c-h1" style="--x0:51px;--y0:230px;--w:420px;--h:620px;--cx:261px;--cy:540px;--r:13px;--fs:535px;">
+          <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+          <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+          <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+          <div class="lh-shade"></div>
+        </div>
+        <div class="lh-card" id="c-h2" style="--x0:495px;--y0:230px;--w:420px;--h:620px;--cx:705px;--cy:540px;--r:13px;--fs:535px;transform:rotate(-0.7deg);">
+          <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>3</span></div>
+          <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>3</span></div>
+          <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+          <div class="lh-shade"></div>
+        </div>
+        <div class="lh-card" id="c-m1" style="--x0:1005px;--y0:230px;--w:420px;--h:620px;--cx:1215px;--cy:540px;--r:13px;--fs:535px;transform:rotate(0.4deg);">
+          <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>5</span></div>
+          <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>5</span></div>
+          <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+          <div class="lh-shade"></div>
+        </div>
+        <div class="lh-card" id="c-m2" style="--x0:1449px;--y0:230px;--w:420px;--h:620px;--cx:1659px;--cy:540px;--r:13px;--fs:535px;transform:rotate(-0.3deg);">
+          <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>9</span></div>
+          <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>9</span></div>
+          <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+          <div class="lh-shade"></div>
+        </div>
+        <div class="lh-pool"></div>
+      </div>
+    </div>
+    <div class="lh-vignette"></div>
+    <div class="lh-grain" id="c-grain"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the camera eases round from the left, then pushes in on the minutes
+    tl.fromTo("#c-plane", { rotationY: 29, x: 200, z: -200 }, { rotationY: 25, x: 50, z: -190, duration: 2.45, ease: "sine.inOut" }, 0);
+    tl.to("#c-plane", { rotationY: 15, x: -700, z: 1080, duration: 0.55, ease: "power3.in" }, 2.45);
+    // depth of field: the hours fall out of focus as the camera closes in
+    tl.fromTo(["#c-h1", "#c-h2"], { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.55, ease: "power2.in" }, 2.45);
+    tl.fromTo(["#c-m1", "#c-m2"], { filter: "blur(0px)" }, { filter: "blur(9px)", duration: 0.3, ease: "power2.in" }, 2.7);
+    // the sodium lamp rakes across 03:59, left to right
+    tl.fromTo("#c-plane", { "--lx": "230px", "--ly": "170px" }, { "--lx": "1900px", "--ly": "140px", duration: 2.5, ease: "sine.inOut" }, 0);
+    // grain on twos: a new grain field 15 times a second
+    tl.fromTo("#c-grain", { backgroundPosition: "0px 0px" }, { backgroundPosition: `${397 * 45}px ${611 * 45}px`, duration: 3, ease: "steps(45)" }, 0);
+    window.__timelines["clock"] = tl;
+  </script>
+</template>

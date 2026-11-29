@@ -3,6 +3,9 @@
   Preview frame: "You ask Claude" -> "<Skill> at work" -> "Result".
   Every visible state is a pure function of time: record.mjs calls window.frameAt(t) once per frame.
   Fill-in values come from a JSON config (see README.md) that record.mjs injects as window.FRAME.
+  Layout is in 1280x720 CSS pixels. For a larger output (record.mjs --size 1920x1080) the page is rendered at a
+  higher device scale factor, so every size here (type, margins, line weights) scales in proportion and stays sharp.
+  Keep sizes in CSS px against 1280x720; never hard-code device pixels.
 -->
 <html lang="en">
 <head>
@@ -69,6 +72,7 @@
   /* part 3: the result, first as a window under its label, then full frame */
   #win { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; transform-origin: 0 0;
          background: #000; }
+  /* the result frames arrive at the output size (e.g. 1920x1080) and are drawn 1:1 in device pixels */
   #film { display: block; width: 1280px; height: 720px; }
   #veil { position: absolute; inset: 0; background: var(--ground); pointer-events: none; }
 </style>
