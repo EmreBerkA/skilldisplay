@@ -9,7 +9,8 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "npx skills add heygen-com/hyperframes",
-    "previewStatus": "none"
+    "previewStatus": "done",
+    "reviewedCommit": "767fc252c9fcf6cee58d0681873cbe4f62474717"
   },
   {
     "id": "ffmpeg-skill",

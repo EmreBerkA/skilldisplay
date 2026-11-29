@@ -123,3 +123,16 @@ Keys: #11 and #12 need a paid API key, maybe #5 too. Their previews cannot be ma
 ## Next: security review of the picked items
 
 After the pick, each chosen repo is reviewed in a nightly run, one repo per run (BACKLOG task 18): read SKILL.md and every bundled script, look for red flags (remote scripts piped to a shell, obfuscated code, data sent to unknown hosts, requests for credentials or broad permissions), confirm the folder path, install command, dependencies and API key need, and record the reviewed commit SHA. Anything suspicious is dropped before it reaches `items.json`.
+
+## Review log
+
+### #1 HyperFrames: passed (2026-11-29)
+
+- **Commit:** `767fc252c9fcf6cee58d0681873cbe4f62474717` (heygen-com/hyperframes, main, 2026-11-29)
+- **Folder:** `skills/hyperframes` (core skill; the repo publishes 9 skills, the README's "Core Skills" set also includes `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`)
+- **Install:** `npx skills add heygen-com/hyperframes` (pick "Core Skills"), or `npx hyperframes skills update`
+- **Dependencies:** Node.js, FFmpeg, a Chromium the CLI drives. The skill's launcher (`scripts/plugin-cli.mjs`) runs the `hyperframes` CLI from npm via `npx --yes hyperframes@>=0.9.80` (unpinned unless `--cli-version` is given; pinned to 0.9.106 for the preview run).
+- **API key:** no. Optional only: `scripts/locate.mjs auto` and `snapshot --describe` use `GEMINI_API_KEY` if set; HeyGen features in `/media-use` and cloud render need an account.
+- **Red flags:** none. Read SKILL.md, `references/plugin-installation.md`, `references/skill-lifecycle.md`, `references/format.md`, `references/motion.md`, `references/types/launch.md`, and every script in `scripts/` and `scripts/lib/`. No `curl | sh`, no downloaded binaries, no obfuscated code, no credential requests, no agent-directed hidden instructions.
+- **Notes:** (1) SKILL.md asks the agent to send a usage beacon (`npx hyperframes events`) after telling the person and letting them say no; the CLI has usage telemetry, documented, with `HYPERFRAMES_NO_TELEMETRY=1` / `hyperframes telemetry disable`. Disabled for the preview run and the beacon was not sent. (2) `bake-basemap.mjs` fetches map tiles (ArcGIS, CARTO) and MapLibre from jsDelivr; expected for its map purpose. (3) Compositions load GSAP from jsDelivr and fonts from Google Fonts at render time.
+- **Preview brief (Lumen):** "An 8-second 16:9 launch sting for Lumen, a desk lamp, written as a two-scene HyperFrames composition on paused GSAP timelines and rendered frame by frame to MP4. Scene 1: on #141413, a desk line and a line-drawn lamp draw themselves, the lamp switches on and a warm #e07b45 cone and pool of light settle on the desk; the pool grows into the next scene. Scene 2: a small lamp mark draws in, LUMEN resolves letter by letter, then 'Light, rendered.' with 'rendered.' in the accent; hold, then fade to the ground so it loops. Restrained motion, no sound, Inter only. Copy and accent are composition variables."
