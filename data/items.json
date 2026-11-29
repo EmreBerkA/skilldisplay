@@ -54,13 +54,15 @@
     "title": "Frontend Design",
     "repo": "anthropics/skills",
     "path": "skills/frontend-design",
-    "description": "Anthropic's skill for distinctive, production-grade frontend interfaces that avoid generic AI aesthetics.",
+    "description": "Designs web pages with a real point of view: their own palette, type and layout instead of the generic AI look.",
+    "about": "You describe the page you need, such as a product launch, a festival programme or an album release. Claude first writes a short design plan for that subject (colours, typefaces, layout and where motion goes), checks it against the usual look of generated pages, then builds it and critiques screenshots as it goes. You end up with a working web page in HTML, CSS and JavaScript that looks made for its subject, not from a template.",
     "category": "design",
     "tags": ["ui", "web"],
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "npx skills add anthropics/skills --skill frontend-design",
-    "previewStatus": "none"
+    "previewStatus": "done",
+    "reviewedCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
   },
   {
     "id": "algorithmic-art",
