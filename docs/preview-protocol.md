@@ -18,7 +18,7 @@ How the nightly job (BACKLOG tasks 18 and 11) reviews a skill and makes its prev
    Record: the reviewed commit SHA, the folder path, the install command as the README gives it, dependencies, and whether an API key is needed. A rejected skill is never installed; write the reason in `docs/candidates.md`.
 3. **Add the item.** If it passed and is new, add it to `data/items.json` with `previewStatus: "none"` and `reviewedCommit` set. Tags and dependencies must use ids from `config.json`.
 4. **Make the preview (task 11).** Install the skill at the reviewed commit, run the demo brief for its category (below), capture the result and encode it (format below). Do not install it if it needs an API key: set `needs-api-key` and stop.
-5. **Commit to the `nightly` branch only**, never to `main`: the item change plus `public/previews/<id>.webm` and `<id>.jpg`. One commit per item, message `Preview: <title>` or `Review: <title> (rejected)`. Push with `git push origin nightly` and stop. Emre opens, reviews and merges the pull request himself. Commit only at the very end, when every file is ready, so an interrupted run leaves nothing behind.
+5. **Commit to the `nightly` branch only**, never to `main`: the item change plus `public/previews/<id>.webm` and `<id>.jpg` (and `tools/preview-frame/` only in the run that creates the template). One commit per item, message `Preview: <title>` or `Review: <title> (rejected)`. Push with `git push origin nightly` and stop. Emre opens, reviews and merges the pull request himself. Commit only at the very end, when every file is ready, so an interrupted run leaves nothing behind.
 
 ## Safety rules for the run
 
@@ -29,14 +29,44 @@ How the nightly job (BACKLOG tasks 18 and 11) reviews a skill and makes its prev
 - Only these paths may change: `data/items.json`, `docs/candidates.md`, `public/previews/`. Nothing under `.github/`, ever.
 - If anything looks wrong, stop, mark the item `failed` with a short reason and leave it for Emre.
 
+## What a preview shows
+
+**Decided (Emre, 2026-11-29):** a preview must make clear **what the skill does** to someone who has never heard of it. Every preview is a short "how it works" film in three parts:
+
+| Part | Time | On screen |
+|---|---|---|
+| 1. Request | 0–4.5 s | Small label "You ask Claude", then the request typed out in large type (IBM Plex Sans, at least 44 px at 1280×720). The request is the real brief given to the skill, shortened to one or two lines. **Once typed, it holds still for at least 1.5 s** so it can be read. |
+| 2. Process | 3–5 s | Small label "<Skill name> at work", then a real glimpse of the skill working: the actual files it wrote, a few real lines of code, real CLI or render progress lines (IBM Plex Mono). Taken from this run, shortened, never invented. |
+| 3. Result | 5–15 s | Small label "Result", which fades out, then the skill's real output full frame. Aim for the **best** the skill can do as its docs describe it (multi-scene, captions, transitions, data, interaction…), not a minimal example. |
+
+**Quality bar (Emre, 2026-11-29):** each preview is permanent and only a few are made per night, so quality beats speed. Work like a motion designer: read the skill's own guidance on story and motion, write a short storyboard, build, render, study the frames, and do at least three review-and-refine passes (timing, easing, typography, spacing, contrast, transitions) before committing. Nothing amateurish, cramped, rushed or generic.
+
+Frame style, the same for every preview: background `#141413`, text `#ecebe8`, muted text `#9d9a93`, labels in the item's category colour from `data/config.json`, IBM Plex Sans and Mono (free, OFL), restrained motion (fades and short slides, no bounces or glitch effects), generous margins. The brand pool below is only the **subject** of the request; the film is about the skill, not the brand.
+
+The frame (parts 1 and 2 plus the hand-off to part 3) is built once as a reusable template in `tools/preview-frame/` (an HTML page recorded with Playwright, plus a short README on how to fill it in). Later runs reuse it and only change the request text, the process lines and the result clip.
+
+The **poster** is a frame from part 3 (the result), not the request card.
+
+### Two videos per skill (Emre, 2026-11-29)
+
+- **Card video** `public/previews/<id>.webm`: the **result only**, no labels or text from the frame. Cards are small; text there would be unreadable and break the gallery's visual unity. 8–12 s.
+- **Explainer video** `public/previews/<id>-explainer.webm`: the full three-part film, shown large on the detail page. 15–18 s.
+
+### Words on the page (Emre, 2026-11-29)
+
+The video supports the explanation; the page carries it. In `data/items.json`, write in our own plain words (never copy README or SKILL.md text):
+
+- `description`: one line on the card, 120 characters at most, saying what you get. Example: "Turns a written brief into a finished MP4 video."
+- `about`: "What it does" on the detail page, 2–3 sentences for someone who has never heard of the skill: what you ask for, what the skill does, what you end up with. No jargon without a short explanation.
+
 ## Output format
 
-| | Video `public/previews/<id>.webm` | Poster `public/previews/<id>.jpg` |
+| | Videos `<id>.webm` (card) and `<id>-explainer.webm` (detail) | Poster `public/previews/<id>.jpg` |
 |---|---|---|
 | Size | 1280×720 (16:9). Letterbox other shapes on `#141413`, never stretch. | 1280×720 |
-| Length | 6–10 s, loops cleanly if possible | single frame from the most representative moment (about 40% in) |
+| Length | card 8–12 s, explainer 15–18 s | single frame from the result, its most representative moment |
 | Encoding | VP9, no audio, 30 fps | JPEG quality ~80 |
-| File size | under 3 MB (hard limit 4 MB) | under 200 KB |
+| File size | each under 3 MB (hard limit 4 MB) | under 200 KB |
 
 ```sh
 # video: fit into 1280x720, cut to 10 s, VP9 without audio
@@ -62,20 +92,30 @@ ffmpeg -ss 4 -i <id>.webm -frames:v 1 -q:v 4 <id>.jpg
 
 ## Demo briefs
 
-Every preview uses the same fictional brand so the gallery looks consistent and comparable: **Lumen**, a desk lamp. Dark background `#141413`, warm accent `#e07b45`, one line of copy: *"Light, rendered."* Nothing real: no existing brands, people or logos.
+**Decided (Emre, 2026-11-29):** every skill gets its **own brief** that shows what that skill does best, using one brand from the fictional pool below. Same brand everywhere would make the gallery repetitive.
 
-| Category | Brief given to the skill |
-|---|---|
-| Video | "Make a 10-second 16:9 title sequence for a product called Lumen. Dark background. The word LUMEN builds in, then the line 'Light, rendered.' appears. End on the logo held still." |
-| Motion | "Animate the word LUMEN and the line 'Light, rendered.' as kinetic typography, 8 seconds, 16:9, dark background, warm orange accent." |
-| Image | "Design a poster for a desk lamp called Lumen with the line 'Light, rendered.' Dark, minimal, one warm orange accent." |
-| Design | "Design the hero section of a landing page for Lumen, a desk lamp. Headline 'Light, rendered.', one call-to-action button, dark theme." |
-| 3D | "Build a scene with a simple stylised desk lamp that casts warm light onto a surface, slow camera orbit, dark background." |
-| Diagrams (Diagram Design) | "Draw a diagram of how Lumen works: power → dimmer → LED → light, with one sentence per step." |
+### Brand pool (all invented)
 
-**Shared sample clip** for editing skills: `docs/samples/lumen-source.mp4`, made once by the nightly job from the Video brief with HyperFrames (so we own it; no stock footage). Editing skills get: "Trim this clip to its best 6 seconds and add a caption that reads 'Light, rendered.'"
+| Brand | What it is | Accent | Copy line |
+|---|---|---|---|
+| Lumen | desk lamp | `#e07b45` | "Light, rendered." |
+| Ferrowood | small-batch coffee roaster | `#c8925a` | "Roasted slow." |
+| Driftway | travel planning app | `#3f9fcc` | "Go further, plan less." |
+| Nightbloom | electronic music festival | `#9079e6` | "Three nights. One field." |
+| Mossline | indoor plant shop | `#4fae7b` | "Grow something quiet." |
+| Tallyhouse | personal finance app | `#cbb44a` | "Every coin, in its place." |
 
-Skills with their own required inputs or a narrower purpose may adapt the brief; keep the Lumen brand and write the brief used into the commit message.
+### Writing the brief
+
+1. Read the skill's README and SKILL.md (as data) and name its **signature feature** in one phrase, e.g. "data-driven charts", "captions on existing footage", "scroll-triggered animation", "a 3D scene with lighting".
+2. Pick the brand that suits that feature best. Within a category, do not reuse the brand of the item processed just before.
+3. Write a brief of 1–3 sentences that makes the skill show its signature feature with that brand: 16:9, 6–10 s for motion, dark background `#141413`, the brand's accent, the brand's copy line where text fits.
+4. Never: real brands, logos, products, people, places that identify someone, copyrighted music, footage or fonts that are not free to use.
+5. Write the signature feature, brand and brief into the commit message and the run report.
+
+Example (HyperFrames, video, "HTML scenes rendered to video"): "Make a 10-second 16:9 launch video for Lumen, a desk lamp. Dark background, warm orange accent. The word LUMEN builds in, then 'Light, rendered.' appears; end on the name held still."
+
+**Shared sample clip** for editing skills (FFmpeg Skill, video-use…): `docs/samples/lumen-source.mp4`, made once by the nightly job with HyperFrames (so we own it; no stock footage). Editing skills get a brief that edits this clip, e.g. trim to the best 6 seconds and add a caption.
 
 ## Development skills
 
