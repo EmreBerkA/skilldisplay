@@ -110,12 +110,23 @@
     skill: "Skill", meta: "", color: "#e07b45",
     request: "", process: { files: [], code: [], command: "", counter: null, done: "" },
     filmFrames: 0, filmFps: 30, filmPattern: "",
-    // seconds: when part 2 and part 3 start, and how long the whole piece runs
-    timing: { work: 3.0, result: 5.0, end: 15.0 },
+    // seconds. Part 1 types the request at typeCps characters a second, then holds it still for `hold`
+    // before part 2 starts; part 2 lasts `workFor`; part 3 plays the result clip to the end.
+    // work / result / end are derived from these unless the config sets them (they are never allowed
+    // to cut the hold short).
+    timing: { typeStart: 0.45, typeCps: 40, hold: 1.6, workFor: 2.2, work: null, result: null, end: null },
   };
   const C = Object.assign({}, DEFAULTS, window.FRAME || {});
   C.process = Object.assign({}, DEFAULTS.process, C.process || {});
   C.timing = Object.assign({}, DEFAULTS.timing, C.timing || {});
+  {
+    const t = C.timing, clip = C.filmFrames ? C.filmFrames / C.filmFps : 10;
+    t.typeEnd = t.typeStart + C.request.length / t.typeCps;
+    t.work = Math.max(t.work ?? 0, t.typeEnd + t.hold + 0.25); // 0.25 s: the request's own exit
+    t.result = Math.max(t.result ?? 0, t.work + t.workFor);
+    t.end = t.end ?? +(t.result + clip).toFixed(2);
+  }
+  window.FRAME_TIMING = C.timing; // record.mjs reads the derived end from here
   document.documentElement.style.setProperty("--accent", C.color);
 
   const $ = (s) => document.querySelector(s);
@@ -162,7 +173,7 @@
   // ---------- the timeline ----------
   const T = C.timing;
   const req = C.request;
-  const typeStart = 0.45, typeEnd = Math.min(T.work - 0.75, typeStart + req.length / 50);
+  const typeStart = T.typeStart, typeEnd = T.typeEnd; // the request then holds still until T.work - 0.25
   const winIn = T.result - 0.05, expand = T.result + 0.55, expandEnd = expand + 0.6;
   const WIN = { x: 80, y: 206, s: 0.66 }; // the result's window under its label, before it fills the frame
 

@@ -2,36 +2,36 @@
   "skill": "HyperFrames",
   "meta": "Claude skill · Video",
   "color": "#e07b45",
-  "request": "Make a 10-second launch film for Driftway, a travel app that plans a 4-day Lisbon trip in one tap.",
+  "request": "Title sequence for The Long Hour, a thriller series: a flip clock hits 04:00, then flips over to the title.",
   "process": {
     "files": [
       "SPEC.md",
       "index.html",
-      "compositions/hook.html",
-      "compositions/plan.html",
-      "compositions/endcard.html"
+      "compositions/clock.html",
+      "compositions/minute.html",
+      "compositions/title.html"
     ],
-    "codeTitle": "compositions/plan.html",
+    "codeTitle": "compositions/title.html",
     "code": [
-      "<div id=\"plan-cam\" class=\"clip\" data-start=\"0\" data-duration=\"4.5\" …>",
-      "<div class=\"row abs\" style=\"top:446px\">…<b>Alfama</b>…",
-      "tl.fromTo(\".row\", { opacity: 0, x: -24 },",
-      "  { opacity: 1, x: 0, …, ease: \"expo.out\", stagger: 0.1 }, 1.52);",
-      "tl.fromTo(\"#plan-rig\", …, { …, scale: 2.2, ease: \"power3.in\" }, 3.55);",
-      "window.__timelines[\"plan\"] = tl;"
+      "// the whole board flips on the clock's split line",
+      "tl.fromTo(\"#title-flapA\", { rotationX: 0 }, { rotationX: -90, … }, 0.02);",
+      "tl.fromTo(\"#title-flapB\", { rotationX: 90 }, { rotationX: 0, … }, 0.36);",
+      "// the lamp finds the title, then keeps drifting …",
+      "tl.fromTo(L, { x: -1100, y: 300 }, { x: 700, … onUpdate: light }, 0.4);",
+      "window.__timelines[\"title\"] = tl;"
     ],
     "renderTitle": "Render",
-    "command": "$ npx hyperframes render -o renders/driftway.mp4 -q delivery",
+    "command": "$ npx hyperframes render -o renders/longhour.mp4 -q delivery",
     "counter": {
-      "template": "Streaming frame {n}/300 (2 workers)",
+      "template": "Capturing frame {n}/300",
       "from": 1,
       "to": 300
     },
-    "done": "Render complete · 1.2 MB · 10.0s video · rendered in 20.4s"
+    "done": "Render complete · 40.4 MB · 10.0s video · rendered in 2m 41.1s"
   },
   "timing": {
-    "work": 3.0,
-    "result": 5.0,
-    "end": 15.0
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
   }
 }

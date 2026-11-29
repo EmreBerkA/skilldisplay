@@ -27,7 +27,6 @@ if (!configPath || configPath.startsWith("--") || !out) {
 const config = JSON.parse(readFileSync(configPath, "utf8"));
 const FPS = 30;
 const W = 1280, H = 720;
-const end = config.timing?.end ?? 15;
 
 // 1. the result clip as numbered stills, fitted into 1280x720 on the frame's ground (never stretched)
 const work = mkdtempSync(join(tmpdir(), "preview-frame-"));
@@ -50,6 +49,9 @@ try {
   await page.addInitScript((c) => { window.FRAME = c; }, config);
   await page.goto(pathToFileURL(join(here, "frame.html")).href);
   await page.evaluate(() => window.frameReady);
+  // the page derives the timeline (typing, hold, process, result) from the config and the clip length
+  const end = await page.evaluate(() => window.FRAME_TIMING.end);
+  console.log(`length: ${end}s`);
 
   // 3. stream PNG frames into a VP9 encode
   const crf = opt("crf", "32");
@@ -73,7 +75,7 @@ try {
   // 4. poster: a clean still of the chosen moment (not taken from the compressed video)
   const poster = opt("poster");
   if (poster) {
-    await page.evaluate((t) => window.frameAt(t), Number(opt("poster-at", String(end * 0.6))));
+    await page.evaluate((t) => window.frameAt(t), Number(opt("poster-at", String(end * 0.7))));
     writeFileSync(poster, await page.screenshot({ type: "jpeg", quality: Number(opt("poster-quality", "82")) }));
     console.log(`wrote ${poster}`);
   }
