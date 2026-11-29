@@ -1,6 +1,6 @@
 # Skill Showcase
 
-A visual showcase gallery for Claude skills (focused on creative skills: video, image, design, motion, 3D). Each skill gets a card with a real output preview, links to its source GitHub repo, and can be filtered by category and sorted by GitHub stars.
+A visual showcase gallery and library for Claude skills. Focus is creative skills (video, image, design, motion, 3D); popular development skills are listed too, in their own category, so the library is complete. Each skill gets a card with a real output preview (where the skill produces something visual), links to its source GitHub repo, and can be filtered by category and sorted by GitHub stars.
 
 Owner: Emre. He reviews every change and makes commits himself.
 

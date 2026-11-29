@@ -1,0 +1,125 @@
+# Candidate skills (BACKLOG task 8)
+
+Candidates for the gallery. **Emre's pick (2026-11-29): 29 items, ticked below.** Rule used: at least 1,000 GitHub stars, minus the ⚠-flagged #24, #25, #37, #38, plus four design skills from a "fastest-growing skills" list (#41–43, and Hallmark as #20), plus a new Development category (#44–47).
+
+**How this list was made (2026-11-29):** directory sites (skills.sh, claudemarketplaces, tessl, Snyk's skill round-ups, awesome-lists) were searched per category. Every repo below was then checked directly against the GitHub API for existence, stars, license, archived state and last push. Directory-site star counts were ignored because they disagree with GitHub and with each other.
+
+**Not verified yet** (marked `?`): the exact skill folder inside multi-skill repos, dependencies, and whether an API key is required. These come from directory listings. They are checked during the security review of the chosen 30 (see the end of this file).
+
+Columns:
+- **Stars / License / Updated:** from GitHub on 2026-11-29. "none" means GitHub found no license file at repo level.
+- **Key:** does it need a paid API key? `no` / `yes` / `?`
+- **Preview:** can the nightly job (task 11) make the preview by itself? `auto` / `key` (needs an API key, so not in the sandbox) / `input` (needs sample footage or images first) / `gpu` (heavy render, may fail without a GPU)
+- ⚠ marks a reason to think twice.
+
+## Video
+
+| # | Pick | Skill | Repo | Stars | License | Updated | Key | Preview | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | [x] | HyperFrames | heygen-com/hyperframes | 92k | Apache-2.0 | 2026-11-28 | no | auto | Already listed. Videos written as HTML, rendered to MP4. |
+| 2 | [x] | FFmpeg Skill | kajisho5/ffmpeg-skill | 12k | MIT | 2026-11-28 | no | input | Already listed. 42 local FFmpeg tools; cut, caption, reframe. |
+| 3 | [x] | video-use | browser-use/video-use | 31.7k | MIT | 2026-10-08 | ? | input | Edits real footage with a coding agent; from the browser-use team. |
+| 4 | [x] | OpenMontage | OpenMontageInc/OpenMontage | 84k | AGPL-3.0 ⚠ | 2026-11-16 | ? | key? | Full agentic video production, 12 pipelines. ⚠ AGPL and very large; more a system than a single skill. |
+| 5 | [x] | Claude Code Video Toolkit | digitalsamba/claude-code-video-toolkit | 2.8k | MIT | 2026-11-27 | ? | key? | Script, voiceover, music and render in one flow. Voiceover likely needs a key. |
+| 6 | [ ] | video-edit | hoodini/ai-agents-skills `skills/video-edit?` | 303 | none ⚠ | 2026-11-29 | no? | input | Captioned showcase pipeline with word-level Whisper timestamps. ⚠ No license. |
+| 7 | [ ] | Claude Video | agricidaniel/claude-video | 41 | MIT | 2026-04-06 ⚠ | no? | input | Captions in several styles, transcode. ⚠ Low stars, no update in ~8 months. |
+| 8 | [ ] | Creator Skills | frankxai/creator-skills | 7 ⚠ | MIT | 2026-11-16 | ? | ? | Routes video, music and publishing tasks to tools. ⚠ Very little adoption. |
+
+## Image
+
+| # | Pick | Skill | Repo | Stars | License | Updated | Key | Preview | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 9 | [x] | Canvas Design | anthropics/skills `skills/canvas-design` | 202k | none ⚠ | 2026-11-16 | no | auto | Anthropic's skill for posters and visual art as PNG/PDF. ⚠ Check the folder's own LICENSE.txt. |
+| 10 | [x] | Algorithmic Art | anthropics/skills `skills/algorithmic-art` | 202k | none ⚠ | 2026-11-16 | no | auto | Generative p5.js art: flow fields, particles, seeded randomness. Great preview material. |
+| 11 | [x] | Banana Claude | AgriciDaniel/banana-claude | 1.3k | MIT | 2026-11-27 | yes | key | Gemini image generation with a "creative director" layer. |
+| 12 | [x] | image-gen | jezweb/claude-skills `skills/image-gen?` | 1.1k | MIT | 2026-10-09 | yes | key | Generate and edit website images with Gemini. |
+| 13 | [ ] | Comfy Cloud skills | Comfy-Org/comfy-skills | 271 | MIT | 2026-11-23 | yes | key | Official ComfyUI skills: image, video, audio and 3D generation via Comfy Cloud. |
+| 14 | [ ] | Generative Media Skills | SamurAIGPT/Generative-Media-Skills | 53 | MIT | 2026-09-29 | yes | key | Multi-model image/video generation for agents. |
+| 15 | [ ] | inference.sh skills | inference-sh/skills | 828 | none ⚠ | 2026-11-28 | yes | key | Background removal, upscaling and more via the inference.sh API. ⚠ No license; images go to an external service. |
+| 16 | [ ] | Background Remove | michaelboeding/skills `skills/background-remove?` | 30 | MIT | 2026-10-14 | no | input | Local background removal (rembg), nothing uploaded. |
+| 17 | [ ] | Image Editing Skill | jlouage/Image-Editing-Claude-Skill | 5 ⚠ | MIT | 2026-03-02 ⚠ | no | input | Local resize/crop/adjust CLI. ⚠ Tiny adoption, ~9 months without updates. |
+
+## Design
+
+| # | Pick | Skill | Repo | Stars | License | Updated | Key | Preview | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 18 | [x] | Frontend Design | anthropics/skills `skills/frontend-design` | 202k | none ⚠ | 2026-11-16 | no | auto | Already listed. Distinctive, production-grade interfaces. |
+| 19 | [x] | UI UX Pro Max | nextlevelbuilder/ui-ux-pro-max-skill | 155.7k | MIT | 2026-11-28 | no | auto | Very popular design-intelligence skill: styles, palettes, type pairings, UX rules. |
+| 20 | [x] | Hallmark (Open Design) | nexu-io/open-design `skills/hallmark?` | 110k | Apache-2.0 | 2026-11-29 | no? | auto | Anti-"AI slop" page design, audits, redesigns, design extraction from a URL. The standalone skill inside the Open Design app. |
+| 21 | [x] | Awesome DESIGN.md | VoltAgent/awesome-design-md | 129.7k | MIT | 2026-10-28 | no | auto | DESIGN.md files describing real brand design systems. ⚠ Reference files rather than a SKILL.md skill. |
+| 22 | [x] | Web Design Guidelines | vercel-labs/agent-skills `skills/web-design-guidelines?` | 35k | none ⚠ | 2026-11-20 | no | auto | Vercel's official UI review rules (accessibility, interaction, polish). |
+| 23 | [x] | Theme Factory | anthropics/skills `skills/theme-factory` | 202k | none ⚠ | 2026-11-16 | no | auto | Applies one of 10 visual themes to slides, docs or pages. |
+| 24 | [ ] | Brand Guidelines | anthropics/skills `skills/brand-guidelines` | 202k | none ⚠ | 2026-11-16 | no | auto | ⚠ Applies Anthropic's own brand; useful mainly as a template. Likely drop. |
+| 25 | [ ] | ClaudeKit UI Styling | mrgoonie/claudekit-skills `?` | 2.2k | none ⚠ | 2026-04-03 ⚠ | no | auto | UI styling skills from ClaudeKit. ⚠ No license, ~8 months without updates, folder unconfirmed. |
+| 41 | [x] | Taste Skill | Leonxlnx/taste-skill | 122.8k | MIT | 2026-11-26 | no | auto | Added 2026-11-29 (fast-growing list). Rules that keep AI-made UI from looking generic: layout, type, color, spacing, motion. |
+| 42 | [x] | Impeccable | pbakaus/impeccable | 118.7k | Apache-2.0 | 2026-11-29 | no | auto | Added 2026-11-29. Builds on Anthropic's frontend-design; commands to shape, critique, audit and polish UI. |
+| 43 | [x] | Diagram Design | cathrynlavery/diagram-design | 75.1k | MIT | 2026-11-26 | no | auto | Added 2026-11-29. Editorial-quality diagrams as self-contained HTML/SVG. |
+
+## Motion
+
+| # | Pick | Skill | Repo | Stars | License | Updated | Key | Preview | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 26 | [x] | Remotion | remotion-dev/skills | 8.3k | none ⚠ | 2026-11-24 | no | auto | Already listed. Official Remotion skills, React video. |
+| 27 | [x] | GSAP Skills | greensock/gsap-skills | 19.3k | MIT | 2026-07-29 | no | auto | Official skills from the GSAP team. |
+| 28 | [x] | Motion Skills | iart-ai/motion-skills | 2.4k | MIT | 2026-11-18 | no | auto | 56 skills: kinetic type, data viz, explainers, Reels, WebGL. |
+| 29 | [x] | Motion Design Skill | lottiefiles/motion-design-skill | 3.9k | MIT | 2026-11-23 | no | auto | From LottieFiles: timing, easing, choreography principles. |
+| 30 | [ ] | Web Animation Skills | iart-ai/web-animation-skills | 119 | MIT | 2026-11-11 | no | auto | GSAP, SVG, Lottie, micro-interactions, page transitions. Overlaps with #28. |
+| 31 | [ ] | Manim Skills | iart-ai/manim-skills | 29 | MIT | 2026-11-11 | no | auto | Math animation (3Blue1Brown style). Distinctive output. |
+| 32 | [x] | Motion (Framer Motion) | jezweb/claude-skills `skills/motion?` | 1.1k | MIT | 2026-10-09 | no | auto | React UI animation with Motion (Framer Motion). |
+| 33 | [x] | Slack GIF Creator | anthropics/skills `skills/slack-gif-creator` | 202k | none ⚠ | 2026-11-16 | no | auto | Small animated GIFs with size validation. Fun, quick previews. |
+
+## 3D
+
+| # | Pick | Skill | Repo | Stars | License | Updated | Key | Preview | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 34 | [x] | Three.js Skills | CloudAI-X/threejs-skills | 4.5k | MIT | 2026-10-19 | no | auto | Already listed. Materials, loaders, post-processing, R3F. |
+| 35 | [ ] | R3F Skills | enzed/r3f-skills | 138 | none ⚠ | 2026-08-31 | no | auto | React Three Fiber: shaders, materials. ⚠ No license. |
+| 36 | [ ] | Three.js (secondsky) | secondsky/claude-skills `?` | 257 | MIT | 2026-11-22 | no | auto | Single Three.js r160+ skill in a maintained collection. Overlaps with #34. |
+| 37 | [ ] | Three.js (ClaudeKit) | mrgoonie/claudekit-skills `?` | 2.2k | none ⚠ | 2026-04-03 ⚠ | no | auto | ⚠ No license, ~8 months without updates. |
+| 38 | [ ] | Claude Design Skills | freshtechbro/claudedesignskills | 1.5k | MIT | 2025-11-20 ⚠ | no | auto | Three.js/WebGL, R3F, Lottie skills. ⚠ No update in a year. |
+| 39 | [ ] | Blender Toolkit | Dev-GOM/claude-code-marketplace `?` | 97 | Apache-2.0 | 2026-01-17 ⚠ | no | gpu | The only Blender skill with a clear license. ⚠ Needs Blender; ~10 months without updates. |
+| 40 | [ ] | Shaders | b-open-io/prompts `?` | 15 ⚠ | none ⚠ | 2026-11-25 | no | auto | Three.js TSL/GLSL shader recipes. ⚠ Tiny adoption, no license. |
+
+## Development
+
+Added 2026-11-29 at Emre's request: the site is a library, so popular non-creative skills are listed too. These produce code and text, not visuals, so the nightly job cannot make a video preview for them (`none`); they show the fallback until a preview format for them is decided.
+
+| # | Pick | Skill | Repo | Stars | License | Updated | Key | Preview | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| 44 | [x] | Matt Pocock Skills | mattpocock/skills | 335k | MIT | 2026-11-27 | no | none | ~36 engineering skills: TDD, triage, PRDs, architecture reviews. |
+| 45 | [x] | Superpowers | obra/superpowers | 329.3k | MIT | 2026-11-28 | no | none | Agentic skills framework and development methodology. |
+| 46 | [x] | Ponytail | DietrichGebert/ponytail | 201k | MIT | 2026-11-22 | no | none | Makes the agent write only the code a task needs. |
+| 47 | [x] | Graphify | Graphify-Labs/graphify | 154.7k | Apache-2.0 | 2026-11-28 | no | none | Turns a codebase, docs and schemas into a queryable knowledge graph. ⚠ Installs a Python package (`pip install graphifyy`, note the double y). |
+
+Not added yet: **Security Audit** (many unrelated repos use this name; the one on the trending list is not identified) and **Anatomy** (no matching skill found). Give the repo and they can be checked.
+
+## Current pick by category
+
+| Category | Count |
+|---|---|
+| Video | 5 (#1–5) |
+| Image | 4 (#9–12) |
+| Design | 10 (#18–23, #41–43) |
+| Motion | 6 (#26–29, #32, #33) |
+| 3D | 1 (#34) ⚠ thin |
+| Development | 4 (#44–47) |
+
+Keys: #11 and #12 need a paid API key, maybe #5 too. Their previews cannot be made in the nightly sandbox; they would need a one-off manual run or a still image.
+
+## Excluded during research
+
+| Repo | Reason |
+|---|---|
+| prabha-oss/benai-skills-develop | Repo no longer exists (404). |
+| kndoshn/threejs-skill-plugin | Repo no longer exists (404). |
+| samhvw8/dot-claude | 12 stars, no license, no update since Dec 2025. |
+| ulpi-io/skills | 5 stars, no license. |
+| heroygt/skills | 6 stars, no license. |
+| barmoshe/claude-creative-stack | 3 stars. |
+| cfircoo/claude-code-toolkit | 17 stars, no description, ~8 months without updates. |
+| dkyazzentwatwa/chatgpt-skills | Built for ChatGPT, no license, ~8 months without updates. |
+| openai/skills (imagegen) | Relies on Codex's built-in image tool; does not work in Claude. |
+
+## Next: security review of the picked items
+
+After the pick, each chosen repo is reviewed in a nightly run, one repo per run (BACKLOG task 18): read SKILL.md and every bundled script, look for red flags (remote scripts piped to a shell, obfuscated code, data sent to unknown hosts, requests for credentials or broad permissions), confirm the folder path, install command, dependencies and API key need, and record the reviewed commit SHA. Anything suspicious is dropped before it reaches `items.json`.

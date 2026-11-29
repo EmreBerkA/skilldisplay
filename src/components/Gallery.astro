@@ -28,6 +28,12 @@ const compact = (n: number) => (n >= 1000 ? `${n / 1000}k+` : `${n}+`);
   data-noun={JSON.stringify(noun)}
 >
   <aside class="filters" aria-label="Filters">
+    <!-- On narrow screens the filters fold into a "Filters" toggle; on wide screens it is always open. -->
+    <details class="fold" open data-fold>
+    <summary class="fold-toggle">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+      Filters <span class="fold-count mono" data-fold-count></span>
+    </summary>
     {
       facets.map((facet) => (
         <fieldset class="group" data-facet={facet.id} data-mode={facet.mode}>
@@ -58,6 +64,7 @@ const compact = (n: number) => (n >= 1000 ? `${n / 1000}k+` : `${n}+`);
       )
     }
     <button type="button" class="clear" data-clear>Clear all filters</button>
+    </details>
   </aside>
 
   <div class="content">
@@ -120,7 +127,7 @@ const compact = (n: number) => (n >= 1000 ? `${n / 1000}k+` : `${n}+`);
     border-bottom: 1px solid var(--border);
   }
 
-  .group:first-child {
+  .group:first-of-type {
     padding-top: 0;
   }
 
@@ -323,15 +330,53 @@ const compact = (n: number) => (n >= 1000 ? `${n / 1000}k+` : `${n}+`);
     color: var(--muted);
   }
 
+  .fold-toggle {
+    display: none;
+  }
+
   @media (max-width: 900px) {
     .gallery {
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 16px;
     }
 
     .filters {
       padding-right: 0;
       border-right: 0;
+    }
+
+    .fold-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .fold-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .fold[open] .fold-toggle {
+      margin-bottom: 16px;
+    }
+
+    .fold-count {
+      color: var(--muted);
+      font-size: 12px;
+    }
+  }
+
+  /* no keyboard shortcut hint on touch devices */
+  @media (hover: none), (pointer: coarse), (max-width: 640px) {
+    kbd {
+      display: none;
     }
   }
 </style>
@@ -456,9 +501,27 @@ const compact = (n: number) => (n >= 1000 ? `${n / 1000}k+` : `${n}+`);
       }
     }
 
+    // Filter panel: always open on wide screens, folded by default on narrow ones.
+    const fold = root.querySelector<HTMLDetailsElement>('[data-fold]');
+    const foldCount = root.querySelector<HTMLElement>('[data-fold-count]');
+    const narrow = window.matchMedia('(max-width: 900px)');
+    const syncFold = () => {
+      if (fold) fold.open = !narrow.matches;
+    };
+    narrow.addEventListener('change', syncFold);
+    syncFold();
+
+    function updateFoldCount() {
+      if (!foldCount) return;
+      const n =
+        groups.reduce((sum, g) => sum + checked(g).length, 0) + (thresholdSelect && thresholdSelect.value !== '0' ? 1 : 0);
+      foldCount.textContent = n ? `(${n})` : '';
+    }
+
     function update() {
       writeUrl();
       apply();
+      updateFoldCount();
     }
 
     root.addEventListener('change', update);
@@ -480,9 +543,11 @@ const compact = (n: number) => (n >= 1000 ? `${n / 1000}k+` : `${n}+`);
     window.addEventListener('popstate', () => {
       readUrl();
       apply();
+      updateFoldCount();
     });
 
     readUrl();
     apply();
+    updateFoldCount();
   }
 </script>

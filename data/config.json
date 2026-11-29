@@ -4,7 +4,8 @@
     { "id": "image", "label": "Image", "color": "#4fae7b" },
     { "id": "design", "label": "Design", "color": "#d0659c" },
     { "id": "motion", "label": "Motion", "color": "#9079e6" },
-    { "id": "3d", "label": "3D", "color": "#3f9fcc" }
+    { "id": "3d", "label": "3D", "color": "#3f9fcc" },
+    { "id": "development", "label": "Development", "color": "#cbb44a" }
   ],
   "featured": ["hyperframes", "remotion", "threejs-skills"],
   "tags": [

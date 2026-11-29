@@ -1,0 +1,43 @@
+name: Removal or correction request
+description: Ask for a listed skill to be removed, or for its details to be corrected.
+title: "Removal request: "
+labels: ["removal-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for getting in touch. Requests from a skill's author or repository owner are handled first.
+        Please do not post private information here: issues are public.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: The skill's name or its page URL on this site.
+      placeholder: https://emreberka.github.io/skilldisplay/skills/...
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: What would you like?
+      options:
+        - Remove the listing
+        - Correct the listing
+        - Replace the preview
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your relation to the skill
+      options:
+        - Author or repository owner
+        - Contributor
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What should change, and why.
