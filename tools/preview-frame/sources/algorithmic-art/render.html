@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Render page for the frame-by-frame recorder (render.mjs). Loads p5.js from the local npm install. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Nocturnal Phyllotaxis</title>
+<style>html, body { margin: 0; background: #110f0c; overflow: hidden; } canvas { display: block; }</style>
+<script src="node_modules/p5/lib/p5.min.js"></script>
+<script src="sketch.js"></script>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const params = {};
+  if (q.has("seed")) params.seed = Number(q.get("seed"));
+  window.ready = new Promise((ok) => {
+    const sketch = Nightbloom.create(params);
+    new p5((p) => { sketch(p); const s = p.setup; p.setup = () => { s(); window.P5 = p; ok(); }; });
+  });
+  window.step = () => window.P5.redraw();
+</script>
+</body>
+</html>

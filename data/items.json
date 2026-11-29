@@ -61,5 +61,20 @@
     "dependencies": [],
     "installCommand": "npx skills add anthropics/skills --skill frontend-design",
     "previewStatus": "none"
+  },
+  {
+    "id": "algorithmic-art",
+    "title": "Algorithmic Art",
+    "repo": "anthropics/skills",
+    "path": "skills/algorithmic-art",
+    "description": "Turns an idea into living generative art in code: seeded, animated and endlessly variable.",
+    "about": "You describe a mood or a subject, such as a festival identity or a gallery piece. Claude first writes a short art manifesto for it, then turns that into a p5.js program where wind, particles and growth follow simple rules, seeded so every result can be made again. You end up with an interactive page that plays the piece, with sliders to tune it and a seed number that brings up a new variation.",
+    "category": "image",
+    "tags": ["generation", "animation"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "npx skills add anthropics/skills --skill algorithmic-art",
+    "previewStatus": "done",
+    "reviewedCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
   }
 ]
