@@ -20,6 +20,25 @@ const {
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const repoUrl = 'https://github.com/EmreBerkA/skilldisplay';
 
+// Content Security Policy. Set as a <meta> tag because GitHub Pages cannot send
+// headers (so frame-ancestors / reporting are not available). Production only:
+// the dev server injects inline scripts for hot reload.
+// Everything is self-hosted; inline style *attributes* are allowed for the
+// per-category colors, inline scripts and <style> blocks are not.
+const csp = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "style-src-attr 'unsafe-inline'",
+  "img-src 'self'",
+  "media-src 'self'",
+  "font-src 'self'",
+  "connect-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+  "object-src 'none'",
+].join('; ');
+
 // Absolute URLs for link previews (Open Graph / social cards need full URLs).
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(`${base}/og.png`, Astro.site).href;
@@ -29,6 +48,8 @@ const ogImage = new URL(`${base}/og.png`, Astro.site).href;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />

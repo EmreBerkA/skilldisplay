@@ -36,13 +36,14 @@ Take the first unchecked task. One task per session. Check it off and add a one-
 
 ## Security hardening (before the public launch and before Phase 2)
 
-- [ ] 16. Security pass over the whole site and repo:
+- [x] 16. Security pass over the whole site and repo:
   - Content Security Policy via `<meta>` tag (GitHub Pages cannot set headers): self-hosted scripts/styles/media only, no inline scripts, no third-party trackers.
   - Audit the code for `set:html` / `innerHTML` with external data; all external links get `rel="noopener noreferrer"`.
   - Pin every GitHub Action to a full commit SHA; set least-privilege `permissions:` in every workflow. (Already done for deploy.yml and metadata.yml in task 6; re-check any workflow added later.)
   - Add Dependabot (npm + GitHub Actions) and run `npm audit`; commit `package-lock.json` and use `npm ci` in CI.
   - Add `SECURITY.md` with how to report a vulnerability or a malicious skill.
   - Checklist for Emre (repo settings, cannot be done from code): 2FA on the GitHub account, branch protection on `main` (must still let the metadata workflow push: allow GitHub Actions to bypass, or switch that workflow to open a PR), Pages "Enforce HTTPS", Actions limited to pinned/verified actions, secret scanning + push protection on.
+  - Done: CSP `<meta>` in production builds (`default-src 'none'`, self-only script/style/img/media/font, inline style attributes only, no connect/forms/objects) + `inlineStylesheets: 'never'`; tested on the production build in Edge: no violations, site fully working, and injected inline script, remote script and inline handler all blocked. Code audit clean (no `set:html`/`innerHTML`/eval, all external links noopener, no external resources, `npm audit` 0). `.github/dependabot.yml` (npm + actions, weekly, grouped), new `check.yml` that builds every PR (`pull_request`, read-only). `SECURITY.md` (private reporting, incl. malicious skills). Repo settings for Emre in `docs/repo-settings.md`; branch protection advice there is "block force pushes + deletions" only, so direct pushes and the metadata bot keep working. Not possible on GitHub Pages: `frame-ancestors`/X-Frame-Options (clickjacking), accepted since the site has no actions to hijack.
 
 ## Phase 2 — Previews (nightly background runs)
 

@@ -1,0 +1,31 @@
+name: Check
+
+# Builds every pull request (including Dependabot's) so a broken update is
+# visible before it is merged. Uses `pull_request`, not `pull_request_target`:
+# code from a PR never runs with write access or secrets.
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: npm
+
+      - run: npm ci
+
+      # Type check + build; fails on invalid data in data/*.json too.
+      - run: npm run build
+
+      - run: npm audit --omit=dev --audit-level=high
