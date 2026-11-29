@@ -32,6 +32,10 @@ export interface Fact {
 
 /** Everything the generic detail view shows for one item. */
 export interface DetailData extends CardData {
+  /** Longer plain-language explanation, shown under "What it does". */
+  about?: string;
+  /** URL of a longer explainer video; the detail view prefers it over `video`. */
+  explainer?: string;
   /** Tags that link back to the gallery filtered by that tag. */
   tagLinks: { label: string; href: string }[];
   facts: Fact[];

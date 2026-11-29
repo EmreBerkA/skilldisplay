@@ -11,8 +11,10 @@ export interface Item {
   repo: string;
   /** Sub-directory inside the repo when it holds several items (e.g. "skills/frontend-design"). */
   path?: string;
-  /** Hand-written description. Overrides the GitHub repo description, useful for monorepos. */
+  /** One plain-language line on what it does, shown on the card. Overrides the GitHub repo description. */
   description?: string;
+  /** "What it does" on the detail page: 2-3 plain-language sentences, in our own words. */
+  about?: string;
   /** A category id from config.categories. */
   category: string;
   /** Tag ids from config.tags. */

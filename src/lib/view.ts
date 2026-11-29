@@ -94,8 +94,12 @@ export function toDetail(item: Item): DetailData {
     { label: 'Last updated', value: meta ? formatDate(meta.pushedAt) : 'Unknown' },
   ];
 
+  const explainer = previewFiles(item.id).explainer;
+
   return {
     ...card,
+    about: item.about,
+    explainer: explainer && `${base}/${explainer}`,
     tagLinks: item.tags.map((t) => ({ label: tagLabels.get(t) ?? t, href: `${base}/?tag=${t}` })),
     facts,
     notices,
