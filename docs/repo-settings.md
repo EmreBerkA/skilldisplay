@@ -27,8 +27,17 @@ Security settings that live in GitHub, not in the code (BACKLOG task 16). Labels
 - [x] New branch ruleset, name `main`, enforcement **Active**, target branch **Default branch**, rules:
   - **Restrict deletions**
   - **Block force pushes**
+- [ ] Same ruleset: **Require a pull request before merging**, required approvals **0**, bypass list **empty**. Save only after the commit that removes `metadata.yml` is on `main`.
 
-  Do **not** add "Require a pull request before merging": it would block your own direct pushes and the daily metadata commit made by GitHub Actions. Add it later only together with a bypass for GitHub Actions, or after switching the metadata workflow to open a pull request.
+  Why: the nightly cloud job pushes to GitHub **as EmreBerkA** (tested 2026-11-29), so a bypass for the owner would also let the job through. With this rule nobody, the owner included, can push to `main` directly; changes land only through the **Merge** button on a pull request. No workflow writes to the repo any more: `deploy.yml` fetches the GitHub metadata into each build instead of committing it.
+
+  Own changes from now on:
+  ```
+  git switch -c <short-name>
+  git add . && git commit -m "..."
+  git push -u origin <short-name>
+  ```
+  then open the pull request on GitHub, wait for the check, **Merge**, delete the branch, and locally `git switch main && git pull`.
 
 ## Repository → Settings → Pages
 

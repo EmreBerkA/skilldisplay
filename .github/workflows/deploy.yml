@@ -3,13 +3,18 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Daily rebuild so star counts and update dates stay fresh. The data is
+  # fetched into the build only, never committed: no workflow writes to main.
+  schedule:
+    - cron: '17 5 * * *' # daily at 05:17 UTC
   workflow_dispatch:
-  # Called by metadata.yml after it commits new data: pushes made with the
-  # built-in GITHUB_TOKEN do not trigger the push event above.
-  workflow_call:
 
 # Nothing by default; each job asks for what it needs.
 permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -20,15 +25,21 @@ jobs:
       # Actions are pinned to full commit SHAs (tag in the comment).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Latest commit of the branch, so a call from metadata.yml includes the
-          # metadata commit it just pushed.
-          ref: ${{ github.ref }}
           persist-credentials: false
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '26'
           cache: npm
+
+      # Before npm ci, so no third-party code runs while the token is in use.
+      # The script only uses Node built-ins. If GitHub's API is down, the build
+      # goes on with the copy of data/generated/metadata.json in the repo.
+      - name: Fetch GitHub metadata
+        run: node scripts/fetch-metadata.mjs
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # read-only here, expires with the job
 
       - run: npm ci
 
@@ -44,9 +55,6 @@ jobs:
     permissions:
       pages: write
       id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
