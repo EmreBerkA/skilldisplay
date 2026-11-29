@@ -41,13 +41,15 @@
     "id": "remotion",
     "title": "Remotion",
     "repo": "remotion-dev/skills",
-    "description": "Official Remotion skills for building motion graphics and videos in React.",
+    "description": "Writes motion graphics as React code and renders them frame-exact to MP4: data graphics, titles, promos.",
+    "about": "You describe the video you want, such as a sports result graphic, an animated chart or a short promo. Claude sets up a Remotion project and writes each scene as React code (the building blocks of web pages), where every frame is worked out from its number, so the timing is exact and the same data always renders the same film. You end up with an MP4 plus the project, which you can preview in Remotion Studio, change, or render again with new data; Remotion itself is free for individuals and small companies, larger companies need a paid license.",
     "category": "motion",
     "tags": ["animation", "rendering", "captions"],
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "npx skills add remotion-dev/skills --skill remotion-best-practices",
-    "previewStatus": "none"
+    "previewStatus": "done",
+    "reviewedCommit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9"
   },
   {
     "id": "frontend-design",

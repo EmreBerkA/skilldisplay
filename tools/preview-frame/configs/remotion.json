@@ -1,0 +1,37 @@
+{
+  "skill": "Remotion",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "A broadcast result graphic for stage 14 of a bike race: the profile draws, then the winner's gap counts up.",
+  "process": {
+    "files": [
+      "src/Root.tsx",
+      "src/Stage14.tsx",
+      "src/Profile.tsx",
+      "src/camera.ts",
+      "src/data.ts"
+    ],
+    "codeTitle": "src/camera.ts",
+    "code": [
+      "const CLIMB: Cam = {k0: 170.2, k1: 188.2, a0: 600, a1: 2701}; // …",
+      "const w = wP * Math.pow(wQ / wP, t);",
+      "// Push 1: the whole stage into the final climb, with a breath back …",
+      "const push = interpolate(frame, [2.05 * fps, 4.95 * fps], [0, 1], {",
+      "  easing: Easing.bezier(0.6, -0.06, 0.22, 1),",
+      "if (follow > 0) return between(CLIMB, ATTACK, follow);"
+    ],
+    "renderTitle": "Render",
+    "command": "$ npx remotion render Stage14 out/stage14.mp4 --color-space=bt709",
+    "counter": {
+      "template": "Rendered {n}/300",
+      "from": 1,
+      "to": 300
+    },
+    "done": "○  out/stage14.mp4  91 MB"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}
