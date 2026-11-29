@@ -8,6 +8,8 @@ interface Props {
 }
 
 const { item } = Astro.props;
+// External links open in a new tab without access to this page.
+const external = /^https?:\/\//.test(item.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 
 <article class="card" data-card style={`--cat: ${item.label.color}`}>
@@ -32,7 +34,7 @@ const { item } = Astro.props;
   <div class="body">
     <div class="row1">
       <h3>
-        <a class="stretch" href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a>
+        <a class="stretch" href={item.href} {...external}>{item.title}</a>
       </h3>
       {
         item.stat && (

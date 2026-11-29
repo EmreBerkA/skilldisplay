@@ -1,0 +1,375 @@
+---
+// Generic detail view for one item: large preview, description, command, facts.
+import CopyCommand from './CopyCommand.astro';
+import type { DetailData } from './card-data';
+
+interface Props {
+  item: DetailData;
+  /** Link back to the list this item came from. */
+  backHref: string;
+  backLabel: string;
+}
+
+const { item, backHref, backLabel } = Astro.props;
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+
+<article class="detail" style={`--cat: ${item.label.color}`}>
+  <a class="back" href={backHref}>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    {backLabel}
+  </a>
+
+  <div class="media">
+      {
+        item.poster ? (
+          <img src={item.poster} alt={`Preview of ${item.title}`} width="1280" height="720" />
+        ) : (
+          <span class="fallback mono">No preview yet</span>
+        )
+      }
+      {
+        item.video && (
+          <video src={item.video} poster={item.poster} muted loop playsinline controls preload="metadata" data-autoplay aria-label={`Preview video of ${item.title}`} />
+        )
+      }
+      <span class="clip" aria-hidden="true"></span>
+  </div>
+
+  <div class="layout">
+    <div class="main">
+      <header class="head">
+        <span class="label mono"><span class="sq" aria-hidden="true"></span>{item.label.text}</span>
+        <h1>{item.title}</h1>
+        {item.description && <p class="lead">{item.description}</p>}
+        {
+          item.tagLinks.length > 0 && (
+            <ul class="tags" aria-label="Tags">
+              {item.tagLinks.map((t) => (
+                <li>
+                  <a class="tag mono" href={t.href}>
+                    {t.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </header>
+
+      {
+        item.command && (
+          <section class="block" aria-labelledby="install-title">
+            <h2 id="install-title">Install</h2>
+            <CopyCommand command={item.command} />
+            {item.commandNote && <p class="note">{item.commandNote}</p>}
+          </section>
+        )
+      }
+    </div>
+
+    <aside class="side">
+      {
+        item.notices.map((n) => (
+          <p class="notice" role="note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l9.5 16.5h-19z" />
+              <path d="M12 10v4" />
+              <path d="M12 17.5v.01" />
+            </svg>
+            {n}
+          </p>
+        ))
+      }
+
+      <section class="block" aria-labelledby="details-title">
+        <h2 id="details-title">Details</h2>
+        <dl class="facts">
+          {
+            item.facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>
+                  {f.href ? (
+                    <a href={f.href} {...(isExternal(f.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                      {f.value}
+                    </a>
+                  ) : (
+                    f.value
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      {
+        item.external && (
+          <a class="btn-solid" href={item.external.href} target="_blank" rel="noopener noreferrer">
+            View on {item.external.label}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M7 17L17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </a>
+        )
+      }
+    </aside>
+  </div>
+</article>
+
+<style>
+  .detail {
+    padding-top: 24px;
+    padding-bottom: 72px;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    color: var(--muted);
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .sq {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--cat);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .tag:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  /* text below the preview: two columns that start on the same line */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 64px;
+    align-items: start;
+    margin-top: 40px;
+  }
+
+  .media {
+    position: relative;
+    margin-top: 16px;
+    aspect-ratio: 16 / 9;
+    max-height: calc(100vh - 140px);
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--stage);
+  }
+
+  .media img,
+  .media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--faint);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center;
+  }
+
+  .clip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--cat);
+    pointer-events: none;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .notice {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #6b5a2e;
+    border-radius: var(--radius);
+    background: #2a2418;
+    color: #f0dca8;
+    font-size: 13px;
+  }
+
+  .notice svg {
+    flex: none;
+    margin-top: 2px;
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .note {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .facts {
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  dd a {
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+  }
+
+  dd a:hover {
+    text-decoration-color: var(--text);
+  }
+
+  .btn-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius);
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  .btn-solid:hover {
+    background: #fff;
+  }
+
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-top: 28px;
+    }
+
+    h1 {
+      font-size: 34px;
+    }
+  }
+</style>
+
+<script>
+  // Autoplay the preview (muted, with controls to pause) unless reduced motion is set.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]')) {
+      video.play().catch(() => {});
+    }
+  }
+</script>

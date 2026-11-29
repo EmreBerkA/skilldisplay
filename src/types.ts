@@ -61,6 +61,8 @@ export interface Config {
   defaultSort: string;
   /** Choices for the "minimum stars" filter. */
   starThresholds: number[];
+  /** An item whose last change is older than this shows a "not updated recently" notice. */
+  staleAfterMonths: number;
   /** SPDX ids that allow commercial use, for the "commercial use" filter. */
   commercialLicenses: string[];
 }

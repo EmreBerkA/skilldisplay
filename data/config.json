@@ -31,5 +31,6 @@
   ],
   "defaultSort": "stars",
   "starThresholds": [0, 100, 1000],
+  "staleAfterMonths": 6,
   "commercialLicenses": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0", "Unlicense"]
 }

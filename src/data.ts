@@ -20,6 +20,9 @@ function validate(items: Item[], config: Config): string[] {
   if (!config.sortOptions.some((s) => s.id === config.defaultSort)) {
     errors.push(`config.defaultSort "${config.defaultSort}" is not a sortOptions id`);
   }
+  if (!Number.isInteger(config.staleAfterMonths) || config.staleAfterMonths < 1) {
+    errors.push('config.staleAfterMonths must be a whole number of months (1 or more)');
+  }
   for (const c of config.categories) {
     if (!/^#[0-9a-fA-F]{6}$/.test(c.color)) errors.push(`category "${c.id}": color must be a #rrggbb hex`);
   }

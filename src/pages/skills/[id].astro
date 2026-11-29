@@ -1,0 +1,25 @@
+---
+// One static page per item: /skills/<id>/
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Detail from '../../components/Detail.astro';
+import { items } from '../../data';
+import { base, toDetail } from '../../lib/view';
+import type { Item } from '../../types';
+
+export function getStaticPaths() {
+  return items.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+
+interface Props {
+  item: Item;
+}
+
+const { item } = Astro.props;
+const detail = toDetail(item);
+---
+
+<BaseLayout title={`${detail.title} · Skill Showcase`} description={detail.description}>
+  <div class="container">
+    <Detail item={detail} backHref={`${base}/`} backLabel="All skills" />
+  </div>
+</BaseLayout>

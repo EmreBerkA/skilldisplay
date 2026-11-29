@@ -18,6 +18,27 @@ export interface CardData {
   meta?: string;
   /** Command shown with a copy button in the featured card. */
   command?: string;
+  /** Link to the item's source, shown as a secondary button. */
+  external?: { href: string; label: string };
+}
+
+/** One row in the detail view's facts list. */
+export interface Fact {
+  label: string;
+  value: string;
+  /** Makes the value a link; external links open in a new tab. */
+  href?: string;
+}
+
+/** Everything the generic detail view shows for one item. */
+export interface DetailData extends CardData {
+  /** Tags that link back to the gallery filtered by that tag. */
+  tagLinks: { label: string; href: string }[];
+  facts: Fact[];
+  /** Short warnings shown above the facts (e.g. "not updated recently"). */
+  notices: string[];
+  /** Text shown next to the command, e.g. a safety note. */
+  commandNote?: string;
 }
 
 /** A card plus what the gallery needs to filter, search and sort it. */

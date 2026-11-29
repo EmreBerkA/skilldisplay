@@ -1,0 +1,75 @@
+---
+// A shell command with a copy button. Used by the featured card and the detail view.
+interface Props {
+  command: string;
+}
+
+const { command } = Astro.props;
+---
+
+<div class="command mono">
+  <code>{command}</code>
+  <button type="button" class="copy" data-copy={command}>Copy</button>
+</div>
+
+<style>
+  .command {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 40px;
+    padding: 0 6px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--stage);
+    font-size: 12.5px;
+  }
+
+  code {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  code::before {
+    content: '$ ';
+    color: var(--faint);
+  }
+
+  .copy {
+    flex: none;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    color: var(--text);
+  }
+</style>
+
+<script>
+  // One delegated listener for every copy button on the page.
+  document.addEventListener('click', (e) => {
+    const button = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
+    if (!button || !navigator.clipboard) return;
+    navigator.clipboard.writeText(button.dataset.copy ?? '').then(
+      () => {
+        button.textContent = 'Copied';
+        setTimeout(() => (button.textContent = 'Copy'), 1500);
+      },
+      () => {
+        button.textContent = 'Copy failed';
+        setTimeout(() => (button.textContent = 'Copy'), 1500);
+      },
+    );
+  });
+</script>

@@ -2,6 +2,7 @@
 // Large featured card that rotates through a few items. Generic: takes CardData.
 // Rotation is driven by the progress bar's CSS animation: when it ends, the next
 // slide shows. Hovering or focusing pauses it; reduced motion disables it.
+import CopyCommand from './CopyCommand.astro';
 import type { CardData } from './card-data';
 
 interface Props {
@@ -82,19 +83,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
               {item.meta && <span>{item.meta}</span>}
             </div>
 
-            {item.command && (
-              <div class="command mono">
-                <code>{item.command}</code>
-                <button type="button" class="copy" data-copy={item.command}>
-                  Copy
-                </button>
-              </div>
-            )}
+            {item.command && <CopyCommand command={item.command} />}
 
             <div class="actions">
-              <a class="btn-solid" href={item.href} target="_blank" rel="noopener noreferrer">
-                View on GitHub
+              <a class="btn-solid" href={item.href}>
+                View details
               </a>
+              {item.external && (
+                <a class="btn-line" href={item.external.href} target="_blank" rel="noopener noreferrer">
+                  {item.external.label}
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M7 17L17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -259,47 +262,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--muted);
   }
 
-  .command {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    height: 40px;
-    padding: 0 6px 0 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--stage);
-    font-size: 12.5px;
-  }
-
-  .command code {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .command code::before {
-    content: '$ ';
-    color: var(--faint);
-  }
-
-  .copy {
-    height: 28px;
-    padding: 0 10px;
-    border: 1px solid var(--border-strong);
-    border-radius: 4px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 12px;
-    cursor: pointer;
-  }
-
-  .copy:hover {
-    color: var(--text);
-  }
-
   .actions {
     display: flex;
     gap: 10px;
@@ -319,6 +281,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .btn-solid:hover {
     background: #fff;
+  }
+
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-weight: 500;
+  }
+
+  .btn-line:hover {
+    background: var(--raised);
   }
 
   .progress {
@@ -416,14 +393,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const target = e.target as HTMLElement;
       if (target.closest('[data-prev]')) show(current - 1);
       if (target.closest('[data-next]')) show(current + 1);
-
-      const copy = target.closest<HTMLButtonElement>('[data-copy]');
-      if (copy && navigator.clipboard) {
-        navigator.clipboard.writeText(copy.dataset.copy ?? '').then(() => {
-          copy.textContent = 'Copied';
-          setTimeout(() => (copy.textContent = 'Copy'), 1500);
-        });
-      }
     });
 
     progress?.addEventListener('animationend', () => show(current + 1));
