@@ -12,6 +12,7 @@ interface Props {
 
 const { item, backHref, backLabel } = Astro.props;
 const isExternal = (href: string) => /^https?:\/\//.test(href);
+const video = item.explainer ?? item.video;
 ---
 
 <article class="detail" style={`--cat: ${item.label.color}`}>
@@ -29,8 +30,8 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
         )
       }
       {
-        item.video && (
-          <video src={item.video} poster={item.poster} muted loop playsinline controls preload="metadata" data-autoplay aria-label={`Preview video of ${item.title}`} />
+        video && (
+          <video src={video} poster={item.poster} muted loop playsinline controls preload="metadata" data-autoplay aria-label={`Preview video of ${item.title}`} />
         )
       }
       <span class="clip" aria-hidden="true"></span>
@@ -56,6 +57,15 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
           )
         }
       </header>
+
+      {
+        item.about && (
+          <section class="block" aria-labelledby="about-title">
+            <h2 id="about-title">What it does</h2>
+            <p class="about">{item.about}</p>
+          </section>
+        )
+      }
 
       {
         item.command && (
@@ -177,6 +187,14 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     max-width: 62ch;
     font-size: 16px;
     color: var(--muted);
+  }
+
+  .about {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
   }
 
   .tags {

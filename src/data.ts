@@ -43,6 +43,12 @@ function validate(items: Item[], config: Config): string[] {
     for (const d of item.dependencies) if (!deps.has(d)) errors.push(`${at}: unknown dependency "${d}"`);
     if (typeof item.requiresApiKey !== 'boolean') errors.push(`${at}: requiresApiKey must be true/false`);
     if (!item.installCommand) errors.push(`${at}: missing installCommand`);
+    if (item.description !== undefined && item.description.length > 120) {
+      errors.push(`${at}: description must be one line (120 characters or fewer)`);
+    }
+    if (item.about !== undefined && (item.about.length === 0 || item.about.length > 600)) {
+      errors.push(`${at}: about must be 1 to 600 characters`);
+    }
     if (item.reviewedCommit !== undefined && !/^[0-9a-f]{40}$/.test(item.reviewedCommit)) {
       errors.push(`${at}: reviewedCommit must be a full 40-character commit SHA`);
     }
@@ -92,12 +98,16 @@ export const metadata = loadMetadata();
 /**
  * Preview files that exist in public/previews/ for an item, as paths relative
  * to the site root. Missing files are left out so the UI can fall back.
+ * `video` is the result only (cards); `explainer` is the longer
+ * request -> process -> result film (detail page).
  * Runs at build time (process.cwd() is the project root).
  */
-export function previewFiles(id: string): { poster?: string; video?: string } {
+export function previewFiles(id: string): { poster?: string; video?: string; explainer?: string } {
   const dir = join(process.cwd(), 'public', 'previews');
+  const file = (name: string) => (existsSync(join(dir, name)) ? `previews/${name}` : undefined);
   return {
-    poster: existsSync(join(dir, `${id}.jpg`)) ? `previews/${id}.jpg` : undefined,
-    video: existsSync(join(dir, `${id}.webm`)) ? `previews/${id}.webm` : undefined,
+    poster: file(`${id}.jpg`),
+    video: file(`${id}.webm`),
+    explainer: file(`${id}-explainer.webm`),
   };
 }
