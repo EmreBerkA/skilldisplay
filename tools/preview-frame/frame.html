@@ -1,0 +1,245 @@
+<!doctype html>
+<!--
+  Preview frame: "You ask Claude" -> "<Skill> at work" -> "Result".
+  Every visible state is a pure function of time: record.mjs calls window.frameAt(t) once per frame.
+  Fill-in values come from a JSON config (see README.md) that record.mjs injects as window.FRAME.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Preview frame</title>
+<style>
+  @font-face { font-family: "Plex Sans"; font-weight: 400; src: url("../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Sans"; font-weight: 500; src: url("../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Sans"; font-weight: 600; src: url("../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Mono"; font-weight: 400; src: url("../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Mono"; font-weight: 500; src: url("../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+  :root {
+    --ground: #141413;
+    --text: #ecebe8;
+    --muted: #9d9a93;
+    --line: #2a2926;
+    --accent: #e07b45; /* replaced by the config's category colour */
+    --margin: 80px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--ground); }
+  body { font-family: "Plex Sans", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--ground); }
+  .mono { font-family: "Plex Mono", monospace; }
+
+  /* header: skill name left, the three steps right */
+  #hd { position: absolute; left: var(--margin); right: var(--margin); top: 56px; height: 28px;
+        display: flex; align-items: center; justify-content: space-between; }
+  #hd-name { font-weight: 600; font-size: 20px; letter-spacing: -0.005em; }
+  #hd-name span { font-weight: 400; color: var(--muted); margin-left: 12px; font-size: 16px; }
+  #steps { display: flex; gap: 28px; list-style: none; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+  #steps li { display: flex; align-items: center; gap: 9px; color: var(--muted); }
+  #steps li i { width: 6px; height: 6px; border-radius: 3px; background: var(--muted); opacity: 0.45; }
+  #steps li.on { color: var(--text); }
+
+  /* one label per part, all in the same place */
+  .label { position: absolute; left: var(--margin); top: 168px; font-size: 14px; font-weight: 500;
+           letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+
+  /* part 1: the request */
+  #req { position: absolute; left: var(--margin); top: 206px; width: 1060px; font-size: 56px; line-height: 1.22;
+         font-weight: 400; letter-spacing: -0.014em; text-wrap: balance; }
+  #rest { color: transparent; }
+  #caret { display: inline-block; width: 3px; height: 0.95em; margin: 0 -3px 0 0; vertical-align: -0.12em;
+           background: var(--accent); }
+
+  /* part 2: the skill at work */
+  #work { position: absolute; left: var(--margin); right: var(--margin); top: 214px; bottom: 64px; }
+  .sub { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  #files { position: absolute; left: 0; top: 0; width: 380px; }
+  #files li { list-style: none; font-size: 19px; line-height: 34px; white-space: nowrap; }
+  #files li b { font-weight: 400; color: var(--accent); margin-right: 12px; }
+  #code { position: absolute; left: 430px; top: 0; right: 0; }
+  #code pre { font-family: "Plex Mono", monospace; font-size: 15.5px; line-height: 27px; color: var(--text); white-space: pre; overflow: hidden; }
+  #code pre span.c { color: var(--muted); }
+  #render { position: absolute; left: 0; right: 0; top: 264px; }
+  #render-cmd { font-size: 15.5px; color: var(--muted); line-height: 26px; }
+  #render-line { font-size: 19px; line-height: 34px; margin-top: 6px; white-space: nowrap; }
+  #render-line .ok { color: var(--accent); margin-right: 10px; }
+  #bar { position: relative; height: 2px; margin-top: 14px; background: var(--line); }
+  #bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--accent); transform-origin: 0 0; }
+
+  /* part 3: the result, first as a window under its label, then full frame */
+  #win { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; transform-origin: 0 0;
+         background: #000; }
+  #film { display: block; width: 1280px; height: 720px; }
+  #veil { position: absolute; inset: 0; background: var(--ground); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <header id="hd" class="fx">
+    <div id="hd-name"><b id="skill-name"></b><span id="skill-meta"></span></div>
+    <ol id="steps" class="mono">
+      <li><i></i>Ask</li><li><i></i>Work</li><li><i></i>Result</li>
+    </ol>
+  </header>
+
+  <div id="label-1" class="label mono">You ask Claude</div>
+  <div id="label-2" class="label mono"></div>
+  <div id="label-3" class="label mono">Result</div>
+
+  <p id="req"><span id="typed"></span><span id="caret"></span><span id="rest"></span></p>
+
+  <div id="work">
+    <div id="files"><div class="sub mono">Files it wrote</div><ul class="mono"></ul></div>
+    <div id="code"><div class="sub mono" id="code-sub">Composition</div><pre></pre></div>
+    <div id="render">
+      <div class="sub mono" id="render-sub">Render</div>
+      <div id="render-cmd" class="mono"></div>
+      <div id="render-line" class="mono"></div>
+      <div id="bar"><i></i></div>
+    </div>
+  </div>
+
+  <div id="win"><img id="film" alt="" /></div>
+  <div id="veil"></div>
+</div>
+
+<script>
+  // ---------- config ----------
+  // record.mjs injects window.FRAME from the JSON config before this script runs.
+  const DEFAULTS = {
+    skill: "Skill", meta: "", color: "#e07b45",
+    request: "", process: { files: [], code: [], command: "", counter: null, done: "" },
+    filmFrames: 0, filmFps: 30, filmPattern: "",
+    // seconds: when part 2 and part 3 start, and how long the whole piece runs
+    timing: { work: 3.0, result: 5.0, end: 15.0 },
+  };
+  const C = Object.assign({}, DEFAULTS, window.FRAME || {});
+  C.process = Object.assign({}, DEFAULTS.process, C.process || {});
+  C.timing = Object.assign({}, DEFAULTS.timing, C.timing || {});
+  document.documentElement.style.setProperty("--accent", C.color);
+
+  const $ = (s) => document.querySelector(s);
+  $("#skill-name").textContent = C.skill;
+  $("#skill-meta").textContent = C.meta;
+  $("#label-2").textContent = C.skill + " at work";
+  const files = $("#files ul");
+  C.process.files.forEach((f) => {
+    const li = document.createElement("li"); const b = document.createElement("b");
+    b.textContent = "+"; li.append(b, document.createTextNode(f)); files.append(li);
+  });
+  const pre = $("#code pre");
+  C.process.code.forEach((line, i) => {
+    const s = document.createElement("span"); s.className = "ln";
+    s.textContent = line + (i < C.process.code.length - 1 ? "\n" : "");
+    if (/^\s*(\/\/|<!--|#)/.test(line)) s.classList.add("c");
+    pre.append(s);
+  });
+  if (C.process.codeTitle) $("#code-sub").textContent = C.process.codeTitle;
+  if (C.process.renderTitle) $("#render-sub").textContent = C.process.renderTitle;
+  $("#render-cmd").textContent = C.process.command;
+
+  // ---------- time helpers ----------
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const E = {
+    lin: (x) => x,
+    out3: (x) => 1 - Math.pow(1 - x, 3),
+    outExpo: (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x)),
+    in3: (x) => x * x * x,
+    inOut3: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+    inOut2: (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2),
+  };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  // an element that enters [a, a+din] and leaves [b, b+dout]: opacity, blur and a small rise
+  function inOut(el, t, a, din, b, dout, rise = 8) {
+    const i = E.out3(seg(t, a, a + din));
+    const o = b == null ? 0 : E.in3(seg(t, b, b + dout));
+    el.style.opacity = (i * (1 - o)).toFixed(3);
+    el.style.filter = `blur(${((1 - i) * 6 + o * 6).toFixed(2)}px)`;
+    el.style.transform = `translateY(${((1 - i) * rise).toFixed(2)}px)`;
+  }
+
+  // ---------- the timeline ----------
+  const T = C.timing;
+  const req = C.request;
+  const typeStart = 0.45, typeEnd = Math.min(T.work - 0.75, typeStart + req.length / 50);
+  const winIn = T.result - 0.05, expand = T.result + 0.55, expandEnd = expand + 0.6;
+  const WIN = { x: 80, y: 206, s: 0.66 }; // the result's window under its label, before it fills the frame
+
+  let filmIndex = -1;
+  async function frameAt(t) {
+    // header and steps
+    inOut($("#hd"), t, 0, 0.35, expand, 0.3, 0);
+    const step = t < T.work - 0.1 ? 0 : t < T.result - 0.2 ? 1 : 2;
+    document.querySelectorAll("#steps li").forEach((li, i) => {
+      li.classList.toggle("on", i === step);
+      li.querySelector("i").style.cssText = i === step ? "background: var(--accent); opacity: 1" : "";
+    });
+
+    // part 1: label, then the request typed out, then a short hold
+    inOut($("#label-1"), t, 0.1, 0.35, T.work - 0.25, 0.18);
+    const n = Math.round(req.length * E.lin(seg(t, typeStart, typeEnd)));
+    $("#typed").textContent = req.slice(0, n);
+    $("#rest").textContent = req.slice(n); // the untyped rest keeps its place, so lines never reflow while typing
+    const typing = t >= typeStart && t < typeEnd;
+    const caretOn = t < typeStart + 0.05 || typing || (Math.floor((t - typeEnd) / 0.45) % 2 === 1 && t < T.work - 0.4);
+    $("#caret").style.opacity = caretOn ? 1 : 0;
+    inOut($("#req"), t, 0.25, 0.3, T.work - 0.22, 0.2, 0);
+
+    // part 2: label, files, code, render progress
+    inOut($("#label-2"), t, T.work - 0.05, 0.3, T.result - 0.42, 0.16);
+    const leave = T.result - 0.4;
+    document.querySelectorAll("#files .sub, #code .sub, #render .sub").forEach((el, i) =>
+      inOut(el, t, T.work + 0.02 + i * 0.06, 0.3, leave, 0.18, 6));
+    document.querySelectorAll("#files li").forEach((el, i) => inOut(el, t, T.work + 0.08 + i * 0.07, 0.32, leave, 0.18, 6));
+    document.querySelectorAll("#code .ln").forEach((el, i) => {
+      const k = E.out3(seg(t, T.work + 0.2 + i * 0.075, T.work + 0.5 + i * 0.075));
+      const o = E.in3(seg(t, leave, leave + 0.18));
+      el.style.opacity = (k * (1 - o)).toFixed(3);
+    });
+    const rStart = T.work + 0.45, rEnd = T.result - 0.8;
+    inOut($("#render-cmd"), t, rStart - 0.1, 0.3, leave, 0.18, 6);
+    const line = $("#render-line");
+    const p = E.inOut2(seg(t, rStart + 0.1, rEnd));
+    const cnt = C.process.counter;
+    if (t >= rEnd && C.process.done) {
+      line.innerHTML = ""; const ok = document.createElement("span"); ok.className = "ok"; ok.textContent = "✓";
+      line.append(ok, document.createTextNode(C.process.done));
+    } else if (cnt) {
+      const v = Math.max(cnt.from, Math.round(lerp(cnt.from, cnt.to, p)));
+      line.textContent = cnt.template.replace("{n}", v);
+    }
+    inOut(line, t, rStart, 0.3, leave, 0.18, 6);
+    $("#bar i").style.transform = `scaleX(${p.toFixed(4)})`;
+    inOut($("#bar"), t, rStart, 0.3, leave, 0.18, 0);
+
+    // part 3: "Result" label, the film in a window, then it fills the frame and the label leaves
+    inOut($("#label-3"), t, T.result - 0.32, 0.3, expand, 0.28);
+    const win = $("#win");
+    const a = E.out3(seg(t, winIn, winIn + 0.4));
+    const g = E.inOut3(seg(t, expand, expandEnd));
+    const s = lerp(WIN.s, 1, g), x = lerp(WIN.x, 0, g), y = lerp(WIN.y + (1 - a) * 14, 0, g);
+    win.style.opacity = a.toFixed(3);
+    win.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${s.toFixed(4)})`;
+    win.style.borderRadius = `${lerp(16 / WIN.s, 0, g).toFixed(2)}px`;
+    win.style.visibility = t >= winIn ? "visible" : "hidden";
+
+    // the film itself: frame-accurate, one decoded still per output frame
+    if (C.filmFrames && t >= winIn) {
+      const idx = clamp(Math.floor((t - winIn) * C.filmFps + 1e-6), 0, C.filmFrames - 1) + 1;
+      if (idx !== filmIndex) {
+        filmIndex = idx;
+        const img = $("#film");
+        img.src = C.filmPattern.replace("{frame}", String(idx).padStart(4, "0"));
+        await img.decode();
+      }
+    }
+
+    // a short dip to the ground at the very end, so the loop restarts cleanly
+    $("#veil").style.opacity = (E.inOut2(seg(t, T.end - 0.4, T.end - 0.02)) + (1 - E.out3(seg(t, 0, 0.12)))).toFixed(3);
+  }
+  window.frameAt = frameAt;
+  window.frameReady = document.fonts.ready.then(() => frameAt(0));
+</script>
+</body>
+</html>

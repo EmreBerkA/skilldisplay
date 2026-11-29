@@ -1,0 +1,37 @@
+{
+  "skill": "HyperFrames",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Make a 10-second launch film for Driftway, a travel app that plans a 4-day Lisbon trip in one tap.",
+  "process": {
+    "files": [
+      "SPEC.md",
+      "index.html",
+      "compositions/hook.html",
+      "compositions/plan.html",
+      "compositions/endcard.html"
+    ],
+    "codeTitle": "compositions/plan.html",
+    "code": [
+      "<div id=\"plan-cam\" class=\"clip\" data-start=\"0\" data-duration=\"4.5\" …>",
+      "<div class=\"row abs\" style=\"top:446px\">…<b>Alfama</b>…",
+      "tl.fromTo(\".row\", { opacity: 0, x: -24 },",
+      "  { opacity: 1, x: 0, …, ease: \"expo.out\", stagger: 0.1 }, 1.52);",
+      "tl.fromTo(\"#plan-rig\", …, { …, scale: 2.2, ease: \"power3.in\" }, 3.55);",
+      "window.__timelines[\"plan\"] = tl;"
+    ],
+    "renderTitle": "Render",
+    "command": "$ npx hyperframes render -o renders/driftway.mp4 -q delivery",
+    "counter": {
+      "template": "Streaming frame {n}/300 (2 workers)",
+      "from": 1,
+      "to": 300
+    },
+    "done": "Render complete · 1.2 MB · 10.0s video · rendered in 20.4s"
+  },
+  "timing": {
+    "work": 3.0,
+    "result": 5.0,
+    "end": 15.0
+  }
+}
