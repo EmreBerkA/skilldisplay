@@ -22,6 +22,8 @@ export interface Item {
   dependencies: string[];
   installCommand: string;
   previewStatus: PreviewStatus;
+  /** Full commit SHA of the repo that was security-reviewed (docs/preview-protocol.md). */
+  reviewedCommit?: string;
 }
 
 /** Fields written by scripts/fetch-metadata.mjs into data/generated/metadata.json, keyed by item id. */

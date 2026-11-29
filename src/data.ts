@@ -43,6 +43,9 @@ function validate(items: Item[], config: Config): string[] {
     for (const d of item.dependencies) if (!deps.has(d)) errors.push(`${at}: unknown dependency "${d}"`);
     if (typeof item.requiresApiKey !== 'boolean') errors.push(`${at}: requiresApiKey must be true/false`);
     if (!item.installCommand) errors.push(`${at}: missing installCommand`);
+    if (item.reviewedCommit !== undefined && !/^[0-9a-f]{40}$/.test(item.reviewedCommit)) {
+      errors.push(`${at}: reviewedCommit must be a full 40-character commit SHA`);
+    }
     if (!PREVIEW_STATUSES.includes(item.previewStatus)) {
       errors.push(`${at}: previewStatus must be one of ${PREVIEW_STATUSES.join(', ')}`);
     }
