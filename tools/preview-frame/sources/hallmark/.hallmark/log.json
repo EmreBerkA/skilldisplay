@@ -1,0 +1,28 @@
+[
+ {
+  "shape": "Narrative Workflow",
+  "theme": "broadside",
+  "axes": "dark/display-condensed/warm",
+  "hero": "Corridor",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "none",
+  "photos": [],
+  "entry": "index.html",
+  "sections": [
+   "Hero",
+   "Steps: walk out (particulars rows)",
+   "Schedule: the bill",
+   "Statement: last walk",
+   "Offer band: passes",
+   "Rows: questions",
+   "Form band: next tide",
+   "Footer mast"
+  ],
+  "signature": "the line-up set as a wood-type bill",
+  "waived": [],
+  "prompt": "Line-up announcement page for Low Tide, a three-night electronic music festival held on a tidal flat; get people to buy passes",
+  "date": "2026-11-30",
+  "mode": "build"
+ }
+]

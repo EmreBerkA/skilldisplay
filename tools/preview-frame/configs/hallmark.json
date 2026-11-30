@@ -1,0 +1,32 @@
+{
+  "skill": "Hallmark",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Build the line-up page for Low Tide, three nights of electronic music on a tidal flat. Sell passes.",
+  "process": {
+    "files": [
+      ".hallmark/log.json",
+      "tokens.css",
+      "base.css",
+      "styles.css",
+      "index.html"
+    ],
+    "codeTitle": "theme.mjs deal --genre atmospheric",
+    "code": [
+      "1. Bloom (bloom) · light/grotesk-sans/warm · fits: music",
+      "2. Spore (spore) · dark/roman-serif/warm · genre fit",
+      "3. Broadside (broadside) · light/display-condensed/warm",
+      "   … fits: announcement, festival",
+      "# Theme · Broadside, dealt 3/3, colourway inked",
+      "draw 5b990b · shape: Narrative Workflow · hero: Corridor"
+    ],
+    "renderTitle": "Sweep",
+    "command": "$ node scripts/sloplint.mjs index.html styles.css --render",
+    "done": "sloplint: clean. 0 FAIL, 0 REFLEX, 0 WARN across 2 file(s)."
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.4
+  }
+}

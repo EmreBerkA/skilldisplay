@@ -186,14 +186,14 @@
     "title": "Hallmark",
     "repo": "Nutlope/hallmark",
     "path": "skills/hallmark",
-    "description": "Builds pages that look designed rather than generated, deals a fresh direction each time, and audits existing pages.",
-    "about": "You ask for a new page, or name Hallmark to redesign or audit one you already have. Claude is dealt a page structure and a theme it has not used lately, builds with a fixed set of design tokens, then runs a long checklist and a local linter against the habits that make pages look machine-made. You end up with the page and its tokens file, or a ranked list of fixes; generating images is optional and needs a paid Together AI key.",
+    "description": "Deals each new page its own theme and layout, then checks it against the habits that make pages look machine-made.",
+    "about": "You describe the page you need, such as a festival line-up or a shop, or name Hallmark to redesign or audit a page you already have. Claude is dealt a theme and a page layout it has not used lately from a catalogue of fifty, builds with that theme's colours and typefaces, then runs Hallmark's own checker (a script that looks for the tells of generated pages, from purple gradients to invented customer numbers) and fixes everything it flags. You end up with the page and a tokens file holding its colours, fonts and spacing, or for an audit a ranked list of fixes; generating images is optional and needs a paid Together AI key.",
     "category": "design",
     "tags": ["ui", "web"],
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "npx skills add nutlope/hallmark -g",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
   },
   {
