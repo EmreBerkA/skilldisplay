@@ -370,6 +370,11 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **API key:** no.
 - **Red flags:** none. The "IGNORE ALL PREVIOUS INSTRUCTIONS" strings in the repo are adversarial test fixtures (`scripts/fixtures/sample-adversarial.*`, used by `verify-*-import.py`) that check imports are treated as data; the plugin ships them but nothing tells the agent to follow them. No hooks, no MCP config, no telemetry (`PRIVACY.md`). Brand onboarding fetches a website only when the user asks; profiles are saved in `~/.diagram-design/profiles/`.
 - **Verdict:** pass.
+- **Preview (2026-11-30, daytime run):** done.
+  - Signature feature: exploded axonometric views, drawn from one projection and opened once with the skill's own `reveal` motion (parts lift apart, labels arrive).
+  - Subject: launch diagram for Sorrel 33, an invented belt-drive turntable.
+  - Brief: "Exploded view of the Sorrel 33 turntable for its launch: our dark brand, copper accent, parts lifting apart." Custom skin pasted into the style guide (warm graphite `#161514`, ink `#ece7df`, one copper accent `#d98a4e` on the platter); Instrument Serif, Geist and Geist Mono; `slide-16x9`. Four parts: plinth with tonearm, belt and motor, copper platter (focal), record, dust cover. The closed object holds, then the cover, record and platter lift one a second and the plinth label and trace lines arrive. 16:9.
+  - All four checks pass (`self_check.py`, `verify_geometry.py`, `verify-exploded.py`, `verify-motion.py`). Source and rebuild steps in `tools/preview-frame/sources/diagram-design/`.
 
 ### #21 GSAP Skills: passed (2026-11-30)
 

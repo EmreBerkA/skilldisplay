@@ -264,14 +264,14 @@
     "title": "Diagram Design",
     "repo": "cathrynlavery/diagram-design",
     "path": "skills/diagram-design",
-    "description": "Turns a description or a Mermaid, draw.io or PlantUML file into a clean, editorial diagram as HTML and SVG.",
-    "about": "You describe a system, a process or some figures, or hand over an existing diagram file. Claude picks the fitting type out of about fifty (flowcharts, architecture maps, timelines, charts and more), styles it in your brand's colours and fonts, and checks the layout with local scripts. You end up with a self-contained HTML file with the diagram as SVG, with optional PNG or PDF export.",
+    "description": "Turns a brief or an existing diagram file into a clean, branded diagram, from flowcharts to exploded product views.",
+    "about": "You describe a system, a process, a product or some figures, or hand over a Mermaid, draw.io or PlantUML file. Claude picks the fitting type out of about fifty, from flowcharts and timelines to charts and exploded views of an object, styles it in your brand's colours and fonts, and checks the layout with the skill's own scripts. You end up with one HTML file holding the diagram as SVG (sharp at any size), which can also play a short reveal and export to PNG or PDF.",
     "category": "design",
     "tags": ["generation", "conversion"],
     "requiresApiKey": false,
     "dependencies": ["python"],
     "installCommand": "npx skills add cathrynlavery/diagram-design",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "795eec47fd376e5dda0b9e056a49520060cd2f13"
   },
   {
