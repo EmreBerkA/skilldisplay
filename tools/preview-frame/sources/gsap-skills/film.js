@@ -307,7 +307,10 @@
       for (let k = 0; k < 960 * 540; k++) { const v = 128 + (gr() + gr() + gr() - 1.5) * 70; im.data[k * 4] = im.data[k * 4 + 1] = im.data[k * 4 + 2] = v; im.data[k * 4 + 3] = 255; }
       tiles.push(im); } }
   let lastTile = -1;
-  const paintGrain = f => { const n = (f * 7 + (f >> 1)) % tiles.length; if (n !== lastTile) { gg2.putImageData(tiles[n], 0, 0); lastTile = n; } };
+  // v2: the grain is a third as strong (opacity .16, was .5) and changes every 4th frame (7.5 Hz, was every frame),
+  // so the encoder can spend its bits on the 1 px chart lines and the title instead of on noise.
+  const GRAIN_HOLD = 4;
+  const paintGrain = f => { const g = Math.floor(f / GRAIN_HOLD), n = (g * 7 + (g >> 1)) % tiles.length; if (n !== lastTile) { gg2.putImageData(tiles[n], 0, 0); lastTile = n; } };
 
   // ---------- the timeline ----------
   async function build() {
@@ -315,6 +318,14 @@
     await Promise.all(["300 212px 'Fraunces Variable'", "italic 300 212px 'Fraunces Variable'", "300 17px 'Martian Mono'", "400 17px 'Martian Mono'"].map(f => document.fonts.load(f)));
 
     const title = SplitText.create('#name', { type: 'chars,lines', mask: 'lines', charsClass: 'ch' });
+    // Lock each letter's box to its final (weight 300) advance, so the weight tween (150 -> 300) only thickens
+    // the strokes around each letter's centre and never moves its neighbours (unlocked, the line grew 34 px
+    // and the r slid 29 px right while rising).
+    for (const c of title.chars) { c.style.width = c.getBoundingClientRect().width + 'px'; c.style.textAlign = 'center'; }
+    // The line mask is as wide as the advances, but the italic r overhangs its advance by 11 px (ink to 948 px,
+    // mask edge at 936.6 px), so the mask clipped its terminal. Widen the mask on the right only; the negative
+    // margin keeps the layout. The mask still clips at the bottom, where the letters rise from.
+    for (const m of title.masks) { m.style.paddingRight = '0.2em'; m.style.marginRight = '-0.2em'; }
     const credit = SplitText.create('#credit', { type: 'words' });
     const order = (els, key) => [...els].sort((a, b) => key(a) - key(b));
 

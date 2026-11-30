@@ -20,7 +20,7 @@ Everything in it is invented: the series, the estuary, the soundings, the date.
 - Light: the moon is the only light source. Its glow grows as it waxes and spills over the chart.
 - Accent: sodium orange `#e8743b`, only on the channel buoys and the leading line.
 - Type: Fraunces (variable, OFL) light at a large optical size for the title, italic for soundings;
-  Martian Mono (OFL) small and tracked for the readout and the credit line. Film grain on top.
+  Martian Mono (OFL) small and tracked for the readout and the credit line. Fine film grain on top, kept subtle (changes every 4th frame) so the chart lines stay crisp.
 
 ## Storyboard (10.5 s, 315 frames at 30 fps, 1920x1080)
 

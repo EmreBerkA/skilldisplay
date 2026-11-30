@@ -26,15 +26,23 @@ npm i --no-package-lock --ignore-scripts      # node_modules stays untracked (.g
 node film.mjs --out lowwater.mp4              # 315 frames, 1920x1080, ~2 min
 # study stills only: node film.mjs --stills 4.2,9 --out study
 
-# card: result only, 1280x720 VP9, 10.5 s (2.9 MB at CRF 30; the grain needs the bits, CRF 26 gave 4.8 MB)
-ffmpeg -i lowwater.mp4 -an -vf "fps=30,scale=1280:720:flags=lanczos,format=yuv420p" \
-  -c:v libvpx-vp9 -crf 30 -b:v 0 -row-mt 1 -deadline good -cpu-used 1 \
-  -colorspace bt709 -color_primaries bt709 -color_trc bt709 ../../../../public/previews/gsap-skills.webm
+# card: result only, 1280x720, two-pass VP9 with the HyperFrames tuning (alt-ref, 25-frame lag), CRF 14: 2.3 MB
+M="scale=1280:720:flags=lanczos:in_color_matrix=bt709:in_range=tv:out_color_matrix=bt709:out_range=tv,format=yuv420p"
+V="-c:v libvpx-vp9 -crf 14 -b:v 0 -row-mt 1 -tile-columns 1 -auto-alt-ref 1 -lag-in-frames 25 -g 150 -deadline good \
+   -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -r 30"
+ffmpeg -y -i lowwater.mp4 -an -vf "$M" $V -cpu-used 4 -pass 1 -f null -
+ffmpeg -y -i lowwater.mp4 -an -vf "$M" $V -cpu-used 1 -pass 2 ../../../../public/previews/gsap-skills.webm
 # poster: frame 270 (t = 9.0 s), full moon, low water, title set
 ffmpeg -i lowwater.mp4 -vf "select=eq(n\,270),scale=1280:720:flags=lanczos" -frames:v 1 -q:v 3 ../../../../public/previews/gsap-skills.jpg
 
-# explainer (from the repo root, after npm ci): 17.7 s, 5.6 MB at CRF 29 (CRF 24 gave 9.4 MB)
+# explainer (from the repo root, after npm ci): 17.7 s, 5.9 MB at CRF 14 (record.mjs: two-pass VP9, same tuning)
 node tools/preview-frame/record.mjs tools/preview-frame/configs/gsap-skills.json \
-  --result tools/preview-frame/sources/gsap-skills/lowwater.mp4 --size 1920x1080 --crf 29 \
+  --result tools/preview-frame/sources/gsap-skills/lowwater.mp4 --size 1920x1080 --crf 14 \
   --master /tmp/gsap-skills-explainer.mkv --out public/previews/gsap-skills-explainer.webm
 ```
+
+## v2 (2026-11-30): title fix and sharper encode
+
+- **The r of *Water*.** Two causes, both measured in the page. (1) The title tweens its weight from 150 to 300 while it rises; a variable font's advance widths grow with weight, so the line grew from 774 to 809 px and the r slid 29 px to the right as it landed. (2) SplitText's line mask (`overflow: clip`) is exactly as wide as the advances (right edge 936.6 px), but the italic r's terminal overhangs its advance by 11 px (ink to 948 px), so the mask cut it off in every frame. Fix in `film.js`: each letter's box is locked to its final advance (centred), so the weight change only thickens strokes in place; the mask gets `padding-right: .2em` with an equal negative margin, so nothing overhangs and the layout is unchanged. The final title is identical in position, now complete.
+- **Grain.** Was `opacity .5`, a new tile every frame; now `opacity .16` (`index.html`) and a new tile every 4th frame (`GRAIN_HOLD = 4` in `film.js`, 7.5 Hz). Noise no longer eats the bitrate, so the encode can drop from CRF 30/29 (single-pass-like tuning) to CRF 14 with the two-pass HyperFrames settings.
+- **Result** (SSIM, Y, of the encode against its CRF 8 master, result part only): explainer 0.954 -> 0.989 (chart crop 0.950 -> 0.987, title crop 0.962 -> 0.992); card 0.939 -> 0.988 (chart crop 0.923 -> 0.985). Card 2.9 -> 2.3 MB, explainer 5.6 -> 5.9 MB.
