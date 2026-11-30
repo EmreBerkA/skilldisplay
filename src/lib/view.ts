@@ -30,11 +30,18 @@ function isStale(iso: string) {
   return new Date(iso) < limit;
 }
 
+/** The reviewed license from items.json wins over GitHub's repo-level one. */
+function licenseText(item: Item, repoLicense: string | null | undefined, haveMeta: boolean) {
+  if (item.license) return item.licenseNote ? `${item.license} · ${item.licenseNote}` : item.license;
+  if (!haveMeta) return 'Unknown';
+  return repoLicense ?? 'None found at repository level; check the repository before reusing';
+}
+
 export function toGalleryItem(item: Item): GalleryItem {
   // GitHub metadata may be missing (fetch not run, or failed): treat as unknown.
   const meta = metadata.get(item.id);
   const stars = meta?.stars ?? null;
-  const license = meta?.license ?? null;
+  const license = item.license ?? meta?.license ?? null;
   const pushedAt = meta?.pushedAt ?? null;
 
   const category = categories.get(item.category)!;
@@ -86,10 +93,7 @@ export function toDetail(item: Item): DetailData {
     { label: 'Category', value: card.label.text, href: `${base}/?category=${item.category}` },
     { label: 'Runs with', value: deps.length ? deps.join(', ') : 'No extra tools' },
     { label: 'API key', value: item.requiresApiKey ? 'Required' : 'Not required' },
-    {
-      label: 'License',
-      value: meta ? (meta.license ?? 'None found at repository level; check the repository before reusing') : 'Unknown',
-    },
+    { label: 'License', value: licenseText(item, meta?.license, meta !== undefined) },
     { label: 'GitHub stars', value: meta ? meta.stars.toLocaleString('en-US') : 'Unknown' },
     { label: 'Last updated', value: meta ? formatDate(meta.pushedAt) : 'Unknown' },
   ];

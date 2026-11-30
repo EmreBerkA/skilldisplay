@@ -52,6 +52,15 @@ function validate(items: Item[], config: Config): string[] {
     if (item.reviewedCommit !== undefined && !/^[0-9a-f]{40}$/.test(item.reviewedCommit)) {
       errors.push(`${at}: reviewedCommit must be a full 40-character commit SHA`);
     }
+    if (item.license !== undefined && (item.license.length === 0 || item.license.length > 40)) {
+      errors.push(`${at}: license must be 1 to 40 characters`);
+    }
+    if (item.licenseNote !== undefined) {
+      if (item.license === undefined) errors.push(`${at}: licenseNote needs license`);
+      if (item.licenseNote.length === 0 || item.licenseNote.length > 160) {
+        errors.push(`${at}: licenseNote must be 1 to 160 characters`);
+      }
+    }
     if (!PREVIEW_STATUSES.includes(item.previewStatus)) {
       errors.push(`${at}: previewStatus must be one of ${PREVIEW_STATUSES.join(', ')}`);
     }

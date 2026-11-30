@@ -51,7 +51,9 @@
     "dependencies": ["nodejs"],
     "installCommand": "npx skills add remotion-dev/skills --skill remotion-best-practices",
     "previewStatus": "done",
-    "reviewedCommit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9"
+    "reviewedCommit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+    "license": "Remotion License",
+    "licenseNote": "the skills repo has none; Remotion is free for individuals and companies up to 3 people, larger ones need a paid license"
   },
   {
     "id": "frontend-design",
@@ -66,7 +68,9 @@
     "dependencies": [],
     "installCommand": "npx skills add anthropics/skills --skill frontend-design",
     "previewStatus": "done",
-    "reviewedCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+    "reviewedCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "license": "Apache-2.0",
+    "licenseNote": "in the skill folder (LICENSE.txt)"
   },
   {
     "id": "algorithmic-art",
@@ -81,6 +85,8 @@
     "dependencies": [],
     "installCommand": "npx skills add anthropics/skills --skill algorithmic-art",
     "previewStatus": "done",
-    "reviewedCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+    "reviewedCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "license": "Apache-2.0",
+    "licenseNote": "in the skill folder (LICENSE.txt)"
   }
 ]
