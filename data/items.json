@@ -3,13 +3,15 @@
     "id": "hyperframes",
     "title": "HyperFrames",
     "repo": "heygen-com/hyperframes",
-    "description": "Write videos as HTML: scaffold, animate, preview and render compositions to MP4.",
+    "description": "Turns a written brief into a finished, animated MP4 video: title sequences, launch films, charts.",
+    "about": "You describe the video you want in plain words, such as a title sequence, a product launch or an animated chart. Claude builds it as a small web page with timed animation, checks it frame by frame, then records it into a video file. You end up with a finished MP4, plus project files you can still edit and render again.",
     "category": "video",
     "tags": ["generation", "animation", "rendering"],
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "npx skills add heygen-com/hyperframes",
-    "previewStatus": "none"
+    "previewStatus": "done",
+    "reviewedCommit": "767fc252c9fcf6cee58d0681873cbe4f62474717"
   },
   {
     "id": "ffmpeg-skill",
@@ -27,37 +29,58 @@
     "id": "threejs-skills",
     "title": "Three.js Skills",
     "repo": "CloudAI-X/threejs-skills",
-    "description": "A set of Three.js skills: materials, animation, loaders, post-processing and React Three Fiber.",
+    "description": "Builds real-time 3D scenes for the browser in three.js: lit, reflective, with camera moves and film-like effects.",
+    "about": "You describe a 3D scene for a web page, such as a product reveal, an interactive model or a game backdrop. The thirteen skills give Claude current, checked knowledge of the three.js library (lights and shadows, realistic metal and glass, depth of field and glow, performance), so the code it writes runs on today's version instead of on outdated examples. You end up with a page that draws the scene live in the browser, ready to build into a site or record as a video.",
     "category": "3d",
     "tags": ["rendering", "animation", "web"],
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "npx skills add CloudAI-X/threejs-skills",
-    "previewStatus": "none"
+    "previewStatus": "done",
+    "reviewedCommit": "0e181866f095b5f06d005133876e926515390d95"
   },
   {
     "id": "remotion",
     "title": "Remotion",
     "repo": "remotion-dev/skills",
-    "description": "Official Remotion skills for building motion graphics and videos in React.",
+    "description": "Writes motion graphics as React code and renders them frame-exact to MP4: data graphics, titles, promos.",
+    "about": "You describe the video you want, such as a sports result graphic, an animated chart or a short promo. Claude sets up a Remotion project and writes each scene as React code (the building blocks of web pages), where every frame is worked out from its number, so the timing is exact and the same data always renders the same film. You end up with an MP4 plus the project, which you can preview in Remotion Studio, change, or render again with new data; Remotion itself is free for individuals and small companies, larger companies need a paid license.",
     "category": "motion",
     "tags": ["animation", "rendering", "captions"],
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "npx skills add remotion-dev/skills --skill remotion-best-practices",
-    "previewStatus": "none"
+    "previewStatus": "done",
+    "reviewedCommit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9"
   },
   {
     "id": "frontend-design",
     "title": "Frontend Design",
     "repo": "anthropics/skills",
     "path": "skills/frontend-design",
-    "description": "Anthropic's skill for distinctive, production-grade frontend interfaces that avoid generic AI aesthetics.",
+    "description": "Designs web pages with a real point of view: their own palette, type and layout instead of the generic AI look.",
+    "about": "You describe the page you need, such as a product launch, a festival programme or an album release. Claude first writes a short design plan for that subject (colours, typefaces, layout and where motion goes), checks it against the usual look of generated pages, then builds it and critiques screenshots as it goes. You end up with a working web page in HTML, CSS and JavaScript that looks made for its subject, not from a template.",
     "category": "design",
     "tags": ["ui", "web"],
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "npx skills add anthropics/skills --skill frontend-design",
-    "previewStatus": "none"
+    "previewStatus": "done",
+    "reviewedCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+  },
+  {
+    "id": "algorithmic-art",
+    "title": "Algorithmic Art",
+    "repo": "anthropics/skills",
+    "path": "skills/algorithmic-art",
+    "description": "Turns an idea into living generative art in code: seeded, animated and endlessly variable.",
+    "about": "You describe a mood or a subject, such as a festival identity or a gallery piece. Claude first writes a short art manifesto for it, then turns that into a p5.js program where wind, particles and growth follow simple rules, seeded so every result can be made again. You end up with an interactive page that plays the piece, with sliders to tune it and a seed number that brings up a new variation.",
+    "category": "image",
+    "tags": ["generation", "animation"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "npx skills add anthropics/skills --skill algorithmic-art",
+    "previewStatus": "done",
+    "reviewedCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
   }
 ]

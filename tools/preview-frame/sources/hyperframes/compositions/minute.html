@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    /* the camera pushes in on the 59's centre (x 1040), so it does not drift sideways after the cut */
+    #m-plane { --lx: 560px; --ly: 40px; --li: 1; transform-origin: 1040px 540px; }
+  </style>
+  <!-- Shot 2 (3-5.2 s): close on the minutes. Focus resolves on 59; at 4.0 s the 5 drops to 0,
+       the 9 follows a beat later. 04:00. The camera keeps creeping in. -->
+  <div id="root" data-composition-id="minute" data-width="1920" data-height="1080">
+    <div class="lh-stage" id="m-stage">
+      <div class="lh-plane" id="m-plane">
+        <div class="lh-wall"></div>
+        <div class="lh-falloff"></div>
+        <div class="lh-card" id="m-m1" style="--x0:420px;--y0:103px;--w:600px;--h:875px;--cx:720px;--cy:540px;--r:16px;--fs:750px;">
+          <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+          <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>5</span></div>
+          <div class="lh-flap" id="m-m1-flap">
+            <div class="lh-face front"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>5</span><i class="lh-fshade" id="m-m1-fs1"></i></div>
+            <div class="lh-face back"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span><i class="lh-fshade" id="m-m1-fs2"></i></div>
+          </div>
+          <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+          <div class="lh-shade"></div>
+        </div>
+        <div class="lh-card" id="m-m2" style="--x0:1060px;--y0:103px;--w:600px;--h:875px;--cx:1360px;--cy:540px;--r:16px;--fs:750px;">
+          <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+          <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>9</span></div>
+          <div class="lh-flap" id="m-m2-flap">
+            <div class="lh-face front"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>9</span><i class="lh-fshade" id="m-m2-fs1"></i></div>
+            <div class="lh-face back"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span><i class="lh-fshade" id="m-m2-fs2"></i></div>
+          </div>
+          <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+          <div class="lh-shade"></div>
+        </div>
+        <div class="lh-pool"></div>
+      </div>
+    </div>
+    <div class="lh-vignette"></div>
+    <div class="lh-grain" id="m-grain"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the push carries on from shot 1 at the same speed, settling into a creep; focus resolves on the minutes
+
+    // The push into the minutes is ONE camera move from 2.45 s to 3.5 s, shared by clock.html and minute.html
+    // (same function in both). s(t) is the on-screen scale of the 59, in minute-scene units (0.985 = minute
+    // scene at 3.0 s in v4). Its speed (in log scale, so the zoom feels even) is a smooth bump that peaks at
+    // the cut (3.0 s) and lands at 3.5 s with the exact speed of the slow creep (power1.out, 0.985 -> 1.04),
+    // so position, scale and speed all match across the cut.
+    const CAM_S0 = 1500 / (1500 + 190 + 477 * Math.sin(25 * Math.PI / 180)) * 620 / 875; // 59 at 2.45 s
+    const creep = (t) => { const u = (t - 3) / 2.2; return 0.985 + 0.055 * (1 - (1 - u) * (1 - u)); };
+    function camScale(t) {
+      if (t <= 2.45) return CAM_S0;
+      if (t >= 3.5) return creep(t);
+      const T = 1.05, u = (t - 2.45) / T, l0 = Math.log(CAM_S0), l1 = Math.log(creep(3.5));
+      const vEnd = (0.11 * (1 - 0.5 / 2.2) / 2.2) / creep(3.5);   // creep speed at 3.5 s, d(ln s)/dt
+      const A = 140 * ((l1 - l0) / T - vEnd * 0.5);              // height of the bump u^3 (1-u)^3
+      const iS = u ** 6 - 3 * u ** 5 + 2.5 * u ** 4;              // integral of the quintic smoothstep
+      const iB = u ** 4 / 4 - 3 * u ** 5 / 5 + u ** 6 / 2 - u ** 7 / 7;
+      return Math.exp(l0 + T * (vEnd * iS + A * iB));
+    }
+    // Minute side (3.0-5.2 s): the same s(t); from 3.5 s it is exactly the v4 creep.
+    const S0 = camScale(3), S1 = camScale(5.2);
+    tl.fromTo("#m-plane", { scale: S0 }, { scale: S1, duration: 2.2, ease: (u) => (camScale(3 + 2.2 * u) - S0) / (S1 - S0) }, 0);
+    tl.fromTo(["#m-m1", "#m-m2"], { filter: "blur(9px)" }, { filter: "blur(0px)", duration: 0.4, ease: "power2.out" }, 0);
+    // 03:59 -> 04:00: each top flap falls through the split line, darkening as it turns from the lamp
+    function flip(id, at) {
+      tl.fromTo(`#${id}-flap`, { rotationX: 0 }, { rotationX: -180, duration: 0.24, ease: "power1.in" }, at);
+      tl.fromTo(`#${id}-fs1`, { opacity: 0 }, { opacity: 0.6, duration: 0.12, ease: "power1.in" }, at);
+      tl.fromTo(`#${id}-fs2`, { opacity: 0.6 }, { opacity: 0, duration: 0.12, ease: "power1.out" }, at + 0.12);
+    }
+    flip("m-m1", 0.92);
+    flip("m-m2", 1.0);
+    // grain on twos
+    tl.fromTo("#m-grain", { backgroundPosition: "211px 487px" }, { backgroundPosition: `${211 + 397 * 33}px ${487 + 611 * 33}px`, duration: 2.2, ease: "steps(33)" }, 0);
+    window.__timelines["minute"] = tl;
+  </script>
+</template>

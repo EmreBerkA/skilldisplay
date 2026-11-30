@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Orra 50: a product reveal on a dark stage. Rendered frame by frame by render.mjs (window.renderFrame). -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Orra 50</title>
+<style>
+  @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400;
+    src: url(node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-stretch: 75% 100%;
+    src: url(node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wdth-normal.woff2) format("woff2"); }
+  html, body { margin: 0; background: #151413; overflow: hidden; width: 1920px; height: 1080px; }
+  canvas { display: block; }
+  #type { position: absolute; left: 168px; top: 612px; color: #ecebe8; pointer-events: none; }
+  #name { font: 400 168px/0.9 "Instrument Serif", serif; letter-spacing: -0.01em; }
+  #name span { display: inline-block; }
+  #spec { margin-top: 30px; font: 500 25px/1 "Instrument Sans", sans-serif; font-stretch: 82%;
+    letter-spacing: 0.24em; text-transform: uppercase; color: #b8b3a9; display: flex; gap: 34px; }
+  #spec b { font-weight: 500; color: #d9a066; }
+  #rule { height: 1px; background: #d9a066; width: 0; margin-top: 34px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="type">
+  <div id="name"><span>O</span><span>r</span><span>r</span><span>a</span><span>&nbsp;</span><span>5</span><span>0</span></div>
+  <div id="rule"></div>
+  <div id="spec"><span><b>50</b> mm</span><span><b>1:1.2</b></span><span><b>9</b> blades</span></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

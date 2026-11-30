@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    /* a full-frame board: the title is printed on the far side of the clock */
+    .t-half { position: absolute; left: 0; width: 1920px; height: 540px; overflow: hidden; }
+    .t-in { position: absolute; left: 0; width: 1920px; height: 1080px; }
+    .t-old { position: absolute; inset: 0; transform: scale(1.04); --lx: 560px; --ly: 40px; --li: 1; }
+    .t-panel { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; --lx: -1100px; --ly: 300px; --li: 1; }
+    .t-the { position: absolute; left: 160px; top: 232px; font: 600 98px/1 "Big Shoulders", sans-serif; letter-spacing: 0.34em; color: var(--ivory); }
+    .t-name { position: absolute; left: 150px; top: 318px; font: 800 402px/1 "Big Shoulders", sans-serif; letter-spacing: 0.02em;
+      color: var(--ivory); white-space: nowrap; }
+    .t-sub { position: absolute; left: 162px; top: 806px; display: flex; align-items: baseline; white-space: nowrap; }
+    .t-sub em { font: italic 400 46px/1 "Fraunces", serif; color: #b3a895; }
+    .t-sub span { display: inline-flex; align-items: baseline; font: 600 58px/1 "Big Shoulders", sans-serif; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--amber); }
+    .t-dash { display: inline-block; width: 62px; height: 2px; margin: 0 30px 0 30px; background: var(--amber); opacity: 0.7; transform: translateY(-18px); }
+    /* the lamp reaches further across the big flat board than across the clock */
+    .t-panel .lh-falloff { background: radial-gradient(ellipse 2900px 1900px at calc(var(--lx) + 1920px) calc(var(--ly) + 1080px),
+      rgba(6, 5, 4, 0) 0%, rgba(6, 5, 4, 0.32) 45%, rgba(6, 5, 4, 0.74) 85%); }
+    .t-split { position: absolute; left: 0; right: 0; top: 540px; height: 6px; transform: translateY(-50%); background: var(--split);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35), 0 -1px 0 rgba(255, 220, 170, 0.05); }
+    .t-pin { position: absolute; top: 540px; width: 22px; height: 30px; transform: translateY(-50%); background: #100e0c; border-radius: 2px; }
+    .t-pin.l { left: -6px; }
+    .t-pin.r { right: -6px; }
+  </style>
+  <!-- Shot 3 (5.2-10 s): the whole board flips on the clock's split line and comes down as the title,
+       unlit. The lamp finds it from the left and keeps drifting; the line and date arrive. -->
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div class="lh-stage" id="t-stage">
+      <!-- behind everything: the title board -->
+          <div class="t-panel" id="t-panel">
+            <div class="lh-wall"></div>
+            <p class="t-the" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>THE</p>
+            <h1 class="t-name" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>LONG HOUR</h1>
+            <p class="t-sub"><em id="t-eps" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>Six episodes</em><span id="t-date" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion><i class="t-dash"></i>14 March</span></p>
+            <div class="lh-pool"></div>
+            <div class="lh-falloff"></div>
+            <i class="t-split"></i><i class="t-pin l"></i><i class="t-pin r"></i>
+          </div>
+      <!-- the clock's lower half stays until the title's lower half comes down over it -->
+      <div class="t-half" id="t-oldbot" style="top: 540px">
+        <div class="t-in" style="top: -540px">
+          <div class="t-old">
+            <div class="lh-wall"></div>
+            <div class="lh-falloff"></div>
+            <div class="lh-card" id="t-o1b" style="--x0:420px;--y0:103px;--w:600px;--h:875px;--cx:720px;--cy:540px;--r:16px;--fs:750px;">
+              <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+              <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+              <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+              <div class="lh-shade"></div>
+            </div>
+            <div class="lh-card" id="t-o2b" style="--x0:1060px;--y0:103px;--w:600px;--h:875px;--cx:1360px;--cy:540px;--r:16px;--fs:750px;">
+              <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+              <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+              <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+              <div class="lh-shade"></div>
+            </div>
+            <div class="lh-pool"></div>
+          </div>
+        </div>
+      </div>
+      <!-- flap A: the clock's upper half, hinged on the split line -->
+      <div class="t-half" id="t-flapA" style="top: 0; transform-origin: 50% 100%">
+        <div class="t-in" style="top: 0">
+          <div class="t-old">
+            <div class="lh-wall"></div>
+            <div class="lh-falloff"></div>
+            <div class="lh-card" id="t-o1a" style="--x0:420px;--y0:103px;--w:600px;--h:875px;--cx:720px;--cy:540px;--r:16px;--fs:750px;">
+              <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+              <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+              <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+              <div class="lh-shade"></div>
+            </div>
+            <div class="lh-card" id="t-o2a" style="--x0:1060px;--y0:103px;--w:600px;--h:875px;--cx:1360px;--cy:540px;--r:16px;--fs:750px;">
+              <div class="lh-half top"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+              <div class="lh-half bot"><span class="lh-dg" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>0</span></div>
+              <i class="lh-split"></i><i class="lh-pin l"></i><i class="lh-pin r"></i>
+              <div class="lh-shade"></div>
+            </div>
+            <div class="lh-pool"></div>
+          </div>
+        </div>
+        <i class="lh-fshade" id="t-fsA"></i>
+      </div>
+      <!-- flap B: the title's lower half -->
+      <div class="t-half" id="t-flapB" style="top: 540px; transform-origin: 50% 0%">
+        <div class="t-in" style="top: -540px">
+          <div class="t-panel" id="t-panelB">
+            <div class="lh-wall"></div>
+            <p class="t-the" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>THE</p>
+            <h1 class="t-name" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>LONG HOUR</h1>
+            <p class="t-sub"><em id="t-epsB" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>Six episodes</em><span id="t-dateB" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion><i class="t-dash"></i>14 March</span></p>
+            <div class="lh-pool"></div>
+            <div class="lh-falloff"></div>
+            <i class="t-split"></i><i class="t-pin l"></i><i class="t-pin r"></i>
+          </div>
+        </div>
+        <i class="lh-fshade" id="t-fsB"></i>
+      </div>
+    </div>
+    <div class="lh-vignette"></div>
+    <div class="lh-grain" id="t-grain"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const L = ["#t-panel", "#t-panelB"]; // the lamp lights both copies of the title board
+    // the whole board flips on the clock's split line
+    tl.fromTo("#t-flapA", { rotationX: 0 }, { rotationX: -90, duration: 0.15, ease: "power1.in" }, 0);
+    tl.fromTo("#t-fsA", { opacity: 0 }, { opacity: 0.75, duration: 0.15, ease: "power1.in" }, 0);
+    tl.fromTo("#t-flapB", { rotationX: 90 }, { rotationX: 0, duration: 0.12, ease: "power2.in" }, 0.15);
+    tl.fromTo("#t-fsB", { opacity: 0.75 }, { opacity: 0, duration: 0.12, ease: "power2.in" }, 0.15);
+    // the lamp finds the title, then keeps drifting …
+    tl.fromTo(L, { "--lx": "-1100px", "--ly": "300px" }, { "--lx": "900px", "--ly": "-60px", duration: 4.1, ease: "expo.out" }, 0.75);
+    // the line, then the date
+    tl.fromTo(["#t-eps", "#t-epsB"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.5);
+    tl.fromTo(["#t-date", "#t-dateB"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.8);
+    // grain on twos
+    tl.fromTo("#t-grain", { backgroundPosition: "733px 59px" }, { backgroundPosition: `${733 + 397 * 72}px ${59 + 611 * 72}px`, duration: 4.8, ease: "steps(72)" }, 0);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

@@ -1,0 +1,37 @@
+{
+  "skill": "HyperFrames",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Title sequence for The Long Hour, a thriller series: a flip clock hits 04:00, then flips over to the title.",
+  "process": {
+    "files": [
+      "SPEC.md",
+      "index.html",
+      "compositions/clock.html",
+      "compositions/minute.html",
+      "compositions/title.html"
+    ],
+    "codeTitle": "compositions/title.html",
+    "code": [
+      "// the whole board flips on the clock's split line",
+      "tl.fromTo(\"#t-flapA\", { rotationX: 0 }, { rotationX: -90, … }, 0);",
+      "tl.fromTo(\"#t-flapB\", { rotationX: 90 }, { rotationX: 0, … }, 0.15);",
+      "// the lamp finds the title, then keeps drifting …",
+      "tl.fromTo(L, { \"--lx\": \"-1100px\" }, { \"--lx\": \"900px\", … }, 0.75);",
+      "window.__timelines[\"title\"] = tl;"
+    ],
+    "renderTitle": "Render",
+    "command": "$ npx hyperframes render -o renders/longhour.mp4 -q delivery",
+    "counter": {
+      "template": "Streaming frame {n}/300 (2 workers)",
+      "from": 1,
+      "to": 300
+    },
+    "done": "Render complete · 18.3 MB · 10.0s video · rendered in 1m 6.1s"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

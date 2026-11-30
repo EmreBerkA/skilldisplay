@@ -1,0 +1,35 @@
+{
+  "skill": "Algorithmic Art",
+  "meta": "Claude skill · Image",
+  "color": "#4fae7b",
+  "request": "A living visual for Nightbloom, a three-night music festival: a meadow at night blooms and lets its seeds go.",
+  "process": {
+    "files": [
+      "philosophy.md",
+      "nightbloom.html",
+      "sketch.js"
+    ],
+    "codeTitle": "sketch.js",
+    "code": [
+      "p.randomSeed(P.seed); p.noiseSeed(P.seed);",
+      "const GA = Math.PI * (3 - Math.sqrt(5)); // the golden angle",
+      "const r = k * Math.sqrt(i), a = i * GA + rot;",
+      "{ band: [0.5, 0.58], beat: 7, h: 0.7, R: 112, night: 1 },",
+      "// seed threads, rising through a curl-noise field with the wind",
+      "q.vx += (fx - q.vx) * 0.08;"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node render.mjs --out full",
+    "counter": {
+      "template": "frame {n}/300",
+      "from": 0,
+      "to": 300
+    },
+    "done": "wrote 300 frames to …/full"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

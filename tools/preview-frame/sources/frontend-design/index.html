@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarn, Basalt. Out 6 March 2027 on Fieldglass</title>
+<link rel="stylesheet" href="node_modules/@fontsource/big-shoulders-display/latin-600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/big-shoulders-display/latin-900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/newsreader/latin-400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/newsreader/latin-400-italic.css">
+<style>
+:root {
+  --basalt: #161514;
+  --scoria: #2b2825;
+  --ash: #a39d92;
+  --bone: #ece6da;
+  --sulphur: #e4bf4c;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --text: "Newsreader", Georgia, serif;
+  --gutter: 48px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--basalt); color: var(--bone); }
+body {
+  font: 400 19px/1.55 var(--text);
+  color: var(--ash);
+  background: var(--basalt);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* grain: fixed, so it sits on the lens rather than the page */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .07; mix-blend-mode: overlay;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--sulphur); outline-offset: 4px;
+}
+#page { transform-origin: 50% 0; }
+.wrap { padding: 0 var(--gutter); width: 100%; max-width: 1600px; margin: 0 auto; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+/* a raking light from the left, the only gradient on the page */
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 70% 90% at var(--lx, 18%) 100%, rgba(236,230,218,.055), transparent 70%);
+}
+nav { display: flex; justify-content: space-between; align-items: baseline; padding-top: 30px; position: relative; }
+.label-mark { font: 600 26px/1 var(--display); letter-spacing: .01em; color: var(--bone); }
+nav ul { list-style: none; display: flex; gap: 40px; font-size: 17px; }
+nav a { color: var(--ash); }
+nav a:hover { color: var(--bone); }
+.hero-meta { align-self: end; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding-bottom: 26px; position: relative; }
+.artist { grid-column: 1 / span 5; font: 400 italic 64px/1 var(--text); color: var(--bone); letter-spacing: -.01em; }
+.release { grid-column: 9 / span 4; align-self: end; font-size: 19px; line-height: 1.45; }
+.release strong { display: block; font: 600 30px/1.05 var(--display); color: var(--bone); letter-spacing: .01em; }
+.word { position: relative; padding-bottom: 40px; }
+.word svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---------- sleeve ---------- */
+.sleeve-sec { padding-block: 150px 140px; }
+.sleeve-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; }
+.object { grid-column: 1 / span 7; position: relative; aspect-ratio: 1.75 / 1; }
+.record, .sleeve { position: absolute; top: 0; left: 0; width: 57%; aspect-ratio: 1; }
+.record { border-radius: 50%; will-change: transform; }
+.record .disc {
+  position: absolute; inset: 2%; border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 50% 50%, #0d0c0b 0 31%, #1b1917 31.4% 32%, #0e0d0c 32.4% 96%, #22201d 97%, #0e0d0c 100%);
+}
+.record .sheen {
+  position: absolute; inset: 2%; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 210deg, transparent 0deg, rgba(236,230,218,.13) 18deg, transparent 46deg, transparent 180deg, rgba(236,230,218,.07) 200deg, transparent 228deg);
+  mix-blend-mode: screen;
+}
+.record .lbl {
+  position: absolute; inset: 34%; border-radius: 50%; background: var(--sulphur); color: #1d1a12;
+  display: grid; place-items: center; text-align: center;
+}
+.lbl-in { font: 600 2.1cqi/1.1 var(--display); }
+.record { container-type: inline-size; }
+.lbl-in b { display: block; font-weight: 900; font-size: 6.6cqi; line-height: .95; letter-spacing: .01em; }
+.lbl-in span { display: block; font: 400 italic 3.4cqi/1.15 var(--text); margin-top: 6cqi; }  /* the spindle sits in the gap */
+.lbl-in i { display: block; font-style: normal; font-size: 2.6cqi; margin-top: 1.2cqi; letter-spacing: .02em; }
+.record .hole { position: absolute; left: 50%; top: 50%; width: 1.6%; aspect-ratio: 1; border-radius: 50%; background: var(--basalt); transform: translate(-50%, -50%); }
+.sleeve { background: var(--scoria); overflow: hidden; box-shadow: 24px 30px 60px rgba(0,0,0,.45); }
+.sleeve svg { display: block; width: 100%; height: 100%; }
+.sleeve .cover-type { position: absolute; left: 7%; bottom: 6.5%; color: var(--bone); font: 900 7.4cqi/0.86 var(--display); letter-spacing: .01em; }
+.sleeve { container-type: inline-size; }
+.sleeve .cover-type small { display: block; font: 400 italic 3.6cqi/1.2 var(--text); letter-spacing: 0; margin-bottom: 1.2cqi; }
+.object:focus-visible { outline-offset: 12px; }
+.facts { grid-column: 9 / span 4; }
+.facts h2 { font: 600 58px/1 var(--display); color: var(--bone); letter-spacing: .005em; margin-bottom: 28px; }
+.facts p { max-width: 30em; margin-bottom: 36px; }
+.facts dl { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; row-gap: 10px; font-size: 17px; }
+.facts dt { color: #77726a; }
+.facts dd { color: var(--bone); }
+
+/* ---------- columns ---------- */
+.columns-sec { padding-block: 40px 150px; }
+.columns-head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: end; margin-bottom: 56px; }
+.columns-head h2 { grid-column: 1 / span 8; font: 600 88px/0.92 var(--display); color: var(--bone); }
+.columns-head p { grid-column: 9 / span 4; font-size: 18px; }
+.chart { display: flex; align-items: flex-end; gap: 30px; height: 480px; position: relative; }
+.side { display: flex; align-items: flex-end; gap: 30px; height: 100%; }
+.side + .side { margin-left: 96px; }
+.side-name { position: absolute; top: 0; font: 400 italic 20px/1 var(--text); color: #77726a; }
+.col { position: relative; width: 104px; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; cursor: pointer; outline: none; }
+.col .dur { font: 600 34px/1 var(--display); color: var(--bone); margin-bottom: 22px; letter-spacing: .01em; will-change: transform, opacity; }
+.col { --h: 0; }
+.col .shaft { position: relative; background: var(--scoria); }
+/* each column is a stone: a front face, a top face and a side face in shade */
+.col .shaft::before { content: ""; position: absolute; left: 0; width: calc(100% + 14px); top: -10px; height: 10px;
+  background: color-mix(in srgb, var(--sulphur) calc(var(--h) * 100%), #4a453f);
+  clip-path: polygon(0 100%, 14px 0, 100% 0, calc(100% - 14px) 100%); }
+.col .shaft::after { content: ""; position: absolute; right: -14px; width: 14px; top: -10px; bottom: 0;
+  background: color-mix(in srgb, #8d877d calc(var(--h) * 100%), #1d1b19);
+  clip-path: polygon(0 10px, 100% 0, 100% calc(100% - 10px), 0 100%); }
+.col .lit { position: absolute; inset: 0; background: var(--bone); transform-origin: 50% 100%; transform: scaleY(0); }
+.col .title {
+  position: absolute; left: 50%; bottom: 18px; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg);
+  font: 400 23px/1 var(--text); color: var(--bone); white-space: nowrap;
+}
+.col .num { margin-top: 14px; font-size: 16px; color: #77726a; }
+.col:focus-visible .shaft { outline: 2px solid var(--sulphur); outline-offset: 4px; }
+
+/* ---------- buy ---------- */
+.buy-sec { padding-block: 80px 0; }
+.buy-grid { border-top: 1px solid #2b2825; padding-top: 80px; }
+.buy-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: end; }
+.buy-grid h2 { grid-column: 1 / span 7; font: 900 220px/0.8 var(--display); color: var(--bone); letter-spacing: -.005em; }
+.offers { grid-column: 9 / span 4; }
+.offers ul { list-style: none; margin-bottom: 32px; }
+.offers li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #2b2825; color: var(--bone); }
+.offers li span { color: var(--ash); }
+.offers li b { font: 600 26px/1 var(--display); }
+.btn { display: inline-block; background: var(--sulphur); color: #1d1a12; font: 600 24px/1 var(--display); letter-spacing: .02em; padding: 20px 30px 19px; border: 0; cursor: pointer; }
+.btn:hover { background: #f0cf62; }
+.ships { margin-top: 16px; font-size: 16px; }
+footer { padding: 72px 0 48px; font-size: 15px; color: #6c675f; display: flex; justify-content: space-between; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 860px) {
+  :root { --gutter: 20px; }
+  body { font-size: 17px; }
+  .hero { min-height: 92vh; }
+  nav ul { gap: 20px; }
+  .hero-meta { grid-template-columns: 1fr; row-gap: 18px; }
+  .artist, .release { grid-column: 1; font-size: 44px; }
+  .release { font-size: 17px; }
+  .sleeve-sec { padding: 80px 0; }
+  .sleeve-grid, .columns-head, .buy-grid { grid-template-columns: 1fr; row-gap: 32px; }
+  .object, .facts, .columns-head h2, .columns-head p, .buy-grid h2, .offers { grid-column: 1; }
+  .columns-head h2 { font-size: 56px; }
+  .chart { height: 420px; gap: 6px; overflow-x: auto; padding-top: 30px; }
+  .side, .side + .side { gap: 6px; margin-left: 0; }
+  .side + .side { margin-left: 22px; }
+  .col { width: 34px; flex: none; }
+  .col .dur { font-size: 16px; }
+  .col .title { font-size: 15px; bottom: 10px; }
+  .buy-grid h2 { font-size: 84px; }
+  footer { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+<div id="page">
+<header class="hero" id="hero">
+  <nav class="wrap" aria-label="Fieldglass">
+    <a class="label-mark" href="#">Fieldglass</a>
+    <ul><li><a href="#tracks">Tracklist</a></li><li><a href="#buy">Pre-order</a></li></ul>
+  </nav>
+  <div class="hero-meta wrap">
+    <p class="artist" id="artist">Tarn</p>
+    <p class="release" id="release"><strong>6 March 2027</strong>New album, nine tracks, on LP, CD and digital</p>
+  </div>
+  <div class="word wrap">
+    <h1 aria-label="Basalt"><svg id="word" viewBox="0 0 1344 400" aria-hidden="true"></svg></h1>
+  </div>
+</header>
+
+<main>
+<section class="sleeve-sec wrap" aria-labelledby="lp">
+  <div class="sleeve-grid">
+    <div class="object" id="object" tabindex="0" aria-label="The LP. Hover or focus to slide the record out of its sleeve.">
+      <div class="record" id="record">
+        <div class="disc"></div>
+        <div class="sheen" id="sheen"></div>
+        <div class="lbl" id="lbl"><div class="lbl-in"><b>Basalt</b><span>Tarn</span><i>Side A, 33⅓</i></div></div>
+        <div class="hole"></div>
+      </div>
+      <div class="sleeve" id="sleeve">
+        <svg id="cover" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="cover-type"><small>Tarn</small>Basalt</div>
+      </div>
+    </div>
+    <div class="facts">
+      <h2 id="lp">LP, 180 g, smoke marble vinyl</h2>
+      <p>Nine pieces recorded over eleven nights in a flooded quarry. The water is still in the mix: on the quiet passages you can hear it against the rock.</p>
+      <dl>
+        <dt>Catalogue</dt><dd>FG-014</dd>
+        <dt>Running time</dt><dd>52 minutes</dd>
+        <dt>Sleeve</dt><dd>The quarry floor, drawn from above</dd>
+        <dt>Released</dt><dd>6 March 2027</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="columns-sec wrap" id="tracks" aria-labelledby="tl">
+  <div class="columns-head">
+    <h2 id="tl">Nine tracks, 52 minutes</h2>
+    <p>Each column is one track, as tall as it is long. Point at one to see its length.</p>
+  </div>
+  <div class="chart" id="chart"></div>
+</section>
+
+<section class="buy-sec wrap" id="buy" aria-labelledby="po">
+  <div class="buy-grid">
+    <h2 id="po">Pre-order</h2>
+    <div class="offers">
+      <ul>
+        <li>LP, 180 g smoke marble <b>£28</b></li>
+        <li>CD in a card sleeve <b>£12</b></li>
+        <li>Digital, lossless <b>£9</b></li>
+      </ul>
+      <button class="btn" type="button">Pre-order the LP</button>
+      <p class="ships">Ships the week of 6 March. Digital arrives on the day.</p>
+    </div>
+  </div>
+  <footer><span>Fieldglass FG-014</span><span>Tarn, Basalt. Recorded in a flooded quarry, mixed at night.</span></footer>
+</section>
+</main>
+</div>
+
+<script>
+(() => {
+  // ---------- time: real clock on the web, a set clock when filmed (?film) ----------
+  const FILM = new URLSearchParams(location.search).has('film');
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches && !FILM;
+  window.__t = 0;
+  const now = () => FILM ? window.__t : performance.now() / 1000;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const ease = {
+    out3: p => 1 - Math.pow(1 - p, 3),
+    out5: p => 1 - Math.pow(1 - p, 5),
+    io3: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+    // a short wind-up before the move, then a settle
+    back: p => { const c = 1.25; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+  };
+  // a tween that can be retargeted mid-flight from where it is
+  class Tw {
+    constructor(v) { this.a = this.b = v; this.t0 = -1e9; this.d = 1; this.e = ease.out3; }
+    get() { const p = clamp((now() - this.t0) / this.d); return lerp(this.a, this.b, this.e(p)); }
+    to(b, d, e = ease.out3) { if (b === this.b) return; this.a = this.get(); this.b = b; this.t0 = now(); this.d = REDUCED ? 0.001 : d; this.e = e; }
+  }
+  const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+  const mix = (c1, c2, p) => { const a = c1.match(/\w\w/g).map(h => parseInt(h, 16)), b = c2.match(/\w\w/g).map(h => parseInt(h, 16)); return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], p))).join(',')})`; };
+
+  // ---------- the headline: BASALT built from columns ----------
+  const svg = document.getElementById('word');
+  const W = 1344; let H = 400, BASE = 380;
+  const defs = el('defs', {}, svg);
+  const clip = el('clipPath', { id: 'letters' }, defs);
+  const txt = el('text', { x: 0, y: BASE, 'font-family': 'Big Shoulders Display', 'font-weight': 900, 'font-size': 520, 'letter-spacing': 6 }, clip);
+  txt.textContent = 'BASALT';
+  const glow = el('filter', { id: 'glow', x: '-10%', y: '-400%', width: '120%', height: '900%' }, defs);
+  el('feGaussianBlur', { stdDeviation: 7 }, glow);
+  // the mould: the letters before the rock arrives
+  const mould = el('text', { x: 0, y: BASE, 'font-family': 'Big Shoulders Display', 'font-weight': 900, 'font-size': 520, 'letter-spacing': 6, fill: '#1e1c1a' }, svg);
+  mould.textContent = 'BASALT';
+  const seamGlow = el('rect', { x: 0, y: BASE - 2, width: W, height: 6, fill: '#e4bf4c', filter: 'url(#glow)', opacity: 0 }, svg);
+  const g = el('g', { 'clip-path': 'url(#letters)' }, svg);
+  const seam = el('rect', { x: 0, y: BASE, width: W, height: 2, fill: '#e4bf4c', opacity: 0 }, svg);
+  const N = 168, CW = W / N;
+  const cols = [];
+  for (let i = 0; i < N; i++) {
+    const r = hash(i), r2 = hash(i + 91);
+    const body = el('rect', { x: i * CW, width: CW - 1.4, y: BASE, height: 0 }, g);
+    const cap = el('rect', { x: i * CW, width: CW - 1.4, y: BASE, height: 7 }, g);
+    // rise order: left to right with a ragged edge, like a front of cooling rock
+    const start = 0.35 + (i / N) * 1.25 + (r - .5) * 0.32;
+    cols.push({ body, cap, start, dur: 0.95 + r2 * 0.35, tone: 0.72 + r * 0.28, x: i * CW + CW / 2 });
+  }
+  function fitWord() {
+    // size the word to the full measure once the face is loaded (glyph ink, not the em box)
+    const ctx = document.createElement('canvas').getContext('2d');
+    const LS = 0.012;   // tracking, as a share of the size
+    const m = fs => { ctx.font = `900 ${fs}px "Big Shoulders Display"`; ctx.letterSpacing = (LS * fs) + 'px'; return ctx.measureText('BASALT'); };
+    let mm = m(500);
+    const fs = 500 * W / (mm.actualBoundingBoxLeft + mm.actualBoundingBoxRight - LS * 500);
+    mm = m(fs);
+    const asc = mm.actualBoundingBoxAscent;
+    BASE = Math.ceil(asc) + 4; H = BASE + 26;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    [txt, mould].forEach(t => { t.setAttribute('font-size', fs); t.setAttribute('letter-spacing', LS * fs); t.setAttribute('x', mm.actualBoundingBoxLeft); t.setAttribute('y', BASE); });
+    seamGlow.setAttribute('y', BASE - 2); seam.setAttribute('y', BASE);
+  }
+  const light = new Tw(0.18);      // light position across the word, 0..1
+  const lightAmt = new Tw(0);      // how strong the pointer light is
+  let T0 = 0;
+  function drawWord(t) {
+    const tt = t - T0;
+    const lx = light.get(), la = lightAmt.get();
+    let hot = 0;
+    for (const c of cols) {
+      const p = REDUCED ? 1 : clamp((tt - c.start) / c.dur);
+      const e = ease.out5(p);
+      const top = lerp(BASE + 4, -8, e);
+      c.body.setAttribute('y', top); c.body.setAttribute('height', Math.max(0, BASE + 4 - top));
+      c.cap.setAttribute('y', top);
+      // shade: a fixed key light from the left, plus a raking light under the pointer
+      const d = (c.x / W - lx) / 0.13;
+      const rake = Math.exp(-d * d) * la;
+      const key = 0.86 - 0.16 * (c.x / W);
+      const v = clamp(c.tone * key + rake * 0.5, 0, 1.15);
+      const cool = ease.out3(clamp((tt - c.start - c.dur * 0.25) / 0.9));
+      c.body.setAttribute('fill', mix('2b2825', 'ece6da', clamp(v)));
+      // the top of a rising column is still molten, and cools to the face colour
+      c.cap.setAttribute('fill', REDUCED ? mix('2b2825', 'ece6da', clamp(v + .1)) : mix('e4bf4c', 'f4efe6', cool * .85 + (1 - cool) * 0));
+      c.cap.setAttribute('opacity', p >= 1 ? 0 : 1);
+      if (p > 0 && p < 1) hot++;
+    }
+    // the seam flares while rock is moving, then cools to a hairline
+    const flare = REDUCED ? 0 : clamp(hot / 40);
+    const after = REDUCED ? 1 : ease.out3(clamp((tt - 0.2) / 0.6));
+    seamGlow.setAttribute('opacity', (flare * 0.9 + la * 0.25).toFixed(3));
+    seam.setAttribute('opacity', (after * (0.55 + flare * 0.45)).toFixed(3));
+    document.getElementById('hero').style.setProperty('--lx', (lx * 100).toFixed(2) + '%');
+  }
+  // the rest of the load sequence follows the rock
+  const artist = document.getElementById('artist'), release = document.getElementById('release');
+  function drawMeta(t) {
+    const tt = t - T0;
+    const a = REDUCED ? 1 : ease.out3(clamp((tt - 1.25) / 0.9));
+    const b = REDUCED ? 1 : ease.out3(clamp((tt - 1.5) / 0.9));
+    artist.style.opacity = a; artist.style.transform = `translateY(${(1 - a) * 14}px)`;
+    release.style.opacity = b; release.style.transform = `translateY(${(1 - b) * 14}px)`;
+  }
+  const hero = document.getElementById('hero');
+  hero.addEventListener('pointermove', e => {
+    const r = svg.getBoundingClientRect();
+    light.to(clamp((e.clientX - r.left) / r.width, -0.2, 1.2), 0.5, ease.out3);
+    lightAmt.to(1, 0.6);
+  });
+  hero.addEventListener('pointerleave', () => lightAmt.to(0, 0.9));
+
+  // ---------- the sleeve: the quarry floor seen from above ----------
+  const cover = document.getElementById('cover');
+  const R = 21, hw = Math.sqrt(3) * R, hexes = [];
+  for (let row = -1; row < 600 / (R * 1.5) + 1; row++) {
+    for (let q = -1; q < 600 / hw + 1; q++) {
+      const cx = q * hw + (row % 2 ? hw / 2 : 0), cy = row * R * 1.5;
+      const k = row * 97 + q;
+      // light falls from the top left; a few columns stand taller, catch more of it and throw a longer shadow
+      const n = hash(k), tall = hash(k + 7) > 0.955 ? 1 : 0;
+      const lightP = clamp(0.75 - (cx * 0.8 + cy) / 1100);
+      const v = clamp(0.05 + lightP * 0.22 + n * 0.06 + tall * 0.12);
+      const hex = (ox, oy, r) => { const pts = []; for (let j = 0; j < 6; j++) { const a = Math.PI / 180 * (60 * j - 30); pts.push((cx + ox + r * Math.cos(a)).toFixed(1) + ',' + (cy + oy + r * Math.sin(a)).toFixed(1)); } return pts.join(' '); };
+      hexes.push({ v, tall, shadow: hex(3 + tall * 5, 4 + tall * 7, R - 1.6), face: hex(0, 0, R - 1.6), edge: hex(-0.8, -0.8, R - 2.6) });
+    }
+  }
+  for (const tall of [0, 1]) {
+    const hs = hexes.filter(h => h.tall === tall);
+    for (const h of hs) el('polygon', { points: h.shadow, fill: '#0c0b0a', opacity: tall ? .9 : .7 }, cover);
+    for (const h of hs) {
+      el('polygon', { points: h.face, fill: mix('1c1a18', 'ece6da', h.v + 0.06) }, cover);
+      el('polygon', { points: h.edge, fill: mix('1c1a18', 'ece6da', h.v) }, cover);
+    }
+  }
+  const object = document.getElementById('object'), record = document.getElementById('record'), lbl = document.getElementById('lbl');
+  const slide = new Tw(0), spin = { a: 0, w: new Tw(0), last: null };
+  const openRec = () => { slide.to(1, 1.15, ease.back); spin.w.to(1, 1.4, ease.io3); };
+  const closeRec = () => { slide.to(0, 0.9, ease.io3); spin.w.to(0, 1.1, ease.out3); };
+  object.addEventListener('pointerenter', openRec); object.addEventListener('pointerleave', closeRec);
+  object.addEventListener('focus', openRec); object.addEventListener('blur', closeRec);
+  function drawRecord(t) {
+    if (spin.last === null) spin.last = t;
+    const dt = Math.max(0, Math.min(0.1, t - spin.last)); spin.last = t;
+    spin.a += dt * spin.w.get() * 200 * (REDUCED ? 0 : 1);   // 33⅓ rpm is 200 deg/s
+    const s = slide.get();
+    record.style.transform = `translateX(${s * 74}%) rotate(${s * 40}deg)`;
+    lbl.style.transform = `rotate(${spin.a}deg)`;
+  }
+
+  // ---------- the tracklist as columns ----------
+  const TRACKS = [
+    ['A1', 'Cooling Joint', '5:48'], ['A2', 'Hexagon Field', '4:12'], ['A3', 'Tuff', '6:31'], ['A4', 'Slow Fracture', '7:05'],
+    ['B1', 'Pillow Lava', '3:56'], ['B2', 'Columns at Low Tide', '8:14'], ['B3', 'Fault Line', '4:40'], ['B4', 'Vesicle', '2:58'], ['B5', 'Sea Stack', '8:52'],
+  ];
+  const secs = d => { const [m, s] = d.split(':').map(Number); return m * 60 + s; };
+  const MAX = Math.max(...TRACKS.map(t => secs(t[2])));
+  const chart = document.getElementById('chart');
+  const sides = { A: document.createElement('div'), B: document.createElement('div') };
+  for (const k in sides) {
+    sides[k].className = 'side';
+    const n = document.createElement('span'); n.className = 'side-name'; n.textContent = 'Side ' + k; sides[k].appendChild(n);
+    chart.appendChild(sides[k]);
+  }
+  const colEls = TRACKS.map(([num, title, dur]) => {
+    const c = document.createElement('div');
+    c.className = 'col'; c.tabIndex = 0;
+    c.setAttribute('aria-label', `${num}, ${title}, ${dur}`);
+    c.innerHTML = `<div class="dur">${dur}</div><div class="shaft" style="height:${(secs(dur) / MAX * 100 * 0.84).toFixed(2)}%"><div class="lit"></div><span class="title">${title}</span></div><div class="num">${num}</div>`;
+    sides[num[0]].appendChild(c);
+    const o = { c, lit: c.querySelector('.lit'), title: c.querySelector('.title'), dur: c.querySelector('.dur'), shaft: c.querySelector('.shaft'), h: new Tw(0) };
+    const on = () => o.h.to(1, 0.55, ease.out3), off = () => o.h.to(0, 0.7, ease.io3);
+    c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off);
+    c.addEventListener('focus', on); c.addEventListener('blur', off);
+    return o;
+  });
+  function drawCols() {
+    for (const o of colEls) {
+      const h = o.h.get();
+      o.lit.style.transform = `scaleY(${h})`;
+      o.title.style.color = mix('ece6da', '1d1a17', clamp(h * 1.6 - 0.3));
+      o.dur.style.opacity = 0.42 + 0.58 * h;
+      o.c.style.setProperty('--h', h.toFixed(4));
+      o.dur.style.transform = `translateY(${(1 - h) * 8 - h * 10}px)`;
+      o.shaft.style.transform = `translateY(${-h * 10}px)`;
+    }
+  }
+
+  function frame() {
+    const t = now();
+    drawWord(t); drawMeta(t); drawRecord(t); drawCols();
+  }
+  window.__frame = t => { window.__t = t; frame(); };
+  Promise.all(['900 100px "Big Shoulders Display"','600 100px "Big Shoulders Display"','400 20px Newsreader','italic 400 20px Newsreader'].map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => {
+    fitWord();
+    T0 = FILM ? 0 : now();
+    if (!FILM) { const loop = () => { frame(); requestAnimationFrame(loop); }; loop(); }
+    else frame();
+    window.__ready = true;
+  });
+})();
+</script>
+</body>
+</html>

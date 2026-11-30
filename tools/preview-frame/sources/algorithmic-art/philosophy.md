@@ -1,0 +1,13 @@
+# Nocturnal Phyllotaxis
+
+*An algorithmic philosophy for Nightbloom, a three-night electronic music festival held in one field.*
+
+A field at night is a measuring instrument. Every stalk is a needle that records the wind; a long exposure turns those needles into soft ribbons of time. Nocturnal Phyllotaxis treats the meadow as a seismograph of air: hundreds of hairline stems, each a short chain of segments whose bend grows with height, all reading the same slow noise field and the same travelling gust. Nothing is drawn twice the same way, yet every stem obeys one law, so the whole field moves as one body. The algorithm must feel meticulously tuned: stiffness, lean and bend exponent chosen so the motion reads as grass and never as springs.
+
+Exposure is the second material. The stems are not cleared each frame; they decay toward the ground at a fixed rate, so fast motion smears and stillness sharpens. Time is made visible the way a camera on a tripod would make it visible, not by effects but by accumulation. The decay rate is the instrument's shutter, and like a photographer's, it is set by hand after many trials until the ghosting carries weight without turning to fog.
+
+Then the field blooms. At the tips of a few tall stems, flower heads open as phyllotactic discs: seeds placed at the golden angle, 137.5 degrees, each one a step further out by the square root of its index. It is the most economical packing nature knows, and here it unfolds in real time, seed by seed, viewed slightly from the side so each disc tilts with its stem. The openings land on a strict beat grid. Three large heads open on three bars, like the three nights of the festival, and smaller ones answer on the off-beats; a listener feels the tempo without ever hearing it. This is the product of deep computational care: the grid, the reveal curve and the disc radius are calibrated together.
+
+Each opened head releases pollen into a divergence-free curl-noise field with a gentle updraft. The grains trace long, slowly fading threads that rise and braid across the dark sky, the only part of the work that is allowed to linger. Each night has its own ink: sodium apricot for the first, bone ivory for the second, a cold violet for the third and last. Colour is never random; it is a calendar.
+
+Everything is seeded. The same seed always grows the same meadow, the same gusts, the same blooms and the same threads, frame for frame, so a single number is a complete score that can be performed again. The palette stays narrow, the ground warm graphite, the strokes hairline. Restraint is the point: a master-level implementation where every parameter was refined through countless iterations until the field feels inevitable rather than generated.

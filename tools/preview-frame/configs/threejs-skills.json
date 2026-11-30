@@ -1,0 +1,35 @@
+{
+  "skill": "Three.js Skills",
+  "meta": "Claude skill · 3D",
+  "color": "#3f9fcc",
+  "request": "A three.js product reveal for Orra 50, a camera lens: dark stage, real reflections, the iris opens.",
+  "process": {
+    "files": [
+      "scene.html",
+      "scene.js",
+      "render.mjs"
+    ],
+    "codeTitle": "scene.js",
+    "code": [
+      "// studio: a dark room with softbox strips, prefiltered once",
+      "const tex = pmrem.fromScene(room, 0.02).texture;",
+      "roughness: 0.03, transmission: 1, thickness: 0.35, ior: 1.72, …",
+      "iridescence: 1, iridescenceIOR: 1.38, …",
+      "const bokeh = new BokehPass(scene, camera, { focus: 4, aperture: 0.004, … });",
+      "setIris(lerp(0.075, 0.66, smoother(seg(t, 4.0, 5.9))));"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node render.mjs --out frames --from 0 --to 150",
+    "counter": {
+      "template": "frame {n} …",
+      "from": 0,
+      "to": 149
+    },
+    "done": "wrote 150 frames to …/full"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

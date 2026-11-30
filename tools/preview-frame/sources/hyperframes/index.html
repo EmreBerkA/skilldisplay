@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <!-- GSAP from npm (gsap@3.15.0), copied to assets/ by build.sh -->
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/longhour.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #161310; }
+    </style>
+  </head>
+  <body>
+    <!-- The Long Hour: title sequence. 03:59 in the dark, the minute turns to 04:00, the board flips to the title. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+      <div id="clock" data-composition-id="clock" data-composition-src="compositions/clock.html"
+        data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="minute" data-composition-id="minute" data-composition-src="compositions/minute.html"
+        data-start="3" data-duration="2.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="title" data-composition-id="title" data-composition-src="compositions/title.html"
+        data-start="5.2" data-duration="4.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

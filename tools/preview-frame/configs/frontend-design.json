@@ -1,0 +1,29 @@
+{
+  "skill": "Frontend Design",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Design the release page for Basalt, an album by Tarn: dark, editorial, nothing like a label template.",
+  "process": {
+    "files": [
+      "design-plan.md",
+      "index.html"
+    ],
+    "codeTitle": "design-plan.md",
+    "code": [
+      "Sulphur #e4bf4c: the one hot colour, the molten seam",
+      "Big Shoulders Display 900: the headline is built out of columns",
+      "Newsreader 400 / italic: body, track titles, credits",
+      "Length is height: each track a column as tall as it is long",
+      "Motion: one load sequence, then only under the pointer",
+      "// review: acid accent swapped for sulphur, a volcanic colour"
+    ],
+    "renderTitle": "Critique",
+    "command": "$ node shots.mjs … 1440 810, then 390 844",
+    "done": "3 critique passes: gutters, record slide, label type"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}
