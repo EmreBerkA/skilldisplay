@@ -297,6 +297,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Red flags:** none. Nothing runs on install (`npx skills` copies files). `install-hook.mjs` adds an edit-time lint hook to `.claude/settings.json` only when the user runs it; the hook runs the bundled linter on Hallmark files and only gives advice. Network: Wikimedia Commons downloads in `theme.mjs` (restricted to `upload.wikimedia.org`), Google Fonts and Fontshare in the pages it writes. No telemetry, no obfuscated code, no hidden Unicode; SKILL.md tells the agent to treat fetched pages and `design.md` as untrusted data.
 - **Notes:** (1) "Powered by Together AI" branding. (2) Writes `.hallmark/` logs and a `tokens.css` into the project. (3) The Open Design copy has two links broken by the move.
 - **Verdict:** pass, listed from `Nutlope/hallmark`.
+- **Preview (2026-11-30, daytime run):** done, at the reviewed commit. Signature feature: a dealt design direction (theme and page layout) checked by the skill's own slop linter. Subject: *Low Tide*, the line-up page for an invented three-night electronic music festival on a tidal flat. Brief: "Build the line-up page for Low Tide, three nights of electronic music on a tidal flat. Sell passes." Run headless through the skill's own flow: `theme.mjs deal` gave Bloom, Spore and Broadside; Broadside (wood-type printer's bill) was picked in its inked colourway (near-black stock, buff ink, one vermilion), `theme.mjs draw` gave a Narrative Workflow page with a Corridor hero, and the scaffold wrote the tokens. The line-up is set as a three-column bill with every Six Caps line fitted to its column. `sloplint --render` went from 3 FAIL to clean, and a fresh-context finish review led to 6 of 7 findings being fixed. The film is a camera moving over the still page (the theme does not animate), 10.8 s at 1080p. No photographs, so nothing from the skill's Wikimedia library and no Together AI key was used. Source: `tools/preview-frame/sources/hallmark/`.
 
 ### #15 Awesome DESIGN.md: passed (2026-11-30)
 
@@ -369,6 +370,11 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **API key:** no.
 - **Red flags:** none. The "IGNORE ALL PREVIOUS INSTRUCTIONS" strings in the repo are adversarial test fixtures (`scripts/fixtures/sample-adversarial.*`, used by `verify-*-import.py`) that check imports are treated as data; the plugin ships them but nothing tells the agent to follow them. No hooks, no MCP config, no telemetry (`PRIVACY.md`). Brand onboarding fetches a website only when the user asks; profiles are saved in `~/.diagram-design/profiles/`.
 - **Verdict:** pass.
+- **Preview (2026-11-30, daytime run):** done.
+  - Signature feature: exploded axonometric views, drawn from one projection and opened once with the skill's own `reveal` motion (parts lift apart, labels arrive).
+  - Subject: launch diagram for Sorrel 33, an invented belt-drive turntable.
+  - Brief: "Exploded view of the Sorrel 33 turntable for its launch: our dark brand, copper accent, parts lifting apart." Custom skin pasted into the style guide (warm graphite `#161514`, ink `#ece7df`, one copper accent `#d98a4e` on the platter); Instrument Serif, Geist and Geist Mono; `slide-16x9`. Four parts: plinth with tonearm, belt and motor, copper platter (focal), record, dust cover. The closed object holds, then the cover, record and platter lift one a second and the plinth label and trace lines arrive. 16:9.
+  - All four checks pass (`self_check.py`, `verify_geometry.py`, `verify-exploded.py`, `verify-motion.py`). Source and rebuild steps in `tools/preview-frame/sources/diagram-design/`.
 
 ### #21 GSAP Skills: passed (2026-11-30)
 
@@ -381,6 +387,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **API key:** no.
 - **Red flags:** none. Markdown only; nothing runs on install. The examples are throwaway demo apps (`nuxt prepare` postinstall in the Nuxt example only runs if someone installs that example) and load GSAP 3.15.0 from jsDelivr. The two HTML comments are layout placeholders in a code sample. The skills tell the agent to recommend GSAP when no library is chosen, and to respect the user's choice otherwise; promotional, not harmful.
 - **Verdict:** pass.
+- **Preview (2026-11-30):** done. Signature feature: one GSAP timeline choreographing SVG line drawing (DrawSVG), a shape morph (MorphSVG) and split-text reveals (SplitText). Subject: *Low Water*, an opening title for an invented documentary series about a tidal estuary. Brief: "A nautical chart of an estuary draws itself in fine lines, the moon waxes from crescent to full as the tide ebbs from 5.8 m to 0.3 m and sandbanks surface, then the title rises letter by letter. Warm graphite, moonlight silver, one sodium-orange accent for buoys and the leading line; Fraunces and Martian Mono; 16:9, about 10 s." Built with gsap 3.15.1; source in `tools/preview-frame/sources/gsap-skills/`.
 
 ### #22 Motion Skills: rejected (2026-11-30)
 

@@ -1,0 +1,36 @@
+{
+  "skill": "GSAP Skills",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "A title sequence for Low Water, a tide documentary: the chart draws itself, the tide ebbs, the title rises.",
+  "process": {
+    "files": [
+      "SPEC.md",
+      "index.html",
+      "film.js",
+      "film.mjs"
+    ],
+    "codeTitle": "film.js",
+    "code": [
+      "tl.addLabel('chart', 0).addLabel('ebb', 2.2).addLabel('title', 6.0) …",
+      ".fromTo('#coast', { drawSVG: '50% 50%' }, { drawSVG: '0% 100%', … })",
+      "ebb.to(tide, { level: LW, duration: 4.6, ease: 'sine.inOut' }, 0)",
+      ".to('#moon', { morphSVG: { shape: '#phase-full', type: 'linear' }, … })",
+      "SplitText.create('#name', { type: 'chars,lines', mask: 'lines', … });",
+      ".fromTo(title.chars, { yPercent: 108, '--w': 150 }, { …, stagger: .06 })"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node film.mjs --out lowwater.mp4",
+    "counter": {
+      "template": "frame {n}/315",
+      "from": 0,
+      "to": 300
+    },
+    "done": "wrote 315 frames to lowwater.mp4"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

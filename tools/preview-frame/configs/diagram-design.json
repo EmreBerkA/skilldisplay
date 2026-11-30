@@ -1,0 +1,29 @@
+{
+  "skill": "Diagram Design",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Exploded view of the Sorrel 33 turntable for its launch: our dark brand, copper accent, parts lifting apart.",
+  "process": {
+    "files": [
+      "style-guide.md",
+      "sorrel-33.html"
+    ],
+    "codeTitle": "sorrel-33.html",
+    "code": [
+      ":root { --color-paper:#161514; … --color-accent:#d98a4e; … }",
+      "<main data-motion-root data-motion-mode=\"reveal\" data-step-count=\"4\" …>",
+      "<g data-part=\"plinth\" data-name=\"Plinth\" data-rect=\"0 0 180 236 8\" …>",
+      "<g data-part=\"platter\" data-name=\"Platter\" … data-focal … --lift:108px\">",
+      "<g data-part=\"record\" data-name=\"Record\" … style=\"--lift:216px\" …>",
+      "<g data-part=\"cover\" data-name=\"Dust cover\" … style=\"--lift:340px\" …>"
+    ],
+    "renderTitle": "Checks",
+    "command": "$ python3 scripts/verify-exploded.py sorrel-33.html",
+    "done": "OK exploded axonometric: 1 file(s) match their declared geometry"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

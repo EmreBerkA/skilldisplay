@@ -1,0 +1,6 @@
+/* Local copies of the theme's three faces (OFL-1.1), from @fontsource; the theme's own build hint loads the same faces from Google Fonts. */
+@font-face { font-family: "Six Caps"; font-style: normal; font-weight: 400; font-display: swap; src: url("./node_modules/@fontsource/six-caps/files/six-caps-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bevan"; font-style: normal; font-weight: 400; font-display: swap; src: url("./node_modules/@fontsource/bevan/files/bevan-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 400; font-display: swap; src: url("./node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 500; font-display: swap; src: url("./node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 600; font-display: swap; src: url("./node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-600-normal.woff2") format("woff2"); }
