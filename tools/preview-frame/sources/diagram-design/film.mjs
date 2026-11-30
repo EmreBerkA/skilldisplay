@@ -18,11 +18,14 @@ import path from 'node:path';
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const HTML = path.resolve(arg('html', 'out/sorrel-33.html'));
 const OUT = arg('out', 'sorrel-33.mp4');
-const DUR = Number(arg('dur', '9.5'));
+const DUR = Number(arg('dur', '8.5'));
 const FPS = 30;
 const STILLS = arg('stills', null);
 const FONTS = path.resolve(arg('fonts', process.env.FONTS || 'node_modules/@fontsource'));
-const LEAD = Number(arg('lead', '1.0'));   // seconds of closed object before the controller's first step
+// Film time minus controller time. The controller holds step 0 for 1 s before its first
+// step, so the first part lifts at film time 1 + LEAD. v1 used 1.0 (lift at 2.0 s, a long
+// static wait on the card); -0.5 lifts it at 0.5 s, just after the 0.35 s fade-in.
+const LEAD = Number(arg('lead', '-0.5'));
 
 const faces = [
   ['Instrument Serif', 400, 'normal', 'instrument-serif/files/instrument-serif-latin-400-normal.woff2'],
@@ -70,7 +73,7 @@ await page.evaluate(() => { const d = document.createElement('div'); d.id = 'fil
 await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
 let clockMs = 0;
 async function seek(t) {
-  // controller time runs LEAD seconds behind film time; before that it holds at step 0
+  // controller time = film time - LEAD (never below 0)
   const target = Math.round(Math.max(0, t - LEAD) * 1000);
   if (target > clockMs) { await page.clock.runFor(target - clockMs); clockMs = target; }
   const cam = camera(t);
