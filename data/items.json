@@ -278,14 +278,14 @@
     "id": "gsap-skills",
     "title": "GSAP Skills",
     "repo": "greensock/gsap-skills",
-    "description": "Official GSAP know-how for Claude: timelines, scroll-driven scenes, SVG morphs and split-text animation.",
-    "about": "You ask for motion on a web page, such as a scroll-told product story, an animated headline or a sequenced intro. Eight skills from the GSAP team teach Claude the current GSAP library: timelines, ScrollTrigger, plugins like SplitText and MorphSVG, React and Vue setup, cleanup and performance. You end up with animation code that runs on today's GSAP, which is free to use including every plugin.",
+    "description": "Teaches Claude GSAP, so web animation is sequenced like a film: timelines, drawn lines, shape morphs and split text.",
+    "about": "You ask for motion on a web page, such as an animated title, a sequenced intro or a story told as you scroll. Eight skills from the GSAP team teach Claude the current GSAP library: placing every move on one timeline, drawing SVG lines, morphing one shape into another, splitting a headline into letters, tying animation to scrolling, and cleaning up in React or Vue. You end up with animation code that runs on today's GSAP, which is free to use, plugins included.",
     "category": "motion",
     "tags": ["animation", "web"],
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "npx skills add https://github.com/greensock/gsap-skills",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "aed9cfd3277740755f6bfc1155c7aa645403b760"
   },
   {

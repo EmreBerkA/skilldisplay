@@ -387,6 +387,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **API key:** no.
 - **Red flags:** none. Markdown only; nothing runs on install. The examples are throwaway demo apps (`nuxt prepare` postinstall in the Nuxt example only runs if someone installs that example) and load GSAP 3.15.0 from jsDelivr. The two HTML comments are layout placeholders in a code sample. The skills tell the agent to recommend GSAP when no library is chosen, and to respect the user's choice otherwise; promotional, not harmful.
 - **Verdict:** pass.
+- **Preview (2026-11-30):** done. Signature feature: one GSAP timeline choreographing SVG line drawing (DrawSVG), a shape morph (MorphSVG) and split-text reveals (SplitText). Subject: *Low Water*, an opening title for an invented documentary series about a tidal estuary. Brief: "A nautical chart of an estuary draws itself in fine lines, the moon waxes from crescent to full as the tide ebbs from 5.8 m to 0.3 m and sandbanks surface, then the title rises letter by letter. Warm graphite, moonlight silver, one sodium-orange accent for buoys and the leading line; Fraunces and Martian Mono; 16:9, about 10 s." Built with gsap 3.15.1; source in `tools/preview-frame/sources/gsap-skills/`.
 
 ### #22 Motion Skills: rejected (2026-11-30)
 
