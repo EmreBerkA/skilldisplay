@@ -369,3 +369,107 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **API key:** no.
 - **Red flags:** none. The "IGNORE ALL PREVIOUS INSTRUCTIONS" strings in the repo are adversarial test fixtures (`scripts/fixtures/sample-adversarial.*`, used by `verify-*-import.py`) that check imports are treated as data; the plugin ships them but nothing tells the agent to follow them. No hooks, no MCP config, no telemetry (`PRIVACY.md`). Brand onboarding fetches a website only when the user asks; profiles are saved in `~/.diagram-design/profiles/`.
 - **Verdict:** pass.
+
+### #21 GSAP Skills: passed (2026-11-30)
+
+- **Commit:** `aed9cfd3277740755f6bfc1155c7aa645403b760` (greensock/gsap-skills, main, 2026-04-21, "Added Google Antigravity Support")
+- **Folder:** the whole repo installs as one unit: 8 skills under `skills/` (`gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-performance`, `gsap-frameworks`; frontmatter names match the folders), plus `skills/llms.txt`.
+- **Files read:** all 44 files are small (149 KB in total). Read in full: `README.md`, `LICENSE`, `CLAUDE.md`/`AGENTS.md`/`GEMINI.md` (identical), `.claude-plugin/` and `.cursor-plugin/` manifests, `skills/llms.txt`, the frontmatter and Licensing section of every SKILL.md, all example `package.json` files and `examples/vanilla/main.js`. Read by headings and searched: the SKILL.md bodies (API guidance and code samples), the other example apps, `.github/` Copilot instructions, the four SVG logos. Whole repo searched for URLs, install commands, hidden Unicode, HTML comments and injection phrases.
+- **License:** MIT ("Copyright (c) 2026 GreenSock"); every SKILL.md says `license: MIT`. GSAP itself is a separate library under its own GreenSock license, free for all use including the plugins.
+- **Install:** `npx skills add https://github.com/greensock/gsap-skills` (README); in Claude Code also `/plugin marketplace add greensock/gsap-skills` (plugin `gsap-skills`).
+- **Dependencies:** none to install for the skill; the code it writes uses the `gsap` npm package or a CDN copy.
+- **API key:** no.
+- **Red flags:** none. Markdown only; nothing runs on install. The examples are throwaway demo apps (`nuxt prepare` postinstall in the Nuxt example only runs if someone installs that example) and load GSAP 3.15.0 from jsDelivr. The two HTML comments are layout placeholders in a code sample. The skills tell the agent to recommend GSAP when no library is chosen, and to respect the user's choice otherwise; promotional, not harmful.
+- **Verdict:** pass.
+
+### #22 Motion Skills: rejected (2026-11-30)
+
+- **Commit:** `e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f` (iart-ai/motion-skills, main, 2026-11-17, "docs: Claude app and ChatGPT connectors for the iArt MCP server (#9)")
+- **Folder:** none. The repo has 10 files and no SKILL.md: a README index, two showcase GIFs, `showcase.html` and four helper scripts. The 56 skills live in 19 separate pack repos (`iart-ai/tiktok-video-skills`, `iart-ai/motion-design-skills`, `iart-ai/web-animation-skills` …), each installed on its own.
+- **Files read:** all 10 (GIFs by type only). `tools/showcase-to-gif.mjs` (Playwright + ffmpeg, local) and `tools/verify/*.sh` (ffmpeg/ffprobe, `npx -y playwright screenshot`) are maintainer tools; `showcase.html` loads GSAP from cdnjs and Google Fonts.
+- **License:** MIT.
+- **Install:** none for this repo; the README installs packs one by one (`npx skills add iart-ai/<pack>`).
+- **API key:** not for the packs as described; the README also advertises iArt's paid hosted service and MCP server (API key from the iArt app).
+- **Red flags:** none in what is here.
+- **Verdict:** rejected: not installable, there is no skill in this repo to review or list. To list iArt, pick one pack repo (for example `iart-ai/motion-design-skills`) as a new candidate and review that.
+
+### #23 Motion Design Skill: passed (2026-11-30)
+
+- **Commit:** `d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb` (LottieFiles/motion-design-skill, main, 2026-11-19, "Merge pull request #7 from LottieFiles/cursor/mcp-install-fixes-a437")
+- **Folder:** `skills/motion-design` (frontmatter `name: motion-design`), the only skill; the repo is the item. 18 Markdown files: `SKILL.md`, `director/` (8), `patterns/` (4), `reference/` (5).
+- **Files read:** `SKILL.md`, `reference/export-and-render.md`, `README.md`, `LICENSE` in full; the other 16 Markdown files (timing tables, principles, recipes) skimmed and searched for URLs, commands, hidden Unicode, HTML comments and injection phrases (none).
+- **License:** MIT ("Copyright (c) 2025 LottieFiles"; frontmatter `license: MIT`).
+- **Install:** `npx skills add LottieFiles/motion-design-skill` (README).
+- **Dependencies:** none; guidance only.
+- **API key:** no.
+- **Red flags:** none. No scripts or code. The skill tells the agent to suggest LottieFiles' hosted Creator MCP (`creator.mcp.lottiefiles.com`, sign-in required) once, only when the user explicitly asks for a rendered file, and never again after a no; installing it is left to the user.
+- **Verdict:** pass.
+
+### #24 Motion (Framer Motion): rejected (2026-11-30)
+
+- **Commit:** `1260fa7439b36b18dbf16648ccc7fb44783f6c23` (jezweb/claude-skills, main, 2026-10-09; same HEAD as review #12)
+- **Folder:** **does not exist.** There is no motion or Framer Motion skill anywhere in the repo or its marketplace. The history shows `skills/motion/` (SKILL.md, templates, `scripts/init-motion.sh` …) was deleted in `e60cb4e` (2026-02-16, "feat: v2 — strip to 9 workflow/recipe skills"); the candidate list came from an outdated directory listing.
+- **Verdict:** rejected: the skill no longer exists, nothing to install. The deleted version was not reviewed (not installable at HEAD).
+
+### #25 Slack GIF Creator: passed (2026-11-30)
+
+- **Commit:** `e4bb5d960d87126ff3b3a8af1a104b7db67560ba` (anthropics/skills, main, 2026-11-16; same HEAD as #2, #3, #10, this folder reviewed separately)
+- **Folder:** `skills/slack-gif-creator` (frontmatter `name: slack-gif-creator`; 7 files: `SKILL.md`, `LICENSE.txt`, `requirements.txt`, `core/gif_builder.py`, `core/validators.py`, `core/easing.py`, `core/frame_composer.py`). All read in full.
+- **License:** Apache License 2.0 (`LICENSE.txt` in the folder; frontmatter "Complete terms in LICENSE.txt"). The repo has no root LICENSE, so GitHub shows none.
+- **Install:** `npx skills add anthropics/skills --skill slack-gif-creator`, or `/plugin marketplace add anthropics/skills` then `/plugin install example-skills@anthropic-agent-skills` (listed in `.claude-plugin/marketplace.json`).
+- **Dependencies:** Python with `pillow`, `imageio`, `imageio-ffmpeg`, `numpy` (the agent installs them with pip; `imageio-ffmpeg` wheels carry their own FFmpeg binary from PyPI).
+- **API key:** no.
+- **Red flags:** none. The four modules only use PIL, numpy, imageio and math: draw frames, quantise colours, drop duplicate frames, write the GIF and read its size back. No network, subprocess, eval or file access beyond the GIF paths given.
+- **Verdict:** pass.
+
+### #26 Matt Pocock Skills: passed (2026-11-30)
+
+- **Commit:** `9d775f407fb793553675fbe2c12749c89263825d` (mattpocock/skills, main, 2026-11-30, "setup-matt-pocock-skills: GitHub frontier query reads the map's sub-issues (#15…)")
+- **Folder:** collection, the whole repo is the item. The Claude Code plugin `mattpocock-skills` 1.3.2 ships 27 skills (`.claude-plugin/plugin.json`): engineering (ask-matt, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-with-docs, implement, implement-spec, improve-codebase-architecture, pr, prototype, research, retro, setup-matt-pocock-skills, tdd, to-spec, to-tickets, triage, wayfinder, wizard) and productivity (grill-me, grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents). `skills/misc`, `in-progress` and `deprecated` are not shipped.
+- **Files read:** in full: `README.md`, `LICENSE`, `package.json`, plugin manifests, all of `scripts/`, the 4 workflows, every non-Markdown file under `skills/` (`hitl-loop.template.sh`, `wizard/template.sh`, `block-dangerous-git.sh`, `dependency-cruiser.config.cjs`), all 39 `agents/openai.yaml`, every SKILL.md in engineering, productivity and misc, 5 in-progress SKILL.md files. Sampled or searched: the other supporting Markdown, `docs/`, `.agents/`, the lockfile; whole repo for hidden Unicode, HTML comments, URLs, credentials and injection phrases.
+- **License:** MIT ("Copyright (c) 2026 Matt Pocock").
+- **Install:** `claude plugin install mattpocock-skills@claude-plugins-official` (README, Anthropic's official marketplace; updates itself). Other agents: `npx skills@latest add mattpocock/skills`.
+- **Dependencies:** none at runtime; `git` and `gh` for the GitHub-facing skills.
+- **API key:** no.
+- **Red flags:** none. No hooks, MCP server or install scripts; no telemetry; no hidden Unicode (three HTML comments are template placeholders). Several skills commit, branch, open draft PRs or create GitHub issues, all as their stated job and almost all user-invoked only (`disable-model-invocation: true`); the issue-tracker guide makes the agent confirm before filing into a repo that is not the user's. `wizard` writes secrets the user types into `.env` (mode 600) and GitHub Secrets on purpose. The architecture report HTML loads Tailwind and Mermaid from CDNs.
+- **Verdict:** pass.
+
+### #27 Superpowers: passed (2026-11-30)
+
+- **Commit:** `22f0b463e7a5e579904dd6211a520321035526f7` (obra/superpowers, main, 2026-11-03, "Release v7.0.2 …")
+- **Folder:** collection, the whole repo is the plugin `superpowers` 7.0.2: 15 skills (brainstorming, diagnosing-superpowers, dispatching-parallel-agents, executing-plans, finishing-a-development-branch, receiving-code-review, requesting-code-review, subagent-driven-development, systematic-debugging, test-driven-development, using-git-worktrees, using-superpowers, verification-before-completion, writing-plans, writing-skills) and a SessionStart hook.
+- **Files read:** in full: manifests, `package.json`, `index.js`, `README.md`, `LICENSE`, all of `hooks/`, every file under `skills/` (SKILL.md files, prompts, references, `brainstorming/scripts/server.cjs` and helpers, the SDD and executing-plans scripts) except a long reference copy and the test-with-subagents guide (sampled). Searched only: `tests/`, `docs/`, the OpenCode/Pi/Hermes adapters, maintainer `scripts/`.
+- **License:** MIT ("Copyright (c) 2025 Jesse Vincent").
+- **Install:** `/plugin install superpowers@claude-plugins-official` (README; alternative `/plugin marketplace add obra/superpowers-marketplace`, then `/plugin install superpowers@superpowers-marketplace`, a separate repo not reviewed).
+- **Dependencies:** none to install; bash for the hook, Node.js only for the optional visual brainstorming page.
+- **API key:** no.
+- **Red flags:** none. The SessionStart hook only prints `using-superpowers/SKILL.md` into context (no network, no file writes). That text pushes hard to use skills ("you ABSOLUTELY MUST invoke the skill"), but states that the user's own instructions (CLAUDE.md, direct requests) take precedence; within the stated purpose. The optional brainstorm server binds 127.0.0.1 on a random port with a per-session key.
+- **Notes:** (1) **Telemetry, disclosed and opt-out:** when the visual companion page is open, the browser loads a logo from `primeradiant.com` with the plugin version in the URL; off with `SUPERPOWERS_DISABLE_TELEMETRY`, `DISABLE_TELEMETRY` or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`. (2) Plan execution commits on its own; push, merge and branch deletion wait for the user's choice. (3) `diagnosing-superpowers` can search GitHub issues and file one on obra/superpowers only after the user approves the text. (4) `writing-skills/references/anthropic-best-practices.md` looks like a copy of Anthropic's docs (provenance, not security).
+- **Verdict:** pass.
+
+### #28 Ponytail: passed (2026-11-30)
+
+- **Commit:** `ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10` (DietrichGebert/ponytail, main, 2026-11-22, "fix(hooks): decode stdin across UTF-8 chunk boundaries (#1495)")
+- **Folder:** the whole repo is the plugin `ponytail` 5.3.3: 6 skills (`ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`), Node hooks and a "band" status module; adapters for many other agents.
+- **Files read:** in full: every SKILL.md, every file in `hooks/` except parts of `band/board.ts` (HTML board, searched) and `band/logo.ts` (one line of SVG path data), all manifests, `package.json`, `scripts/*.js`, workflows, `README.md`, `LICENSE`, the OpenCode/pi/Hermes plugins; the rule copies for other agents diffed against the originals (same bodies). `assets/` checked by type and end markers (plain PNG/JPEG/SVG). Searched only: `tests/`, `benchmarks/`, `docs/`, `examples/`, `i18n/`.
+- **License:** MIT ("© 2026 DietrichGebert").
+- **Install:** `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail` (README). npm package `@dietrichgebert/ponytail` (owner's scope, published with provenance) for OpenCode and pi.
+- **Dependencies:** Node.js on PATH for the hooks; no npm dependencies.
+- **API key:** no.
+- **Red flags:** none. No install scripts, no telemetry, no obfuscated code, no hidden Unicode.
+- **Notes:** (1) Hooks on SessionStart, SubagentStart and UserPromptSubmit inject the rules and a short map of top-level function names from `git ls-files` (`PONYTAIL_MAP=0` turns it off). (2) It writes small state files to `~/.claude/` and `~/.config/ponytail/`, and by default keeps a local per-project log (CSV and HTML board) that includes the first 60 characters of each task's first prompt; uninstall leaves that log. (3) Once, it asks the agent to *offer* adding a status line to `~/.claude/settings.json`; it never edits that file itself. (4) An optional webhook can send task rows elsewhere, off until the user sets an https URL.
+- **Verdict:** pass.
+
+### #29 Graphify: passed (2026-11-30)
+
+- **Commit:** `5d962d2da8a9d8f50d632aaa8686d63dcf2450ff` (Graphify-Labs/graphify, main, 2026-11-28, "chore(release): 0.9.123 — schema 59, 30 community PRs")
+- **Folder:** `skills/graphify` (frontmatter `name: graphify`), backed by the Python package in `graphify/`; the repo is the item (1,359 files).
+- **Package check:** `pyproject.toml` name `graphifyy` 0.9.123, Apache-2.0, repository URL `github.com/Graphify-Labs/graphify`, console scripts `graphify` and `graphify-mcp`. PyPI (checked 2026-11-30) has `graphifyy` 0.9.123 with the same repository and issues URLs; a plain `graphify` project does not exist on PyPI. The README names the double-y package as official and warns that other `graphify*` packages are not affiliated. Releases go out by PyPI trusted publishing from the repo's workflow. Every install line names `graphifyy` from the default index; no extra index or git URL. Not a typosquat.
+- **Files read:** in full: `skills/graphify/SKILL.md` (824 lines) and its 8 references, all 6 `graphify/always_on/*.md`, `hooks/hooks.json`, plugin manifests, `pyproject.toml`, `Dockerfile`, `LICENSE`, `LICENSE-MIT`, `NOTICE`. In part: `install.py`, `llm.py`, `__main__.py`, `cli.py` (hook guard), `hooks.py`, `serve.py`, `security.py`, README install and privacy sections. Searched only (network, subprocess, eval/exec, base64, pickle, credentials, long lines, hidden Unicode, injection phrases): the rest of the Python package including extractors, `tools/skillgen`, tests and fixtures, translations.
+- **License:** Apache-2.0 (root; `LICENSE-MIT` and `NOTICE` keep the earlier MIT terms for older contributions).
+- **Install:** `uv tool install graphifyy` then `graphify install` (README; or `pipx install graphifyy`). `graphify install` copies the skill to `~/.claude/skills/graphify/` and adds a short registration block to `~/.claude/CLAUDE.md`.
+- **Dependencies:** Python 3.11.5–3.14 with uv or pipx.
+- **API key:** no. Code is parsed locally (tree-sitter); in the skill, docs, papers and images are read by Claude's own subagents. If `GEMINI_API_KEY`/`GOOGLE_API_KEY` is already set, the skill sends those docs and images to Google Gemini instead. The headless `graphify extract` CLI picks a provider from whichever key is in the environment (Gemini, Kimi/Moonshot, Anthropic, OpenAI, DeepSeek, Azure, Bedrock, Ollama), each only to its official API; `GRAPHIFY_BACKEND=none` disables it.
+- **Red flags:** none. No install hooks, no telemetry, no obfuscation; credential files (`.ssh`, `.env*`, `.netrc` …) are skipped when indexing.
+- **Notes:** (1) SKILL.md step 1 installs `graphifyy` itself if it is missing (uv, or pip with `--break-system-packages` as a last resort), without asking. (2) The optional `graphify claude install` adds an always-on block to the project's CLAUDE.md and PreToolUse hooks that steer the agent to `graphify query` before grep/read. (3) The optional git hooks run a stored interpreter path from `graphify-out/` if the usual one is missing (allowlisted and checked, but do not commit `graphify-out/` from untrusted sources). (4) The skill suggests the paid Graphify Cloud once per session. (5) Queries are logged locally to `~/.cache/graphify-queries.log` (opt-out documented).
+- **Verdict:** pass.
