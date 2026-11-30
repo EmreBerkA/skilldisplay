@@ -29,13 +29,15 @@
     "id": "threejs-skills",
     "title": "Three.js Skills",
     "repo": "CloudAI-X/threejs-skills",
-    "description": "A set of Three.js skills: materials, animation, loaders, post-processing and React Three Fiber.",
+    "description": "Builds real-time 3D scenes for the browser in three.js: lit, reflective, with camera moves and film-like effects.",
+    "about": "You describe a 3D scene for a web page, such as a product reveal, an interactive model or a game backdrop. The thirteen skills give Claude current, checked knowledge of the three.js library (lights and shadows, realistic metal and glass, depth of field and glow, performance), so the code it writes runs on today's version instead of on outdated examples. You end up with a page that draws the scene live in the browser, ready to build into a site or record as a video.",
     "category": "3d",
     "tags": ["rendering", "animation", "web"],
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "npx skills add CloudAI-X/threejs-skills",
-    "previewStatus": "none"
+    "previewStatus": "done",
+    "reviewedCommit": "0e181866f095b5f06d005133876e926515390d95"
   },
   {
     "id": "remotion",
