@@ -128,7 +128,7 @@
     "path": "skills/canvas-design",
     "description": "Turns a brief into a finished poster or art print as a PNG or PDF, guided by a design philosophy of its own.",
     "about": "You ask for a static piece, such as a concert poster, a cover or an art print. Claude first writes a short design philosophy for it, then composes the piece in code with a limited palette, careful spacing and type from the 27 free fonts that come with the skill, and refines it in a second pass. You end up with a single-page PNG or PDF (more pages on request) and the philosophy as a text file.",
-    "category": "design",
+    "category": "image",
     "tags": ["generation"],
     "requiresApiKey": false,
     "dependencies": [],
