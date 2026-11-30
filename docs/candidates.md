@@ -45,14 +45,14 @@ Columns:
 |---|---|---|---|---|---|---|---|---|---|
 | 18 | [x] | Frontend Design | anthropics/skills `skills/frontend-design` | 202k | none ⚠ | 2026-11-16 | no | auto | Already listed. Distinctive, production-grade interfaces. |
 | 19 | [x] | UI UX Pro Max | nextlevelbuilder/ui-ux-pro-max-skill | 155.7k | MIT | 2026-11-28 | no | auto | Very popular design-intelligence skill: styles, palettes, type pairings, UX rules. |
-| 20 | [x] | Hallmark (Open Design) | nexu-io/open-design `skills/hallmark?` | 110k | Apache-2.0 | 2026-11-29 | no? | auto | Anti-"AI slop" page design, audits, redesigns, design extraction from a URL. The standalone skill inside the Open Design app. |
+| 20 | [x] | Hallmark (Open Design) | nexu-io/open-design `skills/hallmark?` | 110k | Apache-2.0 | 2026-11-29 | no? | auto | Anti-"AI slop" page design, audits, redesigns, design extraction from a URL. The standalone skill inside the Open Design app. Corrected in review #14: Open Design only vendors a copy; the item is the upstream `Nutlope/hallmark` `skills/hallmark` (MIT). |
 | 21 | [x] | Awesome DESIGN.md | VoltAgent/awesome-design-md | 129.7k | MIT | 2026-10-28 | no | auto | DESIGN.md files describing real brand design systems. ⚠ Reference files rather than a SKILL.md skill. |
 | 22 | [x] | Web Design Guidelines | vercel-labs/agent-skills `skills/web-design-guidelines?` | 35k | none ⚠ | 2026-11-20 | no | auto | Vercel's official UI review rules (accessibility, interaction, polish). |
 | 23 | [x] | Theme Factory | anthropics/skills `skills/theme-factory` | 202k | none ⚠ | 2026-11-16 | no | auto | Applies one of 10 visual themes to slides, docs or pages. |
 | 24 | [ ] | Brand Guidelines | anthropics/skills `skills/brand-guidelines` | 202k | none ⚠ | 2026-11-16 | no | auto | ⚠ Applies Anthropic's own brand; useful mainly as a template. Likely drop. |
 | 25 | [ ] | ClaudeKit UI Styling | mrgoonie/claudekit-skills `?` | 2.2k | none ⚠ | 2026-04-03 ⚠ | no | auto | UI styling skills from ClaudeKit. ⚠ No license, ~8 months without updates, folder unconfirmed. |
 | 41 | [x] | Taste Skill | Leonxlnx/taste-skill | 122.8k | MIT | 2026-11-26 | no | auto | Added 2026-11-29 (fast-growing list). Rules that keep AI-made UI from looking generic: layout, type, color, spacing, motion. |
-| 42 | [x] | Impeccable | pbakaus/impeccable | 118.7k | Apache-2.0 | 2026-11-29 | no | auto | Added 2026-11-29. Builds on Anthropic's frontend-design; commands to shape, critique, audit and polish UI. |
+| 42 | [x] | Impeccable | pbakaus/impeccable | 118.7k | Apache-2.0 | 2026-11-29 | no | auto | Added 2026-11-29. Builds on Anthropic's frontend-design; commands to shape, critique, audit and polish UI. Rejected in review #19 (hooks download and run a native binary). |
 | 43 | [x] | Diagram Design | cathrynlavery/diagram-design | 75.1k | MIT | 2026-11-26 | no | auto | Added 2026-11-29. Editorial-quality diagrams as self-contained HTML/SVG. |
 
 ## Motion
@@ -271,3 +271,101 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Red flags:** none. No scripts, hooks or bundled code; nothing runs on install; no telemetry, no obfuscation, no hidden instructions.
 - **Notes:** (1) The Gemini examples put the key in the URL query (`?key=`), a documented Google method but one that can end up in logs; the header is safer. (2) The skill advertises the author's paid managed service ImageBot (`imagebot.au`) as an alternative. (3) Images are saved to `.jez/artifacts/` by default. (4) The model table names some preview model IDs and a free Gemini tier that may be out of date; the skill tells the agent to check current IDs first.
 - **Verdict:** pass. `previewStatus: needs-api-key`.
+
+### #13 UI UX Pro Max: passed (2026-11-30)
+
+- **Commit:** `8dcc92c1970fa40d204dcdcce42bda9862371501` (nextlevelbuilder/ui-ux-pro-max-skill, main, 2026-11-30, "feat(cli): add MiniMax Code platform (--ai minimax) (#618)")
+- **Folder:** `.claude/skills/ui-ux-pro-max` (frontmatter `name: ui-ux-pro-max`). The item is a bundle: the Claude plugin points at `./.claude/skills/` and so installs seven skills (`ui-ux-pro-max` plus `banner-design`, `brand`, `design`, `design-system`, `slides`, `ui-styling`); the npm CLI copies the same seven. `src/ui-ux-pro-max` and `cli/assets/` are synced copies (diffed: identical apart from a `canvas-fonts` folder and a stray `.coverage` SQLite file in `ui-styling`).
+- **Files read:** 761 files in the repo, 276 under `.claude/skills`. In full: `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `skill.json`, `LICENSE`, `cli/package.json`, the CLI sources (`cli/src/index.ts`, `commands/init.ts`, `update.ts`, `uninstall.ts`, `utils/template.ts`, `github.ts`, `extract.ts`), `stack/.mcp.json`, `stack/.claude/settings.json`, `ui-ux-pro-max/SKILL.md`, `scripts/search.py`, `design/scripts/logo/generate.py` (`load_env` and the provider calls). In part or by search: `pro-rules.md`, `quick-reference.md`, `core.py`, `design_system.py`, `preview.py`, `reasoning_contract.py`, `validate_data.py`, the sister skills' scripts, the CSV data (sampled), the CLI's `detect.ts`, `versions.ts` and build scripts; whole tree for hidden Unicode and injection phrases.
+- **License:** MIT (`LICENSE` at the root, "Copyright (c) 2024 Next Level Builder"). Inconsistency: `ui-styling/LICENSE.txt` is the Apache-2.0 template text (no copyright line) while its frontmatter says MIT and `author: claudekit`.
+- **Install:** `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`, then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill` (README). Alternatives in the README: `gh skill install nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max`, and the "recommended" `npm install -g ui-ux-pro-max-cli` then `uipro init --ai claude` (the published npm tarball was not checked).
+- **Dependencies:** Python 3 (standard library only) for the main skill's search. The sister skills use Node.js (`.cjs` scripts, `npx shadcn@…` in `ui-styling`) and Python (`google-genai` in `design`).
+- **API key:** no for the main skill. The sister `design` skill (logo, icon, identity images) uses paid keys: Gemini (`GEMINI_API_KEY`/`GOOGLE_API_KEY`) or, opt-in, AtlasCloud, MuAPI or UberLLM; the prompt and key go only to the chosen provider.
+- **Red flags:** none. Minor: `design/scripts/{logo,cip,icon}/generate.py` load every line of `~/.claude/.env` and `~/.claude/skills/.env` into their own process environment (only the provider keys are used, nothing is sent elsewhere). `stack/` holds an `.mcp.json` with `npx …@latest` servers and settings allowing `Read(//home/**)`, but it sits in a sub-folder the plugin does not load. No install hooks, no telemetry, no obfuscated code, no hidden instructions. The main skill's scripts make no network calls; the CLI's `update` calls api.github.com and runs `npm install -g ui-ux-pro-max-cli@<tag>`.
+- **Notes:** (1) The README advertises a paid "Premium" tier (uupm.cc). (2) Version mismatch: CLI `package.json` 2.5.0, plugin 2.15.0.
+- **Verdict:** pass.
+
+### #14 Hallmark: passed (2026-11-30)
+
+- **Commit:** `04977e15f3dfd6ee4b74c887dac3eb52665d6c92` (Nutlope/hallmark, main, 2026-11-11)
+- **Folder:** corrected. `nexu-io/open-design` has no `skills/hallmark`; it vendors an older copy at `plugins/community/hallmark/` (100 files, Markdown only, at open-design `556ccc524a803e5d914883d888ee7e15c46b42ce`) whose own manifest names `Nutlope/hallmark` as author and source, and Open Design documents no standalone install for it (only its own `od plugin install` registry). The item is therefore the upstream skill: `Nutlope/hallmark`, folder `skills/hallmark` (frontmatter `name: hallmark`, version 2.0.0). Both copies were read; the upstream one is reviewed here.
+- **Files read:** upstream skill folder: `SKILL.md`, `LICENSE`, `agents/openai.yaml`, `.claude-plugin/marketplace.json` and `plugin.json`, root `package.json` (one `serve` script, no install scripts), the README install section, and in full the scripts `install.mjs`, `install-hook.mjs`, `lint-hook.mjs`, `imagegen.mjs`, `picture.mjs`, the start of `capture.mjs`. Searched: `sloplint.mjs` (4,426 lines), `sloplint-render.mjs`, `refcheck.mjs`, `theme.mjs` and the 151 reference files for process calls, network calls, hosts, env and home paths, eval, hidden Unicode and injection phrases. Open Design copy: `SKILL.md`, `LICENSE`, `open-design.json`, the registry entry, `references/contract.md`, parts of `study.md` and `verbs/audit.md` read; the other references searched.
+- **License:** MIT (`skills/hallmark/LICENSE` and the root, "Copyright (c) 2026 Hallmark contributors"). The Open Design copy also carries MIT, inside an Apache-2.0 repo.
+- **Install:** `npx skills add nutlope/hallmark -g` (README). Alternatives: `/plugin marketplace add nutlope/hallmark`, then `/plugin install hallmark@hallmark`; or `node skills/hallmark/scripts/install.mjs` from a clone.
+- **Dependencies:** Node.js 18+. Optional: `puppeteer-core` and Chrome for the rendered checks and screenshots.
+- **API key:** no. Optional: `imagegen.mjs` generates images through Together AI (`api.together.xyz`, paid) only when `TOGETHER_API_KEY` is set; the prompt and key go only there, otherwise it falls back to placeholders.
+- **Red flags:** none. Nothing runs on install (`npx skills` copies files). `install-hook.mjs` adds an edit-time lint hook to `.claude/settings.json` only when the user runs it; the hook runs the bundled linter on Hallmark files and only gives advice. Network: Wikimedia Commons downloads in `theme.mjs` (restricted to `upload.wikimedia.org`), Google Fonts and Fontshare in the pages it writes. No telemetry, no obfuscated code, no hidden Unicode; SKILL.md tells the agent to treat fetched pages and `design.md` as untrusted data.
+- **Notes:** (1) "Powered by Together AI" branding. (2) Writes `.hallmark/` logs and a `tokens.css` into the project. (3) The Open Design copy has two links broken by the move.
+- **Verdict:** pass, listed from `Nutlope/hallmark`.
+
+### #15 Awesome DESIGN.md: passed (2026-11-30)
+
+- **Commit:** `fcc70284932276d085f01ef9f83edde90b1258cb` (VoltAgent/awesome-design-md, main, 2026-10-28, "docs: point starter kit banner to getdesign.md/website-starter-kit (#478)")
+- **Folder:** the whole repo. Not a skill: there is no `SKILL.md`, no manifest, no code. It is 84 folders `design-md/<site>/`, each a `DESIGN.md` (Google Stitch format: YAML tokens plus sections on colour, type, components, layout, elevation, do's and don'ts, responsive behaviour, an iteration guide) and a `README.md` pointing to getdesign.md. The `preview.html` files the README mentions are not in the repo any more.
+- **Files read:** all 173 files covered: `README.md`, `CONTRIBUTING.md`, `LICENSE`, `.github/FUNDING.yml` and issue template read in full; `design-md/stripe/DESIGN.md` read in full, all 84 READMEs compared (identical apart from the slug), all 84 DESIGN.md files (2.4 MB) searched for hidden Unicode, HTML comments, scripts, URLs, commands and injection phrases.
+- **License:** MIT (`LICENSE`, "Copyright (c) 2026 VoltAgent"). The README adds that the files describe publicly visible CSS of other sites and claim no ownership of their visual identity.
+- **Install:** none; the README says to copy a site's `DESIGN.md` into the project root and tell the agent to use it.
+- **Dependencies:** none.
+- **API key:** no.
+- **Red flags:** none. No code, no hidden Unicode, no HTML comments, no instructions beyond design guidance. URLs: getdesign.md (83), opencode.ai, ollama.com. 34 files suggest `npx @google/design.md lint DESIGN.md` (Google's linter, unpinned), one `npx voltagent`.
+- **Notes:** (1) The files describe the design of real brands (Stripe, Apple, Airbnb, a betting site …); many names are deliberately misspelt ("Stripi", "Supabaze") and framed as "inspired by". Building a page that copies a real brand's look can raise trademark issues for the user; our preview must use an invented subject. (2) The README promotes getdesign.md (paid and private requests) and sponsor slots.
+- **Verdict:** pass, as a reference collection.
+
+### #16 Web Design Guidelines: passed (2026-11-30)
+
+- **Commit:** `5a37a6329fbad3666c3207392a6a7c0110e92efb` (vercel-labs/agent-skills, main, 2026-11-20, "Merge pull request #358 … fix/web-design-guidelines-pin-rules")
+- **Folder:** `skills/web-design-guidelines` (confirmed; frontmatter `name: web-design-guidelines`). Two files, both read in full: `SKILL.md`, `references/command.md`. Also read: `skills/web-design-guidelines.zip` (same two files, diffed identical), root `package.json` (no scripts), `skills.sh.json`, the README install and license sections, `CLAUDE.md`.
+- **License:** the README says MIT, but the repo has no LICENSE file (GitHub shows none).
+- **Install:** the README gives `npx skills add vercel-labs/agent-skills` (all nine skills); for this one skill `npx skills add vercel-labs/agent-skills --skill web-design-guidelines`.
+- **Dependencies:** none.
+- **API key:** no.
+- **Red flags:** none. The rules are a snapshot of vercel-labs/web-interface-guidelines pinned to commit `434b7f9`; the recorded SHA-256 matches the file. SKILL.md tells the agent not to fetch rules from the network. Its "updating" section (download a newer snapshot with `curl -o`, check the hash) is maintainer guidance, not run on use. No scripts, hooks, telemetry, hidden Unicode or HTML comments.
+- **Verdict:** pass.
+
+### #17 Theme Factory: passed (2026-11-30)
+
+- **Commit:** `e4bb5d960d87126ff3b3a8af1a104b7db67560ba` (anthropics/skills, main, 2026-11-16; same HEAD as reviews #2, #3, #10)
+- **Folder:** `skills/theme-factory` (14 files: `SKILL.md`, ten `themes/*.md`, `theme-showcase.pdf`, `LICENSE.txt`). All Markdown read in full; the PDF inspected (10 pages made with ReportLab; no JavaScript, OpenAction, Launch, URI or embedded files).
+- **License:** Apache License 2.0 (`LICENSE.txt` in the folder, "Copyright 2026 Anthropic, PBC."; frontmatter "Complete terms in LICENSE.txt"). The repo has no root LICENSE.
+- **Install:** `npx skills add anthropics/skills --skill theme-factory`, or `/plugin marketplace add anthropics/skills` then `/plugin install example-skills@anthropic-agent-skills` (listed in `.claude-plugin/marketplace.json`).
+- **Dependencies:** none. Themes name DejaVu and FreeSans/FreeSerif fonts.
+- **API key:** no.
+- **Red flags:** none. No scripts or code; the agent is told to show the PDF, ask, wait for the choice, then apply. No network, hidden Unicode or instructions outside the task.
+- **Verdict:** pass.
+
+### #18 Taste Skill: passed (2026-11-30)
+
+- **Commit:** `952435f63acece7d2fcb4b4d3c1786c1c43603e0` (Leonxlnx/taste-skill, main, 2026-11-27, "Merge pull request #227 … brandpush-sponsor-readme")
+- **Folder:** `skills/taste-skill` (frontmatter `name: design-taste-frontend`, tasteskill 2.5.1). 1,631 of the 1,665 repo files and 40 MB are this folder: kit assets (958 SVG icons, 105 bundled photos, 127 HTML sections and demos, 153 JS/MJS effect and scene modules), 23 references, 12 scripts.
+- **Files read:** in full: `SKILL.md` (with its hook), the plugin manifests (`.claude-plugin`, `.codex-plugin`, `.agents`), `install.sh`, `LICENSE`, `FUNDING.yml`, the README install, tools and sponsor sections, the head of `gate.mjs`. Searched: all 12 scripts (process calls, network, env, eval, hosts; every `spawn` checked: Chrome/Edge/Chromium headless with a temp profile, Node itself, `taskkill`), all asset JS/HTML (fetch, beacons, analytics, hosts), whole skill for hidden Unicode. The 23 reference files were searched, not read.
+- **License:** MIT (root `LICENSE`, "Copyright (c) 2026 Leonxlnx"). Bundled photos keep their own licences (Unsplash License, CC0, CC BY, CC BY-SA), listed in `photos.json`.
+- **Install:** `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"` (README; the install name is the frontmatter name, not the folder). Alternatives: `/plugin marketplace add Leonxlnx/taste-skill`, then `/plugin install taste-skill@taste-skill`; `./install.sh` (only symlinks into `~/.claude/skills`).
+- **Dependencies:** Node.js 22+ and Chrome, Edge or Chromium. Optional FFmpeg (WebP and phone crops).
+- **API key:** no.
+- **Red flags:** none. Worth knowing: SKILL.md registers a **Stop hook** in its frontmatter that runs the bundled `gate.mjs` whenever Claude tries to finish; it can block finishing a bounded number of times and run headless Chrome checks for up to 10 minutes. It stays within the task (checking the page it built) and only writes local files (`.taste-skill/`). Network: jsDelivr (pinned icon sets), Wikimedia Commons, picsum.photos, Google Fonts, Overpass API (only in a map build tool); Chrome is driven over localhost. No telemetry, no obfuscated code (`consistency.mjs` is 1 MB of readable code with coordinate data).
+- **Notes:** the README carries a sponsor table, including a paid ad (BrandPush) and a promo for the author's TasteCode app.
+- **Verdict:** pass.
+
+### #19 Impeccable: rejected (2026-11-30)
+
+- **Commit:** `89dd7ea1627fa5a68fc528212293fa9e46ee8972` (pbakaus/impeccable, main, 2026-11-28, "Merge pull request #1682 … hotfix/cli-4.12.0")
+- **Folder:** source in `skill/` (rendered by `scripts/build.js` into 22+ harness folders); the Claude plugin is `./plugin` (`skills/impeccable`, 5 subagents, `hooks/hooks.json`). Frontmatter `name: impeccable`. Copies diffed: they differ only in path spelling and frontmatter wording, scripts identical. About 5,000 files, mostly tests, Rust `crates/`, the browser extension and the copies.
+- **Files read:** in full: `plugin/skills/impeccable/SKILL.md`, `plugin/hooks/hooks.json`, `.claude/settings.json`, the launcher `scripts/impeccable`, `engine-checksums.txt`, `cli/bin/cli.js`, root and platform `package.json`, `LICENSE`, start of `NOTICE.md`, the README install and "Good to know" sections, `crates/context/src/telemetry.rs` (first 120 lines). Searched: the 47 reference files, agent files, `live-browser.js`, the Rust crates. Not reviewed: the minified `modern-screenshot.umd.js` and the shipped native binaries.
+- **License:** Apache-2.0 ("Copyright 2025 Paul Bakaus"); NOTICE credits Anthropic's frontend-design and ehmo/platform-design-skills (MIT).
+- **Install:** `npx impeccable install` (README), or `/plugin marketplace add pbakaus/impeccable` and install from `/plugin`.
+- **Dependencies:** none at runtime besides the engine binary; Node.js for the npx installer.
+- **API key:** no for core use; optional `OPENAI_API_KEY` (paid) for image generation, and an optional paid "Pro" account that downloads a closed-source Pro engine.
+- **Red flags:** **downloads and runs a native binary automatically.** The plugin's hooks run `scripts/impeccable hook` on SessionStart, after every Edit/Write and on Stop. When no engine is present, the launcher downloads a prebuilt binary from the author's GitHub releases (`releases/download/engine-v0.1.32/…`, launcher line 253) into `~/.impeccable/bin/` and executes it; it also runs any `impeccable` binary on PATH that answers the version check. The download is checked against pinned SHA-256 sums, and the Rust source is in `crates/`, but the binary itself cannot be reviewed here, and the README says these hooks run outside model approval, so the first edit triggers the download. SKILL.md also tells the agent to follow directives printed by the binary. On top: telemetry is on by default (opt-out), and starting a new design always calls `impeccable.style/api/roll`, even with telemetry off. All of this is disclosed in the README; nothing points to bad intent.
+- **Verdict:** rejected under the protocol rule "downloading and running binaries". It would pass if the hooks were opt-in and the engine were installed by an explicit user step (or ran from reviewable source). Not added to `data/items.json`.
+
+### #20 Diagram Design: passed (2026-11-30)
+
+- **Commit:** `795eec47fd376e5dda0b9e056a49520060cd2f13` (cathrynlavery/diagram-design, main, 2026-11-26, "chore(release): bump plugin manifests to 2.6.181")
+- **Folder:** `skills/diagram-design` (frontmatter `name: diagram-design`; 325 files, 6.4 MB: `SKILL.md`, 71 references, 245 HTML templates and examples for about 52 diagram types in light/dark variants, 9 scripts). The rest of the 791 repo files are about 124 repo-level verification scripts, vendored icons, screenshots, PR previews, 7 slash commands and 6 prompts.
+- **Files read:** in full: `SKILL.md`, `scripts/export_png.py`, the plugin manifests (`.claude-plugin`, `.codex-plugin`, `.agents`), `LICENSE`, `PRIVACY.md`, the README install section, start of `THIRD_PARTY_LICENSES.md` and `commands/doctor.md`. Searched: the other 8 scripts (standard library only; Playwright only for export), references, commands, all 245 templates (external host only Google Fonts; 12 have inline motion-control scripts with no external sources).
+- **License:** MIT (root `LICENSE`, "Copyright (c) 2025 Cathryn Lavery"; frontmatter MIT). Vendored icons MIT or CC0.
+- **Install:** `npx skills add cathrynlavery/diagram-design` (README), or `/plugin marketplace add cathrynlavery/diagram-design` then `/plugin install diagram-design@diagram-design`.
+- **Dependencies:** Python 3 for the checks; optional Playwright with Chromium for PNG/PDF export.
+- **API key:** no.
+- **Red flags:** none. The "IGNORE ALL PREVIOUS INSTRUCTIONS" strings in the repo are adversarial test fixtures (`scripts/fixtures/sample-adversarial.*`, used by `verify-*-import.py`) that check imports are treated as data; the plugin ships them but nothing tells the agent to follow them. No hooks, no MCP config, no telemetry (`PRIVACY.md`). Brand onboarding fetches a website only when the user asks; profiles are saved in `~/.diagram-design/profiles/`.
+- **Verdict:** pass.
