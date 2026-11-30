@@ -24,7 +24,7 @@ Owner: Emre. He reviews every change and makes commits himself.
 
 - The gallery is generic: components know about "items" with title, media, tags and numeric fields, never about "skills". The same skeleton should be reusable for other galleries later.
 - Keep it simple. No abstractions until a second use case actually exists.
-- Performance matters: lazy-load preview media, keep each preview small (target < 3 MB).
+- Performance matters: lazy-load preview media, keep each card preview small (target < 3 MB). The 1080p explainer video, loaded only on its detail page, may be up to 6 MB.
 
 ## Rules
 

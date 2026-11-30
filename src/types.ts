@@ -24,6 +24,13 @@ export interface Item {
   dependencies: string[];
   installCommand: string;
   previewStatus: PreviewStatus;
+  /**
+   * License found in the security review (SPDX id, or a name such as "Remotion License").
+   * Overrides the repo-level license from GitHub, which misses licenses kept in a skill's folder.
+   */
+  license?: string;
+  /** Short note shown after the license, e.g. where it was found or its terms. Needs `license`. */
+  licenseNote?: string;
   /** Full commit SHA of the repo that was security-reviewed (docs/preview-protocol.md). */
   reviewedCommit?: string;
 }
