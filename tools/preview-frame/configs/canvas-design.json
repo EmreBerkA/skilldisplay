@@ -1,0 +1,32 @@
+{
+  "skill": "Canvas Design",
+  "meta": "Claude skill · Image",
+  "color": "#4fae7b",
+  "request": "A poster for Thirteen Moons, Ilka Varn's new album: 13 nocturnes, one recorded under each full moon of 2026.",
+  "process": {
+    "files": [
+      "philosophy.md",
+      "poster.html",
+      "moon.mjs",
+      "thirteen-moons.png",
+      "thirteen-moons.pdf"
+    ],
+    "codeTitle": "poster.html",
+    "code": [
+      "// ---- the lattice: 31 nights across, 12 months down",
+      "const { k, waxing } = illumination(new Date(Date.UTC(YEAR, m, d, 21)));",
+      "const term = k < 0.5 ? 1 - s : s;   // crescent bulges toward the limb",
+      "el('circle', { … r: RAD + 5.5, fill: 'none', stroke: 'var(--pencil)' … });",
+      "el('circle', { … r: RAD - 0.4, … });   // inset: no dark fringe under …",
+      "el('text', { … class: 'title', 'font-size': 118 … }, svg, 'Thirteen Moons');"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node render.mjs --out thirteen-moons --scale 3 --pdf",
+    "done": "wrote thirteen-moons.png · 5760×3240"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

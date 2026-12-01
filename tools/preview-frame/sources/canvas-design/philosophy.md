@@ -1,0 +1,11 @@
+# Patient Census
+
+A movement for images that are counted rather than composed. Its works begin from a single, small, perfect unit, repeated until the repetition itself becomes the subject. Nothing is drawn once. Every mark has hundreds of siblings, and meaning lives in how they differ: a sliver more light here, an absence there. The viewer is asked to read slowly, the way an observer reads a night sky over months, and is rewarded for it.
+
+Space is a ledger. Form sits on a strict lattice of rows and columns, laid out with the calm authority of a scientific plate, and the lattice is never decorated, only filled. Large fields of quiet ground surround the dense record so that it reads as an object placed on a table, not a pattern printed to the edge. Margins are generous and exact. Every interval is measured; the finished work should look as though each spacing were set by hand, checked, and set again, the product of painstaking, master-level attention.
+
+Colour is withheld. A warm near-black ground, one pale bone tone for what is present, a faint shadow tone for what is absent, and a single pigment, used as an observer uses a red pencil, only to circle what matters. The accent never fills; it annotates. Because the palette is so small, every value must be calibrated with care, so that light reads as light and absence still holds its shape.
+
+Scale and rhythm come from the data, not from the designer. Patterns are allowed to emerge on their own: drifts, diagonals, gaps, a repetition that slips out of step and returns. The designer's craft lies in setting the conditions precisely enough that these rhythms appear clean and inevitable, and in resisting every urge to add. The result should feel discovered, yet obviously the work of someone at the very top of their field.
+
+Text is clinical and sparse: thin serif for the one essential name, small monospaced labels for axes, indices and a caption that reads like a figure legend from an imaginary discipline. Words anchor; they never explain. Nothing overlaps, nothing crowds the edge, and each label sits on the same grid as the marks it names. The whole should read as a meticulously crafted artifact that proves something ephemeral can be studied, recorded, and held still.

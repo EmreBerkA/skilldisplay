@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thirteen Moons</title>
+<style>
+  @font-face { font-family: Italiana; src: url(/fonts/Italiana-Regular.ttf); }
+  @font-face { font-family: DMMono; src: url(/fonts/DMMono-Regular.ttf); }
+  :root {
+    --ground: #141311;
+    --bone: #e7e0d0;
+    --shade: #252320;
+    --mute: #8a857b;
+    --faint: #57534c;
+    --pencil: #d2553c;
+  }
+  html, body { margin: 0; background: var(--ground); }
+  svg { display: block; }
+  text { font-kerning: normal; }
+  .title { font-family: Italiana; fill: var(--bone); }
+  .mono { font-family: DMMono; }
+</style>
+</head>
+<body>
+<svg id="plate" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+import { fullMoons, illumination } from './moon.mjs';
+
+const YEAR = 2026;
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('plate');
+const el = (tag, attrs, parent = svg, text) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+};
+
+// ---- the lattice: 31 nights across, 12 months down --------------------
+const M = { l: 112, r: 112, t: 104, b: 96 };       // page margins
+const P = 46;                                     // pitch of the lattice
+const RAD = 14.75;                                // disc radius
+const GX = 1920 - M.r - 31 * P;                   // left edge of column 1
+const GY = 386;                                   // top edge of row 1
+
+const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII'];
+const full = fullMoons(YEAR).map(d => `${d.getUTCMonth()}-${d.getUTCDate()}`);
+
+const cx = d => GX + (d - 0.5) * P;
+const cy = m => GY + (m + 0.5) * P;
+
+// one disc: lit limb + terminator ellipse, lit side on the right while waxing
+function disc(x, y, k, waxing, g) {
+  el('circle', { cx: x, cy: y, r: RAD - 0.4, fill: 'var(--shade)' }, g);   // inset: no dark fringe under the lit limb
+  if (k < 0.004) return;
+  const rx = Math.abs(1 - 2 * k) * RAD;
+  const s = waxing ? 1 : 0;                       // which half carries the limb
+  const term = k < 0.5 ? 1 - s : s;               // crescent bulges toward the limb
+  const d = `M ${x} ${y - RAD} A ${RAD} ${RAD} 0 0 ${s} ${x} ${y + RAD} A ${rx} ${RAD} 0 0 ${term} ${x} ${y - RAD} Z`;
+  el('path', { d, fill: 'url(#lit)' }, g);
+}
+
+const defs = el('defs', {});
+const lg = el('radialGradient', { id: 'lit', cx: '50%', cy: '50%', r: '50%' }, defs);
+el('stop', { offset: '0%', 'stop-color': '#ece6d8' }, lg);
+el('stop', { offset: '100%', 'stop-color': '#d9d1bf' }, lg);
+
+const field = el('g', {});
+let ringIndex = 0;
+for (let m = 0; m < 12; m++) {
+  const days = new Date(Date.UTC(YEAR, m + 1, 0)).getUTCDate();
+  for (let d = 1; d <= days; d++) {
+    const { k, waxing } = illumination(new Date(Date.UTC(YEAR, m, d, 21)));
+    disc(cx(d), cy(m), k, waxing, field);
+    if (full.includes(`${m}-${d}`)) {
+      el('circle', { cx: cx(d), cy: cy(m), r: RAD + 5.5, fill: 'none', stroke: 'var(--pencil)', 'stroke-width': 1.1 });
+      el('text', { x: cx(d) + RAD + 7, y: cy(m) - RAD - 1, class: 'mono', 'font-size': 8.5, fill: 'var(--pencil)', 'letter-spacing': 0.6 }, svg, ROMAN[ringIndex++]);
+    }
+  }
+}
+
+// axes: month names left, night numbers above
+for (let m = 0; m < 12; m++)
+  el('text', { x: GX - 28, y: cy(m) + 3.5, 'text-anchor': 'end', class: 'mono', 'font-size': 10.5, fill: 'var(--mute)', 'letter-spacing': 1.6 }, svg, MONTHS[m]);
+for (let d = 1; d <= 31; d++)
+  el('text', { x: cx(d), y: GY - 22, 'text-anchor': 'middle', class: 'mono', 'font-size': 9, fill: d % 5 === 0 || d === 1 ? 'var(--mute)' : 'var(--faint)' }, svg, String(d).padStart(2, '0'));
+// hairline rule over the night numbers, ticks every fifth
+el('line', { x1: GX, x2: GX + 31 * P, y1: GY - 44, y2: GY - 44, stroke: 'var(--faint)', 'stroke-width': 0.6 });
+
+// ---- words ------------------------------------------------------------
+el('text', { x: M.l - 4, y: M.t + 96, class: 'title', 'font-size': 118, 'letter-spacing': 1 }, svg, 'Thirteen Moons');
+el('text', { x: M.l, y: M.t + 150, class: 'mono', 'font-size': 13, fill: 'var(--bone)', 'letter-spacing': 5.2 }, svg, 'ILKA VARN');
+
+const R = 1920 - M.r;
+const meta = [['13 NOCTURNES', 'var(--bone)'], ['RECORDED UNDER THE FULL MOONS OF 2026', 'var(--mute)'], ['OUT 20.02.2027', 'var(--pencil)']];
+meta.forEach(([t, c], i) =>
+  el('text', { x: R, y: M.t + 96 - (meta.length - 1 - i) * 22, 'text-anchor': 'end', class: 'mono', 'font-size': 11, fill: c, 'letter-spacing': 2.2 }, svg, t));
+
+const by = 1080 - M.b;
+const cap = { class: 'mono', 'font-size': 10, fill: 'var(--mute)', 'letter-spacing': 1.4 };
+el('text', { ...cap, x: GX, y: by, fill: 'var(--bone)' }, svg, 'PL. XIII');
+el('text', { ...cap, x: GX + 96, y: by }, svg, 'THE MOON ON EVERY NIGHT OF 2026, AT 21:00 UTC');
+const legend = el('text', { ...cap, x: R, y: by, 'text-anchor': 'end' }, svg, 'ONE NOCTURNE RECORDED UNDER EACH RINGED MOON');
+await document.fonts.load('10px DMMono');
+el('circle', { cx: R - legend.getComputedTextLength() - 16, cy: by - 3.5, r: 5, fill: 'none', stroke: 'var(--pencil)', 'stroke-width': 1 });
+
+await Promise.all([document.fonts.load('118px Italiana'), document.fonts.load('12px DMMono')]);
+await document.fonts.ready;
+window.__ready = true;
+</script>
+</body>
+</html>
