@@ -1,0 +1,32 @@
+{
+  "skill": "FFmpeg Skill",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Cut my three night shots into a teaser on the beat, with the lyrics and a title, plus a vertical Reel.",
+  "process": {
+    "files": [
+      "beats.json",
+      "teaser.json",
+      "reel.json",
+      "night_ferry_teaser.mp4",
+      "night_ferry_reel.mp4"
+    ],
+    "codeTitle": "reel.json",
+    "code": [
+      "\"frame\": { \"aspect\": \"9:16\", \"width\": 1080, \"fit\": \"crop\" },",
+      "{ \"src\": \"harbour_graded.mp4\", \"in\": 0.5, \"out\": 2.99 },",
+      "{ \"src\": \"tunnel_graded.mp4\", \"in\": 0.5, \"out\": 4.24, \"speed\": 1.5 },",
+      "\"captions\": { \"text\": \"lyrics.txt\", \"animate\": \"pop\", \"karaoke\": true, … },",
+      "\"graphics\": [{ \"template\": \"title\", \"title\": \"NIGHT FERRY\", … }],",
+      "\"loudness\": { \"lufs\": -14, \"tp\": -1.5 }, \"check\": { \"platform\": \"reels\" }"
+    ],
+    "renderTitle": "Render",
+    "command": "$ python3 scripts/render.py reel.json",
+    "done": "rendered night_ferry_reel.mp4 · check: OK for reels"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

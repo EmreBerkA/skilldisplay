@@ -1,0 +1,7 @@
+{
+  "font": "Big Shoulders Text Thin SemiBold",
+  "font_file": "fonts/BigShouldersDisplay-800.ttf",
+  "colors": { "primary": "E8A050", "text": "F2EDE4", "outline": "0A0B0C", "background": "0D1114", "accent": "3AA6A0" },
+  "safe_margin": 72,
+  "caption": { "size": 30, "position": "bottom", "animate": "pop", "karaoke": true, "bold": false, "outline": 0 }
+}

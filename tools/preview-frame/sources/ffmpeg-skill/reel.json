@@ -1,0 +1,70 @@
+{
+  "output": "night_ferry_reel.mp4",
+  "brand": "brand.json",
+  "frame": {
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "fit": "crop"
+  },
+  "clips": [
+    {
+      "src": "harbour_graded.mp4",
+      "in": 0.5,
+      "out": 2.99
+    },
+    {
+      "src": "bokeh_graded.mp4",
+      "in": 1.0,
+      "out": 3.49
+    },
+    {
+      "src": "tunnel_graded.mp4",
+      "in": 0.5,
+      "out": 4.24,
+      "speed": 1.5
+    },
+    {
+      "src": "harbour_graded.mp4",
+      "in": 7.6,
+      "out": 10.6
+    }
+  ],
+  "transition": {
+    "type": "none"
+  },
+  "captions": {
+    "text": "lyrics.txt",
+    "animate": "pop",
+    "karaoke": true,
+    "size": 30,
+    "position": "bottom"
+  },
+  "graphics": [
+    {
+      "template": "title",
+      "title": "NIGHT FERRY",
+      "subtitle": "MAREN   \u00b7   12.12",
+      "start": 7.55,
+      "end": 10.5,
+      "scale": 1.6
+    }
+  ],
+  "audio": {
+    "music": "night_ferry_bed.wav",
+    "music_volume": 0,
+    "music_fade_out": 2
+  },
+  "loudness": {
+    "lufs": -14,
+    "tp": -1.5
+  },
+  "export": {
+    "preset": "reels",
+    "crf": 14
+  },
+  "check": {
+    "platform": "reels"
+  }
+}

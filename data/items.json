@@ -17,14 +17,14 @@
     "id": "ffmpeg-skill",
     "title": "FFmpeg Skill",
     "repo": "kajisho5/ffmpeg-skill",
-    "description": "Edits video and audio on your own machine with FFmpeg: cut, reframe, caption, level the sound, export.",
-    "about": "You describe the edit in plain words, such as cutting a clip to one minute, making it vertical with captions, or getting it ready for a platform. Claude runs the skill's local tools on your own FFmpeg: it inspects the source, then cuts, reframes, adds captions (written by a speech-to-text engine on your computer if you want), evens out the loudness and exports. You end up with the finished files on your disk and a short report of what was measured, with no account, key or upload.",
+    "description": "Edits your own footage with FFmpeg on your computer: cuts to the beat, grades, captions, titles, exports per platform.",
+    "about": "You give Claude your clips and say what you want, such as a teaser cut to the music with the lyrics on screen, plus a vertical version for Reels. Claude runs the skill's small tools on FFmpeg, the free video program on your own computer: they measure the beat, grade the colour, cut, add captions and titles, even out the loudness and check the file against each platform's rules. You end up with finished videos on your disk and a short report of what was measured, with nothing uploaded and no account or key.",
     "category": "video",
     "tags": ["editing", "conversion", "captions"],
     "requiresApiKey": false,
     "dependencies": ["python", "ffmpeg"],
     "installCommand": "npx ffmpeg-skill",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "6337b6e05274b99398f1fc12e6775323bbd527cf"
   },
   {

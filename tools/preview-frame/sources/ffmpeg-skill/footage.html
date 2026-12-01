@@ -1,0 +1,203 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Night Ferry: raw footage</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Three "camera" shots for the FFmpeg Skill preview, drawn as a pure function of (shot, t).
+// They stand in for raw footage: render-footage.mjs writes them as flat, ungraded clips that the
+// skill then grades, cuts, titles and reframes. Everything here is invented; no stock footage.
+const W = 1920, H = 1080;
+const cv = document.getElementById("c");
+const g = cv.getContext("2d");
+
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hash(i) { let x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function noise1(x) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return hash(i) * (1 - u) + hash(i + 1) * u; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+// film grain tiles, made once
+const grain = [];
+{ const r = rng(7);
+  for (let k = 0; k < 6; k++) {
+    const c = document.createElement("canvas"); c.width = c.height = 512;
+    const x = c.getContext("2d"), d = x.createImageData(512, 512);
+    for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() + r() + r() - 1.5) * 70; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    x.putImageData(d, 0, 0); grain.push(c);
+  } }
+const bloomC = document.createElement("canvas"); bloomC.width = W / 4; bloomC.height = H / 4;
+const bl = bloomC.getContext("2d");
+function finish(t, amt, vig, bloom = 0.6) {
+  // lens halation: a blurred quarter-size copy added back on top
+  bl.filter = "blur(5px)"; bl.clearRect(0, 0, W / 4, H / 4); bl.drawImage(cv, 0, 0, W / 4, H / 4);
+  g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = bloom; g.imageSmoothingQuality = "high"; g.drawImage(bloomC, 0, 0, W, H); g.restore();
+  // lens vignette, then grain, frame-seeded so a re-render is identical
+  const v = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.05);
+  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, `rgba(0,0,0,${vig})`);
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+  const f = Math.round(t * 30), tile = grain[f % 6];
+  g.save(); g.globalCompositeOperation = "overlay"; g.globalAlpha = amt;
+  const ox = -Math.floor(hash(f) * 512), oy = -Math.floor(hash(f + 99) * 512);
+  for (let y = oy; y < H; y += 512) for (let x = ox; x < W; x += 512) g.drawImage(tile, x, y);
+  g.restore();
+}
+function glow(x, y, r, col, a) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(0.25, `rgba(${col},${a * 0.35})`); gr.addColorStop(1, `rgba(${col},0)`);
+  g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+}
+const AMBER = "255,170,90", WARM = "255,214,160", WHITE = "236,240,244", TEAL = "86,210,200", RED = "255,70,50";
+
+// ---------------------------------------------------------------- shot 1: harbour at night, a ferry crosses
+const HZ = 0.35; // horizon height: high, so the water below can carry a title
+const shore = []; { const r = rng(11);
+  for (let i = 0; i < 90; i++) { const x = r() * W * 1.2 - W * 0.1; const pick = r();
+    shore.push({ x, y: HZ - 0.02 + r() * 0.012, s: 0.6 + r() * 1.4, c: pick < 0.62 ? AMBER : pick < 0.86 ? WARM : pick < 0.95 ? WHITE : TEAL, ph: r() * 40 }); } }
+const skyline = []; { const r = rng(21); let x = -60; while (x < W + 60) { const w = 14 + r() * 60; skyline.push({ x, w, h: 6 + r() * (r() < 0.12 ? 48 : 20) }); x += w; } }
+const cranes = [{ x: 0.66, h: 0.13, arm: 0.07, dir: -1 }, { x: 0.74, h: 0.15, arm: 0.09, dir: -1 }, { x: 0.83, h: 0.12, arm: 0.06, dir: 1 }];
+
+
+// reflection layer (the water, from the horizon down) and a ripple mask that breaks it into glitter
+const RH = 640, rlC = document.createElement("canvas"); rlC.width = W; rlC.height = RH; const rl = rlC.getContext("2d");
+const ripC = document.createElement("canvas"); ripC.width = W * 2; ripC.height = RH; { const x = ripC.getContext("2d"), r = rng(3);
+  for (let i = 0; i < 9000; i++) { const y = Math.pow(r(), 1.6) * RH, d = y / RH; const rx = 6 + d * 70 * (0.5 + r()), ry = 0.6 + d * 3.2 * r();
+    x.fillStyle = `rgba(255,255,255,${0.35 + 0.65 * r()})`; x.beginPath(); x.ellipse(r() * W * 2, y, rx, ry, 0, 0, Math.PI * 2); x.fill(); } }
+function reflect(x, len, w, col, a, y0 = 0) {
+  const gr = rl.createLinearGradient(0, y0, 0, y0 + len);
+  gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(0.35, `rgba(${col},${a * 0.45})`); gr.addColorStop(1, `rgba(${col},0)`);
+  rl.fillStyle = gr; const ww = w; rl.beginPath(); rl.moveTo(x - ww * 0.6, y0); rl.lineTo(x + ww * 0.6, y0); rl.lineTo(x + ww * 2.4, y0 + len); rl.lineTo(x - ww * 2.4, y0 + len); rl.fill();
+}
+function rippleMask(t) {
+  rl.globalCompositeOperation = "destination-in";
+  // two layers drifting against each other make the glitter shimmer
+  const o1 = -((t * 38) % W), o2 = -W + ((t * 23) % W);
+  rl.globalAlpha = 1; rl.drawImage(ripC, o1, Math.sin(t * 1.7) * 2);
+  rl.globalCompositeOperation = "source-over"; rl.globalAlpha = 1;
+}
+function ferryX(t) { return W * (0.06 + 0.072 * t); } // bow position; crosses the frame centre around t = 6
+function harbour(t) {
+  const push = 1 + 0.035 * (t / 12);
+  const sway = Math.sin(t * 0.7) * 3 + (noise1(t * 0.9) - 0.5) * 4;
+  g.save(); g.translate(W / 2, H / 2); g.scale(push, push); g.translate(-W / 2, -H / 2 + sway);
+  const hz = H * HZ;
+  let sk = g.createLinearGradient(0, 0, 0, hz);
+  sk.addColorStop(0, "#0b0f13"); sk.addColorStop(0.7, "#141a20"); sk.addColorStop(1, "#2a2420");
+  g.fillStyle = sk; g.fillRect(-100, -100, W + 200, hz + 100);
+  glow(W * 0.72, hz, 700, "120,80,50", 0.18); // city glow on the haze
+  // far shore silhouette
+  g.fillStyle = "#07090b";
+  for (const b of skyline) g.fillRect(b.x, hz - b.h, b.w + 1, b.h + 2);
+  g.strokeStyle = "#07090b"; g.lineWidth = 4;
+  for (const c of cranes) { const x = c.x * W, top = hz - c.h * H;
+    g.beginPath(); g.moveTo(x, hz); g.lineTo(x, top); g.moveTo(x - c.dir * 30, top + 10); g.lineTo(x + c.dir * c.arm * W, top + 10); g.stroke();
+    g.lineWidth = 2; g.beginPath(); g.moveTo(x, top - 18); g.lineTo(x + c.dir * c.arm * W, top + 10); g.stroke(); g.lineWidth = 4; }
+  // water
+  let wa = g.createLinearGradient(0, hz, 0, H);
+  wa.addColorStop(0, "#161616"); wa.addColorStop(0.15, "#0c0e10"); wa.addColorStop(1, "#050607");
+  g.fillStyle = wa; g.fillRect(-100, hz, W + 200, H - hz + 100);
+  // swell texture
+  g.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 160; i++) { const d = i / 160, y = hz + Math.pow(d, 1.7) * (H - hz + 60);
+    const a = 0.012 + 0.022 * (1 - d); g.fillStyle = `rgba(150,130,110,${a})`;
+    const off = (noise1(i * 3.1 + t * 0.6) - 0.5) * 200; g.fillRect(off - 100, y, W + 200, 1 + d * 3); }
+  // shore lights; their reflections go to a layer that the ripple mask breaks up
+  rl.clearRect(0, 0, W, RH); rl.globalCompositeOperation = "lighter";
+  for (const L of shore) { const x = L.x, y = L.y * H;
+    glow(x, y, 10 + L.s * 8, L.c, 0.9); g.fillStyle = `rgba(${L.c},1)`; g.fillRect(x - L.s, y - L.s, L.s * 2, L.s * 2);
+    reflect(x, (0.08 + 0.2 * L.s) * RH, 2.5 + L.s * 2.5, L.c, 0.6); }
+  // crane warning lights, slow blink
+  for (const c of cranes) { const x = c.x * W, top = hz - c.h * H - 18; const on = 0.5 + 0.5 * Math.sin(t * 2.4 + c.x * 20);
+    glow(x, top, 30, RED, 0.7 * on); }
+  g.globalCompositeOperation = "source-over";
+  // the ferry: windows first (their reflections go under the hull), then the hull, then the lit windows
+  const fx = ferryX(t), fy = H * (HZ + 0.043), fl = W * 0.34;
+  const wr = rng(5), wins = [];
+  const rows = [[fy - 16, 0.06, 0.95, 44], [fy - 44, 0.18, 0.8, 30], [fy - 66, 0.36, 0.64, 14]];
+  for (const [ry, a0, a1, n] of rows) for (let i = 0; i < n; i++) { const u = a0 + (a1 - a0) * (i + (wr() - 0.5) * 0.3) / (n - 1); const lit = wr() < 0.74; const c = wr() < 0.78 ? WARM : AMBER;
+    if (lit) wins.push([fx - fl * u, ry, c, ry === fy - 16 ? 0.4 : 0.2]); }
+  for (const [x, , c, a] of wins) reflect(x + 2, 0.16 * RH, 4, c, a, fy + 6 - hz);
+  reflect(fx - 10, 0.16 * RH, 7, "120,255,140", 0.5, fy + 4 - hz);
+  rippleMask(t); g.drawImage(rlC, 0, hz);
+  g.globalCompositeOperation = "source-over";
+  g.fillStyle = "#08090a";
+  g.beginPath(); g.moveTo(fx, fy - 24); g.lineTo(fx - fl, fy - 26); g.lineTo(fx - fl + 10, fy + 5); g.lineTo(fx - 30, fy + 5); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(fx - fl * 0.94, fy - 25); g.lineTo(fx - fl * 0.92, fy - 54); g.lineTo(fx - fl * 0.12, fy - 54); g.lineTo(fx - fl * 0.08, fy - 25); g.fill();
+  g.fillRect(fx - fl * 0.66, fy - 76, fl * 0.32, 24); g.fillRect(fx - fl * 0.5, fy - 104, 22, 30);
+  g.globalCompositeOperation = "lighter";
+  for (const [x, y, c] of wins) { g.fillStyle = `rgba(${c},0.92)`; g.fillRect(x, y, 6, 5); glow(x + 3, y + 3, 13, c, 0.3); }
+  glow(fx - 10, fy - 28, 22, "120,255,140", 0.8); // starboard light
+  glow(fx - fl * 0.5 + 11, fy - 112, 26, WHITE, 0.6); // masthead
+  g.globalCompositeOperation = "source-over";
+  g.restore();
+  finish(t, 0.16, 0.55);
+}
+
+// ---------------------------------------------------------------- shot 2: city lights, focus pull
+const city = []; { const r = rng(42);
+  for (let i = 0; i < 120; i++) { const pick = r();
+    city.push({ x: r() * W * 1.5, y: H * (0.12 + r() * 0.8), z: 0.35 + r() * 0.65, c: pick < 0.5 ? AMBER : pick < 0.75 ? WARM : pick < 0.9 ? TEAL : pick < 0.96 ? WHITE : RED, b: 0.5 + r() * 0.5, ph: r() * 9 }); } }
+function bokeh(t) {
+  g.fillStyle = "#07080a"; g.fillRect(0, 0, W, H);
+  glow(W * 0.4, H * 0.7, 1100, "70,45,30", 0.35);
+  const focus = 1 - ease(sstep(0.6, 3.6, t)) * 0.92; // 1 = fully soft, ~0.08 = sharp
+  g.globalCompositeOperation = "lighter";
+  const sorted = city.slice().sort((a, b) => b.z - a.z);
+  for (const L of sorted) {
+    const x = ((L.x - t * 70 * L.z) % (W * 1.5) + W * 1.5) % (W * 1.5) - W * 0.25, y = L.y + Math.sin(t * 0.5 + L.ph) * 3;
+    const flick = 0.85 + 0.15 * noise1(L.ph * 5 + t * 3);
+    const r = 2.5 + focus * (22 + 70 * L.z * L.z);
+    const a = clamp(L.b * flick * Math.pow(5 / r, 0.8), 0.035, 1);
+    // a real lens disc: flat, a slightly brighter rim, an onion ring
+    g.fillStyle = `rgba(${L.c},${a})`; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    if (r > 8) { g.strokeStyle = `rgba(${L.c},${a * 0.45})`; g.lineWidth = Math.max(1, r * 0.05); g.beginPath(); g.arc(x, y, r * 0.96, 0, Math.PI * 2); g.stroke(); }
+    if (r < 14) glow(x, y, 26 + L.b * 20, L.c, 0.5 * L.b);
+  }
+  g.globalCompositeOperation = "source-over";
+  finish(t, 0.18, 0.6);
+}
+
+// ---------------------------------------------------------------- shot 3: through a sodium-lit tunnel
+function tunnel(t) {
+  const cx = W / 2 + Math.sin(t * 0.35) * 40, cy = H * 0.44 + Math.sin(t * 0.8) * 4, f = 900;
+  g.fillStyle = "#0a0705"; g.fillRect(0, 0, W, H);
+  // walls and road as receding bands lit by the lamps
+  const pos = t * 26; // metres travelled
+  g.globalCompositeOperation = "lighter";
+  for (let k = 60; k >= 1; k--) { const z = k - (pos % 1); if (z < 0.4) continue;
+    const s = f / z, a = 0.2 * Math.exp(-z * 0.06);
+    // ribs of the tunnel wall
+    g.strokeStyle = `rgba(255,150,70,${a})`; g.lineWidth = Math.max(1, s * 0.02);
+    g.beginPath(); g.moveTo(cx - 6 * s, cy + 2.2 * s); g.lineTo(cx - 6 * s, cy - 1.6 * s); g.quadraticCurveTo(cx - 5.6 * s, cy - 3.4 * s, cx - 2.6 * s, cy - 3.6 * s);
+    g.lineTo(cx + 2.6 * s, cy - 3.6 * s); g.quadraticCurveTo(cx + 5.6 * s, cy - 3.4 * s, cx + 6 * s, cy - 1.6 * s); g.lineTo(cx + 6 * s, cy + 2.2 * s); g.stroke(); }
+  // lane dashes
+  for (let k = 0; k < 40; k++) { const z0 = k * 3 - (pos % 3), z1 = z0 + 1.4; if (z0 < 0.6) continue;
+    const a = 0.5 * Math.exp(-z0 * 0.05); g.fillStyle = `rgba(255,190,120,${a})`;
+    const y0 = cy + 2.2 * f / z0, y1 = cy + 2.2 * f / z1, w0 = 0.08 * f / z0, w1 = 0.08 * f / z1;
+    g.beginPath(); g.moveTo(cx - w0, y0); g.lineTo(cx + w0, y0); g.lineTo(cx + w1, y1); g.lineTo(cx - w1, y1); g.fill(); }
+  // ceiling lamp rows, smeared by the shutter
+  for (const side of [-1, 1]) for (let k = 0; k < 70; k++) { const z = k * 1.5 - (pos % 1.5) + 0.3; if (z < 0.35) continue;
+    const zb = z + 26 / 30 * 0.5; // half-open shutter at 30 fps
+    const x0 = cx + side * 2.9 * f / z, y0 = cy - 3.45 * f / z, x1 = cx + side * 2.9 * f / zb, y1 = cy - 3.45 * f / zb;
+    const a = Math.exp(-z * 0.035); const wdt = Math.max(1.2, 0.18 * f / z);
+    g.strokeStyle = `rgba(255,178,92,${0.9 * a})`; g.lineWidth = wdt; g.lineCap = "round";
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    glow((x0 + x1) / 2, (y0 + y1) / 2, wdt * 6 + 8, AMBER, 0.25 * a); }
+  // a car ahead: two tail lights, slowly pulling away
+  const cz = 9 + t * 0.9; const tx = cx + 0.2 * f / cz, ty = cy + 1.6 * f / cz, sp = 0.8 * f / cz;
+  for (const sx of [-1, 1]) { glow(tx + sx * sp, ty, 60 * 9 / cz, RED, 0.9); g.fillStyle = "rgba(255,90,70,1)"; g.fillRect(tx + sx * sp - 7, ty - 3, 14, 6); }
+  glow(cx, cy, 380, "255,140,60", 0.16); // the tunnel mouth far away
+  g.globalCompositeOperation = "source-over";
+  finish(t, 0.2, 0.7);
+}
+
+window.draw = (shot, t) => { ({ harbour, bokeh, tunnel })[shot](t); };
+window.ready = true;
+</script>
+</body>
+</html>
