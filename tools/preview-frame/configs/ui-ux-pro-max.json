@@ -1,0 +1,31 @@
+{
+  "skill": "UI UX Pro Max",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Design the live bidding screen for Selvane's evening sale of meteorites: one lot at a time, bids landing live.",
+  "process": {
+    "files": [
+      "selvane-live/MASTER.md",
+      "selvane-live/pages/live-sale.md",
+      "selvane-live/tokens.css",
+      "index.html"
+    ],
+    "codeTitle": "search.py … --design-system --variance 8 --motion 7 --density 4",
+    "code": [
+      "TARGET: Selvane Live - RECOMMENDED DESIGN SYSTEM",
+      "PATTERN  Real-Time / Operations Landing",
+      "STYLE    Brutalism · sharp corners (0px), visible grid, large blocks",
+      "COLORS   Dark luxury + bid green + outbid red + urgency",
+      "# search.py \"luxury minimalist high-end\" --domain typography",
+      "Luxury Minimalist · Bodoni Moda / Jost"
+    ],
+    "renderTitle": "Persist",
+    "command": "$ search.py \"auction live bidding evening sale\" --design-system --persist …",
+    "done": "Design system persisted to design-system/selvane-live/"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.4
+  }
+}

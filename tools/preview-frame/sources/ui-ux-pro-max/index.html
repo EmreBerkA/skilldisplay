@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selvane · Evening Sale · Lot 14 live</title>
+<style>
+/* Fonts from npm (@fontsource-variable/bodoni-moda 5.3.0, @fontsource-variable/jost 5.3.0, OFL-1.1) */
+@font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400 900; font-display: block;
+  src: url(node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2) format("woff2-variations"); }
+@font-face { font-family: "Bodoni Moda"; font-style: italic; font-weight: 400 900; font-display: block;
+  src: url(node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2) format("woff2-variations"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 100 900; font-display: block;
+  src: url(node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2) format("woff2-variations"); }
+
+/* design-system/selvane-live: MASTER.md token names, values from pages/live-sale.md */
+:root {
+  --color-background: #141413;
+  --color-card: #1b1a18;
+  --color-plate: #0f0f0e;
+  --color-foreground: #efece6;
+  --color-muted-foreground: #9b968c;
+  --color-border: #3a3833;
+  --color-accent: #22b35a;        /* bid green */
+  --color-on-accent: #0f140f;
+  --color-destructive: #dc2626;   /* outbid red */
+  --color-on-destructive: #fff;
+  --color-ring: #efece6;
+  --font-heading: "Bodoni Moda", "Didot", serif;
+  --font-body: "Jost", "Futura", sans-serif;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px;
+  --col: calc(100vw / 12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--color-background); color: var(--color-foreground); height: 100%; overflow: hidden; }
+body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+#page { position: relative; width: 100vw; height: 100vh; display: grid;
+  grid-template-columns: repeat(12, 1fr); grid-template-rows: 52px 1fr 150px; }
+
+/* the visible grid (Brutalism) */
+.gridlines { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.gridlines i { position: absolute; width: 1px; background: var(--color-border); transform-origin: top; }
+.hline { position: absolute; left: 0; right: 0; height: 1px; background: var(--color-border); transform-origin: left; z-index: 5; }
+
+.cap { font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.muted { color: var(--color-muted-foreground); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* top bar */
+.top { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
+.brand { grid-column: 1 / 3; padding-left: 32px; font-family: var(--font-heading); font-size: 21px; font-weight: 500;
+  letter-spacing: .34em; font-variation-settings: "opsz" 28; }
+.sale { grid-column: 3 / 8; padding-left: 20px; }
+.live { grid-column: 8 / 11; padding-left: 40px; display: flex; align-items: center; gap: 10px; }
+.live b { width: 8px; height: 8px; background: var(--color-accent); display: inline-block; }
+.paddle { grid-column: 11 / 13; padding-right: 32px; text-align: right; }
+.paddle strong { color: var(--color-foreground); font-weight: 600; }
+
+/* the lot plate */
+.plate { grid-column: 1 / 8; grid-row: 2; position: relative; overflow: hidden;
+  background: radial-gradient(ellipse 70% 62% at 58% 30%, #24221e 0%, #161514 55%, var(--color-plate) 100%); }
+#stone { position: absolute; left: 262px; top: 2px; width: 584px; height: 490px; }
+.plate .title { position: absolute; left: 40px; bottom: 34px; }
+.plate .lotno { display: block; margin-bottom: 6px; }
+.plate h1 { font-family: var(--font-heading); font-style: italic; font-weight: 500; font-size: 118px; line-height: .92;
+  letter-spacing: -.01em; font-variation-settings: "opsz" 96; margin-left: -6px; }
+.plate .kind { font-size: 17px; font-weight: 400; margin-top: 10px; max-width: 350px; line-height: 1.4; color: var(--color-foreground); letter-spacing: .01em; }
+.plate .facts { margin-top: 10px; }
+.plate .facts span + span::before { content: "·"; padding: 0 .7em; }
+
+/* the bid desk */
+.desk { grid-column: 8 / 13; grid-row: 2; padding: 26px 40px 0 40px; position: relative; display: flex; flex-direction: column; }
+.desk .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; }
+.desk .head .est { font-size: 14px; color: var(--color-foreground); }
+.label { margin-top: 20px; }
+.figure { font-family: var(--font-heading); font-weight: 500; font-size: 98px; line-height: 1; letter-spacing: -.015em;
+  font-variation-settings: "opsz" 96; margin-top: 6px; width: 100%; white-space: nowrap; }
+.figure .cur { font-size: .62em; vertical-align: .34em; margin-right: .06em; font-weight: 400; }
+.source { font-size: 15px; margin-top: 8px; height: 20px; }
+.state { margin-top: 18px; height: 54px; display: flex; align-items: center; gap: 14px; padding: 0 20px;
+  font-size: 17px; font-weight: 500; background: #24231f; transition: background-color 180ms ease, color 180ms ease; }
+.state i { width: 10px; height: 10px; background: currentColor; flex: none; }
+.state.lead { background: var(--color-accent); color: var(--color-on-accent); }
+.state.out { background: var(--color-destructive); color: var(--color-on-destructive); }
+.bid { margin-top: 10px; height: 64px; width: 100%; border: 1px solid var(--color-foreground); background: transparent;
+  color: var(--color-foreground); font-family: var(--font-body); font-size: 20px; font-weight: 600; letter-spacing: .01em;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 22px; cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.bid svg { width: 26px; height: 26px; }
+.bid.call { background: var(--color-foreground); color: var(--color-background); }
+.bid.call:hover, .bid.call.hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+.bid.press { background: #1c8c47 !important; border-color: #1c8c47 !important; }
+.bid:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 3px; }
+.bid .sub { font-weight: 400; font-size: 14px; opacity: .8; }
+
+.ledger { margin-top: 20px; }
+.ledger .lh { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--color-border); }
+.row { display: grid; grid-template-columns: 84px 1fr 96px 130px; align-items: baseline; height: 33px; padding-top: 7px;
+  border-bottom: 1px solid #2a2925; font-size: 14px; position: relative; }
+.row .amt { font-family: var(--font-heading); font-size: 20px; text-align: right; font-variation-settings: "opsz" 24; }
+.row.you { color: var(--color-foreground); }
+.row.you .who::after { content: " · You"; color: var(--color-accent); font-weight: 600; }
+.row .flash { position: absolute; inset: 0 -12px; background: #33312c; z-index: -1; }
+.row .t, .row .pd { color: var(--color-muted-foreground); }
+.hammer { position: absolute; left: 40px; right: 40px; bottom: 22px; }
+.hammer .hl { display: flex; justify-content: space-between; margin-bottom: 9px; }
+.hammer .bar { height: 3px; background: #2a2925; }
+.hammer .bar b { display: block; height: 100%; background: var(--color-foreground); transform-origin: left; }
+
+/* sold */
+.sold { position: absolute; left: 39px; right: 39px; top: 246px; bottom: 0; background: var(--color-foreground);
+  color: #141413; padding: 30px 30px 28px; clip-path: inset(100% 0 0 0); z-index: 3;
+  display: flex; flex-direction: column; justify-content: space-between; border-top: 8px solid var(--color-accent); }
+.sold h2 { font-family: var(--font-heading); font-style: italic; font-weight: 500; font-size: 150px; line-height: .86;
+  font-variation-settings: "opsz" 96; margin-left: -4px; }
+.sold p { font-size: 21px; font-weight: 500; }
+.sold p b { color: #127a3b; font-weight: 600; }
+.sold .cap { display: block; margin-top: 12px; color: #5d5a53; }
+
+/* rail: next lots */
+.rail { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: 240px repeat(4, 300px); }
+.rail .rh { padding: 24px 0 0 32px; }
+.rail .rh strong { display: block; font-family: var(--font-heading); font-style: italic; font-size: 30px; font-weight: 500;
+  letter-spacing: 0; text-transform: none; margin-top: 6px; color: var(--color-foreground); font-variation-settings: "opsz" 40; }
+.lot { display: flex; gap: 18px; padding: 24px 24px 0 24px; position: relative; }
+.lot canvas { width: 104px; height: 84px; flex: none; }
+.lot .n { display: block; }
+.lot .nm { font-family: var(--font-heading); font-style: italic; font-size: 21px; font-weight: 500; margin: 5px 0 3px; font-variation-settings: "opsz" 24; }
+.lot .ty { font-size: 13px; }
+.lot .es { font-size: 13px; margin-top: 2px; }
+.lot .up { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--color-accent); transform-origin: left; transform: scaleX(0); }
+.lot .n em { font-style: normal; color: var(--color-accent); margin-left: 8px; opacity: 0; }
+
+/* the pointer drawn for the film */
+#cursor { position: absolute; left: 0; top: 0; width: 22px; height: 30px; z-index: 50; pointer-events: none; display: none; }
+
+@media (prefers-reduced-motion: reduce) { .state, .bid { transition: none; } }
+.film .state, .film .bid { transition: none; }
+</style>
+</head>
+<body>
+<div id="page">
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="hline" style="top:52px"></div>
+  <div class="hline" style="bottom:150px"></div>
+
+  <header class="top">
+    <div class="brand b">SELVANE</div>
+    <div class="sale cap muted b">Evening Sale &nbsp;·&nbsp; Fallen Iron &nbsp;·&nbsp; 4 December 2026</div>
+    <div class="live cap b"><b aria-hidden="true"></b>Live &nbsp;·&nbsp; Room 2 &nbsp;·&nbsp; 214 online</div>
+    <div class="paddle cap muted b">Paddle <strong class="num">2207</strong></div>
+  </header>
+
+  <section class="plate" aria-label="Lot 14">
+    <canvas id="stone" width="1168" height="980" role="img" aria-label="Polished slice of the Kharva pallasite: golden olivine crystals set in iron-nickel"></canvas>
+    <div class="title">
+      <span class="lotno cap muted b" data-d="0.45">Lot 14 &nbsp;/&nbsp; 40</span>
+      <h1 class="b" data-d="0.45">Kharva</h1>
+      <div class="kind b" data-d="0.45">Pallasite, complete slice. Olivine in iron-nickel, polished both faces.</div>
+      <div class="facts cap muted num b" data-d="0.45"><span>1,412 g</span><span>248 × 196 mm</span><span>Found 1978</span></div>
+    </div>
+  </section>
+
+  <section class="desk" aria-label="Bidding">
+    <div class="head b"><span class="cap muted">Increment €5,000</span><span class="est num">Estimate €90,000–140,000</span></div>
+    <div class="hline" style="top:66px; left:40px; right:40px"></div>
+    <div class="label cap muted b">Current bid</div>
+    <div class="figure num b" id="figure"><span class="cur">€</span><span id="amount">115,000</span></div>
+    <div class="source muted b" id="source">Online · paddle 2207</div>
+    <div class="state b" id="state" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="stateText"></span></div>
+    <button class="bid b" id="bid" type="button"><span><span id="bidText">Bid €120,000</span></span>
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13h19M15 6l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <div class="ledger b">
+      <div class="lh"><span class="cap muted">Bids</span><span class="cap muted">Room · Online · Phone</span></div>
+      <div id="rows"></div>
+    </div>
+    <div class="hammer b">
+      <div class="hl"><span class="cap" id="hammerText">Bidding open</span><span class="cap muted num" id="clock">20:43:10</span></div>
+      <div class="bar"><b id="hammerBar" style="transform:scaleX(0)"></b></div>
+    </div>
+    <div class="sold" id="sold" aria-hidden="true">
+      <h2>Sold</h2>
+      <div><p class="num" id="soldLine">€130,000 to paddle 2207</p>
+      <span class="cap num">Lot 14 &nbsp;·&nbsp; Hammer <span id="hammerAt">20:43:17</span> &nbsp;·&nbsp; Next: lot 15</span></div>
+    </div>
+  </section>
+
+  <section class="rail" aria-label="Next lots">
+    <div class="rh cap muted b">Up next<strong>Lots 15–18</strong></div>
+    <div class="lot b"><canvas width="208" height="168" data-kind="iron" data-seed="3"></canvas>
+      <div><span class="n cap muted">Lot 15<em>Next</em></span><div class="nm">Orvik</div><div class="ty muted">Iron, etched slice</div><div class="es num">€18,000–24,000</div></div><i class="up"></i></div>
+    <div class="lot b"><canvas width="208" height="168" data-kind="chondrite" data-seed="5"></canvas>
+      <div><span class="n cap muted">Lot 16</span><div class="nm">Teyla Fell</div><div class="ty muted">Chondrite, end cut</div><div class="es num">€6,000–9,000</div></div></div>
+    <div class="lot b"><canvas width="208" height="168" data-kind="mesosiderite" data-seed="9"></canvas>
+      <div><span class="n cap muted">Lot 17</span><div class="nm">Ash Basin</div><div class="ty muted">Mesosiderite, slice</div><div class="es num">€12,000–16,000</div></div></div>
+    <div class="lot b"><canvas width="208" height="168" data-kind="pallasite" data-seed="21"></canvas>
+      <div><span class="n cap muted">Lot 18</span><div class="nm">Kharva</div><div class="ty muted">Pallasite, end piece</div><div class="es num">€22,000–30,000</div></div></div>
+  </section>
+
+  <svg id="cursor" viewBox="0 0 22 30" aria-hidden="true"><path d="M2 2v22l6-5.5 4 9 3.4-1.5-4-8.8h8.2z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+
+<script src="stones.js"></script>
+<script>
+// ---------------------------------------------------------------------------
+// The whole page is a pure function of time t (seconds since the lot opened on screen),
+// so the film can be rendered frame-exact: window.__frame(t). In a normal browser a real
+// clock drives it and the Bid button really bids.
+// ---------------------------------------------------------------------------
+const FILM = location.search.includes('film');
+if (FILM) document.documentElement.classList.add('film');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const out3 = p => 1 - Math.pow(1 - p, 3);
+const io3 = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const fmt = n => n.toLocaleString('en-GB');
+const $ = id => document.getElementById(id);
+
+// bids already placed before the film starts, newest first
+const before = [
+  { at: -24, who: 'Online', pd: '2207', amt: 115000, you: true },
+  { at: -31, who: 'Room', pd: '41', amt: 110000 },
+  { at: -40, who: 'Phone', pd: '7', amt: 105000 },
+  { at: -52, who: 'Room', pd: '41', amt: 100000 },
+];
+// what happens on screen
+const script = [
+  { at: 2.35, who: 'Phone', pd: '7', amt: 120000 },
+  { at: 3.45, who: 'Room', pd: '41', amt: 125000 },
+];
+let userBidAt = FILM ? 4.85 : null;     // in the film the pointer presses Bid at 4.85 s
+const FAIR = 5.75, HAMMER = 7.75;       // fair warning, then the hammer
+const T0 = 20 * 3600 + 43 * 60 + 10;    // 20:43:10 on the sale clock at t = 0
+const clock = t => { const s = Math.floor(T0 + t); const p = x => String(x).padStart(2, '0'); return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
+
+function bidsAt(t) {
+  const list = [...before];
+  for (const b of script) if (t >= b.at) list.unshift(b);
+  if (userBidAt !== null && t >= userBidAt + 0.12) list.unshift({ at: userBidAt + 0.12, who: 'Online', pd: '2207', amt: list[0].amt + 5000, you: true });
+  return list;
+}
+
+// stagger order for the entrance (the Master's stagger, out easing instead of back.out)
+const blocks = [...document.querySelectorAll('.b')];
+const gl = document.querySelector('.gridlines');
+// [x in px, top, bottom]: the visible grid sits at the structure's seams, never through text
+[[240, 0, 52], [840, 0, 52], [1200, 0, 52], [840, 52, 660], [240, 660, 810], [540, 660, 810], [840, 660, 810], [1140, 660, 810]]
+  .forEach(([x, a, z]) => { const e = document.createElement('i'); Object.assign(e.style, { left: x + 'px', top: a + 'px', bottom: 'auto', height: (z - a) + 'px' }); gl.appendChild(e); });
+const vlines = [...gl.children];
+const hlines = [...document.querySelectorAll('.hline')];
+
+let lastRowsKey = '';
+function render(t) {
+  // entrance
+  const k = reduce ? 1e9 : t;
+  vlines.forEach((e, i) => { const p = out3(clamp((k - 0.02 * i) / 0.7)); e.style.transform = `scaleY(${p})`; });
+  hlines.forEach((e, i) => { const p = io3(clamp((k - 0.1 - 0.08 * i) / 0.8)); e.style.transform = `scaleX(${p})`; });
+  blocks.forEach((e, i) => {
+    const p = out3(clamp((k - 0.25 - 0.06 * i - (Number(e.dataset.d) || 0)) / 0.42));
+    e.style.opacity = p; e.style.transform = p < 1 ? `translateY(${(1 - p) * 16}px)` : '';
+  });
+  // the lot's light comes up
+  const lp = io3(clamp((k - 0.2) / 1.9));
+  $('stone').style.filter = `brightness(${0.12 + 0.88 * lp}) saturate(${0.6 + 0.4 * lp})`;
+
+  // bids
+  const bids = bidsAt(t);
+  const top = bids[0];
+  const sold = t >= HAMMER;
+  $('amount').textContent = fmt(top.amt);
+  $('source').textContent = `${top.who} · paddle ${top.pd}${top.you ? ' · You' : ''}`;
+  const st = $('state'), bt = $('bid');
+  st.classList.toggle('lead', !!top.you); st.classList.toggle('out', !top.you);
+  $('stateText').textContent = top.you
+    ? `You lead at €${fmt(top.amt)}`
+    : `Outbid: ${top.who.toLowerCase()} bid of €${fmt(top.amt)}`;
+  bt.classList.toggle('call', !top.you);
+  $('bidText').innerHTML = top.you ? `Bid €${fmt(top.amt + 5000)} <span class="sub">&nbsp;if outbid</span>` : `Bid €${fmt(top.amt + 5000)}`;
+  // pointer states for the film (real :hover in a browser)
+  if (FILM) {
+    bt.classList.toggle('hover', t >= 4.4 && t < 4.97 && !top.you);
+    bt.classList.toggle('press', t >= 4.83 && t < 4.97);
+  }
+
+  // ledger: newest on top, 5 rows; a new row lands instantly, its fill fades
+  const rows = bids.slice(0, 3);
+  const key = rows.map(r => r.amt).join();
+  if (key !== lastRowsKey) {
+    $('rows').innerHTML = rows.map(r => `<div class="row num${r.you ? ' you' : ''}" data-at="${r.at}">
+      <span class="t">${clock(r.at)}</span><span class="who">${r.who}</span><span class="pd">Paddle ${r.pd}</span>
+      <span class="amt">€${fmt(r.amt)}</span><i class="flash"></i></div>`).join('');
+    lastRowsKey = key;
+  }
+  [...$('rows').children].forEach((r, i) => {
+    const age = t - Number(r.dataset.at);
+    r.querySelector('.flash').style.opacity = age >= 0 ? clamp(1 - age / 0.9) : 0;
+    r.style.opacity = 1;
+  });
+
+  // fair warning, then the hammer
+  $('clock').textContent = clock(Math.max(0, t));
+  const fw = clamp((t - FAIR) / (HAMMER - FAIR));
+  $('hammerText').textContent = sold ? 'Hammer' : t >= FAIR ? 'Fair warning' : 'Bidding open';
+  $('hammerBar').style.transform = `scaleX(${t >= FAIR ? (sold ? 1 : 1 - fw) : 0})`;
+  $('hammerBar').style.background = t >= FAIR && !sold ? 'var(--color-foreground)' : 'var(--color-accent)';
+
+  const sp = sold ? out3(clamp((t - HAMMER) / 0.5)) : 0;
+  $('sold').style.clipPath = `inset(${(1 - sp) * 100}% 0 0 0)`;
+  $('sold').setAttribute('aria-hidden', sold ? 'false' : 'true');
+  $('soldLine').innerHTML = `€${fmt(top.amt)} to paddle ${top.pd}${top.you ? ' &nbsp;<b>You won the lot</b>' : ''}`;
+  $('hammerAt').textContent = clock(HAMMER);
+  if (sold) $('stateText').textContent = top.you ? `Sold to you at €${fmt(top.amt)}` : `Sold at €${fmt(top.amt)}`;
+
+  // lot 15 becomes next
+  const np = out3(clamp((t - HAMMER - 0.6) / 0.6));
+  document.querySelector('.lot .up').style.transform = `scaleX(${np})`;
+  document.querySelector('.lot .n em').style.opacity = np;
+}
+
+// pointer for the film: position in page px
+window.__cursor = (x, y, show) => {
+  const c = $('cursor'); c.style.display = show ? 'block' : 'none';
+  c.style.transform = `translate(${x - 2}px, ${y - 2}px)`;
+};
+window.__frame = t => render(t);
+
+// lot images
+drawStone($('stone'), 'pallasite', 7);
+document.querySelectorAll('.lot canvas').forEach(c => drawStone(c, c.dataset.kind, Number(c.dataset.seed)));
+
+$('bid').addEventListener('click', () => {
+  if (FILM) return;
+  const t = (performance.now() - start) / 1000;
+  if (!bidsAt(t)[0].you && t < HAMMER) userBidAt = t - 0.12;
+});
+let start = performance.now();
+render(0);
+document.fonts.ready.then(() => {
+  window.__ready = true;
+  if (!FILM) { const loop = () => { render((performance.now() - start) / 1000); requestAnimationFrame(loop); }; start = performance.now(); loop(); }
+});
+</script>
+</body>
+</html>
