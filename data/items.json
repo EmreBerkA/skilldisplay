@@ -292,14 +292,14 @@
     "id": "motion-design-skill",
     "title": "Motion Design Skill",
     "repo": "lottiefiles/motion-design-skill",
-    "description": "Gives Claude a motion designer's judgement: timing, easing, choreography and the feeling behind each move.",
-    "about": "You ask for an animation, such as a button that celebrates a success, a staggered card entrance or a calm loading state. Before writing code, Claude picks a mood and personality for the motion, then sets durations, easing curves and the order things move in from the skill's tables and principles. You end up with animation in whatever tool you use (CSS, GSAP, Framer Motion, Lottie) that feels deliberate instead of default.",
+    "description": "Gives Claude a motion designer's eye: animation with a chosen mood, timing and easing, not default fades.",
+    "about": "You ask for something that moves, such as a button that celebrates, a page transition or a launch film. Before any code, Claude decides what the motion should make people feel, picks one personality for it, and writes down durations, easing curves and the order things move in, using the skill's tables and animation principles. You end up with animation in the tool you already use (CSS, GSAP, Framer Motion, Lottie) that feels deliberate rather than default. The skill is guidance only: nothing to run, no account needed.",
     "category": "motion",
     "tags": ["animation", "ui"],
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "npx skills add LottieFiles/motion-design-skill",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb"
   },
   {
