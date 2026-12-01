@@ -1,0 +1,37 @@
+{
+  "skill": "OpenMontage",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "A 12-second narrated explainer: how a honeybee's dance points to the flowers.",
+  "process": {
+    "files": [
+      "art-direction.md",
+      "assets/audio/s1.wav … s4.wav",
+      "artifacts/props.json",
+      "Composition.tsx",
+      "renders/final.mp4"
+    ],
+    "codeTitle": "artifacts/props.json",
+    "code": [
+      "# narration: piper, voice en-us-ryan-high, one take per line",
+      "{ \"id\": \"s1\", \"start\": 0.4, \"duration\": 2.357,",
+      "  \"text\": \"In the dark of the hive, a forager dances.\" },",
+      "{ \"id\": \"s2\", \"start\": 3.35, \"duration\": 2.891,",
+      "  \"text\": \"Her angle from straight up is the flowers' angle …\" },",
+      "…"
+    ],
+    "renderTitle": "video_compose · remotion · atelier",
+    "command": "$ npx remotion render projects/waggle-dance/index.tsx WaggleDance renders/final.mp4",
+    "counter": {
+      "template": "Rendered {n}/348",
+      "from": 1,
+      "to": 348
+    },
+    "done": "final_review_status: pass · 1920x1080 · 11.65 s · narration present"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.0
+  }
+}
