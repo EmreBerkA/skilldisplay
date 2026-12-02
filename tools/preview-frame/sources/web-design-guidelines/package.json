@@ -1,0 +1,9 @@
+{
+  "name": "web-design-guidelines-preview",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/fraunces": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0"
+  }
+}

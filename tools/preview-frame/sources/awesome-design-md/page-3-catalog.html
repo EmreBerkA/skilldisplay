@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UMBRA 27 - Buy your pass online</title>
+<!-- Built from DESIGN.md #3: design-md/dell-1996 (see SPEC.md). Arial Black, Helvetica and Times New Roman
+     are system fonts that a recording sandbox may not have, so their free metric twins stand in:
+     Archivo Black (display), Arimo (Helvetica/Arial metrics), Tinos (Times metrics). -->
+<link rel="stylesheet" href="node_modules/@fontsource/archivo-black/latin-400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/arimo/latin-700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/tinos/latin-400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/tinos/latin-700.css">
+<style>
+:root {
+  --primary: #e91d2a; --on-primary: #ffffff; --canvas: #ffffff; --ink: #000000; --frame-ink: #000000;
+  --yellow-sticker: #fcc20f; --purple-stripe: #6a26a4; --link: #0000ee;
+  --tint-olive: #8e8a25; --tint-sage: #b3bd95; --tint-salmon: #d77a7a; --tint-peach: #e6915d;
+  --tint-lime: #c0d4a7; --tint-sky: #9ab6c8; --tint-steel: #a5b8c0; --tint-periwinkle: #8c9ae0;
+  --black: "Archivo Black", "Arial Black", Helvetica, sans-serif;
+  --helv: "Arimo", Helvetica, Arial, sans-serif;
+  --times: "Tinos", "Times New Roman", Times, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--frame-ink); }
+/* page-frame: the browser window as a printed picture frame, 8px of black on every side */
+body { min-height: 100vh; border: 8px solid var(--frame-ink); background: var(--canvas); color: var(--ink); font: 400 14px/1.4 var(--times); }
+a { color: var(--link); text-decoration: underline; }
+/* fixed-width layout, sitting in the middle of a modern screen like a magazine spread */
+.sheet { width: 760px; margin: 0 auto; }
+
+/* top-banner */
+.banner { position: relative; background: var(--frame-ink); color: var(--canvas); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+.banner h1 { font: 700 16px/1.2 var(--helv); text-transform: uppercase; }
+.banner p { font: 400 12px/1.4 var(--times); margin-top: 2px; }
+.banner .time { font: 700 16px/1.2 var(--helv); color: var(--primary); margin-right: 118px; }
+/* the yellow sticker, hard bevel, no soft shadow */
+.sticker { position: absolute; right: 10px; top: -2px; width: 100px; padding: 6px 6px 7px; background: var(--yellow-sticker); color: var(--ink); text-align: center; font: 700 12px/1 var(--helv); text-transform: uppercase; box-shadow: inset 1px 1px 0 #fff3b8, inset -1px -1px 0 #9a7300, 2px 2px 0 #000; transform: rotate(-3deg); }
+.sticker span { display: block; margin-top: 3px; background: var(--purple-stripe); color: #fff; font: 400 15px/1.15 var(--black); letter-spacing: .5px; }
+
+.cols { display: grid; grid-template-columns: 28% 72%; border-bottom: 1px solid var(--frame-ink); }
+/* left rail: icon-label grid, then the red panel */
+.rail { padding: 16px 12px 16px 0; border-right: 1px solid var(--frame-ink); }
+.icons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 6px; }
+.icon { text-align: center; font: 700 12px/1 var(--helv); text-transform: uppercase; }
+.icon svg { display: block; margin: 0 auto 5px; width: 36px; height: 36px; shape-rendering: crispEdges; filter: drop-shadow(2px 2px 0 #000); }
+.cta-red { margin-top: 18px; background: var(--primary); color: var(--on-primary); border: 1px solid var(--frame-ink); padding: 16px; font: 400 14px/1.4 var(--times); }
+.cta-red b { display: block; font: 700 14px/1.2 var(--helv); text-transform: uppercase; margin-bottom: 6px; }
+.best { margin-top: 12px; font: 400 12px/1.4 var(--times); }
+
+/* right column: eyebrow block, then the ribbon stack */
+.main { padding: 16px 0 16px 16px; }
+.eyebrow { background: var(--tint-olive); color: var(--ink); padding: 24px 16px; font: 400 36px/1 var(--black); text-transform: uppercase; }
+.eyebrow small { display: block; font: 700 16px/1.2 var(--helv); margin-top: 8px; }
+.ribbons { margin-top: 32px; display: grid; gap: 16px; }
+.ribbon { position: relative; border: 1px solid var(--frame-ink); }
+.ribbon .title { background: var(--canvas); border-bottom: 1px solid var(--frame-ink); padding: 6px 12px; font: 700 14px/1.2 var(--helv); text-transform: uppercase; }
+.ribbon .body { padding: 12px 140px 12px 16px; font: 400 14px/1.4 var(--times); }
+.sage { background: var(--tint-sage); } .peach { background: var(--tint-peach); } .periwinkle { background: var(--tint-periwinkle); }
+/* photo notch: a GIF hanging off the right edge, with its own baked bevel */
+.notch { position: absolute; right: 12px; top: -10px; width: 112px; height: 84px; border: 2px solid; border-color: #fff #404040 #404040 #fff; outline: 1px solid #000; background: #000; filter: drop-shadow(2px 2px 0 #000); }
+.notch canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.burst { position: absolute; right: 96px; top: -40px; width: 70px; height: 70px; }
+.burst svg { position: absolute; inset: 0; }
+.burst span { position: absolute; inset: 0; display: grid; place-items: center; font: 700 12px/1 var(--helv); transform: rotate(-14deg); }
+
+footer { padding: 14px 0 20px; text-align: center; }
+footer .nav { font: 700 12px/1 var(--helv); text-transform: uppercase; display: flex; justify-content: center; gap: 22px; }
+footer p { margin-top: 10px; font: 400 11px/1.35 var(--times); }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="banner">
+    <div><h1>Buy your Umbra pass. Online.</h1><p>Kessel Flat &middot; 31 July &ndash; 2 August 2027 &middot; 12 acts on 1 stage</p></div>
+    <div class="time">TOTALITY 10:21</div>
+    <a class="sticker" href="#">Buy a<span>PASS</span></a>
+  </header>
+  <div class="cols">
+    <aside class="rail">
+      <div class="icons">
+        <div class="icon"><svg viewBox="0 0 12 12"><rect x="1" y="2" width="10" height="8" fill="#9ab6c8"/><rect x="2" y="3" width="8" height="1" fill="#000"/><rect x="2" y="5" width="6" height="1" fill="#000"/><rect x="2" y="7" width="7" height="1" fill="#000"/></svg>Line-up</div>
+        <div class="icon"><svg viewBox="0 0 12 12"><rect x="1" y="3" width="10" height="6" fill="#fcc20f"/><rect x="4" y="3" width="1" height="6" fill="#000"/><rect x="6" y="5" width="4" height="1" fill="#000"/></svg>Tickets</div>
+        <div class="icon"><svg viewBox="0 0 12 12"><polygon points="6,2 11,10 1,10" fill="#e6915d"/><rect x="5" y="7" width="2" height="3" fill="#000"/></svg>Camping</div>
+        <div class="icon"><svg viewBox="0 0 12 12"><rect x="1" y="2" width="10" height="8" fill="#c0d4a7"/><rect x="3" y="4" width="2" height="2" fill="#e91d2a"/><rect x="5" y="6" width="4" height="1" fill="#000"/></svg>Site map</div>
+        <div class="icon"><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="7" fill="#8c9ae0"/><rect x="3" y="3" width="6" height="2" fill="#fff"/><rect x="3" y="9" width="2" height="2" fill="#000"/><rect x="7" y="9" width="2" height="2" fill="#000"/></svg>Shuttle bus</div>
+        <div class="icon"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="#000"/><circle cx="6" cy="6" r="3.2" fill="#fff"/><circle cx="6" cy="6" r="2.4" fill="#000"/></svg>Totality</div>
+        <div class="icon"><svg viewBox="0 0 12 12"><rect x="2" y="1" width="8" height="10" fill="#b3bd95"/><rect x="3" y="3" width="6" height="1" fill="#000"/><rect x="3" y="5" width="6" height="1" fill="#000"/><rect x="3" y="7" width="4" height="1" fill="#000"/></svg>Press</div>
+        <div class="icon"><svg viewBox="0 0 12 12"><rect x="1" y="3" width="10" height="7" fill="#d77a7a"/><polygon points="1,3 6,7 11,3" fill="#fff"/></svg>Contact</div>
+      </div>
+      <div class="cta-red"><b>Pick your nights</b>At umbra27 you can pick your nights, choose a tent and pay for it all in one go, from <a href="#" style="color:#fff">one simple order form</a>.</div>
+      <p class="best">Best viewed at 800 &times; 600.</p>
+    </aside>
+    <main class="main">
+      <div class="eyebrow">Umbra 27 line-up<small>THREE NIGHTS ON KESSEL FLAT</small></div>
+      <div class="ribbons">
+        <div class="ribbon"><div class="title">Friday 31 July &middot; doors 18:00</div><div class="body sage">Saltglass, Ilse Marr, Kodo Field and Quill Avenue open the weekend on the dry lake.</div></div>
+        <div class="ribbon"><div class="title">Saturday 1 August &middot; doors 17:00</div><div class="body peach">Mira Vell, Den Haru, Fen &amp; Lark and Ochre Unit play until the sun comes up.</div></div>
+        <div class="ribbon"><div class="title">Sunday 2 August &middot; totality 10:21</div><div class="body periwinkle">Nadir Choir, Tessellate, Sora Brandt and Petrichor Club. The stage goes silent for <b>4 min 12 s</b> of total eclipse.</div>
+          <div class="notch"><canvas id="gif" aria-label="The eclipse as a small dithered picture"></canvas></div>
+          <div class="burst"><svg viewBox="0 0 70 70"><polygon fill="#fcc20f" stroke="#000" stroke-width="1" points="35,1 41,14 54,6 52,21 68,22 57,33 68,45 53,46 56,62 42,55 35,69 28,55 14,62 17,46 2,45 13,33 2,22 18,21 16,6 29,14"/></svg><span>NEW!</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer>
+    <div class="nav"><a href="#">Line-up</a><a href="#">Tickets</a><a href="#">Camping</a><a href="#">Getting there</a></div>
+    <p>&copy; 2027 Umbra. <a href="#">Terms of use</a> &middot; <a href="#">Privacy</a></p>
+  </footer>
+</div>
+<script src="eclipse.js"></script>
+<script>
+const film = location.search.includes('film');
+const cv = document.getElementById('gif');
+// a 1996 GIF: 96x72 px, web-safe palette (6 levels a channel), ordered dither, shown with hard pixels
+const GW = 96, GH = 72;
+const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+let ec;
+function quantize() {
+  const c = cv.getContext('2d'), im = c.getImageData(0, 0, GW, GH), d = im.data;
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+    const i = (y * GW + x) * 4, th = (bayer[(y & 3) * 4 + (x & 3)] + 0.5) / 16 - 0.5;
+    for (let k = 0; k < 3; k++) d[i + k] = Math.min(5, Math.max(0, Math.round(d[i + k] / 51 + th))) * 51;
+  }
+  c.putImageData(im, 0, 0);
+}
+window.__frame = t => { ec.draw(t); quantize(); };
+document.fonts.ready.then(() => {
+  ec = Eclipse(cv, { w: GW, h: GH, dpr: 1, sun: [0.56, 0.4], r: 0.15, horizon: 0.8, seed: 7 });
+  quantize();
+  window.__ready = true;
+  if (!film) { const t0 = performance.now(); (function loop() { window.__frame((performance.now() - t0) / 1000); requestAnimationFrame(loop); })(); }
+});
+</script>
+</body>
+</html>

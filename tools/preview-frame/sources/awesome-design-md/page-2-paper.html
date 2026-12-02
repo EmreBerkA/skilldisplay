@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbra 27: the line-up</title>
+<!-- Built from DESIGN.md #2: design-md/wired (see SPEC.md). The three proprietary faces are swapped for
+     free ones in the same roles: a tall, narrow, high-contrast serif for display (Instrument Serif),
+     a text serif for narrative (Source Serif 4), a humanist sans for structure (Instrument Sans). -->
+<link rel="stylesheet" href="node_modules/@fontsource/instrument-serif/latin-400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/source-serif-4/latin-400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/source-serif-4/latin-700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/instrument-sans/latin-400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/instrument-sans/latin-700.css">
+<style>
+:root {
+  --primary: #000000; --ink: #000000; --ink-soft: #1a1a1a; --body: #757575;
+  --canvas: #ffffff; --canvas-soft: #f5f5f5; --hairline: #e0e0e0; --link: #057dbc;
+  --display: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--canvas); color: var(--ink); }
+body { font: 400 16px/24px var(--text); letter-spacing: .09px; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 0 48px; }
+
+/* masthead-band: hamburger left, wordmark centred, square CTA right */
+.masthead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 16px 0 14px; }
+.burger { width: 22px; height: 14px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); position: relative; }
+.burger::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid var(--ink); }
+.wordmark { font: 400 50px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.wordmark i { font-style: normal; display: inline-block; margin-left: .18em; padding: 0 .12em; background: var(--ink); color: var(--canvas); }
+.btn { justify-self: end; font: 700 16px/20px var(--sans); letter-spacing: .3px; padding: 12px 20px; background: var(--primary); color: var(--canvas); border-radius: 0; }
+.sections { display: flex; justify-content: center; gap: 30px; padding: 12px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--hairline); font: 700 14px/18px var(--sans); letter-spacing: .4px; text-transform: uppercase; }
+
+/* hero-band: cover story */
+.cover { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding: 40px 0 48px; }
+.cover figure { grid-column: 1 / span 7; }
+.cover canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #05060a; }
+figcaption { font: 400 12px/16px var(--sans); color: var(--body); margin-top: 8px; }
+.story { grid-column: 8 / span 5; padding-top: 2px; }
+.eyebrow { font: 700 14px/18px var(--sans); letter-spacing: .4px; text-transform: uppercase; }
+h1 { font: 400 64px/59.5px var(--display); letter-spacing: -.5px; margin-top: 14px; }
+.lead { font: 400 19px/27.93px var(--text); letter-spacing: .108px; margin-top: 22px; }
+.byline { display: flex; align-items: center; gap: 10px; margin-top: 18px; font: 700 12.73px/2.2 var(--text); color: var(--body); letter-spacing: .108px; }
+.byline .av { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); }
+
+/* story-row stack: the line-up, one night per row */
+.rows h2 { font: 400 32px/35.2px var(--display); letter-spacing: -.3px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--hairline); align-items: baseline; }
+.row .day { grid-column: 1 / span 2; font: 700 17px/22px var(--sans); letter-spacing: -.144px; }
+.row .day small { display: block; font: 400 14px/18px var(--sans); letter-spacing: .4px; color: var(--body); }
+.row .acts { grid-column: 3 / span 8; font: 400 26px/28px var(--display); }
+.row .note { grid-column: 11 / span 2; font: 400 14px/18px var(--sans); color: var(--body); text-align: right; }
+.row .acts a { color: var(--link); }
+footer { margin-top: 48px; background: var(--primary); color: var(--canvas); padding: 48px 0; font: 400 14px/18px var(--sans); }
+footer .wrap { display: flex; justify-content: space-between; }
+footer b { font: 400 34px/1 var(--display); text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="page">
+  <header class="wrap">
+    <div class="masthead"><span class="burger" aria-label="Menu"></span><a class="wordmark" href="#">Umbra<i>27</i></a><a class="btn" href="#">Get tickets</a></div>
+    <nav class="sections"><span>Line-up</span><span>Totality</span><span>The site</span><span>Camping</span><span>Getting there</span></nav>
+  </header>
+  <main class="wrap">
+    <section class="cover">
+      <figure><canvas id="photo" aria-label="A total solar eclipse over a dry lake"></canvas><figcaption>Kessel Flat at 10:21 on Sunday, seen from the stage.</figcaption></figure>
+      <div class="story">
+        <p class="eyebrow">Line-up</p>
+        <h1>Twelve acts, one dry lake and four minutes of darkness</h1>
+        <p class="lead">Umbra returns for three nights, 31 July to 2 August 2027. On Sunday at 10:21 the music stops for totality: four minutes and twelve seconds.</p>
+        <p class="byline"><span class="av"></span>By the Umbra desk · 12 Nov 2026</p>
+      </div>
+    </section>
+    <section class="rows">
+      <h2>Night by night</h2>
+      <div class="row"><p class="day">Friday<small>31 July</small></p><p class="acts">Saltglass, Ilse Marr, Kodo Field, Quill Avenue</p><p class="note">Doors 18:00</p></div>
+      <div class="row"><p class="day">Saturday<small>1 August</small></p><p class="acts">Mira Vell, Den Haru, Fen &amp; Lark, Ochre Unit</p><p class="note">Doors 17:00</p></div>
+      <div class="row"><p class="day">Sunday<small>2 August</small></p><p class="acts">Nadir Choir, Tessellate, Sora Brandt, Petrichor Club</p><p class="note">Silence 10:21</p></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><b>Umbra</b><span>Line-up · Tickets · Camping · Press</span></div></footer>
+</div>
+<script src="eclipse.js"></script>
+<script>
+const film = location.search.includes('film');
+const cv = document.getElementById('photo');
+let ec;
+window.__frame = t => ec.draw(t);
+document.fonts.ready.then(() => {
+  const b = cv.getBoundingClientRect();
+  ec = Eclipse(cv, { w: b.width, h: b.height, dpr: devicePixelRatio * (window.__zoom || 1), sun: [0.66, 0.36], r: 0.075, horizon: 0.8, seed: 7 });
+  window.__ready = true;
+  if (!film) { const t0 = performance.now(); (function loop() { ec.draw((performance.now() - t0) / 1000); requestAnimationFrame(loop); })(); }
+});
+</script>
+</body>
+</html>

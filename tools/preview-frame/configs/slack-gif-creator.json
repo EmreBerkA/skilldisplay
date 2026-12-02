@@ -1,0 +1,32 @@
+{
+  "skill": "Slack GIF Creator",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "Slack GIFs for launch night of Kestrel, our falcon racing game: one big GIF and three emoji.",
+  "process": {
+    "files": [
+      "make_gifs.py",
+      "out/kestrel-shipped.gif",
+      "out/kestrel-flag.gif",
+      "out/kestrel-ring.gif",
+      "out/kestrel-boost.gif"
+    ],
+    "codeTitle": "make_gifs.py",
+    "code": [
+      "dive = phase(t, 0.05, 0.15) * (1 - phase(t, 0.27, 0.36))  # stoop …",
+      "span = 0.70 + 0.30 * flap",
+      "v = min(1.06, ease_back_out(phase(t, 0, 0.42)))",
+      "b = GIFBuilder(width=size, height=size, fps=fps)",
+      "b.save(path, num_colors=colors, optimize_for_emoji=emoji, …)",
+      "validate_gif(path, is_emoji=emoji, verbose=True)"
+    ],
+    "renderTitle": "Build",
+    "command": "$ python make_gifs.py",
+    "done": "✓ GIF created successfully! · 480x480 · 64 frames @ 20 fps"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

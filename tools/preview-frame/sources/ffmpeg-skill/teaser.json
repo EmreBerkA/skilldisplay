@@ -1,0 +1,54 @@
+{
+  "output": "teaser.mp4",
+  "brand": "brand.json",
+  "frame": {
+    "aspect": "16:9",
+    "width": 1920,
+    "fps": 24,
+    "fit": "pad"
+  },
+  "clips": [
+    {
+      "src": "graded-01.mp4",
+      "in": 0.625,
+      "out": 3.125
+    },
+    {
+      "src": "graded-02.mp4",
+      "in": 2.25,
+      "out": 4.25
+    },
+    {
+      "src": "graded-03.mp4",
+      "in": 2.375,
+      "out": 4.375
+    },
+    {
+      "src": "graded-04.mp4",
+      "in": 1.5,
+      "out": 5.0
+    }
+  ],
+  "transition": {
+    "type": "none"
+  },
+  "captions": {
+    "srt": "lines.srt",
+    "size": 14,
+    "position": "bottom",
+    "margin": 14
+  },
+  "graphics": [
+    {
+      "template": "title",
+      "title": "TEARS OF STEEL",
+      "start": 7.9,
+      "end": 10.0
+    }
+  ],
+  "export": {
+    "preset": "youtube",
+    "crf": 14,
+    "normalize": false
+  }
+}

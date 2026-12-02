@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Torn Cadence</title>
+<!--
+  Torn Cadence: three prints for Vey Dance Company's spring season (Undertow, Kindling, Thaw).
+  Everything is drawn in code on a canvas: gouache grounds, torn and cut papers, one brush
+  gesture per print, cut-out type in the skill's own fonts. Deterministic (seeded).
+  URL: art.html?scale=3&stage=4&view=sheet|0|1|2
+    scale  pixels per layout unit (the sheet is 1920x1080 layout units)
+    stage  0 bare paper, 1 grounds, 2 + torn papers, 3 + the gestures, 4 + type and counts (finished)
+    view   the whole triptych sheet, or one print on its own (3:4)
+-->
+<style>
+  @font-face { font-family: Erica; src: url(/fonts/EricaOne-Regular.ttf); }
+  @font-face { font-family: DMMono; src: url(/fonts/DMMono-Regular.ttf); }
+  html, body { margin: 0; background: #161513; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="out"></canvas>
+<script>
+const Q = new URLSearchParams(location.search);
+const SCALE = +(Q.get('scale') || 1);
+const STAGE = +(Q.get('stage') || 4);
+const VIEW = Q.get('view') || 'sheet';
+
+// ---- pigments ----------------------------------------------------------
+const P = {
+  ultra:  [34, 52, 140],     // ultramarine
+  verm:   [207, 64, 40],     // earth vermilion
+  ochre:  [214, 158, 58],    // raw ochre
+  rag:    [236, 228, 211],   // rag paper
+  core:   [246, 241, 230],   // the white core of a torn sheet
+  black:  [24, 22, 21],      // lamp black
+  board:  [23, 22, 20],      // the mount the prints hang on
+};
+
+// ---- seeded randomness and noise ---------------------------------------
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeNoise(seed) {
+  const r = rng(seed), p = new Uint8Array(512), g = [];
+  const perm = [...Array(256).keys()];
+  for (let i = 255; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+  for (let i = 0; i < 512; i++) p[i] = perm[i & 255];
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; g.push([Math.cos(a), Math.sin(a)]); }
+  const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
+  return (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const X = xi & 255, Y = yi & 255;
+    const d = (h, dx, dy) => { const v = g[h & 15]; return v[0] * dx + v[1] * dy; };
+    const n00 = d(p[X + p[Y]], xf, yf), n10 = d(p[X + 1 + p[Y]], xf - 1, yf);
+    const n01 = d(p[X + p[Y + 1]], xf, yf - 1), n11 = d(p[X + 1 + p[Y + 1]], xf - 1, yf - 1);
+    const u = fade(xf), v = fade(yf);
+    return (n00 + u * (n10 - n00)) + v * ((n01 + u * (n11 - n01)) - (n00 + u * (n10 - n00)));
+  };
+}
+function fbm(n, x, y, oct, lac = 2.03, gain = 0.5) { let s = 0, a = 1, f = 1, t = 0; for (let i = 0; i < oct; i++) { s += a * n(x * f, y * f); t += a; a *= gain; f *= lac; } return s / t * 1.6; }
+const hash = (x, y, s) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 2147483647) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+// a low-frequency field sampled on a coarse grid and bilinearly upsampled (cheap)
+function coarse(w, h, step, fn) {
+  const gw = Math.ceil(w / step) + 2, gh = Math.ceil(h / step) + 2, g = new Float32Array(gw * gh);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) g[j * gw + i] = fn(i * step, j * step);
+  const o = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) { const gy = y / step, j = Math.floor(gy), fy = gy - j;
+    for (let x = 0; x < w; x++) { const gx = x / step, i = Math.floor(gx), fx = gx - i, k = j * gw + i;
+      o[y * w + x] = (g[k] * (1 - fx) + g[k + 1] * fx) * (1 - fy) + (g[k + gw] * (1 - fx) + g[k + gw + 1] * fx) * fy; } }
+  return o;
+}
+
+// ---- a print: an RGB float buffer with its own unit system (1000 x 1333 units) -------------
+class Print {
+  constructor(w, h, seed) {
+    this.w = w; this.h = h; this.U = w / 1000; this.seed = seed;
+    this.r = new Float32Array(w * h); this.g = new Float32Array(w * h); this.b = new Float32Array(w * h);
+    this.cv = document.createElement('canvas'); this.cv.width = w; this.cv.height = h;
+    this.cx = this.cv.getContext('2d', { willReadFrequently: true });
+    this.n = makeNoise(seed); this.n2 = makeNoise(seed + 101); this.n3 = makeNoise(seed + 202);
+  }
+  // draw something white into the scratch canvas (in units) and read it back as a 0..1 field
+  field(draw, blurUnits = 0) {
+    const c = this.cx, U = this.U;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.filter = 'none'; c.clearRect(0, 0, this.w, this.h);
+    c.filter = blurUnits > 0 ? `blur(${(blurUnits * U).toFixed(2)}px)` : 'none';
+    c.setTransform(U, 0, 0, U, 0, 0); c.fillStyle = '#fff'; c.strokeStyle = '#fff';
+    draw(c);
+    c.filter = 'none'; c.setTransform(1, 0, 0, 1, 0, 0);
+    const d = c.getImageData(0, 0, this.w, this.h).data, f = new Float32Array(this.w * this.h);
+    for (let i = 0; i < f.length; i++) f[i] = d[i * 4 + 3] / 255;
+    return f;
+  }
+  // a torn edge: threshold a blurred field against fractal noise. Returns the sheet and its torn white core.
+  tear(field, { amp = 0.3, freq = 1 / 22, rim = 0.12, rimVar = 1, seed = 0 } = {}) {
+    const { w, h, U } = this, n = makeNoise(this.seed * 7 + seed), m = makeNoise(this.seed * 13 + seed);
+    const a = new Float32Array(w * h), c = new Float32Array(w * h), aa = 0.5 / (U * 1.4);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x, f = field[i];
+      if (f <= 0.001) continue; if (f >= 0.999) { a[i] = 1; c[i] = 1; continue; }
+      const ux = x / U, uy = y / U;
+      const big = fbm(n, ux * freq, uy * freq, 3), fine = fbm(m, ux * freq * 9, uy * freq * 9, 3);
+      const v = f + big * amp + fine * amp * 0.22;
+      const k = aa * 0.12 + 0.012;
+      a[i] = smooth(0.5 - k, 0.5 + k, v);
+      // the white core: wider where a slow noise says the tear ran at an angle
+      const rw = rim * clamp(0.55 + rimVar * fbm(n, ux * freq * 0.35 + 9, uy * freq * 0.35, 2), 0, 1.6);
+      const vc = v + rw + fine * amp * 0.5;
+      c[i] = smooth(0.5 - k, 0.5 + k, vc);
+    }
+    return { a, c };
+  }
+  // light falls from the upper left: a soft offset shadow under a lifted sheet
+  shadow(alpha, { dx = 2.2, dy = 3.4, blur = 4, k = 0.42 } = {}) {
+    const { w, h, U } = this, src = document.createElement('canvas'); src.width = w; src.height = h;
+    const sc = src.getContext('2d'), im = sc.createImageData(w, h);
+    for (let i = 0; i < alpha.length; i++) im.data[i * 4 + 3] = alpha[i] * 255;
+    sc.putImageData(im, 0, 0);
+    const c = this.cx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h);
+    c.filter = `blur(${(blur * U).toFixed(2)}px)`; c.drawImage(src, dx * U, dy * U); c.filter = 'none';
+    const d = c.getImageData(0, 0, w, h).data;
+    for (let i = 0; i < alpha.length; i++) { const s = 1 - k * d[i * 4 + 3] / 255; this.r[i] *= s; this.g[i] *= s; this.b[i] *= s; }
+  }
+  // lay a colour through an alpha with a per-pixel tone (multiplier) function
+  lay(alpha, col, tone) {
+    const { w } = this;
+    for (let i = 0; i < alpha.length; i++) { const a = alpha[i]; if (a <= 0) continue;
+      const t = tone ? tone(i % w, (i / w) | 0, i) : 1;
+      this.r[i] += (col[0] * t - this.r[i]) * a; this.g[i] += (col[1] * t - this.g[i]) * a; this.b[i] += (col[2] * t - this.b[i]) * a; }
+  }
+  // paper: gentle mottling and tooth
+  paperTone(seed, amt = 1) {
+    const { w, h, U } = this, n = makeNoise(this.seed * 31 + seed);
+    const mott = coarse(w, h, Math.max(2, Math.round(6 * U)), (x, y) => fbm(n, x / U / 90, y / U / 90, 4));
+    return (x, y, i) => 1 + amt * (0.035 * mott[i] + 0.028 * (hash(x, y, seed) - 0.5));
+  }
+  // gouache: opaque pigment laid in visible passes along a direction (radians)
+  gouacheTone(seed, dir, amt = 1) {
+    const { w, h, U } = this, n = makeNoise(this.seed * 17 + seed), m = makeNoise(this.seed * 19 + seed);
+    const cs = Math.cos(dir), sn = Math.sin(dir);
+    const passes = coarse(w, h, Math.max(2, Math.round(3 * U)), (x, y) => {
+      const u = (x * cs + y * sn) / U, v = (-x * sn + y * cs) / U;
+      return 0.6 * fbm(n, u / 520, v / 46, 3) + 0.4 * fbm(m, u / 160, v / 9, 3);
+    });
+    const mott = coarse(w, h, Math.max(2, Math.round(8 * U)), (x, y) => fbm(m, x / U / 240 + 4, y / U / 240, 3));
+    return (x, y, i) => 1 + amt * (0.055 * passes[i] + 0.04 * mott[i] + 0.03 * (hash(x, y, seed) - 0.5));
+  }
+  // the ground: rag paper, then (if a colour is given) opaque gouache laid in overlapping passes
+  // that stop short of the edge, so the paper shows round a hand-painted border
+  ground(col, dir, seed, { margin = 30, step = 80, width = 58 } = {}) {
+    const all = new Float32Array(this.w * this.h).fill(1);
+    this.lay(all, P.rag, this.paperTone(seed + 1));
+    if (!col) return;
+    const R = rng(seed * 91), vertical = Math.abs(Math.sin(dir)) > 0.5;
+    const span = vertical ? 1000 : 1333, len = vertical ? 1333 : 1000;
+    const tone = this.gouacheTone(seed, dir);
+    const lanes = Math.ceil((span - 2 * margin - 2 * width * 0.55) / step);
+    for (let k = 0; k <= lanes; k++) {
+      const cc = margin + width * 0.55 + (span - 2 * margin - 2 * width * 0.55) * k / lanes;
+      const a = margin + R() * 10, b = len - margin - R() * 16, pts = [];
+      for (let q = 0; q <= 4; q++) { const s = a + (b - a) * q / 4, o = cc + (R() - 0.5) * 9; pts.push(vertical ? [o, len - s] : [s, o]); }
+      const { a: al } = this.brush(pts, col, { width, bristles: 240, seed: seed * 50 + k, dry: 0.2, edgeDry: 0.04, thick: 1.75, startRag: 14, taperIn: 0.0, taperOut: 0.0, layIt: false });
+      const shade = 1 + (R() - 0.5) * 0.07;
+      this.lay(al, col, (x, y, i) => tone(x, y, i) * shade);
+    }
+  }
+
+  // a torn sheet of coloured paper with shadow and white core
+  sheet(draw, col, o = {}) {
+    const f = this.field(draw, o.blur ?? 7);
+    const { a, c } = this.tear(f, o);
+    this.shadow(c, o.shadow);
+    this.lay(c, P.core, this.paperTone(o.seed + 3 || 3, 0.7));
+    const tone = o.gouache != null ? this.gouacheTone(o.seed + 5 || 5, o.gouache, 0.8) : this.paperTone(o.seed + 7 || 7);
+    this.lay(a, col, tone);
+    return a;
+  }
+
+  // one loaded brush, dragged once: bristles that run dry, with a splintered end
+  brush(pts, col, { width = 60, widths = null, bristles = 150, seed = 1, dry = 0.55, taperIn = 0.05, taperOut = 0.35, edgeDry = 0.45, thick = 1, startRag = 9, soften = 0.4, lo = 0.06, hi = 0.5, shadowK = 0.18, toneAmt = 0.6, layIt = true, dir = 0 } = {}) {
+    const U = this.U, R = rng(this.seed * 1000 + seed), n = makeNoise(this.seed * 3 + seed);
+    // Catmull-Rom through the points, resampled by arc length; u carries the control-point index
+    const raw = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      for (let s = 0; s < 40; s++) { const t = s / 40, t2 = t * t, t3 = t2 * t;
+        raw.push([...[0, 1].map(k => 0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3)), i + t]); }
+    }
+    raw.push([...pts[pts.length - 1], pts.length - 1]);
+    const L = [0]; for (let i = 1; i < raw.length; i++) L.push(L[i - 1] + Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]));
+    const total = L[L.length - 1], N = Math.ceil(total / 1.0), path = [];
+    for (let k = 0, j = 0; k <= N; k++) { const s = k / N * total; while (j < L.length - 2 && L[j + 1] < s) j++;
+      const f = (s - L[j]) / (L[j + 1] - L[j] || 1); path.push([0, 1, 2].map(q => raw[j][q] + (raw[j + 1][q] - raw[j][q]) * f)); }
+    const nrm = path.map((p, k) => { const a = path[Math.max(0, k - 3)], b = path[Math.min(path.length - 1, k + 3)]; const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; });
+    const wAt = u => { if (!widths) return 1; const i = Math.min(widths.length - 2, Math.floor(u)), f = u - i; return widths[i] + (widths[i + 1] - widths[i]) * smooth(0, 1, f); };
+    const press = (t, u) => wAt(u) * smooth(0, Math.max(1e-3, taperIn), t) * (1 - 0.8 * smooth(1 - taperOut, 1.02, t)) * (1 + 0.1 * n(t * 7, 3.3));
+    const f = this.field(c => {
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      // the bristles, each with its own load, running dry at its own rate, set down a hair apart
+      for (let b = 0; b < bristles; b++) {
+        const off0 = (R() * 2 - 1), ink = 0.85 + R() * 0.4, rate = dry * (0.5 + 1.1 * R()), lw = Math.max(0.3, width / bristles * thick * (2.2 + R() * 3.2));
+        const edge = Math.abs(off0), bs = R() * 100, start = (R() * R() * 1.4 + edge * edge) * startRag / path.length;
+        c.lineWidth = lw; c.globalAlpha = 0.5 + 0.45 * R(); c.beginPath(); let down = false;
+        for (let k = 1; k < path.length; k++) {
+          const t = k / path.length, wv = width * press(t, path[k][2]);
+          if (t < start) continue;
+          const off = off0 * (0.96 + 0.04 * n(t * 4, bs + 7));
+          const left = ink - Math.pow(t, 1.8) * rate * 1.5 - edge * edge * edge * edgeDry * (0.4 + t);
+          const on = left + 0.3 * n(t * (10 + edge * 40), bs) + 0.5 * clamp(1 - left, 0, 1) * n(t * total / 5, bs + 3) > 0.2;
+          const x = path[k][0] + nrm[k][0] * off * wv, y = path[k][1] + nrm[k][1] * off * wv;
+          if (on) { if (!down) { c.moveTo(x, y); down = true; } else c.lineTo(x, y); } else down = false;
+        }
+        c.stroke();
+      }
+      c.globalAlpha = 1;
+    }, soften);
+    const a = new Float32Array(f.length);
+    // paper tooth: where the brush is thin, pigment catches only on the raised grain
+    const W = this.w;
+    for (let i = 0; i < f.length; i++) { const v = f[i]; if (v <= 0) continue; if (v >= 0.98) { a[i] = 1; continue; }
+      const x = i % W, y = (i / W) | 0, tooth = 0.3 * (hash(x >> 2, y >> 2, 12) - 0.5) + 0.35 * (hash(x >> 1, y >> 1, 13) - 0.5) + 0.35 * (hash(x, y, 9) - 0.5);
+      a[i] = smooth(lo, hi, v + 0.55 * tooth * (1 - v)); }
+    if (!layIt) return { path, a };
+    const tone = this.gouacheTone(seed + 40, dir, toneAmt);
+    if (shadowK) this.shadow(a, { dx: 0.6, dy: 0.9, blur: 1.2, k: shadowK });
+    this.lay(a, col, (x, y, i) => tone(x, y, i) * (0.93 + 0.09 * (1 - f[i])));
+    return { path, a };
+  }
+
+  // drops thrown off the end of a fast stroke, or run down from a wet one
+  drops(list, col) {
+    const f = this.field(c => { for (const d of list) {
+      if (d.drip) { // a run of wet paint: thins as it goes, wanders a little, gathers in a bead
+        const ex = d.x + (d.dx || 0), ey = d.y + d.len, steps = 24; c.lineCap = 'round';
+        for (let k = 0; k < steps; k++) { const t0 = k / steps, t1 = (k + 1) / steps, wob = q => Math.sin(q * 5.3 + d.x) * d.w * 0.25 * q;
+          c.lineWidth = d.w * (1.25 - 0.55 * t0); c.beginPath();
+          c.moveTo(d.x + (ex - d.x) * t0 + wob(t0), d.y + d.len * t0); c.lineTo(d.x + (ex - d.x) * t1 + wob(t1), d.y + d.len * t1); c.stroke(); }
+        c.beginPath(); c.ellipse(ex + Math.sin(5.3 + d.x) * d.w * 0.25, ey, d.w * 0.62, d.w * 0.8, 0, 0, Math.PI * 2); c.fill(); }
+      else { c.save(); c.translate(d.x, d.y); c.rotate(d.rot || 0); c.beginPath(); c.ellipse(0, 0, d.r * (d.stretch || 1), d.r, 0, 0, Math.PI * 2); c.fill(); c.restore(); }
+    } }, 0);
+    const tone = this.paperTone(77, 0.6);
+    this.shadow(f, { dx: 0.4, dy: 0.6, blur: 0.8, k: 0.15 });
+    this.lay(f, col, tone);
+  }
+
+  // type scissored from paper and pasted: each letter its own cut, a touch off its line
+  cut(text, x, y, size, col, { track = 0, seed = 1, rot = 0.012, jit = 2.2 } = {}) {
+    const R = rng(this.seed * 500 + seed);
+    const f = this.field(c => {
+      c.font = `${size}px Erica`; c.textBaseline = 'alphabetic';
+      let cx = x;
+      for (const ch of text) {
+        const wch = c.measureText(ch).width;
+        c.save(); c.translate(cx + wch / 2, y + (R() - 0.5) * jit); c.rotate((R() - 0.5) * 2 * rot);
+        c.fillText(ch, -wch / 2, 0); c.restore();
+        cx += wch + track;
+      }
+    }, 1.1);
+    const { a, c } = this.tear(f, { amp: 0.12, freq: 1 / 60, rim: 0.02, rimVar: 0.4, seed: 900 + seed });
+    this.shadow(a, { dx: 1.3, dy: 2.0, blur: 2.2, k: 0.4 });
+    this.lay(a, col, this.paperTone(300 + seed, 0.8));
+  }
+  textWidth(text, size, track = 0) { const c = this.cx; c.setTransform(1, 0, 0, 1, 0, 0); c.font = `${size}px Erica`; let s = 0; for (const ch of text) s += c.measureText(ch).width + track; return s - track; }
+
+  // whispered labels in mono, printed straight onto the sheet
+  label(text, x, y, size, col, { align = 'left', alpha = 0.85, track = 0.08 } = {}) {
+    const f = this.field(c => { c.font = `${size}px DMMono`; c.letterSpacing = `${track * size}px`; c.textAlign = align; c.fillText(text, x, y); c.letterSpacing = '0px'; }, 0);
+    for (let i = 0; i < f.length; i++) f[i] *= alpha;
+    this.lay(f, col, null);
+  }
+  // the count: eight beats along the foot of the print; the gesture's beats in full, the rest faint
+  counts(y, col, marked, { x0 = 90, x1 = 910 } = {}) {
+    const f = this.field(c => {
+      c.font = '15px DMMono'; c.textAlign = 'center';
+      for (let k = 0; k < 8; k++) {
+        const x = x0 + (x1 - x0) * k / 7, on = marked.includes(k + 1);
+        c.globalAlpha = on ? 0.95 : 0.45; c.fillText(String(k + 1), x, y);
+        if (on) { c.beginPath(); c.arc(x, y - 22, 2.6, 0, Math.PI * 2); c.fill(); }
+      }
+    }, 0);
+    this.lay(f, col, null);
+  }
+  // the last pass: grain over everything, and a little light from the upper left
+  finish() {
+    const { w, h } = this;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x, g = 1 + 0.022 * (hash(x, y, 4242) - 0.5) + 0.012 * (hash(x >> 1, y >> 1, 77) - 0.5);
+      const light = 1.025 - 0.05 * (x / w * 0.4 + y / h * 0.6);
+      const k = g * light; this.r[i] *= k; this.g[i] *= k; this.b[i] *= k;
+    }
+  }
+  toCanvas() {
+    const out = document.createElement('canvas'); out.width = this.w; out.height = this.h;
+    const c = out.getContext('2d'), im = c.createImageData(this.w, this.h), d = im.data;
+    for (let i = 0; i < this.r.length; i++) { d[i * 4] = this.r[i]; d[i * 4 + 1] = this.g[i]; d[i * 4 + 2] = this.b[i]; d[i * 4 + 3] = 255; }
+    c.putImageData(im, 0, 0); return out;
+  }
+}
+
+// ---- the three prints ----------------------------------------------------------------------
+// coordinates are in print units: 1000 wide, 1333 high
+
+function undertow(p) {
+  p.ground(STAGE >= 1 ? P.ultra : null, 0.04, 11);                                  // ultramarine, brushed across
+  if (STAGE >= 2) {
+    // a vast sheet of rag paper torn along a slow swell: the floor of the sea
+    p.sheet(c => { c.beginPath(); c.moveTo(-60, 840); c.bezierCurveTo(240, 700, 520, 960, 1060, 770); c.lineTo(1060, 1400); c.lineTo(-60, 1400); c.fill(); },
+      P.rag, { amp: 0.42, freq: 1 / 26, rim: 0.16, blur: 8, seed: 1 });
+    // the small answer: one vermilion scrap high in the dark
+    p.sheet(c => { c.save(); c.translate(205, 268); c.rotate(-0.07); c.fillRect(-52, -58, 104, 116); c.restore(); },
+      P.verm, { amp: 0.3, freq: 1 / 16, rim: 0.12, blur: 4, seed: 2 });
+  }
+  if (STAGE >= 3) {
+    // the gesture: a sweep that is pulled down and under, ending dry
+    p.brush([[905, 300], [760, 400], [520, 520], [310, 650], [205, 800], [250, 935], [430, 985], [640, 965]],
+      P.black, { width: 66, widths: [0.7, 0.85, 1.0, 1.1, 1.0, 0.8, 0.65, 0.55], bristles: 320, seed: 3, dry: 0.9, taperIn: 0.02, taperOut: 0.18, startRag: 36 });
+  }
+  if (STAGE >= 4) {
+    const size = 128, track = 4, wv = p.textWidth('UNDERTOW', size, track);
+    p.cut('UNDERTOW', 1000 - 70 - wv, 1180, size, P.black, { track, seed: 1 });
+    p.label('I', 70, 96, 22, P.rag, { alpha: 0.9 });
+    p.label('14—16.03', 930, 96, 18, P.rag, { align: 'right', alpha: 0.9 });
+    p.counts(1262, P.black, [1, 2, 3, 4, 5, 6, 7, 8], { x0: 70, x1: 930 });
+  }
+}
+
+function kindling(p) {
+  p.ground(STAGE >= 1 ? P.verm : null, Math.PI / 2 + 0.05, 21);                     // vermilion, brushed upward
+  if (STAGE >= 2) {
+    // a tall ochre arch rising from the foot of the sheet
+    p.sheet(c => { c.beginPath(); c.moveTo(70, 1400); c.lineTo(70, 520); c.bezierCurveTo(70, 210, 250, 150, 360, 150); c.bezierCurveTo(470, 150, 640, 230, 640, 520); c.lineTo(640, 1400); c.fill(); },
+      P.ochre, { amp: 0.4, freq: 1 / 24, rim: 0.15, blur: 8, seed: 4 });
+    // the small answer: an ultramarine disc thrown to the upper right
+    p.sheet(c => { c.beginPath(); c.arc(812, 238, 62, 0, Math.PI * 2); c.fill(); },
+      P.ultra, { amp: 0.3, freq: 1 / 14, rim: 0.12, blur: 4, seed: 5 });
+  }
+  if (STAGE >= 3) {
+    // the gesture: a flick, fast, from low on the right up through the arch's shoulder
+    const { path } = p.brush([[772, 1010], [705, 850], [612, 680], [560, 515], [585, 390], [665, 300]],
+      P.black, { width: 44, widths: [1.1, 1.0, 0.85, 0.7, 0.5, 0.35], bristles: 240, seed: 6, dry: 1.1, taperIn: 0.02, taperOut: 0.3, startRag: 40 });
+    const R = rng(66), end = path[path.length - 1], pre = path[path.length - 40];
+    const dir = Math.atan2(end[1] - pre[1], end[0] - pre[0]), drops = [];
+    for (let k = 0; k < 16; k++) { const d = 18 + Math.pow(R(), 1.6) * 150, sp = (R() - 0.5) * 0.7;
+      drops.push({ x: end[0] + Math.cos(dir + sp) * d, y: end[1] + Math.sin(dir + sp) * d, r: 0.8 + Math.pow(R(), 2.5) * 6.5 * (1 - d / 190), stretch: 1.2 + R() * 1.2, rot: dir + sp }); }
+    p.drops(drops, P.black);
+  }
+  if (STAGE >= 4) {
+    const size = 128, track = 4;
+    p.cut('KINDLING', 70, 1180, size, P.ultra, { track, seed: 2 });
+    p.label('II', 70, 96, 22, P.black, { alpha: 0.8 });
+    p.label('09—11.04', 930, 96, 18, P.black, { align: 'right', alpha: 0.8 });
+    p.counts(1262, P.black, [7, 8], { x0: 70, x1: 930 });
+  }
+}
+
+function thaw(p) {
+  p.ground(STAGE >= 1 ? P.ochre : null, 0.0, 31);                                   // raw ochre, brushed across
+  if (STAGE >= 2) {
+    // a great ultramarine disc, half off the sheet
+    p.sheet(c => { c.beginPath(); c.arc(770, 300, 440, 0, Math.PI * 2); c.fill(); },
+      P.ultra, { amp: 0.42, freq: 1 / 28, rim: 0.16, blur: 9, seed: 7 });
+    // the small answer: a scrap of rag paper low on the left
+    p.sheet(c => { c.save(); c.translate(168, 1000); c.rotate(0.06); c.fillRect(-44, -38, 88, 76); c.restore(); },
+      P.rag, { amp: 0.3, freq: 1 / 14, rim: 0.1, blur: 4, seed: 8 });
+  }
+  if (STAGE >= 3) {
+    // the gesture: one slow vermilion fall from the disc's edge, still wet, running
+    p.brush([[372, 118], [400, 300], [366, 470], [404, 640], [384, 800], [392, 900]],
+      P.verm, { width: 40, widths: [0.8, 1.1, 0.8, 1.05, 0.9, 0.75], bristles: 260, seed: 9, dry: 0.35, taperIn: 0.01, taperOut: 0.12, startRag: 24, dir: Math.PI / 2 });
+    const drips = [{ x: 372, y: 820, len: 190, w: 5 }, { x: 404, y: 860, len: 262, w: 6.4, dx: 2 }, { x: 389, y: 888, len: 92, w: 4 }, { x: 418, y: 760, len: 66, w: 3 }];
+    p.drops(drips.map(d => ({ ...d, drip: true })), P.verm);
+  }
+  if (STAGE >= 4) {
+    const size = 128, track = 4, wv = p.textWidth('THAW', size, track);
+    p.cut('THAW', 1000 - 70 - wv, 1180, size, P.black, { track, seed: 3 });
+    p.label('III', 70, 96, 22, P.black, { alpha: 0.8 });
+    p.label('21—23.05', 930, 96, 18, P.rag, { align: 'right', alpha: 0.9 });
+    p.counts(1262, P.black, [1, 2, 3, 4], { x0: 70, x1: 930 });
+  }
+}
+
+const PRINTS = [[undertow, 11], [kindling, 23], [thaw, 37]];
+
+// ---- the sheet: three prints hung on a dark mount ------------------------------------------------
+const SHEET = { w: 1920, h: 1080, pw: 560, top: 120, gap: 60, side: 60 };
+SHEET.ph = SHEET.pw * 4 / 3;
+
+async function main() {
+  await document.fonts.load('128px Erica'); await document.fonts.load('18px DMMono');
+  const out = document.getElementById('out'), c = out.getContext('2d');
+  if (VIEW !== 'sheet') {
+    const [fn, seed] = PRINTS[+VIEW], w = Math.round(SHEET.pw * SCALE), h = Math.round(w * 4 / 3);
+    const p = new Print(w, h, seed); fn(p); p.finish();
+    out.width = w; out.height = h; c.drawImage(p.toCanvas(), 0, 0);
+    window.__ready = true; return;
+  }
+  out.width = SHEET.w * SCALE; out.height = SHEET.h * SCALE;
+  // the mount: a dark board with a soft mottle
+  const mount = new Print(out.width, out.height, 5);
+  const all = new Float32Array(mount.w * mount.h).fill(1);
+  mount.lay(all, P.board, mount.paperTone(1, 0.8));
+  const rects = PRINTS.map((_, k) => [SHEET.side + k * (SHEET.pw + SHEET.gap), SHEET.top, SHEET.pw, SHEET.ph]);
+  // each print lifts a little off the board
+  const sh = mount.field(cc => { cc.setTransform(SCALE, 0, 0, SCALE, 0, 0); for (const [x, y, w, h] of rects) cc.fillRect(x + 3, y + 5, w, h); }, 0);
+  mount.U = SCALE; mount.shadow(sh, { dx: 0, dy: 0, blur: 9, k: 0.55 });
+  c.drawImage(mount.toCanvas(), 0, 0);
+  // caption under the hang
+  c.fillStyle = 'rgba(236,228,211,0.62)'; c.font = `${13 * SCALE}px DMMono`; c.letterSpacing = `${1.6 * SCALE}px`;
+  c.fillText('VEY DANCE COMPANY', SHEET.side * SCALE, (SHEET.top + SHEET.ph + 70) * SCALE);
+  c.textAlign = 'right'; c.fillText('SPRING SEASON 2027', (SHEET.w - SHEET.side) * SCALE, (SHEET.top + SHEET.ph + 70) * SCALE);
+  for (let k = 0; k < 3; k++) {
+    const [fn, seed] = PRINTS[k], [x, y, w, h] = rects[k];
+    const p = new Print(Math.round(w * SCALE), Math.round(h * SCALE), seed); fn(p); p.finish();
+    c.drawImage(p.toCanvas(), Math.round(x * SCALE), Math.round(y * SCALE));
+  }
+  window.__ready = true;
+}
+main().catch(e => { document.title = 'ERROR ' + e.message; console.error(e); window.__error = String(e.stack || e); });
+</script>
+</body>
+</html>

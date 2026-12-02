@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ostra-3 · launch to orbit</title>
+<meta name="viewport" content="width=1920">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/archivo/wdth.css">
+<link rel="stylesheet" href="node_modules/@fontsource/dm-mono/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/dm-mono/500.css">
+<style>
+  :root {
+    --ground: #141413; --text: #ecebe8; --muted: #9d9a93; --amber: #f0a050;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+  body { color: var(--text); font-family: 'DM Mono', monospace; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; }
+  canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #grain { opacity: .12; mix-blend-mode: overlay; }
+
+  .mono-label { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 17px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+
+  /* countdown: left third, big condensed numerals in a mask */
+  #count { position: absolute; left: 150px; top: 236px; }
+  #count .mono-label { display: block; margin-bottom: 18px; }
+  #count .mask { position: relative; height: 430px; width: 420px; overflow: hidden; }
+  #count .digit { position: absolute; left: -10px; top: 0; font-family: 'Archivo Variable', sans-serif; font-weight: 800;
+    font-variation-settings: 'wdth' 62; font-size: 520px; line-height: 430px; letter-spacing: -.02em; will-change: transform; }
+  #count .rule { height: 2px; width: 320px; background: var(--text); transform-origin: 0 50%; margin-top: 22px; }
+
+  /* mission clock, top left */
+  #clock { position: absolute; left: 150px; top: 112px; display: flex; align-items: baseline; gap: 22px; }
+  #clock .t { font-family: 'Archivo Variable', sans-serif; font-weight: 600; font-variation-settings: 'wdth' 80; font-size: 56px;
+    letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+  #clock .t b { color: var(--amber); font-weight: 600; }
+  #clock .mono-label { transform: translateY(-6px); }
+
+  /* telemetry, bottom left */
+  #tele { position: absolute; left: 150px; top: 760px; display: grid; grid-template-columns: 150px auto; row-gap: 16px; }
+  #tele .row { display: contents; }
+  #tele .k, #tele .v { will-change: transform, opacity; }
+  #tele .k { font-size: 17px; font-weight: 500; letter-spacing: .22em; color: var(--muted); padding-top: 12px; }
+  #tele .v { font-family: 'Archivo Variable', sans-serif; font-weight: 500; font-variation-settings: 'wdth' 85; font-size: 44px;
+    font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  #tele .v small { font-family: 'DM Mono', monospace; font-size: 16px; letter-spacing: .16em; color: var(--muted); margin-left: 12px; }
+
+  /* event labels, positioned each frame next to their tick on the trajectory */
+  .ev { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform, opacity; }
+  .ev .n { font-size: 18px; font-weight: 500; letter-spacing: .2em; color: var(--text); }
+  .ev .w { font-size: 15px; letter-spacing: .14em; color: var(--muted); margin-top: 6px; }
+
+  /* title */
+  #title { position: absolute; left: 150px; top: 206px; }
+  #title .mask { overflow: hidden; height: 172px; padding-right: .1em; }
+  #title h1 { font-family: 'Archivo Variable', sans-serif; font-weight: 300; font-variation-settings: 'wdth' 125; font-size: 150px;
+    line-height: 172px; letter-spacing: .04em; white-space: nowrap; }
+  #title h1 span { display: inline-block; will-change: transform; }
+  #title .sub { display: flex; gap: 44px; margin-top: 20px; font-size: 20px; letter-spacing: .22em; color: var(--muted); }
+  #title .sub b { color: var(--text); font-weight: 500; }
+  #title .sub span { display: inline-block; will-change: transform, opacity; }
+
+  #dip { position: absolute; inset: 0; background: var(--ground); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="world" width="1920" height="1080"></canvas>
+  <canvas id="grain" width="1920" height="1080"></canvas>
+
+  <div id="count">
+    <span class="mono-label">Ostra-3 · Liftoff in</span>
+    <div class="mask">
+      <div class="digit" data-n="3">3</div>
+      <div class="digit" data-n="2">2</div>
+      <div class="digit" data-n="1">1</div>
+    </div>
+    <div class="rule"></div>
+  </div>
+
+  <div id="clock"><div class="t"><b>T+</b> <span id="clockv">00:00:00</span></div><span class="mono-label">Mission time</span></div>
+
+  <div id="tele">
+    <div class="row"><div class="k">ALT</div><div class="v"><span id="alt">0.0</span><small>KM</small></div></div>
+    <div class="row"><div class="k">VEL</div><div class="v"><span id="vel">0.00</span><small>KM/S</small></div></div>
+    <div class="row"><div class="k">RANGE</div><div class="v"><span id="rng">0</span><small>KM</small></div></div>
+  </div>
+
+  <div id="events"></div>
+
+  <div id="title">
+    <div class="mask"><h1 id="name"></h1></div>
+    <div class="sub"><span><b>IN ORBIT</b></span><span>412 × 418 KM</span><span>51.6°</span></div>
+  </div>
+
+  <div id="dip"></div>
+</div>
+<script src="film.js"></script>
+</body>
+</html>

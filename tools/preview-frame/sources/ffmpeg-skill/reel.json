@@ -1,0 +1,39 @@
+{
+  "output": "reel.mp4",
+  "brand": "brand.json",
+  "frame": {
+    "aspect": "9:16",
+    "width": 1080,
+    "fps": 24
+  },
+  "clips": [
+    {
+      "src": "reel_cut.mp4",
+      "in": 0,
+      "out": 10.0
+    }
+  ],
+  "transition": {
+    "type": "none"
+  },
+  "captions": {
+    "srt": "lines.srt",
+    "size": 10,
+    "position": "bottom",
+    "outline": 0.6
+  },
+  "graphics": [
+    {
+      "template": "title",
+      "title": "TEARS OF STEEL",
+      "start": 7.9,
+      "end": 10.0,
+      "scale": 0.8
+    }
+  ],
+  "export": {
+    "preset": "reels",
+    "crf": 14,
+    "normalize": false
+  }
+}

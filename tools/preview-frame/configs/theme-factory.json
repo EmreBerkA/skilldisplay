@@ -1,0 +1,31 @@
+{
+  "skill": "Theme Factory",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Theme my Stage 9 route book. Show me the ten themes; I pick Forest Canopy. Then make one of your own.",
+  "process": {
+    "files": [
+      "themes/summit-asphalt.md",
+      "themes.js",
+      "contrast.mjs",
+      "index.html"
+    ],
+    "codeTitle": "themes/summit-asphalt.md",
+    "code": [
+      "# Summit Asphalt",
+      "- **Asphalt**: `#1c1b19` - Slide backgrounds",
+      "- **Chalk**: `#efe9dc` - Headings and body text",
+      "- **Road Red**: `#d9452b` - The one accent: the summit, …",
+      "- **Headers**: Barlow Condensed ExtraBold Italic, upper case",
+      "- **Body Text**: Barlow"
+    ],
+    "renderTitle": "Contrast check",
+    "command": "$ node contrast.mjs",
+    "done": "Forest Canopy  head 9.4  text 9.4  muted 4.2  ok"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.0
+  }
+}

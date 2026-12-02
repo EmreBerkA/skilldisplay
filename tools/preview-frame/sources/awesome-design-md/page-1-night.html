@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UMBRA 27 · 31 Jul – 2 Aug 2027 · Kessel Flat</title>
+<!-- Built from DESIGN.md #1: design-md/spacex (see SPEC.md). D-DIN is not on npm; Barlow is the free
+     DIN-style substitute: condensed bold for display, regular for UI. -->
+<link rel="stylesheet" href="node_modules/@fontsource/barlow-condensed/latin-700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/barlow/latin-400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/barlow/latin-700.css">
+<style>
+:root {
+  /* colors (DESIGN.md: black, white and the imagery, nothing else) */
+  --canvas-night: #000000;
+  --canvas-night-soft: #0a0a0a;
+  --on-primary: #ffffff;
+  --on-primary-mute: #f0f0fa;
+  --hairline-on-dark: #3a3a3f;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --ui: "Barlow", Arial, Verdana, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--canvas-night); color: var(--on-primary); }
+body { font: 400 16px/1.5 var(--ui); letter-spacing: .32px; -webkit-font-smoothing: antialiased; overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+#page { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+
+/* card-photo-band: the photograph is the section */
+#photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* nav-bar-overlay: transparent over the photo, caps, 24px 32px */
+nav { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; }
+.mark { font: 700 26px/1 var(--display); letter-spacing: 5.2px; text-transform: uppercase; }
+nav ul { list-style: none; display: flex; gap: 34px; }
+nav li, .cap { font: 700 13.008px/0.94 var(--ui); letter-spacing: 1.17px; text-transform: uppercase; }
+nav li { opacity: .92; }
+
+/* inner reading column, ~1200px, over the photograph */
+.col { position: absolute; left: 50%; width: 1200px; margin-left: -600px; }
+.hero { top: 236px; }
+.eyebrow { font: 400 12px/2 var(--ui); letter-spacing: .96px; text-transform: uppercase; color: var(--on-primary-mute); }
+h1 { font: 700 80px/.95 var(--display); letter-spacing: 1.6px; text-transform: uppercase; margin-top: 10px; }
+h1 span { display: block; }
+.lead { font: 400 16px/1.7 var(--ui); letter-spacing: .32px; color: var(--on-primary-mute); max-width: 400px; margin-top: 22px; }
+/* button-ghost-on-dark: the only CTA, never filled */
+.ghost { display: inline-block; margin-top: 30px; padding: 18px 24px; border: 1px solid var(--on-primary); border-radius: 32px; font: 700 13.008px/.94 var(--ui); letter-spacing: 1.17px; text-transform: uppercase; }
+
+/* facts: micro-cap row on the lake, split by hairlines */
+.facts { bottom: 34px; display: flex; border-top: 1px solid var(--hairline-on-dark); }
+.facts div { flex: 1; padding-top: 14px; }
+.facts b { display: block; font: 700 30px/1.2 var(--display); letter-spacing: .96px; text-transform: uppercase; }
+.facts span { font: 400 12px/2 var(--ui); letter-spacing: .96px; text-transform: uppercase; color: var(--on-primary-mute); opacity: .8; }
+
+@media (max-width: 960px) { h1 { font-size: 60px; } .col { width: auto; left: 24px; right: 24px; margin: 0; } nav ul { display: none; } }
+</style>
+</head>
+<body>
+<div id="page">
+  <canvas id="photo" aria-label="A total solar eclipse over a dry lake; the whole horizon glows amber"></canvas>
+  <nav>
+    <a class="mark" href="#">Umbra</a>
+    <ul><li>Line-up</li><li>Totality</li><li>The site</li><li>Camping</li><li>Tickets</li></ul>
+  </nav>
+  <section class="col hero">
+    <p class="eyebrow">Music festival · 31 Jul – 2 Aug 2027 · Kessel Flat</p>
+    <h1><span>Umbra 27</span><span>Under totality</span></h1>
+    <p class="lead">Three nights on a dry lake. Sunday at 10:21 the stage goes silent for four minutes and twelve seconds of total eclipse.</p>
+    <a class="ghost" href="#">Get tickets</a>
+  </section>
+  <section class="col facts">
+    <div><b>3</b><span>Nights</span></div>
+    <div><b>12</b><span>Acts</span></div>
+    <div><b>1</b><span>Stage</span></div>
+    <div><b>4:12</b><span>Of totality</span></div>
+  </section>
+</div>
+<script src="eclipse.js"></script>
+<script>
+const film = location.search.includes('film');
+const cv = document.getElementById('photo');
+let ec;
+function build() {
+  ec = Eclipse(cv, { w: innerWidth, h: innerHeight, dpr: devicePixelRatio, sun: [0.7, 0.33], r: 0.07, horizon: 0.8, seed: 7 });
+}
+window.__frame = t => ec.draw(t);
+document.fonts.ready.then(() => {
+  build();
+  window.__ready = true;
+  if (!film) { const t0 = performance.now(); (function loop() { ec.draw((performance.now() - t0) / 1000); requestAnimationFrame(loop); })(); }
+});
+</script>
+</body>
+</html>

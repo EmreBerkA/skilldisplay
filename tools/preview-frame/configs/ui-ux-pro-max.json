@@ -1,0 +1,32 @@
+{
+  "skill": "UI UX Pro Max",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Design Recto, a reading app: its launch landing page and the reader itself.",
+  "process": {
+    "files": [
+      "recto/MASTER.md",
+      "recto/pages/landing.md",
+      "recto/pages/reader.md",
+      "recto/tokens.css",
+      "index.html"
+    ],
+    "codeTitle": "search.py \"reading app ebook\" --design-system --variance 6 --motion 5",
+    "code": [
+      "PATTERN  Hero + Testimonials + CTA",
+      "STYLE    Swiss Modernism 2.0 · 12-column grid, clear hierarchy",
+      "COLORS   #78716C #92400E #D97706 on #FFFBEB · Book brown + page amber",
+      "TYPE     Cormorant Garamond / Crimson Pro",
+      "AVOID    Excessive decoration",
+      "# \"line length readability\" --domain ux → Limit to 65-75 characters"
+    ],
+    "renderTitle": "Persist",
+    "command": "$ search.py \"reading app ebook\" --design-system --persist --tokens css -p \"Recto\" --page \"landing\" …",
+    "done": "Design system persisted to design-system/recto/"
+  },
+  "timing": {
+    "typeCps": 42,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

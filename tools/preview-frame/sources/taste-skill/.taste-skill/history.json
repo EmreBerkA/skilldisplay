@@ -1,0 +1,68 @@
+{
+ "photos": [
+  {
+   "trade": "workshop",
+   "draft": true,
+   "lead": null,
+   "ids": [],
+   "sections": [
+    "hero",
+    "forge",
+    "forge",
+    "anvil",
+    "anvil",
+    "tools",
+    "tools",
+    "classes"
+   ],
+   "seed": "vg29ok",
+   "at": "2026-12-02T05:18:07.674Z"
+  },
+  {
+   "trade": "workshop",
+   "draft": true,
+   "lead": "m130857602",
+   "ids": [
+    "m130857602",
+    "m19113729",
+    "m94781083",
+    "m19113721"
+   ],
+   "sections": [
+    "hero",
+    "forge",
+    "forge",
+    "anvil",
+    "anvil",
+    "tools",
+    "tools",
+    "classes"
+   ],
+   "seed": "jpa1e7",
+   "at": "2026-12-02T05:18:11.275Z"
+  }
+ ],
+ "palettes": [
+  "limewash-ochre"
+ ],
+ "types": [
+  "rethink"
+ ],
+ "dealt": [
+  "rethink",
+  "fraunces",
+  "gabarito"
+ ],
+ "moments": [
+  {
+   "id": "photo-chapters",
+   "at": "2026-12-02T05:18:25.115Z",
+   "seed": "01df837c"
+  },
+  {
+   "id": "picture-develops",
+   "at": "2026-12-02T05:18:28.889Z",
+   "seed": "f819ced4"
+  }
+ ]
+}

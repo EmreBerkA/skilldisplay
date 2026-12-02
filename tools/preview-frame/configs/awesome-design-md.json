@@ -1,0 +1,28 @@
+{
+  "skill": "Awesome DESIGN.md",
+  "meta": "Reference library · Design",
+  "color": "#d0659c",
+  "request": "Build the page for Umbra 27, an eclipse festival, from this DESIGN.md. Then from two others.",
+  "process": {
+    "files": [
+      "DESIGN.md",
+      "page-1-night.html",
+      "page-2-paper.html",
+      "page-3-catalog.html"
+    ],
+    "codeTitle": "DESIGN.md (1 of 3)",
+    "code": [
+      "canvas-night: \"#000000\"",
+      "fontFamily: \"D-DIN-Bold, Arial Narrow, Arial, …\"",
+      "letterSpacing: 1.6px",
+      "rounded: \"{rounded.pill}\"",
+      "## Do's and Don'ts",
+      "- Don't render display tiers in sentence-case or title-case …"
+    ],
+    "renderTitle": "Film",
+    "command": "$ node film.mjs --out umbra.mp4",
+    "counter": { "template": "frame {n}/330", "from": 0, "to": 300 },
+    "done": "wrote 330 frames to umbra.mp4"
+  },
+  "timing": { "typeCps": 40, "hold": 1.6, "workFor": 2.2 }
+}

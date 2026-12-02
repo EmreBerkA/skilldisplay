@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Orvelle · Hall Nine · Choose seats</title>
+  <link rel="stylesheet" href="../node_modules/@fontsource/fraunces/400.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/fraunces/400-italic.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/fraunces/900.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-mono/400.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-mono/500.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="mark">HALL&nbsp;NINE</div>
+    <div class="hold">Seats held for <span id="timer">10:00</span></div>
+    <button class="icon close" onclick="history.back()">
+      <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </header>
+
+  <main class="layout">
+    <section class="hall">
+      <div class="stage"><span>Stage</span></div>
+      <div id="map" class="map"><p class="loading">Loading seats...</p></div>
+      <div class="zoom">
+        <button class="icon" id="zoom-in"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
+        <button class="icon" id="zoom-out"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+      </div>
+      <ul class="tiers">
+        <li><i class="t1"></i>Front stalls <b>$68</b></li>
+        <li><i class="t2"></i>Stalls <b>$52</b></li>
+        <li><i class="t3"></i>Rear stalls <b>$38</b></li>
+      </ul>
+    </section>
+
+    <aside class="order">
+      <p class="when" id="when"></p>
+      <h1>Orvelle</h1>
+      <p class="sub">Tidewrack, played in full</p>
+
+      <h3>Your seats</h3>
+      <ul id="picked" class="picked"></ul>
+      <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+
+      <input class="email" type="text" placeholder="Email address...">
+      <button class="go" id="go">Continue</button>
+      <span class="clear" onclick="clearSeats()">Clear selection</span>
+    </aside>
+  </main>
+
+  <script src="seats.js"></script>
+</body>
+</html>

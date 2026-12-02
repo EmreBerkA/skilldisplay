@@ -1,0 +1,32 @@
+{
+  "skill": "Canvas Design",
+  "meta": "Claude skill · Image",
+  "color": "#4fae7b",
+  "request": "Three prints for Vey Dance Company's spring season: Undertow, Kindling and Thaw, one for each new piece.",
+  "process": {
+    "files": [
+      "philosophy.md",
+      "art.html",
+      "render.mjs",
+      "torn-cadence.png",
+      "torn-cadence.pdf"
+    ],
+    "codeTitle": "philosophy.md",
+    "code": [
+      "# Torn Cadence",
+      "A picture is built the way a body crosses a floor: in counts, …",
+      "a sheet of coloured paper torn rather than cut, …",
+      "one loaded brush dragged across everything in a single breath.",
+      "… what is ground on one page is figure on the next.",
+      "every accident is an accident that was kept on purpose."
+    ],
+    "renderTitle": "Render",
+    "command": "$ node render.mjs --out torn-cadence --scale 3 --pdf",
+    "done": "wrote torn-cadence.pdf · 3 pages, 300×400 mm"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.4
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "skill": "Motion Design Skill",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "Launch graphics for Ostra-3: a tense countdown, one big liftoff, then calm as it reaches orbit.",
+  "process": {
+    "files": [
+      "SPEC.md",
+      "index.html",
+      "film.js",
+      "film.mjs"
+    ],
+    "codeTitle": "film.js",
+    "code": [
+      "const SIG = bezier(0.4, 0, 0.2, 1);       // signature, ~80 % of moves",
+      "const ENTER = bezier(0.05, 0.7, 0.1, 1);  // entrances decelerate",
+      "const EXIT = bezier(0.3, 0, 1, 1);        // exits accelerate, 70 % …",
+      "const EXPO = p => … 1 - Math.pow(2, -10 * p); // the one Energetic moment",
+      "// telemetry: three rows, 80 ms apart; leave together before the title …",
+      "const p = prog(t, 2.75 + i * 0.08, 0.65, ENTER);"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node film.mjs --out ostra.mp4",
+    "counter": {
+      "template": "frame {n}/315",
+      "from": 0,
+      "to": 300
+    },
+    "done": "wrote 315 frames to ostra.mp4"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

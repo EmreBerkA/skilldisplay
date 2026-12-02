@@ -1,0 +1,32 @@
+{
+  "skill": "FFmpeg Skill",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Cut these clips into a 10 s teaser with one cinematic grade, captions and a title, plus a 9:16 Reel.",
+  "process": {
+    "files": [
+      "steel.cube",
+      "graded-01.mp4 … graded-04.mp4",
+      "crop.json",
+      "teaser.json",
+      "reel.json"
+    ],
+    "codeTitle": "teaser.json",
+    "code": [
+      "# color.py --correct (balance) → color.py --lut steel.cube, per clip",
+      "\"clips\": [{ \"src\": \"graded-01.mp4\", \"in\": 0.625, \"out\": 3.125 }, …],",
+      "\"frame\": { \"aspect\": \"16:9\", \"width\": 1920, \"fps\": 24, \"fit\": \"pad\" },",
+      "\"captions\": { \"srt\": \"lines.srt\", \"size\": 14, \"position\": \"bottom\" },",
+      "\"graphics\": [{ \"template\": \"title\", \"title\": \"TEARS OF STEEL\", … }],",
+      "\"export\": { \"preset\": \"youtube\", \"crf\": 14 }"
+    ],
+    "renderTitle": "Render",
+    "command": "$ python3 scripts/render.py teaser.json",
+    "done": "wrote teaser.mp4 (10.005s, 1920x1080, h264)"
+  },
+  "timing": {
+    "typeCps": 44,
+    "hold": 1.6,
+    "workFor": 2.4
+  }
+}

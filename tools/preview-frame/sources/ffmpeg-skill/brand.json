@@ -1,0 +1,8 @@
+{
+  "font": "Chakra Petch SemiBold",
+  "font_file": "fonts/ChakraPetch-600.ttf",
+  "colors": { "primary": "C9D3D6", "text": "EEF0EE", "outline": "0A0C0D", "background": "0A0C0D", "accent": "D9A066" },
+  "safe_margin": 72,
+  "styles": { "caption": { "font": "IBM Plex Sans Medium", "colour": "EEF0EE", "box": false, "position": "bottom" } },
+  "caption": { "animate": "none", "karaoke": false, "bold": false, "outline": 0 }
+}

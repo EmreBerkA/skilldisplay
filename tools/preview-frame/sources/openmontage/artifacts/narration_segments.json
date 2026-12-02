@@ -1,0 +1,26 @@
+[
+ {
+  "id": "s1",
+  "text": "In the dark of the hive, a forager dances.",
+  "audio": "projects/waggle-dance/assets/audio/s1.wav",
+  "duration": 2.357
+ },
+ {
+  "id": "s2",
+  "text": "Her angle from straight up is the flowers' angle from the sun.",
+  "audio": "projects/waggle-dance/assets/audio/s2.wav",
+  "duration": 2.891
+ },
+ {
+  "id": "s3",
+  "text": "Each second of waggling means about a kilometre.",
+  "audio": "projects/waggle-dance/assets/audio/s3.wav",
+  "duration": 2.415
+ },
+ {
+  "id": "s4",
+  "text": "Her sisters fly the map.",
+  "audio": "projects/waggle-dance/assets/audio/s4.wav",
+  "duration": 1.347
+ }
+]
