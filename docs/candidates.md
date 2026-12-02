@@ -434,6 +434,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **API key:** no.
 - **Red flags:** none. The four modules only use PIL, numpy, imageio and math: draw frames, quantise colours, drop duplicate frames, write the GIF and read its size back. No network, subprocess, eval or file access beyond the GIF paths given.
 - **Verdict:** pass.
+- **Preview brief (Kestrel, 2026-12-02):** review reused (`e4bb5d9`). Signature feature "hand-drawn, eased animation built frame by frame in Python and squeezed into Slack-ready GIFs (480 px message GIF, 128 px emoji)". Brief given to the skill: "Slack GIFs for launch night of Kestrel, our falcon racing game: one big GIF and three emoji." Message GIF: a low-poly falcon folds into a stoop, flares its wings in front of a setting sun, threads a glowing ring that bursts into sparks and climbs away over three parallax ridges, 480×480, 64 frames at 20 fps, 128 colours, 1.7 MB, seamless loop. Emoji (128×128, emoji mode, 48 colours, 12 frames): a waving checkered flag, the ring spinning, a boost gauge overshooting into the red. Warm graphite, rust, one ember accent and pale gold; PIL primitives only, the skill's `GIFBuilder`, easing and `validate_gif`. Three refine passes (composition, the falcon redrawn from above so it reads as a bird, contrast and dither fixes). Card: the four GIFs as Slack plays them, pixels doubled on a board. Source in `tools/preview-frame/sources/slack-gif-creator/`. Kestrel is invented.
 
 ### #26 Matt Pocock Skills: passed (2026-11-30)
 
