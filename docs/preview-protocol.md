@@ -68,7 +68,7 @@ The video supports the explanation; the page carries it. In `data/items.json`, w
 | Encoding | VP9, no audio, 30 fps | VP9, no audio, 30 fps, from the 1080p source (never upscaled from 720p) | JPEG quality ~80 |
 | File size | under 3 MB (hard limit 4 MB) | **up to 6 MB** (Emre, 2026-11-29) | under 200 KB |
 
-All three: 16:9; letterbox other shapes on `#141413`, never stretch. Start the explainer around CRF 28 and lower it while it stays under 6 MB; grain and fine texture need the bits. Check a full-size frame at 100 % for blocking before committing.
+All three: 16:9; letterbox other shapes on `#141413`, never stretch. The explainer should be encoded at CRF 20 or lower (as in HyperFrames, CRF 12); if it does not fit in 6 MB, make animated grain and noise subtler rather than raising the CRF, because grain at a high CRF turns 1080p soft and blocky. Check a full-size frame at 100 % for blocking before committing.
 
 **Keep the result film's source.** Save the project that produced the result (HTML, CSS, JS, SPEC.md; no renders, no `node_modules`, no fonts or GSAP, which come from npm, listed in a short README) under `tools/preview-frame/sources/<id>/`, so a preview can be re-encoded or fixed later without making the film again.
 
@@ -123,7 +123,7 @@ Think film title design, broadcast graphics, music visuals and launch films, not
 4. Never: real brands, logos, products, people, places that identify someone, copyrighted music, footage or fonts that are not free to use.
 5. Write the signature feature, subject and brief into the commit message and the run report.
 
-**Shared sample clip** for editing skills (FFmpeg Skill, video-use…): `docs/samples/lumen-source.mp4`, made once by the nightly job with HyperFrames (so we own it; no stock footage). Editing skills get a brief that edits this clip, e.g. trim to the best 6 seconds and add a caption.
+**Real footage for editing skills** (FFmpeg Skill, video-use…): never generate fake footage for a skill whose job is to edit existing video. Use the shared clips in `docs/samples/`, cut from *Tears of Steel* (© Blender Foundation | mango.blender.org, CC BY 3.0). The explainer shows the raw clips first, then the request, then the finished edit (before → after). Every preview that uses them credits the film in the video (a small end line) and in the item's `about`: "Footage: Tears of Steel, Blender Foundation, CC BY 3.0".
 
 ## Development skills
 
