@@ -36,10 +36,13 @@ def main(dest):
     dest.mkdir(parents=True, exist_ok=True)
     hero = load("kestrel-shipped.gif")
     emoji = [load(n) for n in ("kestrel-flag.gif", "kestrel-ring.gif", "kestrel-boost.gif")]
-    X0, Y0, GAP = 277, 60, 150
+    # every offset is even, so each 2x2 block of a GIF pixel sits exactly on one 4:2:0 chroma
+    # sample of the video: colours stay inside their pixel instead of bleeding into the next one
+    X0, Y0, GAP = 278, 60, 150
     ex = X0 + 960 + GAP
     eys = [60, 412, 764]
     offsets = [0, 320, 640]  # ms; the three emoji do not tick in step
+    assert all(v % 2 == 0 for v in (X0, Y0, ex, *eys))
     for n in range(round(FPS * DUR)):
         ms = n * 1000 / FPS + 0.5
         board = Image.new("RGB", (1920, 1080), GROUND)
