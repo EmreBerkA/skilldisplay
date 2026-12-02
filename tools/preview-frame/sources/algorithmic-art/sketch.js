@@ -30,7 +30,8 @@
 
     return function (p) {
       const W = P.width, H = P.height, BEAT = 60 / P.bpm;
-      let bg, stalkLayer, headLayer, trailLayer, shade, grain = [];
+      let bg, stalkLayer, headLayer, trailLayer, shade, grain = [], grainAt;
+      const GRAIN_HOLD = 4; // frames each grain tile is held (30 fps / 4 = 7.5 Hz)
       let stalks = [], blooms = [], seeds = [];
       let frame = 0;
       const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -108,7 +109,7 @@
           gt.loadPixels();
           for (let i = 0; i < gt.pixels.length; i += 4) {
             gt.pixels[i] = gt.pixels[i + 1] = gt.pixels[i + 2] = p.random(255);
-            gt.pixels[i + 3] = 8;
+            gt.pixels[i + 3] = 5; // was 8: subtler, still breaks up banding in the dark gradient
           }
           gt.updatePixels();
           grain.push(gt);
@@ -300,9 +301,12 @@
           m.fillRect(q.x - 1.1, q.y - 1.1, 2.2, 2.2);
         }
         m.drawImage(shade.elt, 0, 0);
-        const gt = grain[frame % 4];
+        // grain: a new tile and offset only every GRAIN_HOLD frames (7.5 Hz), so it compresses;
+        // the two random() calls still run every frame to keep the seeded stream (and the piece) identical
         const ox = Math.floor(p.random(256)), oy = Math.floor(p.random(256));
-        for (let y = -oy; y < H; y += 256) for (let x = -ox; x < W; x += 256) m.drawImage(gt.elt, x, y);
+        if (frame % GRAIN_HOLD === 0) grainAt = [grain[(frame / GRAIN_HOLD) % 4], ox, oy];
+        const [gt, gx, gy] = grainAt;
+        for (let y = -gy; y < H; y += 256) for (let x = -gx; x < W; x += 256) m.drawImage(gt.elt, x, y);
         // settle back to the empty ground at the end, so the loop restarts cleanly
         const out = inOut3(seg(t, P.duration - 1.0, P.duration - 0.05));
         if (out > 0) {
