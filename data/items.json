@@ -200,14 +200,14 @@
     "id": "awesome-design-md",
     "title": "Awesome DESIGN.md",
     "repo": "VoltAgent/awesome-design-md",
-    "description": "84 ready-made DESIGN.md files describing the look of well-known sites, for an agent to build in that style.",
-    "about": "This is a library of reference files, not a skill you install. You copy the DESIGN.md of a site whose look you like into your project and ask Claude to build a page in that style. Each file spells out the colours, type scale, components, spacing and do's and don'ts, so you end up with a page that follows one consistent design language instead of the agent's defaults.",
+    "description": "84 ready-made DESIGN.md style guides: drop one into a project and Claude builds the page in that look.",
+    "about": "This is a library of style guides, not a skill you install. Each DESIGN.md describes one website's look in plain text: colours, type sizes, buttons, spacing and what to avoid. You copy one into your project and Claude builds your page in that style rather than its own defaults; swap the file and the same content comes out looking completely different.",
     "category": "design",
     "tags": ["ui", "web"],
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "Copy design-md/<site>/DESIGN.md into your project root and ask your agent to use it",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "fcc70284932276d085f01ef9f83edde90b1258cb"
   },
   {
