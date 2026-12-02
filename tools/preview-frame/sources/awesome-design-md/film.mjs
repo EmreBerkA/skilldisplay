@@ -2,7 +2,7 @@
 // A host page stacks the three pages as iframes (1440x810 CSS px each, 1920x1080 output); every frame
 // this script sets each page's clock, scroll and camera, and the wipe between them, then takes a screenshot.
 //
-//   node film.mjs --out umbra.mp4              whole film (330 frames, 30 fps, x264 CRF 8 master)
+//   node film.mjs --out umbra.mkv              whole film (330 frames, 30 fps, lossless RGB x264 master)
 //   node film.mjs --stills 1.0,3.5 --out dir   study stills only
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const here = dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
-const OUT = arg('out', 'umbra.mp4');
+const OUT = arg('out', 'umbra.mkv');
 const STILLS = arg('stills', null);
 const FPS = 30, DUR = 11.0, VW = 1440, VH = 810, DSF = 4 / 3;
 
@@ -139,7 +139,8 @@ if (STILLS) {
 } else {
   const N = Math.round(DUR * FPS);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
-    '-c:v', 'libx264', '-crf', '8', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', OUT],
+    // lossless RGB master: nothing is lost before the one real (VP9) encode
+    '-c:v', 'libx264rgb', '-qp', '0', '-preset', 'veryfast', OUT],
     { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0; f < N; f++) {
     await setFrame(f / FPS);

@@ -32,15 +32,17 @@ echo '{}' > package.json   # keeps npm from installing into the repo root; delet
 npm i --no-save --no-package-lock --ignore-scripts @fontsource/barlow@5.3.0 @fontsource/barlow-condensed@5.3.0 \
   @fontsource/instrument-serif@5.3.0 @fontsource/instrument-sans@5.3.0 @fontsource/source-serif-4@5.3.1 \
   @fontsource/archivo-black@5.3.0 @fontsource/arimo@5.3.0 @fontsource/tinos@5.3.0
-node film.mjs --out umbra.mp4                     # 330 frames, x264 CRF 8 master (~1 min)
+node film.mjs --out umbra.mkv                     # 330 frames, lossless RGB x264 master (~1 min)
 # stills only: node film.mjs --stills 1.0,5.0,9.0 --out study
 
-# card: result only, 1280x720 VP9, 11 s
-ffmpeg -i umbra.mp4 -an -vf "fps=30,scale=1280:720:flags=lanczos,format=yuv420p" \
-  -c:v libvpx-vp9 -crf 30 -b:v 0 -row-mt 1 -deadline good -cpu-used 1 \
-  -colorspace bt709 -color_primaries bt709 -color_trc bt709 ../../../../public/previews/awesome-design-md.webm
-# poster: frame 106 (t = 3.53 s), mid-wipe, paper and night side by side
-ffmpeg -i umbra.mp4 -vf "select=eq(n\,106),scale=1280:720:flags=lanczos" -frames:v 1 -q:v 3 ../../../../public/previews/awesome-design-md.jpg
+# card: result only, 1280x720, two-pass VP9 with the HyperFrames tuning (alt-ref, lag 25, g 150), CRF 20: 2.9 MB
+M="scale=1280:720:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p"
+V="-c:v libvpx-vp9 -crf 20 -b:v 0 -row-mt 1 -tile-columns 1 -auto-alt-ref 1 -lag-in-frames 25 -g 150 -deadline good \
+   -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -r 30"
+ffmpeg -y -i umbra.mkv -an -vf "$M" $V -cpu-used 4 -pass 1 -f null -
+ffmpeg -y -i umbra.mkv -an -vf "$M" $V -cpu-used 1 -pass 2 ../../../../public/previews/awesome-design-md.webm
+# poster (kept from v1): frame 106 (t = 3.53 s), mid-wipe, paper and night side by side
+ffmpeg -i umbra.mkv -vf "select=eq(n\,106),scale=1280:720:flags=lanczos" -frames:v 1 -q:v 3 ../../../../public/previews/awesome-design-md.jpg
 ```
 
 ## Explainer
@@ -48,6 +50,14 @@ ffmpeg -i umbra.mp4 -vf "select=eq(n\,106),scale=1280:720:flags=lanczos" -frames
 ```sh
 cd ../../../..   # repo root
 node tools/preview-frame/record.mjs tools/preview-frame/configs/awesome-design-md.json \
-  --result tools/preview-frame/sources/awesome-design-md/umbra.mp4 --size 1920x1080 --crf 24 \
+  --result tools/preview-frame/sources/awesome-design-md/umbra.mkv --size 1920x1080 --crf 15 \
   --master /tmp/awesome-design-md-explainer.mkv --out public/previews/awesome-design-md-explainer.webm
 ```
+
+17.8 s, 1920x1080, 5.9 MB at CRF 15 (two-pass VP9 in `record.mjs`; CRF 14 gave 6.2 MB).
+
+## v2 (2026-12-02): sharper encode
+
+- **Cause.** The master was x264 CRF 8 in 4:2:0, and the previews were encoded at CRF 30 (card, single pass) and CRF 24 (explainer), so the hairlines, small caps and the dark sky of the eclipse picture went soft and blocky at 1080p.
+- **Fix.** `film.mjs` now writes a lossless RGB master (`umbra.mkv`); card CRF 30 -> 20 two-pass, explainer CRF 24 -> 15. The pages and the film are unchanged. The pages have no animated grain (the eclipse's noise is drawn once from a seed), so nothing had to be toned down.
+- **Result** (SSIM, Y, against the lossless master): explainer whole film 0.9869 -> 0.9984, headline crop in the result part 0.9834 -> 0.9982; card whole 0.9952 -> 0.9970, headline crop 0.9961 -> 0.9975. Card 2.6 -> 2.9 MB, explainer 5.0 -> 5.9 MB. Poster kept.
