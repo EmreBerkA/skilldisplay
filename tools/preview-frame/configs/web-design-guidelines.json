@@ -1,0 +1,28 @@
+{
+  "skill": "Web Design Guidelines",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Review the seat picker for Orvelle at Hall Nine against the web interface guidelines.",
+  "process": {
+    "files": [
+      "review.md"
+    ],
+    "codeTitle": "references/command.md",
+    "code": [
+      "### Accessibility",
+      "- Icon-only buttons need `aria-label`",
+      "- `<button>` for actions, `<a>`/`<Link>` for navigation …",
+      "### Forms",
+      "- Inputs need `autocomplete` and meaningful `name`",
+      "## Output Format … Use `file:line` format (VS Code clickable)."
+    ],
+    "renderTitle": "Review",
+    "command": "$ /web-design-guidelines index.html styles.css seats.js",
+    "done": "35 findings in 3 files"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}
