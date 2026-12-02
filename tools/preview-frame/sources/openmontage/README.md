@@ -40,6 +40,37 @@ In an OpenMontage checkout at the commit above, after `make setup`:
 
 ## Preview files
 
-- Card: `final.mp4` → 1280×720 VP9 (CRF 14, two-pass settings as in the README of the frame).
-- Poster: frame at 11.1 s (title on the map).
-- Explainer: `record.mjs configs/openmontage.json --result final.mp4 --size 1920x1080 --crf 10`.
+The preview is rendered from the same composition and props, but as lossless PNG frames
+(Remotion's default render takes JPEG frames at quality 80 and then H.264 4:2:0, which
+softened the type and thin lines). Remotion command, as `video_compose` builds it for the
+atelier path, from `remotion-composer/` with the project staged at `projects/waggle-dance/`:
+
+```sh
+REMOTION_DISABLE_TELEMETRY=1 npx remotion render projects/waggle-dance/index.tsx WaggleDance /tmp/om-frames \
+  --sequence --image-format=png --props=$PWD/projects/waggle-dance/artifacts/props.json \
+  --public-dir=$PWD/projects/waggle-dance/public --concurrency=2 --browser-executable=<chromium headless shell>
+ffmpeg -framerate 30 -i /tmp/om-frames/element-%03d.png -c:v libx264rgb -qp 0 -preset veryfast final.mkv   # lossless master
+```
+
+The frames depend only on `props.json` (line starts and measured durations), not on the audio,
+so for a video-only re-render silent WAVs of the same lengths (2.357, 2.891, 2.415, 1.347 s)
+can stand in for `s1.wav`…`s4.wav`; the preview has no sound anyway.
+
+- Card: `final.mkv` → 1280×720, two-pass VP9 with the HyperFrames tuning (as in the GSAP Skills
+  README: lanczos, alt-ref, lag 25, g 150, BT.709), **CRF 6**: 1.9 MB.
+- Poster: frame at 11.1 s (title on the map), kept from v1.
+- Explainer: `record.mjs configs/openmontage.json --result final.mkv --size 1920x1080 --crf 8`
+  (two-pass VP9, same tuning): 17.8 s, 4.0 MB.
+
+## v2 (2026-12-02): sharper encode
+
+- **Cause.** The render went through JPEG frames (quality 80) and an H.264 CRF 12 4:2:0 file
+  before the preview encode, so edges of the serif type, the 1 px ruler and the waggle trace were
+  already soft and ringing; the VP9 encode (card CRF 14, explainer CRF 10) then spent its bits on
+  that JPEG noise.
+- **Fix.** PNG frames into a lossless master, then card CRF 14 -> 6 and explainer CRF 10 -> 8,
+  both two-pass. Nothing in the composition changed.
+- **Result** (SSIM, Y, against the lossless master): explainer whole film 0.9958 -> 0.9986,
+  chart and numbers crop in the result part 0.9919 -> 0.9977; card whole 0.9958 -> 0.9982,
+  chart crop 0.9951 -> 0.9980. Card 1.9 -> 1.9 MB, explainer 5.3 -> 4.0 MB (the clean source
+  compresses better).
