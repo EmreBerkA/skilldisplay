@@ -2,31 +2,31 @@
   "skill": "FFmpeg Skill",
   "meta": "Claude skill · Video",
   "color": "#e07b45",
-  "request": "Cut my three night shots into a teaser on the beat, with the lyrics and a title, plus a vertical Reel.",
+  "request": "Cut these clips into a 10 s teaser with one cinematic grade, captions and a title, plus a 9:16 Reel.",
   "process": {
     "files": [
-      "beats.json",
+      "steel.cube",
+      "graded-01.mp4 … graded-04.mp4",
+      "crop.json",
       "teaser.json",
-      "reel.json",
-      "night_ferry_teaser.mp4",
-      "night_ferry_reel.mp4"
+      "reel.json"
     ],
-    "codeTitle": "reel.json",
+    "codeTitle": "teaser.json",
     "code": [
-      "\"frame\": { \"aspect\": \"9:16\", \"width\": 1080, \"fit\": \"crop\" },",
-      "{ \"src\": \"harbour_graded.mp4\", \"in\": 0.5, \"out\": 2.99 },",
-      "{ \"src\": \"tunnel_graded.mp4\", \"in\": 0.5, \"out\": 4.24, \"speed\": 1.5 },",
-      "\"captions\": { \"text\": \"lyrics.txt\", \"animate\": \"pop\", \"karaoke\": true, … },",
-      "\"graphics\": [{ \"template\": \"title\", \"title\": \"NIGHT FERRY\", … }],",
-      "\"loudness\": { \"lufs\": -14, \"tp\": -1.5 }, \"check\": { \"platform\": \"reels\" }"
+      "# color.py --correct (balance) → color.py --lut steel.cube, per clip",
+      "\"clips\": [{ \"src\": \"graded-01.mp4\", \"in\": 0.625, \"out\": 3.125 }, …],",
+      "\"frame\": { \"aspect\": \"16:9\", \"width\": 1920, \"fps\": 24, \"fit\": \"pad\" },",
+      "\"captions\": { \"srt\": \"lines.srt\", \"size\": 14, \"position\": \"bottom\" },",
+      "\"graphics\": [{ \"template\": \"title\", \"title\": \"TEARS OF STEEL\", … }],",
+      "\"export\": { \"preset\": \"youtube\", \"crf\": 14 }"
     ],
     "renderTitle": "Render",
-    "command": "$ python3 scripts/render.py reel.json",
-    "done": "rendered night_ferry_reel.mp4 · check: OK for reels"
+    "command": "$ python3 scripts/render.py teaser.json",
+    "done": "wrote teaser.mp4 (10.005s, 1920x1080, h264)"
   },
   "timing": {
-    "typeCps": 40,
+    "typeCps": 44,
     "hold": 1.6,
-    "workFor": 2.2
+    "workFor": 2.4
   }
 }

@@ -1,7 +1,8 @@
 {
-  "font": "Big Shoulders Text Thin SemiBold",
-  "font_file": "fonts/BigShouldersDisplay-800.ttf",
-  "colors": { "primary": "E8A050", "text": "F2EDE4", "outline": "0A0B0C", "background": "0D1114", "accent": "3AA6A0" },
+  "font": "Chakra Petch SemiBold",
+  "font_file": "fonts/ChakraPetch-600.ttf",
+  "colors": { "primary": "C9D3D6", "text": "EEF0EE", "outline": "0A0C0D", "background": "0A0C0D", "accent": "D9A066" },
   "safe_margin": 72,
-  "caption": { "size": 30, "position": "bottom", "animate": "pop", "karaoke": true, "bold": false, "outline": 0 }
+  "styles": { "caption": { "font": "IBM Plex Sans Medium", "colour": "EEF0EE", "box": false, "position": "bottom" } },
+  "caption": { "animate": "none", "karaoke": false, "bold": false, "outline": 0 }
 }

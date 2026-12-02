@@ -1,0 +1,33 @@
+{
+  "output": "cut.mp4",
+  "frame": {
+    "width": 1920,
+    "height": 800,
+    "fps": 24
+  },
+  "clips": [
+    {
+      "src": "graded-01.mp4",
+      "in": 0.625,
+      "out": 3.125
+    },
+    {
+      "src": "graded-02.mp4",
+      "in": 2.25,
+      "out": 4.25
+    },
+    {
+      "src": "graded-03.mp4",
+      "in": 2.375,
+      "out": 4.375
+    },
+    {
+      "src": "graded-04.mp4",
+      "in": 1.5,
+      "out": 5.0
+    }
+  ],
+  "transition": {
+    "type": "none"
+  }
+}
