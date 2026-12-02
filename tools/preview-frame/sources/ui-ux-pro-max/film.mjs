@@ -1,11 +1,11 @@
-// Films the Kade journey screen: frame-exact, 30 fps, 1920x1080.
+// Films Recto (landing page, then the reader in use): frame-exact, 30 fps, 1920x1080.
 // The page runs on a set clock (?film): every frame this script sets the clock, a camera
 // (zoom about a point of the viewport) and the drawn pointer, then takes a screenshot.
-// Everything that changes on the page (entrance, delay, re-rank, selection, start) is the page's own.
+// Everything that changes on the page (entrance, scroll, page turn, selection, note, night) is the page's own.
 //
-//   node film.mjs --out kade.mp4                       the card film (0 to 10.5 s)
-//   node film.mjs --out kade-build.mp4 --from -2.2 --end 9   the explainer's result, with the design-system build-up first
-//   node film.mjs --stills 2.0,5.5 --out dir           study stills only
+//   node film.mjs --out recto.mp4                          the card film (0 to 11.2 s)
+//   node film.mjs --out recto-build.mp4 --from -2 --end 10.7   the explainer's result, design-system build-up first
+//   node film.mjs --stills 1.5,4.0,9.0 --out dir           study stills only
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -16,10 +16,10 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const here = dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
-const OUT = arg('out', 'kade.mp4');
+const OUT = arg('out', 'recto.mp4');
 const STILLS = arg('stills', null);
 const FROM = Number(arg('from', 0));
-const END = Number(arg('end', 10.5));
+const END = Number(arg('end', 11.2));
 const FPS = 30, VW = 1440, VH = 810, DSF = 4 / 3;   // 1440x810 CSS px = 1920x1080
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -47,48 +47,71 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: DSF });
 await page.goto(pathToFileURL(join(here, 'index.html')).href + '?film');
 await page.waitForFunction(() => window.__ready === true);
+await page.evaluate(b => { window.__build = b; }, FROM < 0);   // the grid guides of the build-up only when it is filmed
 
-// layout after the re-rank (the route via Bus 31 on top) and after the swap
+// layout: the pricing button once scrolled there, and the reader's targets once it is open
 const L = await page.evaluate(() => {
-  window.__frame(6.5);
-  const r = s => { const b = document.querySelector(s).getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; };
-  return { rowB: r('[data-route="B"]'), cta: r('[data-start]'), left: r('#left'), right: r('#right') };
+  const r = el => { const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; };
+  window.__frame(5.6);
+  const tryBtn = r(document.querySelector('#lp [data-try]'));
+  window.__frame(7.9);
+  const R = document.querySelector('#reader .app');
+  const w = [...R.querySelectorAll('[data-target] .w')];
+  return {
+    tryBtn, T: window.__T,
+    w0: r(w[0]), wN: r(w[w.length - 1]), ws: w.map(r),
+    note: r(R.querySelector('[data-addnote]')),
+    nightBtn: r(R.querySelector('[data-night]')),
+    newNote: r(R.querySelector('[data-newnote]')),
+  };
 });
+const T = L.T;
 
 // ---------- the film ----------
-// 0.0-1.3  the screen rises in (stagger), camera settles from 1.035
-// 2.6      M2 delay: alert, route 1 turns late; 3.65-4.35 the list re-ranks, Bus 31 route on top
-// 3.4-4.6  camera eases in on the list; pointer selects the new fastest route (5.05)
-// 5.3-6.4  camera eases across to the route panel as it rebuilds
-// 7.15     pointer presses Start journey; 7.9-9.2 camera eases back; hold; dip
+// 0.0-1.4  hero rises in, the app window assembles; camera settles from 1.04
+// 2.3-5.45 the page scrolls: features (hold), the quotes, pricing
+// 5.5     pointer presses "Try Plus free"; 5.95-6.7 the reader turns over from the right
+// 7.05    the pointer drags across the sentence; toolbar; Note; the note types
+// 9.95    Night; hold; dip to the ground at the end
 const mid = [VW / 2, VH / 2];
-const zoomOn = (s, cx, cy) => { const k = 1 - 1 / s; return [s, (cx - VW / (2 * s)) / k, (cy - VH / (2 * s)) / k]; };
-const listCam = zoomOn(1.2, L.left.x + 250 + 200, L.rowB.y + 30);
-const rightCam = zoomOn(1.12, L.right.x + L.right.w / 2 + 20, VH / 2 + 20);
+// zoom by s so that (cx, cy) is centred, kept inside the page so no edge shows
+const zoomOn = (s, cx, cy) => {
+  const hw = VW / (2 * s), hh = VH / (2 * s);
+  cx = Math.min(VW - hw, Math.max(hw, cx)); cy = Math.min(VH - hh, Math.max(hh, cy));
+  const k = 1 - 1 / s; return [s, (cx - hw) / k, (cy - hh) / k];
+};
+const readCam = zoomOn(1.16, L.w0.x + 230, L.w0.y + 20);
 const cam = track([
   [-9, [1.0, ...mid]],
-  [0, [1.035, ...mid]],
-  [1.6, [1.0, ...mid], E.out3],
-  [3.3, [1.0, ...mid]],
-  [4.6, listCam, E.io3],
-  [5.3, listCam],
-  [6.5, rightCam, E.io3],
-  [7.7, rightCam],
-  [9.0, [1.0, ...mid], E.io3],
+  [0, [1.04, ...mid]],
+  [1.8, [1.0, ...mid], E.out3],
+  [6.6, [1.0, ...mid]],
+  [7.6, readCam, E.io3],
+  [9.45, readCam],
+  [10.35, [1.0, ...mid], E.io3],
 ]);
-const rowPt = [L.rowB.x + L.rowB.w * 0.62, L.rowB.y + 34];
-const ctaPt = [L.cta.x + L.cta.w * 0.42, L.cta.y + L.cta.h * 0.55];
+const btn = [L.tryBtn.x + L.tryBtn.w * 0.42, L.tryBtn.y + L.tryBtn.h * 0.55];
+const s0 = [L.w0.x + 2, L.w0.y + L.w0.h * 0.55];
+const s1 = [L.wN.x + L.wN.w - 2, L.wN.y + L.wN.h * 0.55];
+const nb = [L.note.x + L.note.w * 0.45, L.note.y + L.note.h * 0.55];
+const nt = [L.nightBtn.x + L.nightBtn.w * 0.5, L.nightBtn.y + L.nightBtn.h * 0.55];
 const pointer = track([
-  [4.25, [L.left.x + 560, VH + 30]],
-  [4.95, rowPt, E.io3],
-  [5.12, [rowPt[0] + 1, rowPt[1] + 1], E.io2],
-  [6.3, [ctaPt[0] - 60, ctaPt[1] - 90], E.io3],
-  [6.9, ctaPt, E.io3],
-  [7.8, [ctaPt[0] + 30, ctaPt[1] + 50], E.io3],
-  [8.8, [VW + 60, VH + 50], E.io3],
+  [4.55, [btn[0] + 220, VH + 30]],
+  [5.4, btn, E.io3],
+  [5.62, [btn[0] + 1, btn[1] + 1], E.io2],
+  [6.0, [btn[0] - 120, btn[1] + 40], E.io3],
+  [6.75, [s0[0] - 70, s0[1] + 60], E.io3],
+  [7.0, s0, E.io3],
+  [T.sel0, s0],
+  // the drag follows the selection: at the end of each word as it is taken in
+  ...L.ws.map((w, i) => [T.sel0 + (i + 1) / L.ws.length * (T.sel1 - T.sel0), [w.x + w.w - 3, w.y + w.h * 0.55], E.io2]),
+  [T.note - .38, nb, E.io3],
+  [T.note + .3, [nb[0] + 18, nb[1] + 26], E.io3],
+  [T.night - .1, nt, E.io3],
+  [T.night + .5, [nt[0] + 24, nt[1] + 40], E.io3],
 ]);
-const pointerOn = t => t >= 4.25 && t < 8.8;
-const pressed = t => (t >= 5.05 && t < 5.2) || (t >= 7.15 && t < 7.3);
+const pointerOn = t => t >= 4.55;
+const pressed = t => (t >= 5.5 && t < 5.65) || (t >= 7.0 && t < T.sel1 + .05) || (t >= T.note - .12 && t < T.note + .03) || (t >= T.night - .12 && t < T.night + .03);
 const dip = t => clamp((t - (END - 0.4)) / 0.4);
 
 await page.addStyleTag({ content: '#dip{position:fixed;inset:0;background:#141413;pointer-events:none;z-index:60;opacity:0}' });

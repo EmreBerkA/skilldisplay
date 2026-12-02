@@ -6,13 +6,13 @@
 
 ---
 
-**Project:** Kade
-**Generated:** 2026-12-02 15:29:59
-**Category:** Public Transit Guide
+**Project:** Recto
+**Generated:** 2026-12-02 17:53:05
+**Category:** Book & Reading Tracker
 **Token files:** `tokens.json` (W3C Design Tokens Community Group JSON).
 **CSS variables:** `tokens.css` (`:root` custom properties).
 Token files are master-level only; `--page` overrides do not emit tokens.
-**Design Dials:** Variance 7/10 (Balanced / Modern) | Motion 5/10 (Standard) | Density 7/10 (Standard)
+**Design Dials:** Variance 6/10 (Balanced / Modern) | Motion 5/10 (Standard) | Density 4/10 (Standard)
 
 ---
 
@@ -22,40 +22,40 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 | Role | Hex | CSS Variable |
 |------|-----|--------------|
-| Primary | `#2563EB` | `--color-primary` |
+| Primary | `#78716C` | `--color-primary` |
 | On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#0891B2` | `--color-secondary` |
-| On Secondary | `#000000` | `--color-on-secondary` |
-| Accent/CTA | `#EA580C` | `--color-accent` |
+| Secondary | `#92400E` | `--color-secondary` |
+| On Secondary | `#FFFFFF` | `--color-on-secondary` |
+| Accent/CTA | `#D97706` | `--color-accent` |
 | On Accent/CTA | `#000000` | `--color-on-accent` |
-| Background | `#0F172A` | `--color-background` |
-| Foreground | `#F8FAFC` | `--color-foreground` |
-| Card | `#111827` | `--color-card` |
-| Card Foreground | `#F8FAFC` | `--color-card-foreground` |
-| Muted | `#1E293B` | `--color-muted` |
-| Muted Foreground | `#CBD5E1` | `--color-muted-foreground` |
-| Border | `#334155` | `--color-border` |
+| Background | `#FFFBEB` | `--color-background` |
+| Foreground | `#0F172A` | `--color-foreground` |
+| Card | `#FFFFFF` | `--color-card` |
+| Card Foreground | `#0F172A` | `--color-card-foreground` |
+| Muted | `#F6F6F6` | `--color-muted` |
+| Muted Foreground | `#475569` | `--color-muted-foreground` |
+| Border | `#EEEDED` | `--color-border` |
 | Destructive | `#DC2626` | `--color-destructive` |
 | On Destructive | `#FFFFFF` | `--color-on-destructive` |
-| Ring | `#2563EB` | `--color-ring` |
+| Ring | `#78716C` | `--color-ring` |
 
-**Color Notes:** Transit blue + line colors
+**Color Notes:** Book brown + page amber
 
 ### Typography
 
-- **Heading Font:** Lexend Mega
-- **Body Font:** Public Sans
-- **Mood:** bold, neubrutalist, loud, strong, geometric, quirky
-- **Google Fonts:** [Lexend Mega + Public Sans](https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@100..900&family=Public+Sans:wght@100..900&display=swap)
+- **Heading Font:** Cormorant Garamond
+- **Body Font:** Crimson Pro
+- **Mood:** academia, library, mahogany, parchment, brass, scholarly, prestige, antique, victorian, leather
+- **Google Fonts:** [Cormorant Garamond + Crimson Pro](https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400)
 
 **CSS Import:**
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@100..900&family=Public+Sans:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
 ```
 
 ### Spacing Variables
 
-*Density: 7/10 — Standard*
+*Density: 4/10 — Standard*
 
 | Token | Value | Usage |
 |-------|-------|-------|
@@ -85,7 +85,7 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 ```css
 /* Primary Button */
 .btn-primary {
-  background: #EA580C;
+  background: #D97706;
   color: #000000;
   padding: 12px 24px;
   border-radius: 8px;
@@ -102,8 +102,8 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 /* Secondary Button */
 .btn-secondary {
   background: transparent;
-  color: #F8FAFC;
-  border: 2px solid #2563EB;
+  color: #78716C;
+  border: 2px solid #78716C;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -116,7 +116,7 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 ```css
 .card {
-  background: #0F172A;
+  background: #FFFBEB;
   border-radius: 12px;
   padding: 24px;
   box-shadow: var(--shadow-md);
@@ -142,9 +142,9 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 }
 
 .input:focus {
-  border-color: #2563EB;
+  border-color: #78716C;
   outline: none;
-  box-shadow: 0 0 0 3px #2563EB20;
+  box-shadow: 0 0 0 3px #78716C20;
 }
 ```
 
@@ -170,21 +170,21 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 ## Style Guidelines
 
-**Style:** Flat Design
+**Style:** Swiss Modernism 2.0
 
-**Keywords:** 2D, minimalist, bold colors, no shadows, clean lines, simple shapes, typography-focused, modern, icon-heavy
+**Keywords:** Grid system, Helvetica, modular, asymmetric, international style, rational, clean, mathematical spacing
 
-**Best For:** Web apps, mobile apps, cross-platform, startup MVPs, user-friendly, SaaS, dashboards, corporate
+**Best For:** Corporate sites, architecture, editorial, SaaS, museums, professional services, documentation
 
-**Key Effects:** No gradients/shadows, simple hover (color/opacity shift), fast loading, clean transitions (150-200ms ease), minimal icons
+**Key Effects:** display: grid, grid-template-columns: repeat(12 1fr), gap: 1rem, mathematical ratios, clear hierarchy
 
 ### Page Pattern
 
-**Pattern Name:** Product Demo + Features
+**Pattern Name:** Hero + Testimonials + CTA
 
-- **Conversion Strategy:** Use an interactive demo only when it explains value better than static media. Provide captions, transcript, visible play/pause controls, and a non-video fallback; do not autoplay under reduced motion. Pause media when offscreen or hidden and keep the final product state available as static content.
-- **CTA Placement:** Video center + CTA right/bottom
-- **Section Order:** Hero > Product video/mockup (center) > Feature breakdown per section > Comparison (optional) > CTA
+- **Conversion Strategy:** Social proof before CTA. Use a concise set of verified testimonials with photo, name, and role. CTA after social proof. Provide previous/next and pause controls; stop rotation on focus, hover, and reduced motion; announce slide position. Previous/next buttons and keyboard controls must expose every slide without dragging.
+- **CTA Placement:** Hero (sticky) + Post-testimonials
+- **Section Order:** Hero > Problem statement > Solution overview > Testimonials carousel > CTA
 
 ---
 
@@ -206,9 +206,7 @@ gsap.from('.grid-item', { opacity: 0, scale: 0.92, y: 16, duration: 0.4, stagger
 
 ## Anti-Patterns (Do NOT Use)
 
-- ❌ Complex shadows
-- ❌ 3D effects
-- ❌ Color-only indicators
+- ❌ Excessive decoration
 
 ### Additional Forbidden Patterns
 

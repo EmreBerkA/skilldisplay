@@ -2,29 +2,30 @@
   "skill": "UI UX Pro Max",
   "meta": "Claude skill · Design",
   "color": "#d0659c",
-  "request": "Design the journey screen for Kade, a transit app: live delays and a faster route.",
+  "request": "Design Recto, a reading app: its launch landing page and the reader itself.",
   "process": {
     "files": [
-      "kade/MASTER.md",
-      "kade/pages/journey.md",
-      "kade/tokens.css",
+      "recto/MASTER.md",
+      "recto/pages/landing.md",
+      "recto/pages/reader.md",
+      "recto/tokens.css",
       "index.html"
     ],
-    "codeTitle": "search.py … --design-system --variance 7 --motion 5 --density 7",
+    "codeTitle": "search.py \"reading app ebook\" --design-system --variance 6 --motion 5",
     "code": [
-      "STYLE    Flat Design · no gradients/shadows, typography-focused",
-      "COLORS   #2563EB #0891B2 #EA580C · Transit blue + line colors",
-      "TYPE     Lexend Mega / Public Sans",
-      "AVOID    Complex shadows + 3D effects + Color-only indicators",
-      "# search.py \"color only indicators\" --domain ux",
-      "Do: Use icons/text in addition to color"
+      "PATTERN  Hero + Testimonials + CTA",
+      "STYLE    Swiss Modernism 2.0 · 12-column grid, clear hierarchy",
+      "COLORS   #78716C #92400E #D97706 on #FFFBEB · Book brown + page amber",
+      "TYPE     Cormorant Garamond / Crimson Pro",
+      "AVOID    Excessive decoration",
+      "# \"line length readability\" --domain ux → Limit to 65-75 characters"
     ],
     "renderTitle": "Persist",
-    "command": "$ search.py \"public transit live departures journey planner dark mode\" --design-system --persist …",
-    "done": "Design system persisted to design-system/kade/"
+    "command": "$ search.py \"reading app ebook\" --design-system --persist --tokens css -p \"Recto\" --page \"landing\" …",
+    "done": "Design system persisted to design-system/recto/"
   },
   "timing": {
-    "typeCps": 40,
+    "typeCps": 42,
     "hold": 1.6,
     "workFor": 2.2
   }

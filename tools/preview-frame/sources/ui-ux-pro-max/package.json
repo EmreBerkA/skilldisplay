@@ -1,0 +1,9 @@
+{
+  "name": "recto-preview",
+  "private": true,
+  "description": "Fonts for the Recto preview page (UI UX Pro Max). Install with --ignore-scripts.",
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "5.3.0",
+    "@fontsource-variable/crimson-pro": "5.3.0"
+  }
+}

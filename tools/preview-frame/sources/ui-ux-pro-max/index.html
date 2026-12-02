@@ -3,435 +3,628 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kade · Ropewalk to Glassworks</title>
-<link rel="stylesheet" href="node_modules/@fontsource/lexend-mega/latin-500.css">
-<link rel="stylesheet" href="node_modules/@fontsource/lexend-mega/latin-600.css">
-<link rel="stylesheet" href="node_modules/@fontsource-variable/public-sans/wght.css">
-<link rel="stylesheet" href="design-system/kade/tokens.css">
+<title>Recto · a reader for long books</title>
+<!-- Tokens: written by UI UX Pro Max (search.py … --persist --tokens css), unchanged -->
+<link rel="stylesheet" href="design-system/recto/tokens.css">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/cormorant-garamond/wght.css">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/cormorant-garamond/wght-italic.css">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/crimson-pro/wght.css">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/crimson-pro/wght-italic.css">
 <style>
-/* Tokens: design-system/kade/tokens.css (the skill's output), then the overrides from pages/journey.md */
+/* Page-level values, documented in design-system/recto/pages/landing.md and reader.md */
 :root {
-  --bg: #141413; --surface: #1B1A18; --surface-2: #23221F; --border: #2F2D2A; --border-2: #3A3834;
-  --fg: #F4F2EE; --muted: #A29E96; --faint: #6F6B64;
-  --line-m2: var(--color-primary); --line-t7: var(--color-secondary); --line-31: #15803D; --line-m4: #CA8A04;
-  --late: #F87171;
-  --fig: "Lexend Mega", sans-serif;            /* --font-heading, figures only */
-  --text: "Public Sans Variable", "Public Sans", sans-serif;
+  --font-heading: "Cormorant Garamond Variable", "Cormorant Garamond", serif;
+  --font-body: "Crimson Pro Variable", "Crimson Pro", serif;
+  --rule: #E7E0CC;            /* border, warmed for the cream ground */
+  --paper-2: #F8F1DC;         /* sidebar and quiet panels */
+  --ink-2: #334155;           /* secondary text, between foreground and muted */
+  --mark: rgba(217, 119, 6, .24);
+  --select: rgba(146, 64, 14, .16);
+  --container: 1200px;
+  --gutter: 16px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--bg); color: var(--fg); height: 100%; overflow: hidden; }
-body { font-family: var(--text); font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
-#page { position: relative; width: 1440px; height: 810px; }
+html, body { background: var(--color-background); }
+body { font-family: var(--font-body); color: var(--color-foreground); -webkit-font-smoothing: antialiased; font-kerning: normal; text-rendering: optimizeLegibility; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-.fig { font-family: var(--fig); font-weight: 500; letter-spacing: -0.04em; font-feature-settings: "tnum"; }
+a { color: inherit; text-decoration: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 3px; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-/* top bar */
-.top { position: absolute; left: 0; right: 0; top: 0; height: 60px; display: flex; align-items: center; padding: 0 40px; border-bottom: 1px solid var(--border); }
-.mark { font-family: var(--fig); font-weight: 600; font-size: 19px; letter-spacing: -0.06em; display: flex; align-items: center; gap: 10px; }
-.mark i { width: 18px; height: 18px; background: var(--line-m2); display: block; border-radius: 3px; position: relative; }
-.mark i::after { content: ""; position: absolute; left: 4px; top: 8px; width: 10px; height: 2px; background: #fff; }
-nav { display: flex; gap: 6px; margin-left: 56px; height: 100%; }
-nav a { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; }
-nav a.on { color: var(--fg); }
-nav a.on::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; background: var(--line-m2); }
-nav b { font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 4px; background: var(--color-destructive); color: #fff; display: inline-grid; place-items: center; }
-.clock { margin-left: auto; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
-.clock .fig { color: var(--fg); font-size: 17px; }
-.live { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; display: inline-block; }
+#stage { position: fixed; inset: 0; overflow: hidden; }
+#page { position: absolute; inset: 0; overflow: hidden; background: var(--color-background); }
+body.live #page { position: relative; overflow: visible; }
+body.live #stage { position: static; overflow: visible; }
 
-/* columns */
-.left { position: absolute; left: 40px; top: 92px; width: 500px; bottom: 32px; }
-.right { position: absolute; left: 580px; right: 40px; top: 92px; bottom: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 
-/* search form */
-.form { border: 1px solid var(--border-2); border-radius: 6px; background: var(--surface); position: relative; }
-.field { display: grid; grid-template-columns: 26px 1fr; align-items: center; padding: 12px 56px 12px 16px; }
-.field + .field { border-top: 1px solid var(--border); }
-.field small { display: block; font-size: 12px; color: var(--muted); }
-.field span { font-size: 17px; font-weight: 600; }
-.pin { width: 10px; height: 10px; border: 2px solid var(--fg); border-radius: 50%; }
-.pin.to { border-radius: 2px; background: var(--fg); }
-.swap { position: absolute; right: 12px; top: 50%; width: 36px; height: 36px; margin-top: -18px; border: 1px solid var(--border-2); border-radius: 6px; display: grid; place-items: center; background: var(--surface); }
-.seg { display: flex; margin-top: 12px; border: 1px solid var(--border-2); border-radius: 6px; overflow: hidden; width: max-content; }
-.seg span { padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.seg span + span { border-left: 1px solid var(--border-2); }
-.seg span.on { background: var(--fg); color: var(--bg); }
-.listhead { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 10px; font-size: 13px; color: var(--muted); }
-.listhead strong { color: var(--fg); font-size: 15px; font-weight: 600; }
+/* ============ LANDING ============ */
+#landing { position: absolute; inset: 0; overflow: hidden; }
+body.live #landing { position: relative; overflow: visible; }
+#lp { will-change: transform; }
+.wrap { width: var(--container); margin: 0 auto; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); }
 
-/* alert */
-.alert { overflow: hidden; }
-.alert > div { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 12px 14px; margin-bottom: 10px; border-left: 3px solid var(--color-destructive); background: rgba(220, 38, 38, 0.11); border-radius: 0 6px 6px 0; }
-.alert strong { font-weight: 650; display: block; font-size: 14px; }
-.alert p { font-size: 13px; color: #D9C9C5; }
+nav.top { position: absolute; left: 0; right: 0; top: 0; height: 84px; z-index: 5; }
+nav.top .wrap { height: 100%; align-items: center; }
+.wordmark { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 600; font-size: 30px; letter-spacing: -.01em; line-height: 1; }
+.wordmark .mk { width: 22px; height: 24px; display: block; }
+nav.top .wordmark { grid-column: 1 / 4; }
+nav.top .links { grid-column: 5 / 10; display: flex; gap: 34px; font-size: 18px; color: var(--ink-2); }
+nav.top .act { grid-column: 10 / 13; justify-self: end; display: flex; align-items: center; gap: 26px; font-size: 18px; }
 
-/* route rows */
-.rows { position: relative; }
-.row { position: absolute; left: 0; right: 0; height: 112px; padding: 14px 18px 12px 20px; border: 1px solid transparent; border-radius: 6px; }
-.row:hover, .row.hov { background: #201F1C; }
-.cta.hov, .cta:hover { filter: brightness(1.08); }
-.row.sel { background: var(--surface-2); border-color: var(--border-2); }
-.row.sel::before { content: ""; position: absolute; left: -1px; top: 14px; bottom: 14px; width: 3px; background: var(--line-m2); border-radius: 0 2px 2px 0; }
-.row .r1 { display: flex; align-items: center; gap: 12px; }
-.row .times { font-size: 21px; }
-.row .times em { font-style: normal; }
-.row .dur { margin-left: auto; font-size: 15px; font-weight: 600; }
-.tag { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; border: 1px solid currentColor; color: #8FB0FF; }
-.late { color: var(--late); }
-.r3 { font-size: 13px; color: var(--muted); display: flex; gap: 14px; margin-top: 2px; }
-.r3 .late { font-weight: 600; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 8px; font-family: var(--font-body); font-size: 19px; font-weight: 600; letter-spacing: .005em; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; white-space: nowrap; }
+.btn-primary { background: var(--color-accent); color: var(--color-on-accent); }
+.btn-primary:hover { background: #C26A05; }
+.btn-secondary { border: 2px solid var(--color-primary); color: var(--color-foreground); padding: 0 22px; }
+.btn-secondary:hover { border-color: var(--color-foreground); }
+.btn.sm { height: 40px; padding: 0 18px; font-size: 17px; }
+.btn .i { width: 17px; height: 17px; stroke-width: 1.8; }
 
-/* segment bars, shared time scale */
-.bar { position: relative; height: 26px; margin: 10px 0 8px; }
-.bar .walk { position: absolute; top: 12px; height: 2px; background-image: radial-gradient(circle, var(--muted) 1px, transparent 1.3px); background-size: 6px 2px; }
-.bar .ride { position: absolute; top: 2px; height: 22px; border-radius: 3px; color: #fff; font-size: 11.5px; font-weight: 750; display: flex; align-items: center; padding-left: 7px; overflow: hidden; white-space: nowrap; }
-.bar .ride.m4 { color: #141413; }
-.bar .wait { position: absolute; top: 12px; height: 2px; background: var(--border-2); }
-.bar .delay { position: absolute; top: 2px; height: 22px; border-radius: 0 3px 3px 0; background: repeating-linear-gradient(135deg, rgba(248,113,113,0.85) 0 3px, rgba(248,113,113,0.25) 3px 7px); }
+.hero { position: relative; height: 810px; }
+.hero .copy { grid-column: 1 / 6; padding-top: 196px; }
+.eyebrow { font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-secondary); font-weight: 600; }
+h1 { font-family: var(--font-heading); font-weight: 500; font-size: 96px; line-height: .94; letter-spacing: -.022em; margin-top: 22px; }
+h1 .ln { display: block; }
+h1 em { font-style: italic; font-weight: 500; color: var(--color-secondary); }
+.hero .sub { font-size: 22px; line-height: 1.5; color: var(--ink-2); margin-top: 28px; max-width: 30ch; }
+.hero .ctas { display: flex; gap: 14px; margin-top: 34px; }
+.hero .fine { margin-top: 18px; font-size: 16.5px; color: var(--color-muted-foreground); }
+.hero .shot { position: absolute; left: calc(50% - 600px + 5 * (1200px + 16px) / 12 + 8px); top: 150px; width: 924px; height: 520px; }
 
-/* detail */
-.dhead { display: flex; justify-content: space-between; align-items: center; padding: 24px 32px 0; font-size: 12px; color: var(--muted); }
-.dhead .eyebrow { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); }
-.dhead .eyebrow i { font-style: normal; color: var(--muted); }
-.hero { display: flex; align-items: flex-end; padding: 14px 32px 0; }
-.hero .big small { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
-.hero .big .fig { font-size: 66px; line-height: 0.95; letter-spacing: -0.06em; }
-.facts { display: flex; margin-left: auto; padding-bottom: 6px; }
-.facts div { padding: 0 0 0 24px; margin-left: 24px; border-left: 1px solid var(--border); }
-.facts small { display: block; font-size: 12px; color: var(--muted); }
-.facts .fig { font-size: 25px; }
-.facts .txt { font-size: 22px; font-weight: 600; line-height: 1.4; }
-.strip { position: relative; margin: 36px 32px 0; height: 58px; }
-.strip .bar { margin: 0; height: 30px; }
-.strip .bar .ride { height: 30px; top: 0; font-size: 12.5px; }
-.strip .bar .delay { height: 30px; top: 0; }
-.strip .bar .walk, .strip .bar .wait { top: 14px; }
-.ticks { position: absolute; left: 0; right: 0; top: 38px; height: 20px; font-size: 11px; color: var(--faint); }
-.ticks span { position: absolute; transform: translateX(-50%); }
-.ticks span::before { content: ""; position: absolute; left: 50%; top: -6px; width: 1px; height: 4px; background: var(--border-2); }
-.now { position: absolute; top: -6px; width: 2px; height: 42px; background: var(--fg); }
-.now::after { content: "now"; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+/* the app window used as the hero visual: the real reader, scaled */
+.win { position: absolute; inset: 0; border-radius: 12px; overflow: hidden; background: var(--color-background);
+  box-shadow: 0 1px 0 rgba(15,23,42,.04), 0 30px 60px -28px rgba(68, 40, 10, .38), 0 0 0 1px rgba(120, 113, 108, .22); }
+.win .appbox { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform-origin: 0 0; transform: scale(.6417); }
 
-.legs { margin: 20px 32px 0; position: relative; }
-.leg { display: grid; grid-template-columns: 62px 30px 1fr; min-height: 46px; position: relative; }
-.leg .t { font-size: 14px; font-weight: 600; padding-top: 1px; }
-.leg .t s { display: block; font-size: 12px; color: var(--faint); font-weight: 500; }
-.leg .spine { position: relative; }
-.leg .spine::before { content: ""; position: absolute; left: 11px; top: 7px; bottom: -7px; width: 6px; background: var(--c); }
-.leg.walking .spine::before { width: 2px; left: 13px; background: none; background-image: radial-gradient(circle, var(--muted) 1px, transparent 1.4px); background-size: 2px 6px; }
-.leg.end .spine::before { display: none; }
-.leg .spine i { position: absolute; left: 7px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--fg); }
-.leg .what { padding-bottom: 14px; font-size: 14px; }
-.leg .what strong { font-weight: 650; font-size: 15px; }
-.leg .what p { color: var(--muted); font-size: 13px; margin-top: 2px; }
-.chip { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 3px; color: #fff; font-size: 12px; font-weight: 750; margin-right: 8px; vertical-align: 1px; }
-.crowd { display: inline-flex; align-items: baseline; gap: 6px; margin-left: 12px; color: var(--muted); }
-.crowd b { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; transform: translateY(1px); }
-.crowd b u { width: 4px; background: var(--border-2); display: block; }
-.crowd b u:nth-child(1) { height: 6px; } .crowd b u:nth-child(2) { height: 9px; } .crowd b u:nth-child(3) { height: 12px; }
-.crowd b u.f { background: var(--fg); }
-.here { position: absolute; left: 66px; width: 22px; height: 22px; border-radius: 50%; background: var(--line-m2); border: 3px solid var(--fg); }
+section.band { position: relative; padding: 120px 0 0; }
+.label { font-size: 15.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-secondary); font-weight: 600; }
+.why .label { grid-column: 1 / 3; padding-top: 18px; }
+.why p.big { grid-column: 3 / 12; font-family: var(--font-heading); font-weight: 500; font-size: 58px; line-height: 1.06; letter-spacing: -.015em; }
+.why p.big span { color: var(--color-primary); }
 
-.foot { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; align-items: center; gap: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
-.status { font-size: 14px; color: var(--muted); max-width: 470px; }
-.status strong { color: var(--fg); font-weight: 600; }
-.cta { margin-left: auto; height: 50px; padding: 0 22px 0 24px; border-radius: 6px; background: var(--color-accent); color: var(--color-on-accent); font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-.cta.off { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 2px var(--border-2); }
+.feat .label { grid-column: 1 / 13; margin-bottom: 30px; }
+.feat .f { grid-column: span 4; }
+.feat .demo { height: 250px; background: var(--color-card); border: 1px solid var(--rule); border-radius: 10px; position: relative; overflow: hidden; }
+.feat h3 { font-family: var(--font-heading); font-weight: 600; font-size: 34px; letter-spacing: -.01em; margin-top: 26px; }
+.feat p { font-size: 19.5px; line-height: 1.55; color: var(--ink-2); margin-top: 8px; max-width: 34ch; }
+/* pace demo */
+.pace { padding: 24px 26px; }
+.pace .t { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; color: var(--color-muted-foreground); }
+.pace .t b { font-family: var(--font-heading); font-size: 25px; font-weight: 600; color: var(--color-foreground); font-style: italic; }
+.pace .bars { display: flex; align-items: flex-end; gap: 12px; height: 104px; margin-top: 20px; border-bottom: 1px solid var(--rule); position: relative; }
+.pace .bars .goal { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(146,64,14,.55); }
+.pace .bars .goal span { position: absolute; right: 0; top: -22px; font-size: 14px; color: var(--color-secondary); }
+.pace .bars i { flex: 1; background: var(--color-primary); opacity: .3; border-radius: 2px 2px 0 0; transform-origin: bottom; }
+.pace .bars i.today { background: var(--color-accent); opacity: 1; }
+.pace .days { display: flex; gap: 12px; margin-top: 8px; font-size: 14px; color: var(--color-muted-foreground); }
+.pace .days span { flex: 1; text-align: center; }
+.pace .fin { margin-top: 14px; font-size: 17px; color: var(--ink-2); }
+.pace .fin b { color: var(--color-foreground); font-weight: 600; }
+/* margin demo */
+.mgn { padding: 26px 28px; }
+.mgn .note { margin-top: 22px; }
+.mgn .txt { font-size: 18.5px; line-height: 1.6; color: var(--color-foreground); }
+.mgn .txt .dim { color: var(--color-muted-foreground); }
+.mgn mark { background: var(--mark); color: inherit; padding: 1px 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.note { border-left: 2px solid var(--color-accent); padding: 2px 0 2px 12px; }
+.note .who { font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-secondary); font-weight: 600; }
+.note .say { font-family: var(--font-body); font-style: italic; font-size: 17.5px; line-height: 1.4; margin-top: 4px; }
+/* night demo */
+.nite { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+.nite > div { padding: 26px 24px; position: relative; }
+.nite .d { background: var(--color-background); }
+.nite .n { background: #1C1917; color: #EDE6D6; }
+.nite .aa { font-family: var(--font-heading); font-size: 64px; font-weight: 500; line-height: 1; }
+.nite .ln { font-size: 16.5px; line-height: 1.55; margin-top: 18px; }
+.nite .n .ln { color: #D6CDBB; }
+.nite .cap { position: absolute; left: 24px; bottom: 20px; font-size: 13.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted-foreground); }
+.nite .n .cap { color: #A8A29E; }
 
-/* build-up prelude for the explainer (t < 0): the design system the skill picked */
-#build { position: absolute; inset: 0; pointer-events: none; padding: 92px 120px; }
-#build .k { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-#build h2 { font-family: var(--fig); font-weight: 500; font-size: 40px; letter-spacing: -0.06em; margin: 10px 0 40px; }
-#build .sw { display: flex; gap: 16px; }
-#build .sw div { width: 216px; }
-#build .sw i { display: block; height: 150px; border-radius: 4px; margin-bottom: 12px; }
-#build .sw b { display: block; font-size: 14px; font-weight: 650; }
-#build .sw span { font-size: 13px; color: var(--muted); }
-#build .ty { display: flex; gap: 72px; margin-top: 48px; align-items: flex-end; }
-#build .ty .fig { font-size: 64px; letter-spacing: -0.06em; line-height: 1; }
-#build .ty p { font-size: 22px; font-weight: 500; }
-#build .ty small { display: block; font-size: 13px; color: var(--muted); margin-top: 10px; }
-#build .avoid { margin-top: 44px; font-size: 15px; color: var(--muted); }
-#build .avoid b { color: var(--late); font-weight: 650; margin-right: 10px; }
+.marked .label { grid-column: 1 / 13; margin-bottom: 34px; }
+.marked blockquote { grid-column: span 4; border-top: 1px solid var(--color-foreground); padding-top: 22px; }
+.marked q { quotes: none; font-family: var(--font-heading); font-style: italic; font-weight: 500; font-size: 32px; line-height: 1.16; display: block; }
+.marked cite { display: block; margin-top: 18px; font-style: normal; font-size: 17px; color: var(--color-muted-foreground); }
+.marked cite b { color: var(--color-foreground); font-weight: 600; }
+
+.price .lead { grid-column: 1 / 5; }
+.price .lead h2 { font-family: var(--font-heading); font-weight: 500; font-size: 58px; line-height: 1.02; letter-spacing: -.015em; margin-top: 20px; }
+.price .lead p { font-size: 19.5px; line-height: 1.55; color: var(--ink-2); margin-top: 18px; max-width: 28ch; }
+.plan { grid-column: span 4; border-top: 1px solid var(--color-foreground); padding-top: 24px; position: relative; }
+.plan:first-of-type { grid-column: 5 / 9; }
+.plan.plus { border-top: 3px solid var(--color-accent); padding-top: 22px; }
+.plan .nm { font-family: var(--font-heading); font-size: 32px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
+.plan .nm small { font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-secondary); }
+.plan .amt { font-family: var(--font-heading); font-weight: 500; font-size: 80px; line-height: 1; margin-top: 18px; letter-spacing: -.02em; }
+.plan .amt span { font-family: var(--font-body); font-size: 19px; color: var(--color-muted-foreground); letter-spacing: 0; margin-left: 6px; }
+.plan .per { font-size: 17px; color: var(--color-muted-foreground); margin-top: 6px; height: 22px; }
+.plan ul { list-style: none; margin-top: 22px; }
+.plan li { display: flex; gap: 12px; align-items: baseline; font-size: 19px; line-height: 1.35; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.plan li .i { width: 16px; height: 16px; color: var(--color-secondary); transform: translateY(2px); stroke-width: 2; }
+.plan .btn { margin-top: 28px; }
+
+.last { padding: 150px 0 0; }
+.last h2 { grid-column: 1 / 10; font-family: var(--font-heading); font-weight: 500; font-size: 84px; line-height: .98; letter-spacing: -.02em; }
+.last h2 em { color: var(--color-secondary); }
+.last .ctas { grid-column: 1 / 8; margin-top: 36px; display: flex; gap: 14px; }
+footer { margin-top: 140px; border-top: 1px solid var(--rule); padding: 34px 0 44px; font-size: 16px; color: var(--color-muted-foreground); }
+footer .wrap > * { grid-column: span 4; }
+footer .wordmark { font-size: 24px; color: var(--color-foreground); }
+footer .r { grid-column: 9 / 13; justify-self: end; }
+
+.rv { will-change: transform, opacity; }
+
+/* ============ THE READER (app) ============ */
+.app {
+  --bg: var(--color-background); --side: var(--paper-2); --ink: var(--color-foreground); --ink2: var(--ink-2);
+  --mute: var(--color-muted-foreground); --line: var(--rule); --chip: #FFFFFF;
+  position: absolute; left: 0; top: 0; width: 1440px; height: 810px; background: var(--bg); color: var(--ink);
+  display: grid; grid-template-columns: 272px 1fr; overflow: hidden; font-family: var(--font-body);
+}
+.app .side { background: var(--side); border-right: 1px solid var(--line); padding: 26px 24px; position: relative; }
+.app .side .wordmark { font-size: 27px; }
+.app .search { margin-top: 26px; height: 40px; border: 1px solid var(--line); border-radius: 8px; display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--mute); font-size: 16.5px; background: var(--chip); }
+.app .search .i { width: 16px; height: 16px; }
+.app .h { font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-weight: 600; margin: 30px 0 10px; }
+.app .bk { padding: 11px 12px; margin: 0 -12px; border-radius: 8px; cursor: pointer; }
+.app .bk.on { background: var(--chip); box-shadow: 0 0 0 1px var(--line); }
+.app .bk .tt { font-family: var(--font-heading); font-size: 21px; font-weight: 600; line-height: 1.1; }
+.app .bk .au { font-size: 15.5px; color: var(--mute); margin-top: 2px; }
+.app .bk .pr { margin-top: 9px; height: 3px; background: var(--line); border-radius: 2px; position: relative; }
+.app .bk .pr i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--color-primary); border-radius: 2px; }
+.app .bk.on .pr i { background: var(--color-accent); }
+.app .shelf { display: flex; justify-content: space-between; font-size: 17px; padding: 6px 0; color: var(--ink2); }
+.app .shelf span { color: var(--mute); }
+.app .yr { position: absolute; left: 24px; right: 24px; bottom: 24px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 15.5px; color: var(--mute); line-height: 1.45; }
+.app .yr b { display: block; font-family: var(--font-heading); font-size: 30px; font-weight: 600; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+
+.app .main { position: relative; }
+.app .bar { height: 64px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 28px 0 36px; gap: 16px; }
+.app .bar .ttl { font-family: var(--font-heading); font-size: 23px; font-weight: 600; }
+.app .bar .ch { font-size: 17px; color: var(--mute); }
+.app .bar .sp { flex: 1; }
+.app .pacechip { display: flex; align-items: center; gap: 8px; font-size: 16.5px; color: var(--ink2); }
+.app .pacechip b { font-weight: 600; color: var(--ink); }
+.app .dot { width: 7px; height: 7px; border-radius: 50%; background: #3F7D4E; }
+.app .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; padding: 3px; background: var(--chip); margin-left: 10px; position: relative; }
+.app .seg .knob { position: absolute; top: 3px; bottom: 3px; left: 3px; width: 84px; border-radius: 6px; background: var(--side); box-shadow: 0 0 0 1px var(--line); }
+.app .seg button { position: relative; width: 84px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 16px; color: var(--ink2); }
+.app .seg .i { width: 15px; height: 15px; }
+.app .aa { font-family: var(--font-heading); font-size: 22px; font-weight: 600; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); display: grid; place-items: center; background: var(--chip); }
+
+.app .read { position: absolute; left: 0; right: 0; top: 64px; bottom: 58px; overflow: hidden; }
+.app .col { position: absolute; left: 132px; top: 46px; width: 640px; }
+.app .run { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); font-weight: 600; display: flex; justify-content: space-between; }
+.app .col p { font-size: 21.5px; line-height: 1.62; margin-top: 18px; hyphens: manual; text-align: left; }
+.app .col p + p { text-indent: 1.6em; margin-top: 0; }
+.app .col .run + p { margin-top: 22px; }
+.app mark { background: var(--mark); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.app .w.sel { background: var(--select); }
+.app .w.hl { background: var(--mark); }
+.app .fadeb { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 0%, transparent), var(--bg)); pointer-events: none; }
+.app .mg { position: absolute; left: 818px; top: 0; width: 252px; }
+.app .mg .note { position: absolute; left: 0; width: 230px; }
+.app .mg .note .say { font-size: 18.5px; color: var(--ink); }
+.app .mg .note .who { color: var(--color-secondary); }
+.app .caret { display: inline-block; width: 1.5px; height: 1.05em; background: var(--color-accent); vertical-align: -2px; margin-left: 1px; }
+
+.app .tool { position: absolute; z-index: 6; display: flex; background: #1C1917; color: #F5EFE1; border-radius: 8px; padding: 4px; gap: 2px; box-shadow: 0 10px 24px -12px rgba(28,25,23,.6); }
+.app .tool button { height: 36px; padding: 0 13px; display: flex; align-items: center; gap: 8px; font-size: 16.5px; border-radius: 6px; color: #F5EFE1; }
+.app .tool button.hot { background: #3A332D; }
+.app .tool .i { width: 15px; height: 15px; }
+.app .tool .sw { width: 13px; height: 13px; border-radius: 50%; background: var(--color-accent); }
+.app .tool::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; background: #1C1917; transform: translateX(-50%) rotate(45deg); }
+
+.app .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; border-top: 1px solid var(--line); display: flex; align-items: center; padding: 0 36px; gap: 18px; font-size: 16px; color: var(--mute); }
+.app .foot .trk { flex: 1; height: 3px; background: var(--line); position: relative; border-radius: 2px; }
+.app .foot .trk i { position: absolute; left: 0; top: 0; bottom: 0; width: 0.5%; background: var(--color-accent); border-radius: 2px; }
+.app .foot .trk s { position: absolute; top: -4px; width: 1px; height: 11px; background: var(--line); }
+.app .foot b { color: var(--ink); font-weight: 600; }
+
+/* full-screen reader, entered by the page turn */
+#reader { position: absolute; inset: 0; z-index: 20; visibility: hidden; }
+#reader .app { box-shadow: -40px 0 60px -30px rgba(40, 24, 8, .45); }
+body.live #reader { position: fixed; }
+
+/* ============ BUILD-UP (explainer only, t < 0) ============ */
+#build { position: absolute; inset: 0; z-index: 30; pointer-events: none; display: none; }
+#build .cols { position: absolute; top: 0; bottom: 0; left: calc(50% - 600px); width: 1200px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 16px; }
+#build .cols i { background: rgba(217, 119, 6, .045); border-left: 1px solid rgba(217,119,6,.16); border-right: 1px solid rgba(217,119,6,.16); }
+#build .spec { position: absolute; inset: 0; }
+#build .src { position: absolute; left: calc(50% - 600px); top: 112px; font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-secondary); font-weight: 600; }
+#build .sty { position: absolute; left: calc(50% - 600px); top: 150px; font-family: var(--font-heading); font-size: 92px; font-weight: 500; letter-spacing: -.02em; line-height: 1; }
+#build .sty small { display: block; font-family: var(--font-body); font-size: 21px; color: var(--ink-2); letter-spacing: 0; margin-top: 16px; }
+#build .sws { position: absolute; left: calc(50% - 600px); top: 360px; display: flex; gap: 16px; }
+#build .sw { width: 186px; }
+#build .sw i { display: block; height: 118px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(15,23,42,.12); }
+#build .sw b { display: block; margin-top: 10px; font-size: 18px; font-weight: 600; }
+#build .sw span { font-size: 16px; color: var(--color-muted-foreground); }
+#build .ty { position: absolute; left: calc(50% - 600px); top: 560px; display: flex; gap: 64px; align-items: flex-end; }
+#build .ty .a { font-family: var(--font-heading); font-size: 62px; font-weight: 500; line-height: 1; }
+#build .ty .b { font-size: 30px; line-height: 1; padding-bottom: 6px; }
+#build .ty small { display: block; font-family: var(--font-body); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted-foreground); margin-bottom: 12px; font-weight: 600; }
+#build .av { position: absolute; left: calc(50% - 600px + 812px); top: 572px; width: 388px; border-top: 1px solid var(--color-foreground); padding-top: 14px; font-size: 19px; line-height: 1.5; }
+#build .av b { display: block; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-destructive); font-weight: 600; margin-bottom: 4px; }
 
 #cursor { position: absolute; left: 0; top: 0; width: 22px; height: 28px; pointer-events: none; z-index: 50; display: none; }
 #cursor.press svg { transform: scale(0.88); transform-origin: 2px 2px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  body.live *, body.live *::before, body.live *::after { transition-duration: 0ms !important; }
+}
 </style>
 </head>
 <body>
+<div id="stage">
 <div id="page">
-  <header class="top" data-in="0">
-    <div class="mark"><i></i>kade</div>
-    <nav aria-label="Main">
-      <a class="on" href="#">Plan</a><a href="#">Departures</a><a href="#">Lines</a><a href="#" id="alerts">Alerts</a>
-    </nav>
-    <div class="clock"><span class="live"></span><span>Live</span><span class="fig" id="clock">08:11</span></div>
-  </header>
-  <section class="left" aria-label="Routes" id="left"></section>
-  <section class="right" aria-label="Selected route" id="right"></section>
+  <div id="landing"><div id="lp"></div></div>
+  <div id="reader"></div>
   <div id="build"></div>
-  <div id="cursor"><svg width="22" height="28" viewBox="0 0 22 28"><path d="M2 2 L2 22 L7.2 17.4 L10.6 25.2 L14 23.7 L10.7 16.1 L17.6 16.1 Z" fill="#fff" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  <div id="cursor"><svg width="22" height="28" viewBox="0 0 22 28"><path d="M2 2 L2 22 L7.2 17.4 L10.6 25.2 L14 23.7 L10.7 16.1 L17.6 16.1 Z" fill="#1C1917" stroke="#FFFBEB" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
 </div>
-<div class="sr" role="status" id="sr"></div>
+</div>
+
 <script>
-// ---------- data (all invented: Kade, its city, lines and stops) ----------
-// Times are minutes after 08:00. Scale shared by every bar: 08:10 to 08:52.
-const T0 = 10, T1 = 52;
-const LINES = {
-  M2: { c: 'var(--line-m2)', name: 'M2' }, T7: { c: 'var(--line-t7)', name: 'T7' },
-  31: { c: 'var(--line-31)', name: '31' }, M4: { c: 'var(--line-m4)', name: 'M4', dark: true },
-};
-const DELAY = 8;  // M2, signal fault at Weir Bridge
-const ROUTES = {
-  A: { fare: '€2.80', changes: 1, legs: d => [
-        { k: 'walk', a: 15, b: 19, to: 'Ropewalk', note: 'Platform 2' },
-        { k: 'ride', l: 'M2', a: 19, b: 30 + d, dir: 'Northfield', from: 'Ropewalk', stops: 5, crowd: 2, late: d },
-        { k: 'wait', a: 30 + d, b: 33 + d, at: 'Halberd Square', note: 'Platform B' },
-        { k: 'ride', l: 'T7', a: 33 + d, b: 38 + d, dir: 'Larch Hill', from: 'Halberd Square', stops: 3, crowd: 2 },
-        { k: 'walk', a: 38 + d, b: 42 + d, to: 'Glassworks' } ] },
-  B: { fare: '€2.40', changes: 1, legs: () => [
-        { k: 'walk', a: 14, b: 17, to: 'Kiln Street', note: 'Stop K2' },
-        { k: 'ride', l: '31', a: 17, b: 27, dir: 'Ashgate', from: 'Kiln Street', stops: 4, crowd: 1 },
-        { k: 'wait', a: 27, b: 30, at: 'Tannery Steps', note: '1 min walk to the tram stop' },
-        { k: 'ride', l: 'T7', a: 30, b: 40, dir: 'Larch Hill', from: 'Tannery Steps', stops: 5, crowd: 2 },
-        { k: 'walk', a: 40, b: 44, to: 'Glassworks' } ] },
-  C: { fare: '€2.80', changes: 0, legs: () => [
-        { k: 'walk', a: 18, b: 21, to: 'Ropewalk', note: 'Platform 1' },
-        { k: 'ride', l: 'M4', a: 21, b: 35, dir: 'Saltmarsh', from: 'Ropewalk', stops: 7, crowd: 3 },
-        { k: 'walk', a: 35, b: 47, to: 'Glassworks' } ] },
-};
-const CROWD = ['', 'Seats likely', 'Busy', 'Standing room'];
-
-// ---------- the clock of the piece ----------
-// t = seconds; 0 = the screen appears at 08:11:52. Disruption at D, list re-ranks R0..R1.
-const START = 8 * 3600 + 11 * 60 + 52;
-const D = 2.6, R0 = 3.65, R1 = 4.35;
 const FILM = new URLSearchParams(location.search).has('film');
-const ev = FILM ? { sel: [[-99, 'A'], [5.15, 'B']], press: [5.05, 7.15], start: 7.25, hover: [[4.8, 5.05, 'B'], [6.75, 7.15, 'cta']] }
-                : { sel: [[-99, 'A']], press: [], start: null, hover: [] };
-const hov = (t, what) => ev.hover.some(([a, b, w]) => w === what && t >= a && t < b);
-
+if (!FILM) document.body.classList.add('live');
+const $ = id => document.getElementById(id);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const out3 = p => 1 - Math.pow(1 - p, 3);
+const out4 = p => 1 - Math.pow(1 - p, 4);
 const io3 = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-const hm = m => { const h = 8 + Math.floor(m / 60), mm = Math.round(m % 60); return String(h).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); };
-const x = (m, w) => ((m - T0) / (T1 - T0)) * w;
-const pad = n => String(n).padStart(2, '0');
-const nowSec = t => START + t;
-const mmss = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + pad(s % 60); };
-// entrance: element i rises in with an eased fade (no overshoot on data, per the page override)
-const rise = (t, i, base = 0.12) => { const p = out3(clamp((t - base - i * 0.055) / 0.42)); return `opacity:${p};transform:translateY(${(1 - p) * 12}px)`; };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
 
-function selAt(t) { let s = 'A'; for (const [tt, id] of ev.sel) if (tt <= t) s = id; return s; }
-function selTime(t) { let s = -99; for (const [tt] of ev.sel) if (tt <= t) s = tt; return s; }
-const delayFrac = t => io3(clamp((t - (D + 0.25)) / 0.55));
-const arrive = (id, d) => { const L = ROUTES[id].legs(d); return L[L.length - 1].b; };
-const leave = id => ROUTES[id].legs(0)[0].a;
+// ---------- icons (own simple strokes, one consistent set) ----------
+const I = {
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+  moon: '<path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z"/>',
+  check: '<path d="M4.5 12.5l4.5 4.5L19.5 6.5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  note: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+};
+const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const MARK = `<svg class="mk" viewBox="0 0 22 24" aria-hidden="true"><rect x="0.75" y="0.75" width="9" height="22.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="0" width="10" height="24" fill="#D97706"/></svg>`;
+const WORD = `<span class="wordmark">${MARK}Recto</span>`;
 
-function bar(legs, w, scaleIn = 1, dShow = 0) {
-  let h = '';
-  legs.forEach((g, i) => {
-    const a = x(g.a, w), b = Math.min(x(g.b, w), x(T0, w) + (x(g.b, w) - x(T0, w)) * 1) ;
-    const grow = clamp(scaleIn * legs.length - i);  // legs grow in left to right
-    const wd = Math.max(0, (b - a) * grow);
-    if (g.k === 'walk') h += `<span class="walk" style="left:${a}px;width:${wd}px"></span>`;
-    else if (g.k === 'wait') h += `<span class="wait" style="left:${a}px;width:${wd}px"></span>`;
-    else {
-      const L = LINES[g.l];
-      if (g.late) {
-        const main = Math.max(0, x(g.b - g.late, w) - a) * grow, lw = (x(g.b, w) - x(g.b - g.late, w)) * grow;
-        h += `<span class="ride${L.dark ? ' m4' : ''}" style="left:${a}px;width:${main + 2}px;background:${L.c};border-radius:3px 0 0 3px">${L.name}</span>`;
-        if (lw > 0.5) h += `<span class="delay" style="left:${a + main}px;width:${lw}px;opacity:${clamp(dShow)}"></span>`;
-      } else h += `<span class="ride${L.dark ? ' m4' : ''}" style="left:${a}px;width:${wd}px;background:${L.c}">${L.name}</span>`;
-    }
-  });
-  return h;
+// ---------- the book (Moby-Dick, Herman Melville, 1851; public domain; text as in Project Gutenberg #2701) ----------
+const P1 = 'But look! here come more crowds, pacing straight for the water, and seemingly bound for a dive. Strange! {Nothing will content them but the extremest limit of the land;} loitering under the shady lee of yonder warehouses will not suffice. No. They must get just as nigh the water as they possibly can without falling in.';
+const P2 = 'Once more. Say you are in the country; in some high land of lakes. Take almost any path you please, and ten to one it carries you down in a dale, and leaves you there by a pool in the stream. There is magic in it. Let the most absent-minded of men be plunged in his deepest reveries—stand that man on his legs, set his feet a-going, and he will infallibly lead you to water, if water there be in all that region. [Yes, as every one knows, meditation and water are wedded for ever.]';
+const P3 = 'But here is an artist. He desires to paint you the dreamiest, shadiest, quietest, most enchanting bit of romantic landscape in all the valley of the Saco. What is the chief element he employs? There stand his trees, each with a hollow trunk, as if a hermit and a crucifix were within.';
+const NOTE_OLD = 'Same at every harbour wall.';
+const NOTE_NEW = 'Ishmael’s whole argument, in one line.';
+
+function para(s) {
+  return '<p>' + s.replace(/\{(.+?)\}/, '<mark data-old>$1</mark>')
+    .replace(/\[(.+?)\]/, (_, m) => { const ws = m.split(' '); return '<span data-target>' + ws.map((w, i) => `<span class="w">${w}${i < ws.length - 1 ? ' ' : ''}</span>`).join('') + '</span>'; }) + '</p>';
 }
 
-// ---------- left column ----------
-const ROW_H = 112, GAP = 6;
-function rank(t) {
-  const order = ['A', 'B', 'C'], after = ['B', 'C', 'A'];
-  const p = io3(clamp((t - R0) / (R1 - R0)));
-  const pos = {};
-  for (const id of order) pos[id] = order.indexOf(id) + (after.indexOf(id) - order.indexOf(id)) * p;
-  return pos;
-}
-function renderLeft(t) {
-  const dl = delayFrac(t), d = DELAY * dl, sel = selAt(t), pos = rank(t);
-  const alertP = out3(clamp((t - D) / 0.45));
-  const nowS = nowSec(t);
-  const W = 460;  // bar width inside a row
-  let rows = '';
-  for (const id of ['A', 'B', 'C']) {
-    const isLate = id === 'A' && t >= D + 0.25;
-    const R = ROUTES[id], legs = R.legs(d), arr = arrive(id, isLate ? DELAY : 0);
-    const fastest = (id === 'A' && t < R0 + 0.2) || (id === 'B' && t >= R0 + 0.35);
-    const tagP = id === 'B' ? out3(clamp((t - R0 - 0.35) / 0.3)) : (id === 'A' ? 1 - clamp((t - R0) / 0.2) : 0);
-    const tagTxt = id === 'B' ? 'Now fastest' : 'Fastest';
-    const leftS = (8 * 3600 + leave(id) * 60) - nowS;
-    const press = ev.press.some(pt => id === 'B' && t >= pt && t < pt + 0.16);
-    const i = 6 + ['A', 'B', 'C'].indexOf(id) * 1.6;
-    const arrTxt = isLate ? `<em class="late">${hm(arr)}</em>` : `<em>${hm(arr)}</em>`;
-    rows += `<div class="row${sel === id ? ' sel' : ''}${hov(t, id) ? ' hov' : ''}" data-route="${id}" style="top:${pos[id] * (ROW_H + GAP)}px;${press ? 'background:#2B2A26;' : ''}${rise(t, i)}">
-      <div>
-        <div class="r1"><span class="fig times">${hm(leave(id))} – ${arrTxt}</span>
-          ${fastest || tagP > 0 ? `<span class="tag" style="opacity:${tagP}">${tagTxt}</span>` : ''}
-          <span class="dur${isLate ? ' late' : ''}">${Math.round(arr - leave(id))} min</span></div>
-        <div class="bar" style="width:${W}px">${bar(legs, W, clamp((t - 0.25 - i * 0.055) / 0.7), dl)}</div>
-        <div class="r3"><span>Leave in ${Math.max(0, Math.floor(leftS / 60))} min</span><span>${R.changes ? R.changes + ' change' : 'No changes'}</span><span>${R.fare}</span>
-          ${isLate ? `<span class="late" style="opacity:${dl}">M2 +${DELAY} min</span>` : ''}</div>
-      </div></div>`;
-  }
-  return `
-    <div class="form" style="${rise(t, 1)}">
-      <div class="field"><i class="pin"></i><div><small>From</small><span>Ropewalk</span></div></div>
-      <div class="field"><i class="pin to"></i><div><small>To</small><span>Glassworks</span></div></div>
-      <button class="swap" aria-label="Swap from and to"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#ECEBE8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v11M2 10l3 3 3-3M11 14V3M8 6l3-3 3 3"/></svg></button>
+function appHTML(full) {
+  const ticks = [8, 19, 27, 38, 46, 55, 63, 71, 80, 88, 95].map(x => `<s style="left:${x}%"></s>`).join('');
+  return `<div class="app${full ? ' full' : ''}">
+  <aside class="side">
+    ${WORD}
+    <div class="search">${ic('search')}Search your library</div>
+    <div class="h">Reading now</div>
+    <div class="bk on"><div class="tt">Moby-Dick</div><div class="au">Herman Melville · p. 3 of 612</div><div class="pr"><i style="width:3%"></i></div></div>
+    <div class="bk"><div class="tt">Middlemarch</div><div class="au">George Eliot · p. 512 of 838</div><div class="pr"><i style="width:61%"></i></div></div>
+    <div class="bk"><div class="tt">The Age of Innocence</div><div class="au">Edith Wharton · p. 74 of 318</div><div class="pr"><i style="width:23%"></i></div></div>
+    <div class="h">Shelves</div>
+    <div class="shelf">Sea stories <span>4</span></div>
+    <div class="shelf">Victorians <span>9</span></div>
+    <div class="shelf">Winter list <span>6</span></div>
+    <div class="yr"><b>7 books</b>finished this year, 3,912 pages at about 24 a day</div>
+  </aside>
+  <div class="main">
+    <div class="bar">
+      <span class="ttl">Moby-Dick</span><span class="ch">Chapter 1 · Loomings</span>
+      <span class="sp"></span>
+      <span class="pacechip"><span class="dot"></span>On pace · <b>finish by 28 Dec</b></span>
+      <div class="seg"><span class="knob"></span><button data-day>${ic('sun')}Day</button><button data-night>${ic('moon')}Night</button></div>
+      <span class="aa">Aa</span>
     </div>
-    <div class="seg" style="${rise(t, 2)}"><span class="on">Leave now</span><span>Depart at</span><span>Arrive by</span></div>
-    <div class="listhead" style="${rise(t, 3)}"><strong>3 routes</strong><span>Sorted by arrival</span></div>
-    <div class="alert" style="height:${alertP * 74}px;opacity:${alertP}">
-      <div><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F87171" stroke-width="1.8" stroke-linejoin="round"><path d="M10 2.5 18.5 17H1.5Z"/><path d="M10 8v4M10 14.4v.1" stroke-linecap="round"/></svg>
-      <div><strong>M2 delayed ${DELAY} min</strong><p>Signal fault at Weir Bridge. Your routes were updated at 08:12.</p></div></div>
-    </div>
-    <div class="rows" style="height:${3 * (ROW_H + GAP)}px">${rows}</div>`;
-}
-
-// ---------- right column ----------
-function legsHtml(id, d, t, inStart, started) {
-  const legs = ROUTES[id].legs(d);
-  let h = '', k = 0;
-  const st = (i) => rise(t, i, inStart);
-  const leaveT = legs[0].a;
-  h += `<div class="leg walking" style="${st(k++)}"><div class="t">${hm(leaveT)}</div><div class="spine"><i></i></div><div class="what"><strong>${started ? 'You set off' : 'Leave'}</strong><p>Walk ${legs[0].b - legs[0].a} min to ${legs[0].to}${legs[0].note ? ', ' + legs[0].note[0].toLowerCase() + legs[0].note.slice(1) : ''}</p></div></div>`;
-  for (let i = 1; i < legs.length; i++) {
-    const g = legs[i];
-    if (g.k === 'ride') {
-      const L = LINES[g.l];
-      const late = g.late && d > 0.1;
-      h += `<div class="leg" style="--c:${L.c};${st(k++)}"><div class="t">${hm(g.a)}</div><div class="spine"><i></i></div><div class="what">
-        <strong><span class="chip" style="background:${L.c};${L.dark ? 'color:#141413' : ''}">${L.name}</span>towards ${g.dir}</strong>
-        <p>From ${g.from} · ${g.stops} stops · ${late ? `<span class="late">${Math.round(g.b - g.a - d)} + ${Math.round(d)} min</span>` : `${Math.round(g.b - g.a)} min`}
-        <span class="crowd"><b><u class="f"></u><u class="${g.crowd > 1 ? 'f' : ''}"></u><u class="${g.crowd > 2 ? 'f' : ''}"></u></b>${CROWD[g.crowd]}</span></p></div></div>`;
-    } else if (g.k === 'wait') {
-      h += `<div class="leg walking" style="${st(k++)}"><div class="t">${hm(g.a)}</div><div class="spine"><i></i></div><div class="what"><strong>Change at ${g.at}</strong><p>${Math.round(g.b - g.a)} min · ${g.note}</p></div></div>`;
-    } else {
-      h += `<div class="leg walking" style="${st(k++)}"><div class="t">${hm(g.a)}</div><div class="spine"><i></i></div><div class="what"><strong>${legs[i - 1].k === 'ride' ? 'Get off at ' + (g.to === 'Glassworks' && legs[i-1].l === 'M4' ? 'Mint Quay' : 'Glassworks') : ''}</strong><p>Walk ${Math.round(g.b - g.a)} min to ${g.to}</p></div></div>`;
-    }
-  }
-  const last = legs[legs.length - 1];
-  h += `<div class="leg end" style="${st(k++)}"><div class="t${id === 'A' && d > 0.1 ? ' late' : ''}">${hm(last.b)}</div><div class="spine"><i style="background:var(--fg)"></i></div><div class="what"><strong>Arrive at Glassworks</strong></div></div>`;
-  return h;
-}
-
-function renderRight(t) {
-  const sel = selAt(t), sT = selTime(t);
-  // swap: the old route fades out for 0.15 s, the new one rises in
-  let id = sel, fade = 1, inStart = 0.35;
-  if (sT > 0) {
-    if (t < sT + 0.15) { id = ev.sel.filter(([tt]) => tt < sT).slice(-1)[0][1]; fade = 1 - (t - sT) / 0.15; }
-    else inStart = sT + 0.15;
-  }
-  const started = ev.start !== null && t >= ev.start;
-  const stP = ev.start !== null ? out3(clamp((t - ev.start) / 0.35)) : 0;
-  const dl = id === 'A' ? delayFrac(t) : 0, d = DELAY * dl;
-  const dT = id === 'A' && t >= D + 0.25 ? DELAY : 0;   // text snaps, bars ease
-  const R = ROUTES[id], legs = R.legs(d), arr = arrive(id, dT);
-  const nowS = nowSec(t), rank1 = id === 'B' ? 'Fastest now' : (t < R0 ? 'Fastest' : 'Was fastest');
-  const firstRide = legs.find(g => g.k === 'ride');
-  const leftS = started ? (8 * 3600 + firstRide.a * 60) - nowS : (8 * 3600 + leave(id) * 60) - nowS;
-  const W = 776;
-  const st = i => rise(t, i, inStart);
-  let ticks = '';
-  for (let m = 15; m <= 50; m += 5) ticks += `<span style="left:${x(m, W)}px">${hm(m)}</span>`;
-  const nowM = (nowS - 8 * 3600) / 60;
-  const late = id === 'A' && t >= D + 0.25;
-  const status = started
-    ? `<strong>Journey started.</strong> Walk ${legs[0].b - legs[0].a} min to ${legs[0].to}, ${legs[0].note[0].toLowerCase() + legs[0].note.slice(1)}. `
-    : (t >= D + 0.25
-      ? (id === 'A' ? `<strong>M2 delayed ${DELAY} min at Weir Bridge.</strong> The route via Bus 31 now arrives first.` : `<strong>Avoids the M2 delay.</strong> Bus 31 and T7 are on time.`)
-      : `<strong>On time.</strong> All lines on this route are running normally.`);
-  // the "you are here" marker walks down the first leg once the journey starts
-  const hereY = 8 + 30 * clamp((t - (ev.start ?? 1e9)) / 3.2);
-  return `<div style="opacity:${fade}">
-    <div class="dhead" style="${st(0)}"><span class="eyebrow">Route ${id === 'B' && t >= R1 ? 1 : (id === 'A' && t >= R1 ? 3 : (id === 'A' ? 1 : 2))} of 3 <i>· ${rank1}</i></span><span><span class="live" style="margin-right:8px"></span>Live · updated ${t >= D ? '08:12' : '08:11'}</span></div>
-    <div class="hero" style="${st(1)}">
-      <div class="big"><small>${started ? `${LINES[firstRide.l].name === '31' ? 'Bus 31' : firstRide.l} leaves ${firstRide.from === 'Kiln Street' ? 'Kiln Street' : firstRide.from} in` : 'Leave in'}</small><span class="fig">${mmss(leftS)}</span></div>
-      <div class="facts">
-        <div><small>Arrive</small><span class="fig${late ? ' late' : ''}">${hm(arr)}</span></div>
-        <div><small>Travel</small><span class="txt">${Math.round(arr - leave(id))} min</span></div>
-        <div><small>Fare</small><span class="txt">${R.fare}</span></div>
+    <div class="read">
+      <div class="col">
+        <div class="run"><span>Chapter 1 · Loomings</span><span>p. 3</span></div>
+        ${para(P1)}${para(P2)}${para(P3)}
       </div>
+      <div class="mg">
+        <div class="note" data-oldnote><div class="who">Note · 30 Nov</div><div class="say">${NOTE_OLD}</div></div>
+        <div class="note" data-newnote style="opacity:0"><div class="who">Note · now</div><div class="say"><span data-typed></span><span class="caret"></span></div></div>
+      </div>
+      <div class="tool" data-tool style="opacity:0"><button data-hl><span class="sw"></span>Highlight</button><button data-addnote>${ic('note')}Note</button><button>${ic('copy')}Copy</button></div>
+      <div class="fadeb"></div>
     </div>
-    <div class="strip" style="${st(2)}">
-      <div class="bar" style="width:${W}px">${bar(legs, W, clamp((t - inStart - 0.2) / 0.8), dl)}</div>
-      <div class="ticks">${ticks}</div>
-      ${nowM >= T0 ? `<div class="now" style="left:${x(nowM, W) - 1}px"></div>` : ''}
-    </div>
-    <div class="legs">${legsHtml(id, dT, t, inStart + 0.12, started)}
-      ${started ? `<div class="here" style="top:${hereY}px;opacity:${stP}"></div>` : ''}</div>
+    <div class="foot"><span><b>p. 3</b> of 612</span><span class="trk"><i></i>${ticks}</span><span>4 min left in chapter</span></div>
   </div>
-  <div class="foot" style="${rise(t, 9, inStart > 1 ? 0.35 : inStart)}">
-    <p class="status" role="status">${status}</p>
-    <button class="cta${started ? ' off' : ''}${hov(t, 'cta') ? ' hov' : ''}" data-start style="${ev.press.some(pt => pt > 6 && t >= pt && t < pt + 0.16) ? 'filter:brightness(0.85);' : ''}">${started ? 'End journey' : 'Start journey'}
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${started ? '<path d="M4 4l10 10M14 4 4 14"/>' : '<path d="M3 9h12M10 4l5 5-5 5"/>'}</svg></button>
-  </div>`;
+</div>`;
 }
 
-// ---------- prelude (explainer only, t < 0): the design system the skill picked ----------
-function renderBuild(t) {
-  if (t >= 0) return '';
-  const a = out3(clamp((t + 2.4) / 0.45)) * (1 - io3(clamp((t + 0.45) / 0.5)));
-  const lift = io3(clamp((t + 0.45) / 0.5)) * -16;
-  const s = i => { const p = out3(clamp((t + 2.35 - i * 0.07) / 0.5)); return `opacity:${p};transform:translateY(${(1 - p) * 14}px)`; };
-  const sw = [['Primary', '#2563EB', 'line M2'], ['Secondary', '#0891B2', 'line T7'], ['Accent / CTA', '#EA580C', 'one action'], ['Destructive', '#DC2626', 'delays'], ['Background', '#141413', 'warmed']];
-  return `<div style="opacity:${a};transform:translateY(${lift}px)">
-    <div class="k" style="${s(0)}">design-system/kade · Public Transit Guide</div>
-    <h2 style="${s(1)}">Flat Design, dark</h2>
-    <div class="sw">${sw.map((c, i) => `<div style="${s(2 + i)}"><i style="background:${c[1]};${c[1] === '#141413' ? 'box-shadow:inset 0 0 0 1px #3A3834' : ''}"></i><b>${c[0]}</b><span>${c[1]} · ${c[2]}</span></div>`).join('')}</div>
-    <div class="ty"><div style="${s(7)}"><div class="fig">08:44</div><small>Lexend Mega · figures</small></div>
-      <div style="${s(8)}"><p>Walk 3 min to Kiln Street</p><small>Public Sans · text</small></div></div>
-    <div class="avoid" style="${s(9)}"><b>Avoid</b>Complex shadows · 3D effects · colour-only indicators</div>
-  </div>`;
+const pace = [18, 26, 9, 31, 22, 27, 24];
+const LANDING = `
+<nav class="top"><div class="wrap">
+  ${WORD}
+  <div class="links"><a>Reader</a><a>Pace</a><a>Margins</a><a>Pricing</a></div>
+  <div class="act"><a>Sign in</a><a class="btn btn-primary sm">Start reading</a></div>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <div class="copy">
+    <div class="eyebrow rv" data-in="0.10">For Mac, iPad and the web</div>
+    <h1><span class="ln rv" data-in="0.18">Finish the</span><span class="ln rv" data-in="0.26">books you</span><span class="ln rv" data-in="0.34"><em>start.</em></span></h1>
+    <p class="sub rv" data-in="0.46">Recto is a reader for long books. It learns your real pace, keeps your notes in the margin beside the line, and tells you plainly when you’ll reach the last page.</p>
+    <div class="ctas rv" data-in="0.56"><a class="btn btn-primary">Start reading ${ic('arrow')}</a><a class="btn btn-secondary">See pricing</a></div>
+    <div class="fine rv" data-in="0.62">Free for every public-domain classic. Plus is €4 a month.</div>
+  </div>
+  </div>
+  <div class="shot rv" data-in="0.30" data-shot><div class="win"><div class="appbox">${appHTML(false)}</div></div></div>
+</header>
+
+<section class="band why"><div class="wrap">
+  <div class="label rv" data-sc>Why Recto</div>
+  <p class="big rv" data-sc>Long books aren’t abandoned on page 400. <span>They’re put down on page 80, on a busy Tuesday, when you lose the thread.</span></p>
+</div></section>
+
+<section class="band feat" data-feat><div class="wrap">
+  <div class="label rv" data-sc>What Recto does</div>
+  <div class="f rv" data-sc data-d="0">
+    <div class="demo pace">
+      <div class="t"><span>Last 7 days</span><b>24 pages a day</b></div>
+      <div class="bars"><div class="goal" style="bottom:${24 / 34 * 100}%"><span>goal 24</span></div>${pace.map((v, i) => `<i class="${i === 6 ? 'today' : ''}" style="height:${v / 34 * 100}%"></i>`).join('')}</div>
+      <div class="days">${['Th', 'Fr', 'Sa', 'Su', 'Mo', 'Tu', 'We'].map(d => `<span>${d}</span>`).join('')}</div>
+      <div class="fin">Moby-Dick at this pace: <b>finished 28 Dec</b></div>
+    </div>
+    <h3>Pace</h3><p>Recto measures what you actually read, not what you meant to, and gives you a finish date you can trust.</p>
+  </div>
+  <div class="f rv" data-sc data-d="1">
+    <div class="demo mgn">
+      <div class="txt"><span class="dim">…and he will infallibly lead you to water, if water there be in all that region.</span> <mark>Yes, as every one knows, meditation and water are wedded for ever.</mark></div>
+      <div class="note"><div class="who">Note \u00b7 2 Dec</div><div class="say">${NOTE_NEW}</div></div>
+    </div>
+    <h3>Margins</h3><p>Highlight a line and write beside it. Notes stay next to the sentence they belong to and export as plain Markdown.</p>
+  </div>
+  <div class="f rv" data-sc data-d="2">
+    <div class="demo"><div class="nite">
+      <div class="d"><div class="aa">Aa</div><div class="ln">Call me Ishmael. Some years ago—never mind how long precisely—</div><div class="cap">Day</div></div>
+      <div class="n"><div class="aa">Aa</div><div class="ln">Call me Ishmael. Some years ago—never mind how long precisely—</div><div class="cap">Night</div></div>
+    </div></div>
+    <h3>Night</h3><p>A warm night page that never turns pure black, set in a face drawn for long reading.</p>
+  </div>
+</div></section>
+
+<section class="band marked"><div class="wrap">
+  <div class="label rv" data-sc>Marked most by readers this week</div>
+  <blockquote class="rv" data-sc data-d="0"><q>Yes, as every one knows, meditation and water are wedded for ever.</q><cite><b>Moby-Dick</b> · Herman Melville</cite></blockquote>
+  <blockquote class="rv" data-sc data-d="1"><q>Mrs. Dalloway said she would buy the flowers herself.</q><cite><b>Mrs Dalloway</b> · Virginia Woolf</cite></blockquote>
+  <blockquote class="rv" data-sc data-d="2"><q>…for the growing good of the world is partly dependent on unhistoric acts.</q><cite><b>Middlemarch</b> · George Eliot</cite></blockquote>
+</div></section>
+
+<section class="band price" data-price><div class="wrap">
+  <div class="lead rv" data-sc><div class="label">Pricing</div><h2>Read free. Pay for the extras.</h2><p>Every public-domain book is free for good. Plus is for your own files and for reading on more than one device.</p></div>
+  <div class="plan rv" data-sc data-d="1">
+    <div class="nm">Recto</div><div class="amt">€0</div><div class="per">for good</div>
+    <ul><li>${ic('check')}Every public-domain classic</li><li>${ic('check')}Pace and a finish date</li><li>${ic('check')}Margin notes and Night page</li></ul>
+    <a class="btn btn-secondary">Start reading</a>
+  </div>
+  <div class="plan plus rv" data-sc data-d="2">
+    <div class="nm">Recto Plus <small>30 days free</small></div><div class="amt">€4<span>a month</span></div><div class="per">or €36 a year</div>
+    <ul><li>${ic('check')}Your own EPUB and PDF files</li><li>${ic('check')}Place and notes synced across devices</li><li>${ic('check')}Notes exported to Markdown</li></ul>
+    <a class="btn btn-primary" data-try>Try Plus free ${ic('arrow')}</a>
+  </div>
+</div></section>
+
+<section class="last"><div class="wrap">
+  <h2 class="rv" data-sc>Every book starts on the <em>right-hand page.</em></h2>
+  <div class="ctas rv" data-sc><a class="btn btn-primary">Start reading ${ic('arrow')}</a><a class="btn btn-secondary">See pricing</a></div>
+</div>
+<footer><div class="wrap">${WORD}<span>Recto is an invented app for this demo.</span><span class="r">© 2026 Recto</span></div></footer>
+</section>`;
+
+$('lp').innerHTML = LANDING;
+$('reader').innerHTML = appHTML(true);
+
+$('build').innerHTML = `
+<div class="cols">${'<i></i>'.repeat(12)}</div>
+<div class="spec">
+  <div class="src">design-system/recto/MASTER.md</div>
+  <div class="sty">Swiss Modernism 2.0<small>12-column grid · mathematical spacing · clear hierarchy</small></div>
+  <div class="sws">${[['#FFFBEB', 'Background'], ['#0F172A', 'Foreground'], ['#78716C', 'Primary'], ['#92400E', 'Secondary'], ['#D97706', 'Accent / CTA']]
+    .map(([h, n]) => `<div class="sw"><i style="background:${h}"></i><b>${n}</b><span>${h}</span></div>`).join('')}</div>
+  <div class="ty"><div><small>Heading</small><div class="a">Cormorant Garamond</div></div><div><small>Body</small><div class="b">Crimson Pro</div></div></div>
+  <div class="av"><b>Avoid</b>Excessive decoration</div>
+</div>`;
+
+// ---------- references ----------
+const R = $('reader').querySelector('.app');
+const SHOT = $('lp').querySelector('[data-shot] .app');
+const words = [...R.querySelectorAll('[data-target] .w')];
+const typed = R.querySelector('[data-typed]');
+const newNote = R.querySelector('[data-newnote]');
+const tool = R.querySelector('[data-tool]');
+const rvHero = [...$('lp').querySelectorAll('.rv[data-in]')];
+const rvScroll = [...$('lp').querySelectorAll('.rv[data-sc]')];
+const navEl = $('lp').querySelector('nav.top');
+const caret = newNote.querySelector('.caret');
+
+// place the new note beside the target sentence, and the toolbar above it
+function layoutApp(app) {
+  // positions in the app's own (unscaled) pixels
+  const k = app.getBoundingClientRect().width / 1440;
+  const read = app.querySelector('.read').getBoundingClientRect();
+  const ws = [...app.querySelectorAll('[data-target] .w')];
+  const first = ws[0].getBoundingClientRect();
+  app.querySelector('[data-newnote]').style.top = ((first.top - read.top) / k - 4) + 'px';
+  const old = app.querySelector('[data-old]').getBoundingClientRect();
+  app.querySelector('[data-oldnote]').style.top = ((old.top - read.top) / k - 4) + 'px';
+  const line1 = ws.filter(w => Math.abs(w.getBoundingClientRect().top - first.top) < 4);
+  const right = line1[line1.length - 1].getBoundingClientRect().right;
+  const tl = app.querySelector('[data-tool]');
+  const cx = ((first.left + right) / 2 - read.left) / k;
+  tl.style.left = (cx - tl.offsetWidth / 2) + 'px';
+  tl.style.top = ((first.top - read.top) / k - 58) + 'px';
+}
+function layoutReader() { layoutApp(R); layoutApp(SHOT); }
+
+// ---------- night palette (pages/reader.md) ----------
+const DAY = { bg: '#FFFBEB', side: '#F8F1DC', ink: '#0F172A', ink2: '#334155', mute: '#475569', line: '#E7E0CC', chip: '#FFFFFF' };
+const NIGHT = { bg: '#1C1917', side: '#171412', ink: '#EDE6D6', ink2: '#D6CDBB', mute: '#A8A29E', line: '#342E29', chip: '#25201C' };
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, p) => { const A = hx(a), B = hx(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * p)).join(',')})`; };
+function setNight(app, p) {
+  for (const k of Object.keys(DAY)) app.style.setProperty(k === 'ink2' ? '--ink2' : '--' + k, mix(DAY[k], NIGHT[k], p));
+  app.style.setProperty('--mark', `rgba(217,119,6,${.24 + .1 * p})`);
+  app.querySelector('.knob').style.transform = `translateX(${84 * p}px)`;
 }
 
-// ---------- frame ----------
-const $ = id => document.getElementById(id);
-let lastSR = '';
+// ---------- states ----------
+const LP_H = () => $('lp').scrollHeight;
+let docTops = null;
+function measureTops() {
+  const y0 = $('lp').getBoundingClientRect().top;
+  docTops = rvScroll.map(el => { const s = el.style.transform; el.style.transform = 'none'; const t = el.getBoundingClientRect().top - y0; el.style.transform = s; return t; });
+}
+function revealFor(y) {
+  rvScroll.forEach((el, i) => {
+    const d = Number(el.dataset.d || 0) * 34;
+    const p = out3(clamp((810 - (docTops[i] - y) - 10 - d) / 230));
+    el.style.opacity = p;
+    el.style.transform = `translateY(${(1 - p) * 34}px)`;
+  });
+}
+function heroIn(t) {
+  for (const el of rvHero) {
+    const a = Number(el.dataset.in);
+    const isShot = el.hasAttribute('data-shot');
+    const p = out4(seg(t, a, a + (isShot ? 1.0 : 0.7)));
+    el.style.opacity = p;
+    el.style.transform = isShot ? `translateY(${(1 - p) * 60}px)` : `translateY(${(1 - p) * 26}px)`;
+  }
+  navEl.style.opacity = out3(seg(t, 0, .6));
+}
+// the window's contents assemble in a wave once the window lands (grid stagger, no overshoot)
+const shotParts = [...SHOT.querySelectorAll('.side > *, .bar, .col > *, .mg [data-oldnote], .foot')];
+function shotBuild(t) {
+  shotParts.forEach((el, i) => {
+    const p = out3(seg(t, .55 + i * .035, .55 + i * .035 + .45));
+    el.style.opacity = p;
+    el.style.transform = `translateY(${(1 - p) * 10}px)`;
+  });
+}
+
+// the scroll path (film): hold on the hero, ease to the features, hold, ease to pricing
+const SCROLL = [[0, 0], [2.3, 0], [3.5, 'feat'], [4.3, 'feat'], [5.45, 'price']];
+let SC = null;
+function scrollKeys() {
+  const y0 = $('lp').getBoundingClientRect().top;
+  const top = s => $('lp').querySelector(`[data-${s}]`).getBoundingClientRect().top - y0;
+  SC = SCROLL.map(([t, v]) => [t, typeof v === 'number' ? v : top(v) + (v === 'feat' ? 34 : 24)]);
+}
+function scrollAt(t) {
+  if (t <= SC[0][0]) return SC[0][1];
+  for (let i = 1; i < SC.length; i++) if (t <= SC[i][0]) { const [t0, a] = SC[i - 1], [t1, b] = SC[i]; return a + (b - a) * io3((t - t0) / (t1 - t0)); }
+  return SC[SC.length - 1][1];
+}
+
+// film timings for the reader (seconds)
+const T = { turn: 5.95, turnLen: .75, sel0: 7.05, sel1: 7.65, tool: 7.7, note: 8.2, type0: 8.45, type1: 9.35, night: 9.95, nightLen: .6 };
+window.__T = T;
+
 function frame(t) {
-  const s = nowSec(t);
-  $('clock').textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60);
-  document.querySelector('.top').style.cssText = rise(t, 0, 0);
-  $('alerts').innerHTML = 'Alerts' + (t >= D + 0.1 ? ` <b style="opacity:${out3(clamp((t - D - 0.1) / 0.3))}">1</b>` : '');
-  $('left').innerHTML = renderLeft(t);
-  $('right').innerHTML = renderRight(t);
-  $('right').style.cssText = `opacity:${out3(clamp((t - 0.2) / 0.5))}`;
-  $('left').style.opacity = t < 0 ? 0 : 1;
-  $('build').innerHTML = renderBuild(t);
-  const msg = t >= D + 0.25 ? `M2 delayed ${DELAY} minutes at Weir Bridge. The route via Bus 31 now arrives first.` : '';
-  if (msg !== lastSR) { $('sr').textContent = msg; lastSR = msg; }
+  // build-up (t < 0)
+  const B = $('build');
+  if (t < 0) {
+    B.style.display = 'block';
+    const b = t;
+    B.querySelector('.spec').style.opacity = 1;   // -2.0 .. 0
+    const spec = B.querySelector('.spec');
+    const items = [...spec.children];
+    items.forEach((el, i) => {
+      const p = out4(seg(b, -1.95 + i * .1, -1.95 + i * .1 + .5));
+      const q = io3(seg(b, -.55, -.05));
+      el.style.opacity = p * (1 - q);
+      el.style.transform = `translateY(${(1 - p) * 18 - q * 14}px)`;
+    });
+    B.querySelector('.cols').style.opacity = out3(seg(b, -2, -1.5));
+  } else {
+    B.style.display = window.__build && t < 1.4 ? 'block' : 'none';
+    B.querySelector('.spec').style.opacity = 0;
+    B.querySelector('.cols').style.opacity = 1 - io3(seg(t, .5, 1.3));
+  }
+  const hasBuild = t < 0;
+  heroIn(t);
+  shotBuild(t);
+  if (hasBuild) { navEl.style.opacity = 0; }
+  const y = scrollAt(t);
+  $('lp').style.transform = `translateY(${-y}px)`;
+  revealFor(y);
+
+  // page turn into the reader: the right-hand page slides over from the right
+  const tp = io3(seg(t, T.turn, T.turn + T.turnLen));
+  const rd = $('reader');
+  rd.style.visibility = tp > 0 ? 'visible' : 'hidden';
+  rd.style.transform = `translateX(${(1 - tp) * 100}%)`;
+  $('landing').style.transform = `translateX(${-tp * 12}%)`;
+  $('landing').style.filter = `brightness(${1 - .1 * tp})`;
+
+  // select the sentence word by word
+  const ns = Math.round(seg(t, T.sel0, T.sel1) * words.length);
+  const hl = t >= T.note;
+  words.forEach((w, i) => { w.classList.toggle('sel', !hl && i < ns); w.classList.toggle('hl', hl); });
+  const tpOn = out3(seg(t, T.tool, T.tool + .2)) * (1 - out3(seg(t, T.note + .05, T.note + .2)));
+  tool.style.opacity = tpOn;
+  tool.style.transform = `translateY(${(1 - tpOn) * 6}px)`;
+  tool.querySelector('[data-addnote]').classList.toggle('hot', t > T.note - .35 && t < T.note + .1);
+  // the note: appears, then types
+  const np = out3(seg(t, T.note + .05, T.note + .4));
+  newNote.style.opacity = np;
+  newNote.style.transform = `translateX(${(1 - np) * 14}px)`;
+  const nc = Math.round(seg(t, T.type0, T.type1) * NOTE_NEW.length);
+  typed.textContent = NOTE_NEW.slice(0, nc);
+  caret.style.opacity = (t < T.type1 + .25) ? ((Math.floor(t * 2.6) % 2 === 0 || t < T.type1) ? 1 : 0) : 0;
+  // night
+  setNight(R, io3(seg(t, T.night, T.night + T.nightLen)));
 }
+
+// ---------- live mode: the page works in a browser ----------
+function live() {
+  setNight(R, 0);
+  rvHero.forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+  shotParts.forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+  document.body.style.height = 'auto';
+  const onScroll = () => {
+    const y = window.scrollY;
+    rvScroll.forEach((el, i) => { const p = out3(clamp((innerHeight - (docTops[i] - y) - 10) / 230)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 34}px)`; });
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const rd = $('reader');
+  rd.style.transition = 'transform 700ms cubic-bezier(.65,0,.35,1)';
+  rd.style.transform = 'translateX(100%)';
+  document.querySelectorAll('#lp .btn').forEach(b => b.addEventListener('click', () => { rd.style.visibility = 'visible'; requestAnimationFrame(() => rd.style.transform = 'translateX(0)'); }));
+  R.querySelector('.ttl').addEventListener('click', () => rd.style.transform = 'translateX(100%)');
+  let night = 0;
+  const anim = to => { const from = night, t0 = performance.now(); const step = now => { const p = clamp((now - t0) / 500); night = from + (to - from) * io3(p); setNight(R, night); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  R.querySelector('[data-night]').addEventListener('click', () => anim(1));
+  R.querySelector('[data-day]').addEventListener('click', () => anim(0));
+  const target = R.querySelector('[data-target]');
+  target.style.cursor = 'pointer';
+  target.addEventListener('click', () => { words.forEach(w => w.classList.add('sel')); tool.style.transition = 'opacity 200ms ease'; tool.style.opacity = 1; });
+  R.querySelector('[data-hl]').addEventListener('click', () => { words.forEach(w => { w.classList.remove('sel'); w.classList.add('hl'); }); tool.style.opacity = 0; });
+  R.querySelector('[data-addnote]').addEventListener('click', () => { words.forEach(w => { w.classList.remove('sel'); w.classList.add('hl'); }); tool.style.opacity = 0; newNote.style.transition = 'opacity 250ms ease'; newNote.style.opacity = 1; typed.textContent = NOTE_NEW; caret.style.opacity = 0; });
+}
+
 window.__frame = frame;
+window.__layout = () => { const r = s => { const b = document.querySelector(s).getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; }; return r; };
 window.__cursor = (px, py, on, press) => {
   const c = $('cursor'); c.style.display = on ? 'block' : 'none';
-  c.style.transform = `translate(${px - 2}px, ${py - 2}px)`; c.classList.toggle('press', !!press);
+  c.style.transform = `translate(${px - 2}px, ${py - 2}px)`;
+  c.classList.toggle('press', !!press);
 };
-
-// ---------- live use: real clock, real clicks ----------
-if (!FILM) {
-  const t0 = performance.now() / 1000;
-  const tick = () => { frame(performance.now() / 1000 - t0); requestAnimationFrame(tick); };
-  document.addEventListener('pointerdown', e => {
-    const t = performance.now() / 1000 - t0;
-    const row = e.target.closest('[data-route]');
-    if (row && row.dataset.route !== selAt(t)) ev.sel.push([t, row.dataset.route]);
-    if (e.target.closest('[data-start]')) ev.start = ev.start === null ? t : null;
-  });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) frame(6); else requestAnimationFrame(tick);
-}
-document.fonts.ready.then(() => { window.__ready = true; if (FILM) frame(0); });
+document.fonts.ready.then(() => {
+  setNight(R, 0);
+  layoutReader();
+  measureTops();
+  scrollKeys();
+  window.__ready = true;
+  if (FILM) frame(0); else live();
+});
 </script>
 </body>
 </html>
