@@ -249,14 +249,14 @@
     "title": "Taste Skill",
     "repo": "Leonxlnx/taste-skill",
     "path": "skills/taste-skill",
-    "description": "Builds company and product websites that avoid the templated AI look, then checks them in a real browser.",
-    "about": "You ask for a website for a company, product, shop or app. Claude is dealt a palette, fonts and a hero layout, writes the copy first, builds from the skill's sections with real licensed photos and icons, and checks the result in headless Chrome; a hook keeps it from finishing until those checks pass. You end up with a working site, static or inside your framework, plus a short report.",
+    "description": "Builds company, shop and studio websites from a kit, then checks them in a real browser before they ship.",
+    "about": "You ask for a website for a business, such as a workshop, a cafe, a shop or an app. Claude is dealt a palette, fonts, a hero and one moment of motion instead of picking by habit, writes the copy first and builds from the kit's sections with licensed photographs. A browser check and a finish gate then hold the page until layout, copy and phone sizes pass. You end up with a working site and a short report of what to replace.",
     "category": "design",
     "tags": ["ui", "web"],
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "npx skills add https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
   },
   {

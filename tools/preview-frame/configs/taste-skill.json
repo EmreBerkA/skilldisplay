@@ -1,0 +1,31 @@
+{
+  "skill": "Taste Skill",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Build the website for Hollin Forge, a blacksmith's on Ropewalk Lane: day classes and knives to order.",
+  "process": {
+    "files": [
+      "index.html",
+      "credits.html",
+      "names.json",
+      ".taste-skill/history.json"
+    ],
+    "codeTitle": "the deal (start.mjs, moments.mjs)",
+    "code": [
+      "limewash-ochre … bg #f4efe5 … ink #29251e accent #8c6418",
+      "rethink  Rethink Sans  (a plain sans; display 400)",
+      "workshop: 4 photographs … 1  hero  m130857602 (the anvil)",
+      "1. picture-develops  transition · section/hero · enter",
+      "nav-split · footer-columns · space · arrow · stack",
+      "// under 8 frames: the short page, 3 screens"
+    ],
+    "renderTitle": "Finish gate",
+    "command": "$ node scripts/gate.mjs index.html",
+    "done": "GATE: PASS"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.0
+  }
+}
