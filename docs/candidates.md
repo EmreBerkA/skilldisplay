@@ -339,6 +339,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **API key:** no.
 - **Red flags:** none. No scripts or code; the agent is told to show the PDF, ask, wait for the choice, then apply. No network, hidden Unicode or instructions outside the task.
 - **Verdict:** pass.
+- **Preview (2026-12-02):** review reused (folder unchanged at the same commit). Signature feature: one chosen theme (four colours and a heading/body font pair) applied consistently across a whole deck, or a new theme made on request. Subject: the route book for Stage 9 of the Kessel Tour, Varo to Col Sarne (an invented race): cover, stage profile, the final climb km by km, timetable. Brief: "Theme my Stage 9 route book. Show me the ten themes; I pick Forest Canopy. Then make one of your own." Followed the skill's steps: showcase, pick, apply with the theme's own fonts (FreeSerif / FreeSans, DejaVu), contrast check (Desert Rose's clay secondary text failed at 2.4 and was replaced by burgundy), then a custom theme, Summit Asphalt (asphalt, chalk, gravel, road red; Barlow Condensed ExtraBold Italic and Barlow). Film 11 s, 1920x1080: the plain draft deck, the ten-theme sheet with Forest Canopy picked, the theme wiping across all four slides, a push into the climb slide, then a pull-back revealing the same deck in Sunset Boulevard, Desert Rose and Summit Asphalt.
 
 ### #18 Taste Skill: passed (2026-11-30)
 

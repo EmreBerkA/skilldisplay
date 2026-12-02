@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stage 9 route book: Theme Factory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Barlow (OFL) for the custom theme, from npm @fontsource (repo-root node_modules).
+   DejaVu and FreeSans/FreeSerif, the fonts the skill's themes name, are system fonts. */
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-style: italic;
+  src: url('../../../../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-style: normal;
+  src: url('../../../../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 400; font-style: normal;
+  src: url('../../../../node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 500; font-style: normal;
+  src: url('../../../../node_modules/@fontsource/barlow/files/barlow-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plex Mono'; font-weight: 400;
+  src: url('../../../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+
+html, body { margin: 0; background: #161514; overflow: hidden; }
+#view { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #161514; }
+#cam { position: absolute; inset: 0; transform-origin: 0 0; }
+
+/* ---------- a slide: 1600 x 900, themed only through custom properties ---------- */
+.slide {
+  position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0;
+  background: var(--ground); color: var(--text); font-family: var(--bfont), sans-serif;
+  overflow: hidden; box-sizing: border-box; padding: 92px 104px;
+}
+.slide .h { font-family: var(--hfont), sans-serif; font-weight: var(--hweight); font-style: var(--hstyle);
+  text-transform: var(--hcase); color: var(--head); line-height: 0.98; margin: 0; letter-spacing: -0.01em; }
+.slide .k { font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.slide .rule { position: absolute; left: 104px; right: 104px; height: 2px; background: var(--muted); opacity: .45; }
+.slide svg { position: absolute; overflow: visible; }
+.slide svg text { font-family: var(--bfont), sans-serif; fill: var(--muted); }
+
+/* 1 cover */
+.s1 .top { display: flex; justify-content: space-between; }
+.s1 .h.big { font-size: 236px; margin-top: 56px; }
+.s1 .route { font-family: var(--hfont), sans-serif; font-weight: var(--hweight); font-style: var(--hstyle);
+  text-transform: var(--hcase); font-size: 64px; color: var(--text); margin-top: 26px; }
+.s1 .stats { position: absolute; left: 104px; top: 604px; display: flex; gap: 92px; z-index: 2; }
+.s1 .stats b { display: block; font-family: var(--hfont), sans-serif; font-weight: var(--hweight); font-style: var(--hstyle);
+  font-size: 58px; color: var(--head); }
+.s1 .stats span { font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.s1 svg.sil { right: 0; bottom: 0; }
+
+/* 2 profile */
+.s2 .h { font-size: 96px; }
+.s2 .sub { font-size: 30px; margin-top: 18px; color: var(--text); }
+
+/* 3 the final climb */
+.s3 .h { font-size: 96px; }
+.s3 .num { font-family: var(--hfont), sans-serif; font-weight: var(--hweight); font-style: var(--hstyle);
+  font-size: 250px; line-height: 1; color: var(--hi); margin-top: 40px; letter-spacing: -0.03em; }
+.s3 .num small { font-size: 120px; }
+.s3 .facts { margin-top: 26px; font-size: 30px; line-height: 1.55; }
+.s3 .facts em { font-style: normal; color: var(--muted); }
+.s3 .legend { position: absolute; left: 104px; bottom: 92px; display: flex; gap: 34px; font-size: 22px; color: var(--muted); letter-spacing: .06em; }
+.s3 .legend i { display: inline-block; width: 22px; height: 22px; margin-right: 10px; vertical-align: -4px; }
+
+/* 4 timetable */
+.s4 .h { font-size: 96px; }
+.s4 table { position: absolute; left: 104px; right: 104px; top: 290px; border-collapse: collapse; font-size: 33px; width: 1392px; }
+.s4 td { padding: 17px 0; border-top: 2px solid color-mix(in srgb, var(--muted) 45%, transparent); }
+.s4 td.km { width: 200px; color: var(--muted); }
+.s4 td.t { text-align: right; font-variant-numeric: tabular-nums; }
+.s4 tr.fin td { color: var(--head); font-family: var(--hfont), sans-serif; font-weight: var(--hweight); font-style: var(--hstyle); text-transform: var(--hcase); font-size: 40px; }
+.s4 tr.fin td.km { color: var(--hi); }
+.s4 .note { position: absolute; left: 104px; bottom: 80px; font-size: 24px; color: var(--muted); letter-spacing: .04em; }
+
+/* custom-theme details: the road-red stripe */
+.slide .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--accent, transparent); }
+
+/* ---------- the showcase sheet: ten theme cards ---------- */
+.card { position: absolute; left: 0; top: 0; width: 250px; height: 340px; box-sizing: border-box; padding: 26px 24px;
+  background: var(--ground); color: var(--head); transform-origin: 50% 100%; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55); }
+.card .n { font: 15px/1 'Plex Mono', monospace; color: var(--muted); letter-spacing: .08em; }
+.card .name { font-family: var(--hfont), sans-serif; font-weight: var(--hweight); font-size: 31px; line-height: 1.05; margin-top: 16px; height: 70px; }
+.card .sw { position: absolute; left: 24px; right: 24px; bottom: 74px; height: 120px; display: flex; }
+.card .sw i { flex: 1; outline: 1px solid color-mix(in srgb, var(--head) 22%, transparent); }
+.card .fonts { position: absolute; left: 24px; bottom: 26px; font-family: var(--bfont), sans-serif; font-size: 16px; color: var(--muted); line-height: 1.35; }
+.pick { position: absolute; inset: -12px; border: 2px solid #ecebe8; pointer-events: none; }
+
+/* labels of the contact sheet */
+.lab { position: absolute; white-space: nowrap; font: 34px/1 'Plex Mono', monospace; color: #9d9a93; letter-spacing: .02em; }
+.lab b { font: 500 46px/1 'Barlow', sans-serif; color: #ecebe8; letter-spacing: 0; margin-right: 22px; }
+#dip { position: absolute; inset: 0; background: #161514; pointer-events: none; }
+</style>
+<script src="themes.js"></script>
+</head>
+<body>
+<div id="view"><div id="cam"></div><div id="dip"></div></div>
+<script>
+// ---------------- data: Stage 9, Varo to Col Sarne (an invented race) ----------------
+const CLIMB = [6.2, 7.4, 8.8, 9.6, 7.1, 6.5, 8.4, 10.2, 11.4, 9.0, 7.8, 8.3, 6.9, 5.8]; // % per km, last climb
+const FOOT_KM = 169.8, FOOT_M = 954, FIN_KM = 184;
+const KEYS = [[0, 412], [9, 455], [21, 430], [34, 610], [47, 820], [62, 1286], [70, 960], [84, 610], [98, 580],
+  [108, 690], [118, 1080], [131, 1712], [142, 1310], [155, 1020], [FOOT_KM, FOOT_M]];
+function elev(km) {
+  if (km >= FOOT_KM) {                       // the final climb, kilometre by kilometre
+    let d = km - FOOT_KM, m = FOOT_M, i = 0;
+    while (d > 0 && i < CLIMB.length) { const s = Math.min(1, d); m += CLIMB[i] * 10 * s; d -= s; i++; }
+    return m + Math.max(0, d) * CLIMB[CLIMB.length - 1] * 10;
+  }
+  for (let i = 1; i < KEYS.length; i++) if (km <= KEYS[i][0]) {
+    const [a, ea] = KEYS[i - 1], [b, eb] = KEYS[i], p = (km - a) / (b - a);
+    const s = (1 - Math.cos(Math.PI * p)) / 2;
+    return ea + (eb - ea) * s + Math.sin(km * 1.7) * 9 + Math.sin(km * 0.53) * 14;
+  }
+}
+const PTS = []; for (let km = 0; km <= FIN_KM + 1e-9; km += 0.25) PTS.push([km, elev(km)]);
+const SUMMIT = Math.round(elev(FIN_KM));
+let CLIMBED = 0; for (let i = 1; i < PTS.length; i++) CLIMBED += Math.max(0, PTS[i][1] - PTS[i - 1][1]);
+CLIMBED = Math.round(CLIMBED / 10) * 10;
+const AVG = (CLIMB.reduce((a, b) => a + b, 0) / CLIMB.length).toFixed(1);
+const fmt = n => n.toLocaleString('en-US');
+
+// ---------------- slides ----------------
+function profilePath(w, h, x0 = 0, y0 = 0, lo = 300, hi = 2200) {
+  const X = km => x0 + km / FIN_KM * w, Y = m => y0 + h - (m - lo) / (hi - lo) * h;
+  const line = PTS.map(([k, m], i) => (i ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(m).toFixed(1)).join('');
+  return { line, area: line + `L${X(FIN_KM)} ${y0 + h}L${x0} ${y0 + h}Z`, X, Y };
+}
+function slide1() {
+  const p = profilePath(1600, 170, 0, 0, 250, 2200);
+  return `<div class="stripe"></div>
+    <div class="top k"><span>Kessel Tour · Route book</span><span>Sat 11 July</span></div>
+    <h1 class="h big">Stage 9</h1>
+    <div class="route">Varo → Col Sarne</div>
+    <svg class="sil" width="1600" height="170" viewBox="0 0 1600 170" style="left:0;bottom:0">
+      <path d="${p.area}" style="fill:var(--area);opacity:.55"/></svg>
+    <div class="stats"><div><b>${FIN_KM} km</b><span>Distance</span></div>
+      <div><b>${fmt(CLIMBED)} m</b><span>Climbing</span></div>
+      <div><b>${fmt(SUMMIT)} m</b><span>Summit finish</span></div></div>`;
+}
+function slide2() {
+  const W = 1392, H = 440, x0 = 0, y0 = 0, p = profilePath(W, H, x0, y0);
+  const grid = [500, 1000, 1500, 2000].map(m => `<line x1="0" x2="${W}" y1="${p.Y(m)}" y2="${p.Y(m)}" style="stroke:var(--muted);stroke-opacity:.3;stroke-width:1.5"/>
+      <text x="${W + 16}" y="${p.Y(m) + 8}" font-size="22">${fmt(m)}</text>`).join('');
+  const xt = [0, 40, 80, 120, 160].map(k => `<text x="${p.X(k)}" y="${H + 40}" font-size="22">${k} km</text>`).join('');
+  const mark = (km, name, cat, dy = 0) => {
+    const x = p.X(km), y = p.Y(elev(km));
+    return `<circle cx="${x}" cy="${y}" r="8" style="fill:var(--hi)"/>
+      <text x="${x}" y="${y - 56 + dy}" font-size="27" text-anchor="middle" style="fill:var(--text)">${name}</text>
+      <text x="${x}" y="${y - 24 + dy}" font-size="21" text-anchor="middle" style="letter-spacing:.1em">${cat}</text>`;
+  };
+  return `<div class="stripe"></div><h2 class="h">The profile</h2>
+    <div class="sub">${FIN_KM} km, three climbs, the last one to the line.</div>
+    <svg width="${W}" height="${H}" style="left:104px;top:340px">
+      ${grid}
+      <path d="${p.area}" style="fill:var(--area);opacity:.5"/>
+      <path d="${p.line}" style="fill:none;stroke:var(--head);stroke-width:3.5;stroke-linejoin:round"/>
+      ${xt}
+      ${mark(62, 'Passo Melle', 'CAT 2 · KM 62')}
+      ${mark(98, 'Sprint, Aune', 'KM 98', 0)}
+      ${mark(131, "Col d'Ivra", 'CAT 1 · KM 131')}
+      ${mark(FIN_KM, 'Col Sarne', 'HC · FINISH', 0).replace(/text-anchor="middle"/g, 'text-anchor="end"')}
+    </svg>`;
+}
+function slide3(t) {
+  const bw = 52, gap = 8, H = 600, base = 760, x0 = 700;
+  let m = FOOT_M, bars = '';
+  const Y = v => base - (v - 900) / (2150 - 900) * H;
+  CLIMB.forEach((g, i) => {
+    const top = m + g * 10, band = g > 9 ? 'hi' : g >= 7 ? 'mid' : 'lo';
+    const x = x0 + i * (bw + gap);
+    bars += `<rect x="${x}" y="${Y(top)}" width="${bw}" height="${base - Y(top)}" style="fill:var(--${band})"/>
+      <text x="${x + bw / 2}" y="${Y(top) - 14}" font-size="21" text-anchor="middle">${g.toFixed(1)}</text>`;
+    m = top;
+  });
+  return `<div class="stripe"></div><h2 class="h">Col Sarne</h2>
+    <div class="num">${AVG}<small> %</small></div>
+    <div class="facts">${CLIMB.length}.2 km to the line<br><em>Steepest:</em> 11.4 % at km 9<br><em>Summit:</em> ${fmt(SUMMIT)} m</div>
+    <svg width="1600" height="900" style="left:0;top:0">${bars}
+      <line x1="${x0}" x2="${x0 + CLIMB.length * (bw + gap) - gap}" y1="${base}" y2="${base}" style="stroke:var(--muted);stroke-width:2"/>
+      <text x="${x0}" y="${base + 38}" font-size="22">km 0 · ${fmt(FOOT_M)} m</text>
+      <text x="${x0 + CLIMB.length * (bw + gap) - gap}" y="${base + 38}" font-size="22" text-anchor="end">${fmt(SUMMIT)} m</text></svg>
+    <div class="legend"><span><i style="background:var(--lo)"></i>under 7 %</span><span><i style="background:var(--mid)"></i>7 to 9 %</span><span><i style="background:var(--hi)"></i>over 9 %</span></div>`;
+}
+function slide4() {
+  const rows = [[0, 'Start, Varo', '11:50'], [62, 'Passo Melle', '13:31'], [98, 'Sprint, Aune', '14:24'],
+    [131, "Col d'Ivra", '15:22'], [FOOT_KM.toFixed(0), 'Foot of Col Sarne', '16:21']];
+  return `<div class="stripe"></div><h2 class="h">Timetable</h2>
+    <table>${rows.map(r => `<tr><td class="km">km ${r[0]}</td><td>${r[1]}</td><td class="t">${r[2]}</td></tr>`).join('')}
+      <tr class="fin"><td class="km">km ${FIN_KM}</td><td>Finish, Col Sarne</td><td class="t">17:14</td></tr></table>
+    <div class="note">Expected times at 40 km/h · time cut 14 % of the winner's time</div>`;
+}
+const SLIDES = [slide1, slide2, slide3, slide4];
+
+function themeVars(id) {
+  const t = THEMES[id];
+  return `--ground:${t.ground};--head:${t.head};--text:${t.text};--muted:${t.muted};--lo:${t.lo};--mid:${t.mid};--hi:${t.hi};--area:${t.area};` +
+    `--hfont:${t.hfont};--hweight:${t.hweight};--bfont:${t.bfont};--hstyle:${t.hstyle || 'normal'};--hcase:${t.hcase || 'none'};` +
+    (t.accent ? `--accent:${t.accent};` : '');
+}
+const cam = document.getElementById('cam');
+function makeSlide(theme, i) {
+  const d = document.createElement('div');
+  d.className = 'slide s' + (i + 1); d.style.cssText = themeVars(theme);
+  d.innerHTML = SLIDES[i](); cam.appendChild(d); return d;
+}
+
+// ---------------- the film ----------------
+// decks: the draft (under), the picked theme (wiped in on top), and three more rows for the sheet
+const DECKS = { draft: [], 'forest-canopy': [], 'desert-rose': [], 'sunset-boulevard': [], 'summit-asphalt': [] };
+for (const id of Object.keys(DECKS)) for (let i = 0; i < 4; i++) DECKS[id].push(makeSlide(id, i));
+const ROWS = ['forest-canopy', 'sunset-boulevard', 'desert-rose', 'summit-asphalt'];
+const LABELS = ROWS.map((id, r) => {
+  const l = document.createElement('div'); l.className = 'lab';
+  l.innerHTML = `<b>${THEMES[id].name}</b>${id === 'summit-asphalt' ? 'custom theme, made for this deck' : 'theme ' + String(SHOWCASE.indexOf(id) + 1).padStart(2, '0') + ' of 10'}`;
+  cam.appendChild(l); return l;
+});
+const CARDS = SHOWCASE.map((id, i) => {
+  const t = THEMES[id], c = document.createElement('div');
+  c.className = 'card'; c.style.cssText = themeVars(id);
+  c.innerHTML = `<div class="n">${String(i + 1).padStart(2, '0')} / 10</div><div class="name">${t.name}</div>
+    <div class="sw">${t.swatches.map(s => `<i style="background:${s}"></i>`).join('')}</div>
+    <div class="fonts">${t.hfont.replace(/"/g, '')} Bold<br>${t.bfont.replace(/"/g, '')}</div>`;
+  cam.appendChild(c); return c;
+});
+const EDGES = [0, 1, 2, 3].map(() => { const e = document.createElement('div'); e.style.cssText = 'position:absolute;left:0;top:0;width:3px;height:450px;background:#faf9f6;transform-origin:0 0'; cam.appendChild(e); return e; });
+const PICK = document.createElement('div'); PICK.className = 'pick'; CARDS[2].appendChild(PICK);
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const E = {
+  io3: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  io2: p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2,
+  out3: p => 1 - Math.pow(1 - p, 3), out4: p => 1 - Math.pow(1 - p, 4),
+  io5: p => p < .5 ? 16 * Math.pow(p, 5) : 1 - Math.pow(-2 * p + 2, 5) / 2,
+};
+const seg = (t, a, b, e = E.io3) => e(clamp((t - a) / (b - a)));
+const mix = (a, b, p) => a + (b - a) * p;
+
+// layout: each deck is a 2x2 block of 800x450 slides; the four themed decks sit in a 2x2 sheet.
+// The picked theme (Forest Canopy) is the top-left block, which is also the opening frame.
+const QW = 1632 + 136, QH = 932 + 136;
+const QUAD = { 'forest-canopy': [0, 0], 'sunset-boulevard': [0, 1], 'desert-rose': [1, 0], 'summit-asphalt': [1, 1] };
+const AT = (id, i) => { const [r, c] = QUAD[id] || [0, 0]; return { x: 144 + c * QW + (i % 2) * 832, y: 74 + r * QH + Math.floor(i / 2) * 482, s: 0.5 }; };
+const GRID = [0, 1, 2, 3].map(i => AT('forest-canopy', i));
+const SHEET_C = [144 + (QW + 1632) / 2, 74 + (QH + 932) / 2 + 30], SHEET_S = 0.45;
+const DUR = 11.0;
+
+function place(el, p, op = 1) {
+  el.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.s})`; el.style.opacity = op;
+}
+// camera keys: [scale, world centre x, world centre y]; scale is eased in log space
+const lerpCam = (a, b, p) => [Math.exp(mix(Math.log(a[0]), Math.log(b[0]), p)), mix(a[1], b[1], p), mix(a[2], b[2], p)];
+function frame(t) {
+  const g3 = GRID[2];
+  const WIDE = [1, 960, 540], OPEN = [1.025, 960, 540];
+  const CLOSE = [1920 / (800 * 1.04), g3.x + 400, g3.y + 225], CLOSE2 = [1920 / (800 * 1.04) * 1.035, g3.x + 400, g3.y + 225];
+  const SHEET = [SHEET_S, ...SHEET_C], SHEET2 = [SHEET_S * 1.018, ...SHEET_C];
+  let c = lerpCam(OPEN, WIDE, seg(t, 0, 1.7, E.out3));
+  c = lerpCam(c, CLOSE, seg(t, 5.2, 6.35, E.io5));
+  c = lerpCam(c, CLOSE2, seg(t, 6.35, 7.35, E.io2));
+  c = lerpCam(c, SHEET, seg(t, 7.3, 9.1, E.io3));
+  c = lerpCam(c, SHEET2, seg(t, 9.1, 10.8, E.io2));
+  const [s, cx, cy] = c;
+  cam.style.transform = `translate(${960 - cx * s}px,${540 - cy * s}px) scale(${s})`;
+
+  // the draft grid: in, dims while the sheet is up, then the forest deck wipes over it
+  const sheetUp = seg(t, 1.6, 2.3) * (1 - seg(t, 3.35, 3.9));
+  for (let i = 0; i < 4; i++) {
+    const p = GRID[i];
+    const q = { x: p.x + 400 * p.s * 0.06 * sheetUp, y: p.y - 40 * sheetUp + 450 * p.s * 0.06 * sheetUp, s: p.s * (1 - 0.06 * sheetUp) };
+    place(DECKS.draft[i], q, seg(t, 0.05, 0.75, E.io2) * (1 - 0.84 * sheetUp));
+    // wipe: left to right, staggered by slide
+    const w = seg(t, 3.7 + i * 0.16, 4.35 + i * 0.16, E.io3);
+    const f = DECKS['forest-canopy'][i];
+    place(f, q, 1);
+    f.style.clipPath = `inset(0 ${(100 - w * 100).toFixed(3)}% 0 0)`;
+    f.style.visibility = w > 0 ? 'visible' : 'hidden';
+    DECKS.draft[i].style.visibility = w < 1 ? 'visible' : 'hidden';
+    EDGES[i].style.transform = `translate(${q.x + 1600 * q.s * w - 1.5}px,${q.y}px) scale(1,${q.s / 0.5})`;
+    EDGES[i].style.opacity = w > 0 && w < 1 ? Math.min(1, Math.sin(Math.PI * w) * 2.2) : 0;
+  }
+  // the other three decks are already there, out of frame; the pull-back reveals them
+  ['sunset-boulevard', 'desert-rose', 'summit-asphalt'].forEach((id, k) => {
+    const op = seg(t, 7.45 + k * 0.1, 8.25 + k * 0.1, E.io2);
+    for (let i = 0; i < 4; i++) { place(DECKS[id][i], AT(id, i), op); DECKS[id][i].style.visibility = op > 0 ? 'visible' : 'hidden'; }
+  });
+  ROWS.forEach((id, r) => {
+    const [qr, qc] = QUAD[id];
+    LABELS[r].style.left = (144 + qc * QW) + 'px';
+    LABELS[r].style.top = (74 + qr * QH + 932 + 26) + 'px';
+    LABELS[r].style.opacity = seg(t, 8.5 + r * 0.08, 9.3 + r * 0.08, E.io2);
+  });
+
+  // the showcase: ten cards slide in from the right, stop with Forest Canopy centred
+  const pickI = 2, cw = 250, cg = 22, baseY = 370;
+  const choose = seg(t, 2.7, 3.1, E.io3), away = seg(t, 3.35, 3.8, E.io3);
+  const toWipe = seg(t, 3.45, 3.9, E.io3);
+  CARDS.forEach((c, i) => {
+    const restX = 960 - cw / 2 + (i - pickI) * (cw + cg);
+    const delay = clamp(i * 0.035);
+    const ci = seg(t, 1.65 + delay, 2.6 + delay, E.out4);
+    let x = restX + (1 - ci) * 1500, y = baseY, op = ci, sc = 1;
+    if (i === pickI) {
+      y -= 18 * choose;
+      op = ci * (1 - toWipe); sc = 1 + 0.04 * choose;
+      y += -30 * toWipe;
+    } else {
+      op = ci * (1 - away);
+      y += 60 * away;
+    }
+    c.style.transform = `translate(${x}px,${y}px) scale(${sc})`;
+    c.style.filter = i === pickI ? 'none' : `brightness(${(1 - 0.62 * choose).toFixed(3)})`;
+    c.style.opacity = op; c.style.visibility = op > 0.001 ? 'visible' : 'hidden';
+  });
+  PICK.style.opacity = choose;
+
+  document.getElementById('dip').style.opacity = seg(t, DUR - 0.45, DUR, E.io2);
+}
+window.__frame = frame;
+window.FILM = { DUR, CLIMBED, SUMMIT, AVG };
+document.fonts.ready.then(() => { frame(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 4.6); window.__ready = true; });
+</script>
+</body>
+</html>
