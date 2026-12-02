@@ -2,31 +2,31 @@
   "skill": "Canvas Design",
   "meta": "Claude skill · Image",
   "color": "#4fae7b",
-  "request": "A poster for Thirteen Moons, Ilka Varn's new album: 13 nocturnes, one recorded under each full moon of 2026.",
+  "request": "Three prints for Vey Dance Company's spring season: Undertow, Kindling and Thaw, one for each new piece.",
   "process": {
     "files": [
       "philosophy.md",
-      "poster.html",
-      "moon.mjs",
-      "thirteen-moons.png",
-      "thirteen-moons.pdf"
+      "art.html",
+      "render.mjs",
+      "torn-cadence.png",
+      "torn-cadence.pdf"
     ],
-    "codeTitle": "poster.html",
+    "codeTitle": "philosophy.md",
     "code": [
-      "// ---- the lattice: 31 nights across, 12 months down",
-      "const { k, waxing } = illumination(new Date(Date.UTC(YEAR, m, d, 21)));",
-      "const term = k < 0.5 ? 1 - s : s;   // crescent bulges toward the limb",
-      "el('circle', { … r: RAD + 5.5, fill: 'none', stroke: 'var(--pencil)' … });",
-      "el('circle', { … r: RAD - 0.4, … });   // inset: no dark fringe under …",
-      "el('text', { … class: 'title', 'font-size': 118 … }, svg, 'Thirteen Moons');"
+      "# Torn Cadence",
+      "A picture is built the way a body crosses a floor: in counts, …",
+      "a sheet of coloured paper torn rather than cut, …",
+      "one loaded brush dragged across everything in a single breath.",
+      "… what is ground on one page is figure on the next.",
+      "every accident is an accident that was kept on purpose."
     ],
     "renderTitle": "Render",
-    "command": "$ node render.mjs --out thirteen-moons --scale 3 --pdf",
-    "done": "wrote thirteen-moons.png · 5760×3240"
+    "command": "$ node render.mjs --out torn-cadence --scale 3 --pdf",
+    "done": "wrote torn-cadence.pdf · 3 pages, 300×400 mm"
   },
   "timing": {
     "typeCps": 40,
     "hold": 1.6,
-    "workFor": 2.2
+    "workFor": 2.4
   }
 }
