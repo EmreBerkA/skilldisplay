@@ -3,342 +3,435 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Selvane · Evening Sale · Lot 14 live</title>
+<title>Kade · Ropewalk to Glassworks</title>
+<link rel="stylesheet" href="node_modules/@fontsource/lexend-mega/latin-500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/lexend-mega/latin-600.css">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/public-sans/wght.css">
+<link rel="stylesheet" href="design-system/kade/tokens.css">
 <style>
-/* Fonts from npm (@fontsource-variable/bodoni-moda 5.3.0, @fontsource-variable/jost 5.3.0, OFL-1.1) */
-@font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400 900; font-display: block;
-  src: url(node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2) format("woff2-variations"); }
-@font-face { font-family: "Bodoni Moda"; font-style: italic; font-weight: 400 900; font-display: block;
-  src: url(node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2) format("woff2-variations"); }
-@font-face { font-family: "Jost"; font-style: normal; font-weight: 100 900; font-display: block;
-  src: url(node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2) format("woff2-variations"); }
-
-/* design-system/selvane-live: MASTER.md token names, values from pages/live-sale.md */
+/* Tokens: design-system/kade/tokens.css (the skill's output), then the overrides from pages/journey.md */
 :root {
-  --color-background: #141413;
-  --color-card: #1b1a18;
-  --color-plate: #0f0f0e;
-  --color-foreground: #efece6;
-  --color-muted-foreground: #9b968c;
-  --color-border: #3a3833;
-  --color-accent: #22b35a;        /* bid green */
-  --color-on-accent: #0f140f;
-  --color-destructive: #dc2626;   /* outbid red */
-  --color-on-destructive: #fff;
-  --color-ring: #efece6;
-  --font-heading: "Bodoni Moda", "Didot", serif;
-  --font-body: "Jost", "Futura", sans-serif;
-  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px;
-  --col: calc(100vw / 12);
+  --bg: #141413; --surface: #1B1A18; --surface-2: #23221F; --border: #2F2D2A; --border-2: #3A3834;
+  --fg: #F4F2EE; --muted: #A29E96; --faint: #6F6B64;
+  --line-m2: var(--color-primary); --line-t7: var(--color-secondary); --line-31: #15803D; --line-m4: #CA8A04;
+  --late: #F87171;
+  --fig: "Lexend Mega", sans-serif;            /* --font-heading, figures only */
+  --text: "Public Sans Variable", "Public Sans", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--color-background); color: var(--color-foreground); height: 100%; overflow: hidden; }
-body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
-#page { position: relative; width: 100vw; height: 100vh; display: grid;
-  grid-template-columns: repeat(12, 1fr); grid-template-rows: 52px 1fr 150px; }
-
-/* the visible grid (Brutalism) */
-.gridlines { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
-.gridlines i { position: absolute; width: 1px; background: var(--color-border); transform-origin: top; }
-.hline { position: absolute; left: 0; right: 0; height: 1px; background: var(--color-border); transform-origin: left; z-index: 5; }
-
-.cap { font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
-.muted { color: var(--color-muted-foreground); }
-.num { font-variant-numeric: tabular-nums lining-nums; }
+html, body { background: var(--bg); color: var(--fg); height: 100%; overflow: hidden; }
+body { font-family: var(--text); font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+#page { position: relative; width: 1440px; height: 810px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.fig { font-family: var(--fig); font-weight: 500; letter-spacing: -0.04em; font-feature-settings: "tnum"; }
 
 /* top bar */
-.top { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
-.brand { grid-column: 1 / 3; padding-left: 32px; font-family: var(--font-heading); font-size: 21px; font-weight: 500;
-  letter-spacing: .34em; font-variation-settings: "opsz" 28; }
-.sale { grid-column: 3 / 8; padding-left: 20px; }
-.live { grid-column: 8 / 11; padding-left: 40px; display: flex; align-items: center; gap: 10px; }
-.live b { width: 8px; height: 8px; background: var(--color-accent); display: inline-block; }
-.paddle { grid-column: 11 / 13; padding-right: 32px; text-align: right; }
-.paddle strong { color: var(--color-foreground); font-weight: 600; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 60px; display: flex; align-items: center; padding: 0 40px; border-bottom: 1px solid var(--border); }
+.mark { font-family: var(--fig); font-weight: 600; font-size: 19px; letter-spacing: -0.06em; display: flex; align-items: center; gap: 10px; }
+.mark i { width: 18px; height: 18px; background: var(--line-m2); display: block; border-radius: 3px; position: relative; }
+.mark i::after { content: ""; position: absolute; left: 4px; top: 8px; width: 10px; height: 2px; background: #fff; }
+nav { display: flex; gap: 6px; margin-left: 56px; height: 100%; }
+nav a { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; }
+nav a.on { color: var(--fg); }
+nav a.on::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; background: var(--line-m2); }
+nav b { font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 4px; background: var(--color-destructive); color: #fff; display: inline-grid; place-items: center; }
+.clock { margin-left: auto; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+.clock .fig { color: var(--fg); font-size: 17px; }
+.live { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; display: inline-block; }
 
-/* the lot plate */
-.plate { grid-column: 1 / 8; grid-row: 2; position: relative; overflow: hidden;
-  background: radial-gradient(ellipse 70% 62% at 58% 30%, #24221e 0%, #161514 55%, var(--color-plate) 100%); }
-#stone { position: absolute; left: 262px; top: 2px; width: 584px; height: 490px; }
-.plate .title { position: absolute; left: 40px; bottom: 34px; }
-.plate .lotno { display: block; margin-bottom: 6px; }
-.plate h1 { font-family: var(--font-heading); font-style: italic; font-weight: 500; font-size: 118px; line-height: .92;
-  letter-spacing: -.01em; font-variation-settings: "opsz" 96; margin-left: -6px; }
-.plate .kind { font-size: 17px; font-weight: 400; margin-top: 10px; max-width: 350px; line-height: 1.4; color: var(--color-foreground); letter-spacing: .01em; }
-.plate .facts { margin-top: 10px; }
-.plate .facts span + span::before { content: "·"; padding: 0 .7em; }
+/* columns */
+.left { position: absolute; left: 40px; top: 92px; width: 500px; bottom: 32px; }
+.right { position: absolute; left: 580px; right: 40px; top: 92px; bottom: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 
-/* the bid desk */
-.desk { grid-column: 8 / 13; grid-row: 2; padding: 26px 40px 0 40px; position: relative; display: flex; flex-direction: column; }
-.desk .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; }
-.desk .head .est { font-size: 14px; color: var(--color-foreground); }
-.label { margin-top: 20px; }
-.figure { font-family: var(--font-heading); font-weight: 500; font-size: 98px; line-height: 1; letter-spacing: -.015em;
-  font-variation-settings: "opsz" 96; margin-top: 6px; width: 100%; white-space: nowrap; }
-.figure .cur { font-size: .62em; vertical-align: .34em; margin-right: .06em; font-weight: 400; }
-.source { font-size: 15px; margin-top: 8px; height: 20px; }
-.state { margin-top: 18px; height: 54px; display: flex; align-items: center; gap: 14px; padding: 0 20px;
-  font-size: 17px; font-weight: 500; background: #24231f; transition: background-color 180ms ease, color 180ms ease; }
-.state i { width: 10px; height: 10px; background: currentColor; flex: none; }
-.state.lead { background: var(--color-accent); color: var(--color-on-accent); }
-.state.out { background: var(--color-destructive); color: var(--color-on-destructive); }
-.bid { margin-top: 10px; height: 64px; width: 100%; border: 1px solid var(--color-foreground); background: transparent;
-  color: var(--color-foreground); font-family: var(--font-body); font-size: 20px; font-weight: 600; letter-spacing: .01em;
-  display: flex; align-items: center; justify-content: space-between; padding: 0 22px; cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
-.bid svg { width: 26px; height: 26px; }
-.bid.call { background: var(--color-foreground); color: var(--color-background); }
-.bid.call:hover, .bid.call.hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
-.bid.press { background: #1c8c47 !important; border-color: #1c8c47 !important; }
-.bid:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 3px; }
-.bid .sub { font-weight: 400; font-size: 14px; opacity: .8; }
+/* search form */
+.form { border: 1px solid var(--border-2); border-radius: 6px; background: var(--surface); position: relative; }
+.field { display: grid; grid-template-columns: 26px 1fr; align-items: center; padding: 12px 56px 12px 16px; }
+.field + .field { border-top: 1px solid var(--border); }
+.field small { display: block; font-size: 12px; color: var(--muted); }
+.field span { font-size: 17px; font-weight: 600; }
+.pin { width: 10px; height: 10px; border: 2px solid var(--fg); border-radius: 50%; }
+.pin.to { border-radius: 2px; background: var(--fg); }
+.swap { position: absolute; right: 12px; top: 50%; width: 36px; height: 36px; margin-top: -18px; border: 1px solid var(--border-2); border-radius: 6px; display: grid; place-items: center; background: var(--surface); }
+.seg { display: flex; margin-top: 12px; border: 1px solid var(--border-2); border-radius: 6px; overflow: hidden; width: max-content; }
+.seg span { padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.seg span + span { border-left: 1px solid var(--border-2); }
+.seg span.on { background: var(--fg); color: var(--bg); }
+.listhead { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 10px; font-size: 13px; color: var(--muted); }
+.listhead strong { color: var(--fg); font-size: 15px; font-weight: 600; }
 
-.ledger { margin-top: 20px; }
-.ledger .lh { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--color-border); }
-.row { display: grid; grid-template-columns: 84px 1fr 96px 130px; align-items: baseline; height: 33px; padding-top: 7px;
-  border-bottom: 1px solid #2a2925; font-size: 14px; position: relative; }
-.row .amt { font-family: var(--font-heading); font-size: 20px; text-align: right; font-variation-settings: "opsz" 24; }
-.row.you { color: var(--color-foreground); }
-.row.you .who::after { content: " · You"; color: var(--color-accent); font-weight: 600; }
-.row .flash { position: absolute; inset: 0 -12px; background: #33312c; z-index: -1; }
-.row .t, .row .pd { color: var(--color-muted-foreground); }
-.hammer { position: absolute; left: 40px; right: 40px; bottom: 22px; }
-.hammer .hl { display: flex; justify-content: space-between; margin-bottom: 9px; }
-.hammer .bar { height: 3px; background: #2a2925; }
-.hammer .bar b { display: block; height: 100%; background: var(--color-foreground); transform-origin: left; }
+/* alert */
+.alert { overflow: hidden; }
+.alert > div { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 12px 14px; margin-bottom: 10px; border-left: 3px solid var(--color-destructive); background: rgba(220, 38, 38, 0.11); border-radius: 0 6px 6px 0; }
+.alert strong { font-weight: 650; display: block; font-size: 14px; }
+.alert p { font-size: 13px; color: #D9C9C5; }
 
-/* sold */
-.sold { position: absolute; left: 39px; right: 39px; top: 246px; bottom: 0; background: var(--color-foreground);
-  color: #141413; padding: 30px 30px 28px; clip-path: inset(100% 0 0 0); z-index: 3;
-  display: flex; flex-direction: column; justify-content: space-between; border-top: 8px solid var(--color-accent); }
-.sold h2 { font-family: var(--font-heading); font-style: italic; font-weight: 500; font-size: 150px; line-height: .86;
-  font-variation-settings: "opsz" 96; margin-left: -4px; }
-.sold p { font-size: 21px; font-weight: 500; }
-.sold p b { color: #127a3b; font-weight: 600; }
-.sold .cap { display: block; margin-top: 12px; color: #5d5a53; }
+/* route rows */
+.rows { position: relative; }
+.row { position: absolute; left: 0; right: 0; height: 112px; padding: 14px 18px 12px 20px; border: 1px solid transparent; border-radius: 6px; }
+.row:hover, .row.hov { background: #201F1C; }
+.cta.hov, .cta:hover { filter: brightness(1.08); }
+.row.sel { background: var(--surface-2); border-color: var(--border-2); }
+.row.sel::before { content: ""; position: absolute; left: -1px; top: 14px; bottom: 14px; width: 3px; background: var(--line-m2); border-radius: 0 2px 2px 0; }
+.row .r1 { display: flex; align-items: center; gap: 12px; }
+.row .times { font-size: 21px; }
+.row .times em { font-style: normal; }
+.row .dur { margin-left: auto; font-size: 15px; font-weight: 600; }
+.tag { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; border: 1px solid currentColor; color: #8FB0FF; }
+.late { color: var(--late); }
+.r3 { font-size: 13px; color: var(--muted); display: flex; gap: 14px; margin-top: 2px; }
+.r3 .late { font-weight: 600; }
 
-/* rail: next lots */
-.rail { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: 240px repeat(4, 300px); }
-.rail .rh { padding: 24px 0 0 32px; }
-.rail .rh strong { display: block; font-family: var(--font-heading); font-style: italic; font-size: 30px; font-weight: 500;
-  letter-spacing: 0; text-transform: none; margin-top: 6px; color: var(--color-foreground); font-variation-settings: "opsz" 40; }
-.lot { display: flex; gap: 18px; padding: 24px 24px 0 24px; position: relative; }
-.lot canvas { width: 104px; height: 84px; flex: none; }
-.lot .n { display: block; }
-.lot .nm { font-family: var(--font-heading); font-style: italic; font-size: 21px; font-weight: 500; margin: 5px 0 3px; font-variation-settings: "opsz" 24; }
-.lot .ty { font-size: 13px; }
-.lot .es { font-size: 13px; margin-top: 2px; }
-.lot .up { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--color-accent); transform-origin: left; transform: scaleX(0); }
-.lot .n em { font-style: normal; color: var(--color-accent); margin-left: 8px; opacity: 0; }
+/* segment bars, shared time scale */
+.bar { position: relative; height: 26px; margin: 10px 0 8px; }
+.bar .walk { position: absolute; top: 12px; height: 2px; background-image: radial-gradient(circle, var(--muted) 1px, transparent 1.3px); background-size: 6px 2px; }
+.bar .ride { position: absolute; top: 2px; height: 22px; border-radius: 3px; color: #fff; font-size: 11.5px; font-weight: 750; display: flex; align-items: center; padding-left: 7px; overflow: hidden; white-space: nowrap; }
+.bar .ride.m4 { color: #141413; }
+.bar .wait { position: absolute; top: 12px; height: 2px; background: var(--border-2); }
+.bar .delay { position: absolute; top: 2px; height: 22px; border-radius: 0 3px 3px 0; background: repeating-linear-gradient(135deg, rgba(248,113,113,0.85) 0 3px, rgba(248,113,113,0.25) 3px 7px); }
 
-/* the pointer drawn for the film */
-#cursor { position: absolute; left: 0; top: 0; width: 22px; height: 30px; z-index: 50; pointer-events: none; display: none; }
+/* detail */
+.dhead { display: flex; justify-content: space-between; align-items: center; padding: 24px 32px 0; font-size: 12px; color: var(--muted); }
+.dhead .eyebrow { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); }
+.dhead .eyebrow i { font-style: normal; color: var(--muted); }
+.hero { display: flex; align-items: flex-end; padding: 14px 32px 0; }
+.hero .big small { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.hero .big .fig { font-size: 66px; line-height: 0.95; letter-spacing: -0.06em; }
+.facts { display: flex; margin-left: auto; padding-bottom: 6px; }
+.facts div { padding: 0 0 0 24px; margin-left: 24px; border-left: 1px solid var(--border); }
+.facts small { display: block; font-size: 12px; color: var(--muted); }
+.facts .fig { font-size: 25px; }
+.facts .txt { font-size: 22px; font-weight: 600; line-height: 1.4; }
+.strip { position: relative; margin: 36px 32px 0; height: 58px; }
+.strip .bar { margin: 0; height: 30px; }
+.strip .bar .ride { height: 30px; top: 0; font-size: 12.5px; }
+.strip .bar .delay { height: 30px; top: 0; }
+.strip .bar .walk, .strip .bar .wait { top: 14px; }
+.ticks { position: absolute; left: 0; right: 0; top: 38px; height: 20px; font-size: 11px; color: var(--faint); }
+.ticks span { position: absolute; transform: translateX(-50%); }
+.ticks span::before { content: ""; position: absolute; left: 50%; top: -6px; width: 1px; height: 4px; background: var(--border-2); }
+.now { position: absolute; top: -6px; width: 2px; height: 42px; background: var(--fg); }
+.now::after { content: "now"; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 
-@media (prefers-reduced-motion: reduce) { .state, .bid { transition: none; } }
-.film .state, .film .bid { transition: none; }
+.legs { margin: 20px 32px 0; position: relative; }
+.leg { display: grid; grid-template-columns: 62px 30px 1fr; min-height: 46px; position: relative; }
+.leg .t { font-size: 14px; font-weight: 600; padding-top: 1px; }
+.leg .t s { display: block; font-size: 12px; color: var(--faint); font-weight: 500; }
+.leg .spine { position: relative; }
+.leg .spine::before { content: ""; position: absolute; left: 11px; top: 7px; bottom: -7px; width: 6px; background: var(--c); }
+.leg.walking .spine::before { width: 2px; left: 13px; background: none; background-image: radial-gradient(circle, var(--muted) 1px, transparent 1.4px); background-size: 2px 6px; }
+.leg.end .spine::before { display: none; }
+.leg .spine i { position: absolute; left: 7px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--fg); }
+.leg .what { padding-bottom: 14px; font-size: 14px; }
+.leg .what strong { font-weight: 650; font-size: 15px; }
+.leg .what p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.chip { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 3px; color: #fff; font-size: 12px; font-weight: 750; margin-right: 8px; vertical-align: 1px; }
+.crowd { display: inline-flex; align-items: baseline; gap: 6px; margin-left: 12px; color: var(--muted); }
+.crowd b { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; transform: translateY(1px); }
+.crowd b u { width: 4px; background: var(--border-2); display: block; }
+.crowd b u:nth-child(1) { height: 6px; } .crowd b u:nth-child(2) { height: 9px; } .crowd b u:nth-child(3) { height: 12px; }
+.crowd b u.f { background: var(--fg); }
+.here { position: absolute; left: 66px; width: 22px; height: 22px; border-radius: 50%; background: var(--line-m2); border: 3px solid var(--fg); }
+
+.foot { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; align-items: center; gap: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.status { font-size: 14px; color: var(--muted); max-width: 470px; }
+.status strong { color: var(--fg); font-weight: 600; }
+.cta { margin-left: auto; height: 50px; padding: 0 22px 0 24px; border-radius: 6px; background: var(--color-accent); color: var(--color-on-accent); font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.cta.off { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 2px var(--border-2); }
+
+/* build-up prelude for the explainer (t < 0): the design system the skill picked */
+#build { position: absolute; inset: 0; pointer-events: none; padding: 92px 120px; }
+#build .k { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+#build h2 { font-family: var(--fig); font-weight: 500; font-size: 40px; letter-spacing: -0.06em; margin: 10px 0 40px; }
+#build .sw { display: flex; gap: 16px; }
+#build .sw div { width: 216px; }
+#build .sw i { display: block; height: 150px; border-radius: 4px; margin-bottom: 12px; }
+#build .sw b { display: block; font-size: 14px; font-weight: 650; }
+#build .sw span { font-size: 13px; color: var(--muted); }
+#build .ty { display: flex; gap: 72px; margin-top: 48px; align-items: flex-end; }
+#build .ty .fig { font-size: 64px; letter-spacing: -0.06em; line-height: 1; }
+#build .ty p { font-size: 22px; font-weight: 500; }
+#build .ty small { display: block; font-size: 13px; color: var(--muted); margin-top: 10px; }
+#build .avoid { margin-top: 44px; font-size: 15px; color: var(--muted); }
+#build .avoid b { color: var(--late); font-weight: 650; margin-right: 10px; }
+
+#cursor { position: absolute; left: 0; top: 0; width: 22px; height: 28px; pointer-events: none; z-index: 50; display: none; }
+#cursor.press svg { transform: scale(0.88); transform-origin: 2px 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
 <body>
 <div id="page">
-  <div class="gridlines" aria-hidden="true"></div>
-  <div class="hline" style="top:52px"></div>
-  <div class="hline" style="bottom:150px"></div>
-
-  <header class="top">
-    <div class="brand b">SELVANE</div>
-    <div class="sale cap muted b">Evening Sale &nbsp;·&nbsp; Fallen Iron &nbsp;·&nbsp; 4 December 2026</div>
-    <div class="live cap b"><b aria-hidden="true"></b>Live &nbsp;·&nbsp; Room 2 &nbsp;·&nbsp; 214 online</div>
-    <div class="paddle cap muted b">Paddle <strong class="num">2207</strong></div>
+  <header class="top" data-in="0">
+    <div class="mark"><i></i>kade</div>
+    <nav aria-label="Main">
+      <a class="on" href="#">Plan</a><a href="#">Departures</a><a href="#">Lines</a><a href="#" id="alerts">Alerts</a>
+    </nav>
+    <div class="clock"><span class="live"></span><span>Live</span><span class="fig" id="clock">08:11</span></div>
   </header>
-
-  <section class="plate" aria-label="Lot 14">
-    <canvas id="stone" width="1168" height="980" role="img" aria-label="Polished slice of the Kharva pallasite: golden olivine crystals set in iron-nickel"></canvas>
-    <div class="title">
-      <span class="lotno cap muted b" data-d="0.45">Lot 14 &nbsp;/&nbsp; 40</span>
-      <h1 class="b" data-d="0.45">Kharva</h1>
-      <div class="kind b" data-d="0.45">Pallasite, complete slice. Olivine in iron-nickel, polished both faces.</div>
-      <div class="facts cap muted num b" data-d="0.45"><span>1,412 g</span><span>248 × 196 mm</span><span>Found 1978</span></div>
-    </div>
-  </section>
-
-  <section class="desk" aria-label="Bidding">
-    <div class="head b"><span class="cap muted">Increment €5,000</span><span class="est num">Estimate €90,000–140,000</span></div>
-    <div class="hline" style="top:66px; left:40px; right:40px"></div>
-    <div class="label cap muted b">Current bid</div>
-    <div class="figure num b" id="figure"><span class="cur">€</span><span id="amount">115,000</span></div>
-    <div class="source muted b" id="source">Online · paddle 2207</div>
-    <div class="state b" id="state" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="stateText"></span></div>
-    <button class="bid b" id="bid" type="button"><span><span id="bidText">Bid €120,000</span></span>
-      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 13h19M15 6l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-    <div class="ledger b">
-      <div class="lh"><span class="cap muted">Bids</span><span class="cap muted">Room · Online · Phone</span></div>
-      <div id="rows"></div>
-    </div>
-    <div class="hammer b">
-      <div class="hl"><span class="cap" id="hammerText">Bidding open</span><span class="cap muted num" id="clock">20:43:10</span></div>
-      <div class="bar"><b id="hammerBar" style="transform:scaleX(0)"></b></div>
-    </div>
-    <div class="sold" id="sold" aria-hidden="true">
-      <h2>Sold</h2>
-      <div><p class="num" id="soldLine">€130,000 to paddle 2207</p>
-      <span class="cap num">Lot 14 &nbsp;·&nbsp; Hammer <span id="hammerAt">20:43:17</span> &nbsp;·&nbsp; Next: lot 15</span></div>
-    </div>
-  </section>
-
-  <section class="rail" aria-label="Next lots">
-    <div class="rh cap muted b">Up next<strong>Lots 15–18</strong></div>
-    <div class="lot b"><canvas width="208" height="168" data-kind="iron" data-seed="3"></canvas>
-      <div><span class="n cap muted">Lot 15<em>Next</em></span><div class="nm">Orvik</div><div class="ty muted">Iron, etched slice</div><div class="es num">€18,000–24,000</div></div><i class="up"></i></div>
-    <div class="lot b"><canvas width="208" height="168" data-kind="chondrite" data-seed="5"></canvas>
-      <div><span class="n cap muted">Lot 16</span><div class="nm">Teyla Fell</div><div class="ty muted">Chondrite, end cut</div><div class="es num">€6,000–9,000</div></div></div>
-    <div class="lot b"><canvas width="208" height="168" data-kind="mesosiderite" data-seed="9"></canvas>
-      <div><span class="n cap muted">Lot 17</span><div class="nm">Ash Basin</div><div class="ty muted">Mesosiderite, slice</div><div class="es num">€12,000–16,000</div></div></div>
-    <div class="lot b"><canvas width="208" height="168" data-kind="pallasite" data-seed="21"></canvas>
-      <div><span class="n cap muted">Lot 18</span><div class="nm">Kharva</div><div class="ty muted">Pallasite, end piece</div><div class="es num">€22,000–30,000</div></div></div>
-  </section>
-
-  <svg id="cursor" viewBox="0 0 22 30" aria-hidden="true"><path d="M2 2v22l6-5.5 4 9 3.4-1.5-4-8.8h8.2z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <section class="left" aria-label="Routes" id="left"></section>
+  <section class="right" aria-label="Selected route" id="right"></section>
+  <div id="build"></div>
+  <div id="cursor"><svg width="22" height="28" viewBox="0 0 22 28"><path d="M2 2 L2 22 L7.2 17.4 L10.6 25.2 L14 23.7 L10.7 16.1 L17.6 16.1 Z" fill="#fff" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
 </div>
-
-<script src="stones.js"></script>
+<div class="sr" role="status" id="sr"></div>
 <script>
-// ---------------------------------------------------------------------------
-// The whole page is a pure function of time t (seconds since the lot opened on screen),
-// so the film can be rendered frame-exact: window.__frame(t). In a normal browser a real
-// clock drives it and the Bid button really bids.
-// ---------------------------------------------------------------------------
-const FILM = location.search.includes('film');
-if (FILM) document.documentElement.classList.add('film');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---------- data (all invented: Kade, its city, lines and stops) ----------
+// Times are minutes after 08:00. Scale shared by every bar: 08:10 to 08:52.
+const T0 = 10, T1 = 52;
+const LINES = {
+  M2: { c: 'var(--line-m2)', name: 'M2' }, T7: { c: 'var(--line-t7)', name: 'T7' },
+  31: { c: 'var(--line-31)', name: '31' }, M4: { c: 'var(--line-m4)', name: 'M4', dark: true },
+};
+const DELAY = 8;  // M2, signal fault at Weir Bridge
+const ROUTES = {
+  A: { fare: '€2.80', changes: 1, legs: d => [
+        { k: 'walk', a: 15, b: 19, to: 'Ropewalk', note: 'Platform 2' },
+        { k: 'ride', l: 'M2', a: 19, b: 30 + d, dir: 'Northfield', from: 'Ropewalk', stops: 5, crowd: 2, late: d },
+        { k: 'wait', a: 30 + d, b: 33 + d, at: 'Halberd Square', note: 'Platform B' },
+        { k: 'ride', l: 'T7', a: 33 + d, b: 38 + d, dir: 'Larch Hill', from: 'Halberd Square', stops: 3, crowd: 2 },
+        { k: 'walk', a: 38 + d, b: 42 + d, to: 'Glassworks' } ] },
+  B: { fare: '€2.40', changes: 1, legs: () => [
+        { k: 'walk', a: 14, b: 17, to: 'Kiln Street', note: 'Stop K2' },
+        { k: 'ride', l: '31', a: 17, b: 27, dir: 'Ashgate', from: 'Kiln Street', stops: 4, crowd: 1 },
+        { k: 'wait', a: 27, b: 30, at: 'Tannery Steps', note: '1 min walk to the tram stop' },
+        { k: 'ride', l: 'T7', a: 30, b: 40, dir: 'Larch Hill', from: 'Tannery Steps', stops: 5, crowd: 2 },
+        { k: 'walk', a: 40, b: 44, to: 'Glassworks' } ] },
+  C: { fare: '€2.80', changes: 0, legs: () => [
+        { k: 'walk', a: 18, b: 21, to: 'Ropewalk', note: 'Platform 1' },
+        { k: 'ride', l: 'M4', a: 21, b: 35, dir: 'Saltmarsh', from: 'Ropewalk', stops: 7, crowd: 3 },
+        { k: 'walk', a: 35, b: 47, to: 'Glassworks' } ] },
+};
+const CROWD = ['', 'Seats likely', 'Busy', 'Standing room'];
+
+// ---------- the clock of the piece ----------
+// t = seconds; 0 = the screen appears at 08:11:52. Disruption at D, list re-ranks R0..R1.
+const START = 8 * 3600 + 11 * 60 + 52;
+const D = 2.6, R0 = 3.65, R1 = 4.35;
+const FILM = new URLSearchParams(location.search).has('film');
+const ev = FILM ? { sel: [[-99, 'A'], [5.15, 'B']], press: [5.05, 7.15], start: 7.25, hover: [[4.8, 5.05, 'B'], [6.75, 7.15, 'cta']] }
+                : { sel: [[-99, 'A']], press: [], start: null, hover: [] };
+const hov = (t, what) => ev.hover.some(([a, b, w]) => w === what && t >= a && t < b);
+
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const out3 = p => 1 - Math.pow(1 - p, 3);
 const io3 = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-const fmt = n => n.toLocaleString('en-GB');
+const hm = m => { const h = 8 + Math.floor(m / 60), mm = Math.round(m % 60); return String(h).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); };
+const x = (m, w) => ((m - T0) / (T1 - T0)) * w;
+const pad = n => String(n).padStart(2, '0');
+const nowSec = t => START + t;
+const mmss = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + pad(s % 60); };
+// entrance: element i rises in with an eased fade (no overshoot on data, per the page override)
+const rise = (t, i, base = 0.12) => { const p = out3(clamp((t - base - i * 0.055) / 0.42)); return `opacity:${p};transform:translateY(${(1 - p) * 12}px)`; };
+
+function selAt(t) { let s = 'A'; for (const [tt, id] of ev.sel) if (tt <= t) s = id; return s; }
+function selTime(t) { let s = -99; for (const [tt] of ev.sel) if (tt <= t) s = tt; return s; }
+const delayFrac = t => io3(clamp((t - (D + 0.25)) / 0.55));
+const arrive = (id, d) => { const L = ROUTES[id].legs(d); return L[L.length - 1].b; };
+const leave = id => ROUTES[id].legs(0)[0].a;
+
+function bar(legs, w, scaleIn = 1, dShow = 0) {
+  let h = '';
+  legs.forEach((g, i) => {
+    const a = x(g.a, w), b = Math.min(x(g.b, w), x(T0, w) + (x(g.b, w) - x(T0, w)) * 1) ;
+    const grow = clamp(scaleIn * legs.length - i);  // legs grow in left to right
+    const wd = Math.max(0, (b - a) * grow);
+    if (g.k === 'walk') h += `<span class="walk" style="left:${a}px;width:${wd}px"></span>`;
+    else if (g.k === 'wait') h += `<span class="wait" style="left:${a}px;width:${wd}px"></span>`;
+    else {
+      const L = LINES[g.l];
+      if (g.late) {
+        const main = Math.max(0, x(g.b - g.late, w) - a) * grow, lw = (x(g.b, w) - x(g.b - g.late, w)) * grow;
+        h += `<span class="ride${L.dark ? ' m4' : ''}" style="left:${a}px;width:${main + 2}px;background:${L.c};border-radius:3px 0 0 3px">${L.name}</span>`;
+        if (lw > 0.5) h += `<span class="delay" style="left:${a + main}px;width:${lw}px;opacity:${clamp(dShow)}"></span>`;
+      } else h += `<span class="ride${L.dark ? ' m4' : ''}" style="left:${a}px;width:${wd}px;background:${L.c}">${L.name}</span>`;
+    }
+  });
+  return h;
+}
+
+// ---------- left column ----------
+const ROW_H = 112, GAP = 6;
+function rank(t) {
+  const order = ['A', 'B', 'C'], after = ['B', 'C', 'A'];
+  const p = io3(clamp((t - R0) / (R1 - R0)));
+  const pos = {};
+  for (const id of order) pos[id] = order.indexOf(id) + (after.indexOf(id) - order.indexOf(id)) * p;
+  return pos;
+}
+function renderLeft(t) {
+  const dl = delayFrac(t), d = DELAY * dl, sel = selAt(t), pos = rank(t);
+  const alertP = out3(clamp((t - D) / 0.45));
+  const nowS = nowSec(t);
+  const W = 460;  // bar width inside a row
+  let rows = '';
+  for (const id of ['A', 'B', 'C']) {
+    const isLate = id === 'A' && t >= D + 0.25;
+    const R = ROUTES[id], legs = R.legs(d), arr = arrive(id, isLate ? DELAY : 0);
+    const fastest = (id === 'A' && t < R0 + 0.2) || (id === 'B' && t >= R0 + 0.35);
+    const tagP = id === 'B' ? out3(clamp((t - R0 - 0.35) / 0.3)) : (id === 'A' ? 1 - clamp((t - R0) / 0.2) : 0);
+    const tagTxt = id === 'B' ? 'Now fastest' : 'Fastest';
+    const leftS = (8 * 3600 + leave(id) * 60) - nowS;
+    const press = ev.press.some(pt => id === 'B' && t >= pt && t < pt + 0.16);
+    const i = 6 + ['A', 'B', 'C'].indexOf(id) * 1.6;
+    const arrTxt = isLate ? `<em class="late">${hm(arr)}</em>` : `<em>${hm(arr)}</em>`;
+    rows += `<div class="row${sel === id ? ' sel' : ''}${hov(t, id) ? ' hov' : ''}" data-route="${id}" style="top:${pos[id] * (ROW_H + GAP)}px;${press ? 'background:#2B2A26;' : ''}${rise(t, i)}">
+      <div>
+        <div class="r1"><span class="fig times">${hm(leave(id))} – ${arrTxt}</span>
+          ${fastest || tagP > 0 ? `<span class="tag" style="opacity:${tagP}">${tagTxt}</span>` : ''}
+          <span class="dur${isLate ? ' late' : ''}">${Math.round(arr - leave(id))} min</span></div>
+        <div class="bar" style="width:${W}px">${bar(legs, W, clamp((t - 0.25 - i * 0.055) / 0.7), dl)}</div>
+        <div class="r3"><span>Leave in ${Math.max(0, Math.floor(leftS / 60))} min</span><span>${R.changes ? R.changes + ' change' : 'No changes'}</span><span>${R.fare}</span>
+          ${isLate ? `<span class="late" style="opacity:${dl}">M2 +${DELAY} min</span>` : ''}</div>
+      </div></div>`;
+  }
+  return `
+    <div class="form" style="${rise(t, 1)}">
+      <div class="field"><i class="pin"></i><div><small>From</small><span>Ropewalk</span></div></div>
+      <div class="field"><i class="pin to"></i><div><small>To</small><span>Glassworks</span></div></div>
+      <button class="swap" aria-label="Swap from and to"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#ECEBE8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v11M2 10l3 3 3-3M11 14V3M8 6l3-3 3 3"/></svg></button>
+    </div>
+    <div class="seg" style="${rise(t, 2)}"><span class="on">Leave now</span><span>Depart at</span><span>Arrive by</span></div>
+    <div class="listhead" style="${rise(t, 3)}"><strong>3 routes</strong><span>Sorted by arrival</span></div>
+    <div class="alert" style="height:${alertP * 74}px;opacity:${alertP}">
+      <div><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F87171" stroke-width="1.8" stroke-linejoin="round"><path d="M10 2.5 18.5 17H1.5Z"/><path d="M10 8v4M10 14.4v.1" stroke-linecap="round"/></svg>
+      <div><strong>M2 delayed ${DELAY} min</strong><p>Signal fault at Weir Bridge. Your routes were updated at 08:12.</p></div></div>
+    </div>
+    <div class="rows" style="height:${3 * (ROW_H + GAP)}px">${rows}</div>`;
+}
+
+// ---------- right column ----------
+function legsHtml(id, d, t, inStart, started) {
+  const legs = ROUTES[id].legs(d);
+  let h = '', k = 0;
+  const st = (i) => rise(t, i, inStart);
+  const leaveT = legs[0].a;
+  h += `<div class="leg walking" style="${st(k++)}"><div class="t">${hm(leaveT)}</div><div class="spine"><i></i></div><div class="what"><strong>${started ? 'You set off' : 'Leave'}</strong><p>Walk ${legs[0].b - legs[0].a} min to ${legs[0].to}${legs[0].note ? ', ' + legs[0].note[0].toLowerCase() + legs[0].note.slice(1) : ''}</p></div></div>`;
+  for (let i = 1; i < legs.length; i++) {
+    const g = legs[i];
+    if (g.k === 'ride') {
+      const L = LINES[g.l];
+      const late = g.late && d > 0.1;
+      h += `<div class="leg" style="--c:${L.c};${st(k++)}"><div class="t">${hm(g.a)}</div><div class="spine"><i></i></div><div class="what">
+        <strong><span class="chip" style="background:${L.c};${L.dark ? 'color:#141413' : ''}">${L.name}</span>towards ${g.dir}</strong>
+        <p>From ${g.from} · ${g.stops} stops · ${late ? `<span class="late">${Math.round(g.b - g.a - d)} + ${Math.round(d)} min</span>` : `${Math.round(g.b - g.a)} min`}
+        <span class="crowd"><b><u class="f"></u><u class="${g.crowd > 1 ? 'f' : ''}"></u><u class="${g.crowd > 2 ? 'f' : ''}"></u></b>${CROWD[g.crowd]}</span></p></div></div>`;
+    } else if (g.k === 'wait') {
+      h += `<div class="leg walking" style="${st(k++)}"><div class="t">${hm(g.a)}</div><div class="spine"><i></i></div><div class="what"><strong>Change at ${g.at}</strong><p>${Math.round(g.b - g.a)} min · ${g.note}</p></div></div>`;
+    } else {
+      h += `<div class="leg walking" style="${st(k++)}"><div class="t">${hm(g.a)}</div><div class="spine"><i></i></div><div class="what"><strong>${legs[i - 1].k === 'ride' ? 'Get off at ' + (g.to === 'Glassworks' && legs[i-1].l === 'M4' ? 'Mint Quay' : 'Glassworks') : ''}</strong><p>Walk ${Math.round(g.b - g.a)} min to ${g.to}</p></div></div>`;
+    }
+  }
+  const last = legs[legs.length - 1];
+  h += `<div class="leg end" style="${st(k++)}"><div class="t${id === 'A' && d > 0.1 ? ' late' : ''}">${hm(last.b)}</div><div class="spine"><i style="background:var(--fg)"></i></div><div class="what"><strong>Arrive at Glassworks</strong></div></div>`;
+  return h;
+}
+
+function renderRight(t) {
+  const sel = selAt(t), sT = selTime(t);
+  // swap: the old route fades out for 0.15 s, the new one rises in
+  let id = sel, fade = 1, inStart = 0.35;
+  if (sT > 0) {
+    if (t < sT + 0.15) { id = ev.sel.filter(([tt]) => tt < sT).slice(-1)[0][1]; fade = 1 - (t - sT) / 0.15; }
+    else inStart = sT + 0.15;
+  }
+  const started = ev.start !== null && t >= ev.start;
+  const stP = ev.start !== null ? out3(clamp((t - ev.start) / 0.35)) : 0;
+  const dl = id === 'A' ? delayFrac(t) : 0, d = DELAY * dl;
+  const dT = id === 'A' && t >= D + 0.25 ? DELAY : 0;   // text snaps, bars ease
+  const R = ROUTES[id], legs = R.legs(d), arr = arrive(id, dT);
+  const nowS = nowSec(t), rank1 = id === 'B' ? 'Fastest now' : (t < R0 ? 'Fastest' : 'Was fastest');
+  const firstRide = legs.find(g => g.k === 'ride');
+  const leftS = started ? (8 * 3600 + firstRide.a * 60) - nowS : (8 * 3600 + leave(id) * 60) - nowS;
+  const W = 776;
+  const st = i => rise(t, i, inStart);
+  let ticks = '';
+  for (let m = 15; m <= 50; m += 5) ticks += `<span style="left:${x(m, W)}px">${hm(m)}</span>`;
+  const nowM = (nowS - 8 * 3600) / 60;
+  const late = id === 'A' && t >= D + 0.25;
+  const status = started
+    ? `<strong>Journey started.</strong> Walk ${legs[0].b - legs[0].a} min to ${legs[0].to}, ${legs[0].note[0].toLowerCase() + legs[0].note.slice(1)}. `
+    : (t >= D + 0.25
+      ? (id === 'A' ? `<strong>M2 delayed ${DELAY} min at Weir Bridge.</strong> The route via Bus 31 now arrives first.` : `<strong>Avoids the M2 delay.</strong> Bus 31 and T7 are on time.`)
+      : `<strong>On time.</strong> All lines on this route are running normally.`);
+  // the "you are here" marker walks down the first leg once the journey starts
+  const hereY = 8 + 30 * clamp((t - (ev.start ?? 1e9)) / 3.2);
+  return `<div style="opacity:${fade}">
+    <div class="dhead" style="${st(0)}"><span class="eyebrow">Route ${id === 'B' && t >= R1 ? 1 : (id === 'A' && t >= R1 ? 3 : (id === 'A' ? 1 : 2))} of 3 <i>· ${rank1}</i></span><span><span class="live" style="margin-right:8px"></span>Live · updated ${t >= D ? '08:12' : '08:11'}</span></div>
+    <div class="hero" style="${st(1)}">
+      <div class="big"><small>${started ? `${LINES[firstRide.l].name === '31' ? 'Bus 31' : firstRide.l} leaves ${firstRide.from === 'Kiln Street' ? 'Kiln Street' : firstRide.from} in` : 'Leave in'}</small><span class="fig">${mmss(leftS)}</span></div>
+      <div class="facts">
+        <div><small>Arrive</small><span class="fig${late ? ' late' : ''}">${hm(arr)}</span></div>
+        <div><small>Travel</small><span class="txt">${Math.round(arr - leave(id))} min</span></div>
+        <div><small>Fare</small><span class="txt">${R.fare}</span></div>
+      </div>
+    </div>
+    <div class="strip" style="${st(2)}">
+      <div class="bar" style="width:${W}px">${bar(legs, W, clamp((t - inStart - 0.2) / 0.8), dl)}</div>
+      <div class="ticks">${ticks}</div>
+      ${nowM >= T0 ? `<div class="now" style="left:${x(nowM, W) - 1}px"></div>` : ''}
+    </div>
+    <div class="legs">${legsHtml(id, dT, t, inStart + 0.12, started)}
+      ${started ? `<div class="here" style="top:${hereY}px;opacity:${stP}"></div>` : ''}</div>
+  </div>
+  <div class="foot" style="${rise(t, 9, inStart > 1 ? 0.35 : inStart)}">
+    <p class="status" role="status">${status}</p>
+    <button class="cta${started ? ' off' : ''}${hov(t, 'cta') ? ' hov' : ''}" data-start style="${ev.press.some(pt => pt > 6 && t >= pt && t < pt + 0.16) ? 'filter:brightness(0.85);' : ''}">${started ? 'End journey' : 'Start journey'}
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${started ? '<path d="M4 4l10 10M14 4 4 14"/>' : '<path d="M3 9h12M10 4l5 5-5 5"/>'}</svg></button>
+  </div>`;
+}
+
+// ---------- prelude (explainer only, t < 0): the design system the skill picked ----------
+function renderBuild(t) {
+  if (t >= 0) return '';
+  const a = out3(clamp((t + 2.4) / 0.45)) * (1 - io3(clamp((t + 0.45) / 0.5)));
+  const lift = io3(clamp((t + 0.45) / 0.5)) * -16;
+  const s = i => { const p = out3(clamp((t + 2.35 - i * 0.07) / 0.5)); return `opacity:${p};transform:translateY(${(1 - p) * 14}px)`; };
+  const sw = [['Primary', '#2563EB', 'line M2'], ['Secondary', '#0891B2', 'line T7'], ['Accent / CTA', '#EA580C', 'one action'], ['Destructive', '#DC2626', 'delays'], ['Background', '#141413', 'warmed']];
+  return `<div style="opacity:${a};transform:translateY(${lift}px)">
+    <div class="k" style="${s(0)}">design-system/kade · Public Transit Guide</div>
+    <h2 style="${s(1)}">Flat Design, dark</h2>
+    <div class="sw">${sw.map((c, i) => `<div style="${s(2 + i)}"><i style="background:${c[1]};${c[1] === '#141413' ? 'box-shadow:inset 0 0 0 1px #3A3834' : ''}"></i><b>${c[0]}</b><span>${c[1]} · ${c[2]}</span></div>`).join('')}</div>
+    <div class="ty"><div style="${s(7)}"><div class="fig">08:44</div><small>Lexend Mega · figures</small></div>
+      <div style="${s(8)}"><p>Walk 3 min to Kiln Street</p><small>Public Sans · text</small></div></div>
+    <div class="avoid" style="${s(9)}"><b>Avoid</b>Complex shadows · 3D effects · colour-only indicators</div>
+  </div>`;
+}
+
+// ---------- frame ----------
 const $ = id => document.getElementById(id);
-
-// bids already placed before the film starts, newest first
-const before = [
-  { at: -24, who: 'Online', pd: '2207', amt: 115000, you: true },
-  { at: -31, who: 'Room', pd: '41', amt: 110000 },
-  { at: -40, who: 'Phone', pd: '7', amt: 105000 },
-  { at: -52, who: 'Room', pd: '41', amt: 100000 },
-];
-// what happens on screen
-const script = [
-  { at: 2.35, who: 'Phone', pd: '7', amt: 120000 },
-  { at: 3.45, who: 'Room', pd: '41', amt: 125000 },
-];
-let userBidAt = FILM ? 4.85 : null;     // in the film the pointer presses Bid at 4.85 s
-const FAIR = 5.75, HAMMER = 7.75;       // fair warning, then the hammer
-const T0 = 20 * 3600 + 43 * 60 + 10;    // 20:43:10 on the sale clock at t = 0
-const clock = t => { const s = Math.floor(T0 + t); const p = x => String(x).padStart(2, '0'); return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
-
-function bidsAt(t) {
-  const list = [...before];
-  for (const b of script) if (t >= b.at) list.unshift(b);
-  if (userBidAt !== null && t >= userBidAt + 0.12) list.unshift({ at: userBidAt + 0.12, who: 'Online', pd: '2207', amt: list[0].amt + 5000, you: true });
-  return list;
+let lastSR = '';
+function frame(t) {
+  const s = nowSec(t);
+  $('clock').textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60);
+  document.querySelector('.top').style.cssText = rise(t, 0, 0);
+  $('alerts').innerHTML = 'Alerts' + (t >= D + 0.1 ? ` <b style="opacity:${out3(clamp((t - D - 0.1) / 0.3))}">1</b>` : '');
+  $('left').innerHTML = renderLeft(t);
+  $('right').innerHTML = renderRight(t);
+  $('right').style.cssText = `opacity:${out3(clamp((t - 0.2) / 0.5))}`;
+  $('left').style.opacity = t < 0 ? 0 : 1;
+  $('build').innerHTML = renderBuild(t);
+  const msg = t >= D + 0.25 ? `M2 delayed ${DELAY} minutes at Weir Bridge. The route via Bus 31 now arrives first.` : '';
+  if (msg !== lastSR) { $('sr').textContent = msg; lastSR = msg; }
 }
-
-// stagger order for the entrance (the Master's stagger, out easing instead of back.out)
-const blocks = [...document.querySelectorAll('.b')];
-const gl = document.querySelector('.gridlines');
-// [x in px, top, bottom]: the visible grid sits at the structure's seams, never through text
-[[240, 0, 52], [840, 0, 52], [1200, 0, 52], [840, 52, 660], [240, 660, 810], [540, 660, 810], [840, 660, 810], [1140, 660, 810]]
-  .forEach(([x, a, z]) => { const e = document.createElement('i'); Object.assign(e.style, { left: x + 'px', top: a + 'px', bottom: 'auto', height: (z - a) + 'px' }); gl.appendChild(e); });
-const vlines = [...gl.children];
-const hlines = [...document.querySelectorAll('.hline')];
-
-let lastRowsKey = '';
-function render(t) {
-  // entrance
-  const k = reduce ? 1e9 : t;
-  vlines.forEach((e, i) => { const p = out3(clamp((k - 0.02 * i) / 0.7)); e.style.transform = `scaleY(${p})`; });
-  hlines.forEach((e, i) => { const p = io3(clamp((k - 0.1 - 0.08 * i) / 0.8)); e.style.transform = `scaleX(${p})`; });
-  blocks.forEach((e, i) => {
-    const p = out3(clamp((k - 0.25 - 0.06 * i - (Number(e.dataset.d) || 0)) / 0.42));
-    e.style.opacity = p; e.style.transform = p < 1 ? `translateY(${(1 - p) * 16}px)` : '';
-  });
-  // the lot's light comes up
-  const lp = io3(clamp((k - 0.2) / 1.9));
-  $('stone').style.filter = `brightness(${0.12 + 0.88 * lp}) saturate(${0.6 + 0.4 * lp})`;
-
-  // bids
-  const bids = bidsAt(t);
-  const top = bids[0];
-  const sold = t >= HAMMER;
-  $('amount').textContent = fmt(top.amt);
-  $('source').textContent = `${top.who} · paddle ${top.pd}${top.you ? ' · You' : ''}`;
-  const st = $('state'), bt = $('bid');
-  st.classList.toggle('lead', !!top.you); st.classList.toggle('out', !top.you);
-  $('stateText').textContent = top.you
-    ? `You lead at €${fmt(top.amt)}`
-    : `Outbid: ${top.who.toLowerCase()} bid of €${fmt(top.amt)}`;
-  bt.classList.toggle('call', !top.you);
-  $('bidText').innerHTML = top.you ? `Bid €${fmt(top.amt + 5000)} <span class="sub">&nbsp;if outbid</span>` : `Bid €${fmt(top.amt + 5000)}`;
-  // pointer states for the film (real :hover in a browser)
-  if (FILM) {
-    bt.classList.toggle('hover', t >= 4.4 && t < 4.97 && !top.you);
-    bt.classList.toggle('press', t >= 4.83 && t < 4.97);
-  }
-
-  // ledger: newest on top, 5 rows; a new row lands instantly, its fill fades
-  const rows = bids.slice(0, 3);
-  const key = rows.map(r => r.amt).join();
-  if (key !== lastRowsKey) {
-    $('rows').innerHTML = rows.map(r => `<div class="row num${r.you ? ' you' : ''}" data-at="${r.at}">
-      <span class="t">${clock(r.at)}</span><span class="who">${r.who}</span><span class="pd">Paddle ${r.pd}</span>
-      <span class="amt">€${fmt(r.amt)}</span><i class="flash"></i></div>`).join('');
-    lastRowsKey = key;
-  }
-  [...$('rows').children].forEach((r, i) => {
-    const age = t - Number(r.dataset.at);
-    r.querySelector('.flash').style.opacity = age >= 0 ? clamp(1 - age / 0.9) : 0;
-    r.style.opacity = 1;
-  });
-
-  // fair warning, then the hammer
-  $('clock').textContent = clock(Math.max(0, t));
-  const fw = clamp((t - FAIR) / (HAMMER - FAIR));
-  $('hammerText').textContent = sold ? 'Hammer' : t >= FAIR ? 'Fair warning' : 'Bidding open';
-  $('hammerBar').style.transform = `scaleX(${t >= FAIR ? (sold ? 1 : 1 - fw) : 0})`;
-  $('hammerBar').style.background = t >= FAIR && !sold ? 'var(--color-foreground)' : 'var(--color-accent)';
-
-  const sp = sold ? out3(clamp((t - HAMMER) / 0.5)) : 0;
-  $('sold').style.clipPath = `inset(${(1 - sp) * 100}% 0 0 0)`;
-  $('sold').setAttribute('aria-hidden', sold ? 'false' : 'true');
-  $('soldLine').innerHTML = `€${fmt(top.amt)} to paddle ${top.pd}${top.you ? ' &nbsp;<b>You won the lot</b>' : ''}`;
-  $('hammerAt').textContent = clock(HAMMER);
-  if (sold) $('stateText').textContent = top.you ? `Sold to you at €${fmt(top.amt)}` : `Sold at €${fmt(top.amt)}`;
-
-  // lot 15 becomes next
-  const np = out3(clamp((t - HAMMER - 0.6) / 0.6));
-  document.querySelector('.lot .up').style.transform = `scaleX(${np})`;
-  document.querySelector('.lot .n em').style.opacity = np;
-}
-
-// pointer for the film: position in page px
-window.__cursor = (x, y, show) => {
-  const c = $('cursor'); c.style.display = show ? 'block' : 'none';
-  c.style.transform = `translate(${x - 2}px, ${y - 2}px)`;
+window.__frame = frame;
+window.__cursor = (px, py, on, press) => {
+  const c = $('cursor'); c.style.display = on ? 'block' : 'none';
+  c.style.transform = `translate(${px - 2}px, ${py - 2}px)`; c.classList.toggle('press', !!press);
 };
-window.__frame = t => render(t);
 
-// lot images
-drawStone($('stone'), 'pallasite', 7);
-document.querySelectorAll('.lot canvas').forEach(c => drawStone(c, c.dataset.kind, Number(c.dataset.seed)));
-
-$('bid').addEventListener('click', () => {
-  if (FILM) return;
-  const t = (performance.now() - start) / 1000;
-  if (!bidsAt(t)[0].you && t < HAMMER) userBidAt = t - 0.12;
-});
-let start = performance.now();
-render(0);
-document.fonts.ready.then(() => {
-  window.__ready = true;
-  if (!FILM) { const loop = () => { render((performance.now() - start) / 1000); requestAnimationFrame(loop); }; start = performance.now(); loop(); }
-});
+// ---------- live use: real clock, real clicks ----------
+if (!FILM) {
+  const t0 = performance.now() / 1000;
+  const tick = () => { frame(performance.now() / 1000 - t0); requestAnimationFrame(tick); };
+  document.addEventListener('pointerdown', e => {
+    const t = performance.now() / 1000 - t0;
+    const row = e.target.closest('[data-route]');
+    if (row && row.dataset.route !== selAt(t)) ev.sel.push([t, row.dataset.route]);
+    if (e.target.closest('[data-start]')) ev.start = ev.start === null ? t : null;
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) frame(6); else requestAnimationFrame(tick);
+}
+document.fonts.ready.then(() => { window.__ready = true; if (FILM) frame(0); });
 </script>
 </body>
 </html>

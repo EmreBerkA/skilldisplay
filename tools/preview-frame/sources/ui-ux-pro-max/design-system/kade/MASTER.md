@@ -6,13 +6,13 @@
 
 ---
 
-**Project:** Selvane Live
-**Generated:** 2026-12-01 03:08:20
-**Category:** Auction Platform
+**Project:** Kade
+**Generated:** 2026-12-02 15:29:59
+**Category:** Public Transit Guide
 **Token files:** `tokens.json` (W3C Design Tokens Community Group JSON).
 **CSS variables:** `tokens.css` (`:root` custom properties).
 Token files are master-level only; `--page` overrides do not emit tokens.
-**Design Dials:** Variance 8/10 (Bold / Asymmetric) | Motion 7/10 (Standard) | Density 4/10 (Standard)
+**Design Dials:** Variance 7/10 (Balanced / Modern) | Motion 5/10 (Standard) | Density 7/10 (Standard)
 
 ---
 
@@ -22,40 +22,40 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 | Role | Hex | CSS Variable |
 |------|-----|--------------|
-| Primary | `#0F172A` | `--color-primary` |
+| Primary | `#2563EB` | `--color-primary` |
 | On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#1E293B` | `--color-secondary` |
-| On Secondary | `#FFFFFF` | `--color-on-secondary` |
-| Accent/CTA | `#16A34A` | `--color-accent` |
-| On Accent/CTA | `#0F172A` | `--color-on-accent` |
-| Background | `#020617` | `--color-background` |
+| Secondary | `#0891B2` | `--color-secondary` |
+| On Secondary | `#000000` | `--color-on-secondary` |
+| Accent/CTA | `#EA580C` | `--color-accent` |
+| On Accent/CTA | `#000000` | `--color-on-accent` |
+| Background | `#0F172A` | `--color-background` |
 | Foreground | `#F8FAFC` | `--color-foreground` |
-| Card | `#0E1223` | `--color-card` |
+| Card | `#111827` | `--color-card` |
 | Card Foreground | `#F8FAFC` | `--color-card-foreground` |
-| Muted | `#1A1E2F` | `--color-muted` |
-| Muted Foreground | `#94A3B8` | `--color-muted-foreground` |
+| Muted | `#1E293B` | `--color-muted` |
+| Muted Foreground | `#CBD5E1` | `--color-muted-foreground` |
 | Border | `#334155` | `--color-border` |
 | Destructive | `#DC2626` | `--color-destructive` |
 | On Destructive | `#FFFFFF` | `--color-on-destructive` |
-| Ring | `#FFFFFF` | `--color-ring` |
+| Ring | `#2563EB` | `--color-ring` |
 
-**Color Notes:** Dark luxury + bid green + outbid red + urgency
+**Color Notes:** Transit blue + line colors
 
 ### Typography
 
-- **Heading Font:** Inter
-- **Body Font:** Playfair Display
-- **Mood:** bold typography, editorial, poster, near-black, vermillion, luxury, type-as-hero, manifesto, high-contrast
-- **Google Fonts:** [Inter + Playfair Display](https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital@1)
+- **Heading Font:** Lexend Mega
+- **Body Font:** Public Sans
+- **Mood:** bold, neubrutalist, loud, strong, geometric, quirky
+- **Google Fonts:** [Lexend Mega + Public Sans](https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@100..900&family=Public+Sans:wght@100..900&display=swap)
 
 **CSS Import:**
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital@1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@100..900&family=Public+Sans:wght@100..900&display=swap');
 ```
 
 ### Spacing Variables
 
-*Density: 4/10 — Standard*
+*Density: 7/10 — Standard*
 
 | Token | Value | Usage |
 |-------|-------|-------|
@@ -85,8 +85,8 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 ```css
 /* Primary Button */
 .btn-primary {
-  background: #16A34A;
-  color: #0F172A;
+  background: #EA580C;
+  color: #000000;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -103,7 +103,7 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 .btn-secondary {
   background: transparent;
   color: #F8FAFC;
-  border: 2px solid #0F172A;
+  border: 2px solid #2563EB;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -116,7 +116,7 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 ```css
 .card {
-  background: #020617;
+  background: #0F172A;
   border-radius: 12px;
   padding: 24px;
   box-shadow: var(--shadow-md);
@@ -142,9 +142,9 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 }
 
 .input:focus {
-  border-color: #0F172A;
+  border-color: #2563EB;
   outline: none;
-  box-shadow: 0 0 0 3px #0F172A20;
+  box-shadow: 0 0 0 3px #2563EB20;
 }
 ```
 
@@ -170,21 +170,21 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 ## Style Guidelines
 
-**Style:** Brutalism
+**Style:** Flat Design
 
-**Keywords:** Raw, unpolished, stark, high contrast, plain text, default fonts, visible borders, asymmetric, anti-design
+**Keywords:** 2D, minimalist, bold colors, no shadows, clean lines, simple shapes, typography-focused, modern, icon-heavy
 
-**Best For:** Design portfolios, artistic projects, counter-culture brands, editorial/media sites, tech blogs
+**Best For:** Web apps, mobile apps, cross-platform, startup MVPs, user-friendly, SaaS, dashboards, corporate
 
-**Key Effects:** No smooth transitions (instant), sharp corners (0px), bold typography (700+), visible grid, large blocks
+**Key Effects:** No gradients/shadows, simple hover (color/opacity shift), fast loading, clean transitions (150-200ms ease), minimal icons
 
 ### Page Pattern
 
-**Pattern Name:** Real-Time / Operations Landing
+**Pattern Name:** Product Demo + Features
 
-- **Conversion Strategy:** Offer a demo or sandbox and show trust signals. Label telemetry as live only when backed by a current source, with update time and stale state. Provide pause/hide or update-frequency controls for tickers and previews, stop offscreen/hidden work, support keyboard controls, and render a static final snapshot under reduced motion.
-- **CTA Placement:** Primary CTA in nav + After metrics
-- **Section Order:** Hero (product + live preview or status) > Key metrics/indicators > How it works > CTA (Start trial / Contact)
+- **Conversion Strategy:** Use an interactive demo only when it explains value better than static media. Provide captions, transcript, visible play/pause controls, and a non-video fallback; do not autoplay under reduced motion. Pause media when offscreen or hidden and keep the final product state available as static content.
+- **CTA Placement:** Video center + CTA right/bottom
+- **Section Order:** Hero > Product video/mockup (center) > Feature breakdown per section > Comparison (optional) > CTA
 
 ---
 
@@ -206,9 +206,9 @@ gsap.from('.grid-item', { opacity: 0, scale: 0.92, y: 16, duration: 0.4, stagger
 
 ## Anti-Patterns (Do NOT Use)
 
-- ❌ Static design
-- ❌ No bid state
-- ❌ poor mobile
+- ❌ Complex shadows
+- ❌ 3D effects
+- ❌ Color-only indicators
 
 ### Additional Forbidden Patterns
 

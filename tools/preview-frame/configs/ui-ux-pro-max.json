@@ -2,30 +2,30 @@
   "skill": "UI UX Pro Max",
   "meta": "Claude skill · Design",
   "color": "#d0659c",
-  "request": "Design the live bidding screen for Selvane's evening sale of meteorites: one lot at a time, bids landing live.",
+  "request": "Design the journey screen for Kade, a transit app: live delays and a faster route.",
   "process": {
     "files": [
-      "selvane-live/MASTER.md",
-      "selvane-live/pages/live-sale.md",
-      "selvane-live/tokens.css",
+      "kade/MASTER.md",
+      "kade/pages/journey.md",
+      "kade/tokens.css",
       "index.html"
     ],
-    "codeTitle": "search.py … --design-system --variance 8 --motion 7 --density 4",
+    "codeTitle": "search.py … --design-system --variance 7 --motion 5 --density 7",
     "code": [
-      "TARGET: Selvane Live - RECOMMENDED DESIGN SYSTEM",
-      "PATTERN  Real-Time / Operations Landing",
-      "STYLE    Brutalism · sharp corners (0px), visible grid, large blocks",
-      "COLORS   Dark luxury + bid green + outbid red + urgency",
-      "# search.py \"luxury minimalist high-end\" --domain typography",
-      "Luxury Minimalist · Bodoni Moda / Jost"
+      "STYLE    Flat Design · no gradients/shadows, typography-focused",
+      "COLORS   #2563EB #0891B2 #EA580C · Transit blue + line colors",
+      "TYPE     Lexend Mega / Public Sans",
+      "AVOID    Complex shadows + 3D effects + Color-only indicators",
+      "# search.py \"color only indicators\" --domain ux",
+      "Do: Use icons/text in addition to color"
     ],
     "renderTitle": "Persist",
-    "command": "$ search.py \"auction live bidding evening sale\" --design-system --persist …",
-    "done": "Design system persisted to design-system/selvane-live/"
+    "command": "$ search.py \"public transit live departures journey planner dark mode\" --design-system --persist …",
+    "done": "Design system persisted to design-system/kade/"
   },
   "timing": {
     "typeCps": 40,
     "hold": 1.6,
-    "workFor": 2.4
+    "workFor": 2.2
   }
 }

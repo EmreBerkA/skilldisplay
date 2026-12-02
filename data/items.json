@@ -172,7 +172,7 @@
     "title": "UI UX Pro Max",
     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
     "description": "Looks up a style, palette and fonts that suit your product in its own design library, then builds the screen to match.",
-    "about": "You describe the product and the screen you need, such as a live auction, a booking app or a dashboard. Claude searches the skill's built-in library of visual styles, colour palettes, font pairings and usability rules, puts together a design system for that kind of product and can save it as a file for later sessions. You end up with that design direction plus a working interface built to follow it; the plugin also adds six smaller skills for brand, banners, slides and styling.",
+    "about": "You describe the product and the screen you need, such as a transit app, a booking flow or a dashboard. Claude searches the skill's built-in library of visual styles, colour palettes, font pairings and usability rules, picks a design system for that kind of product, including what to avoid, and can save it as files for later sessions. You end up with that design direction plus a working interface built to follow it; the plugin also adds six smaller skills for brand, banners, slides and styling.",
     "category": "design",
     "tags": ["ui", "web"],
     "requiresApiKey": false,

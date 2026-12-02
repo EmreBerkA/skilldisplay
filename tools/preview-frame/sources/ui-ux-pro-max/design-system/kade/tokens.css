@@ -8,24 +8,24 @@
 
 /* === SEMANTIC === */
 :root {
-  --color-primary: #0F172A;
+  --color-primary: #2563EB;
   --color-on-primary: #FFFFFF;
-  --color-secondary: #1E293B;
-  --color-on-secondary: #FFFFFF;
-  --color-accent: #16A34A;
-  --color-on-accent: #0F172A;
-  --color-background: #020617;
+  --color-secondary: #0891B2;
+  --color-on-secondary: #000000;
+  --color-accent: #EA580C;
+  --color-on-accent: #000000;
+  --color-background: #0F172A;
   --color-foreground: #F8FAFC;
-  --color-card: #0E1223;
+  --color-card: #111827;
   --color-card-foreground: #F8FAFC;
-  --color-muted: #1A1E2F;
-  --color-muted-foreground: #94A3B8;
+  --color-muted: #1E293B;
+  --color-muted-foreground: #CBD5E1;
   --color-border: #334155;
   --color-destructive: #DC2626;
   --color-on-destructive: #FFFFFF;
-  --color-ring: #FFFFFF;
-  --font-heading: Inter, sans-serif;
-  --font-body: "Playfair Display", serif;
+  --color-ring: #2563EB;
+  --font-heading: "Lexend Mega", sans-serif;
+  --font-body: "Public Sans", sans-serif;
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
