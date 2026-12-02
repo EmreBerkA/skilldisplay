@@ -234,9 +234,11 @@ const video = item.explainer ?? item.video;
   .media {
     position: relative;
     margin-top: 16px;
+    /* Always exactly 16:9, so the video is never cropped. On short, wide
+       screens the box narrows (and centres) instead of getting shorter. */
     aspect-ratio: 16 / 9;
-    max-height: calc(100vh - 140px);
-    width: 100%;
+    width: min(100%, calc((100vh - 140px) * 16 / 9));
+    margin-inline: auto;
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 10px;
