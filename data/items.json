@@ -99,6 +99,20 @@
     "reviewedCommit": "71f20f214239fa50b39b5a5fce7bc374899c9848"
   },
   {
+    "id": "dream-loop",
+    "title": "Dream Loop",
+    "repo": "achimala/dream-loop",
+    "description": "Builds a 3D scene, game or app to match an AI-generated target screenshot, looping with a critic until it does.",
+    "about": "You describe a scene or game, for example an isometric fantasy level in Three.js. An image model first paints the screenshot it should become; Claude then builds it, takes a screenshot, and a fresh judge subagent scores the gap to the target in composition, light, materials and detail, round after round. You get a working browser scene close to the image. It needs an image generation API (or your own target image); with a fal.ai key it also turns images into 3D models, a few cents to $0.30 each.",
+    "category": "3d",
+    "tags": ["generation", "rendering", "web"],
+    "requiresApiKey": true,
+    "dependencies": ["nodejs", "python"],
+    "installCommand": "npx skills add achimala/dream-loop",
+    "previewStatus": "needs-api-key",
+    "reviewedCommit": "9bddb901f7d071cfefdd21e264267c757177a9df"
+  },
+  {
     "id": "remotion",
     "title": "Remotion",
     "repo": "remotion-dev/skills",
