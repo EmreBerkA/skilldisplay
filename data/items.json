@@ -525,6 +525,20 @@
     "licenseNote": "Own Transitions.dev License: free personal and commercial use and changes, but not repackaged as a competing transitions library; CLI and tooling MIT"
   },
   {
+    "id": "anidoodle",
+    "title": "Anidoodle",
+    "repo": "alexgreensh/anidoodle",
+    "description": "Draws pictures, loops and scored films entirely in code, in 32 hand-made styles from watercolour to woodcut.",
+    "about": "You ask for a picture, a loop, a story film, an explainer or a launch video and pick a style, a shape, a length and a sound. Claude writes the drawing as code, shows you one still to approve, composes a score in code, then renders it in a headless browser and runs checks for motion, sound and readable text. You get PNG, GIF, MP4 or one offline HTML file that redraws itself, the same every time. An optional real-instrument sound pack is asked for first; voice-over can use a paid voice service if you pick one.",
+    "category": "motion",
+    "tags": ["generation", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg"],
+    "installCommand": "claude plugin marketplace add alexgreensh/anidoodle && claude plugin install anidoodle@alexgreensh-anidoodle",
+    "previewStatus": "none",
+    "reviewedCommit": "4ae27d2c281fcfd01bce87ab13dc5ad4df81a795"
+  },
+  {
     "id": "matt-pocock-skills",
     "title": "Matt Pocock Skills",
     "repo": "mattpocock/skills",
