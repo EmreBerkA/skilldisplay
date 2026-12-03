@@ -364,6 +364,20 @@
     "reviewedCommit": "3dccf81688933b5a019b2487c806ccf2c54e840b"
   },
   {
+    "id": "frontend-slides",
+    "title": "Frontend Slides",
+    "repo": "zarazhangrui/frontend-slides",
+    "description": "Turns your notes or a PowerPoint into an animated slide deck in one HTML file, after you pick from three style previews.",
+    "about": "You say what the talk or pitch is for, how long it should be and whether it is for speaking or reading, and share your notes, images or a PowerPoint file. Claude builds three different title-slide previews from its 12 presets and 34 bolder templates, you pick one, and it writes the whole deck as a single HTML file that opens in any browser, with keyboard and swipe navigation and in-browser text editing. If you ask, it exports a PDF or publishes the deck to a public link on Vercel, using your own free account.",
+    "category": "design",
+    "tags": ["generation", "conversion", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "/plugin marketplace add https://github.com/zarazhangrui/frontend-slides, then /plugin install frontend-slides@frontend-slides",
+    "previewStatus": "none",
+    "reviewedCommit": "9906a34d640d2111f724544cbc50f7f130569ae1"
+  },
+  {
     "id": "gsap-skills",
     "title": "GSAP Skills",
     "repo": "greensock/gsap-skills",
