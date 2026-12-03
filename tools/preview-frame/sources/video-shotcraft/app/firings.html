@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Firings · Saggar</title>
+<link rel="stylesheet" href="app.css"><script src="shell.js"></script></head>
+<body>
+<div id="side"></div>
+<main class="main"><div class="wrap">
+  <div class="top">
+    <div><div class="crumb">Hollow Pine Studio · Firings</div><h1>Firings</h1></div>
+    <div class="btn">+ Load a kiln</div>
+  </div>
+  <div class="chips">
+    <div class="chip on">All kilns<b>217</b></div><div class="chip">Big Gert<b>124</b></div><div class="chip">Little Gert<b>71</b></div><div class="chip">North Gas<b>22</b></div>
+    <div class="chip" style="margin-left:auto">Glaze</div><div class="chip">Bisque</div><div class="chip">This month</div>
+  </div>
+  <div class="grid3" id="grid"></div>
+</div></main>
+<script>
+document.getElementById('side').outerHTML = shell('firings');
+
+// A firing schedule: ramps of [°C per hour, target °C, hold minutes]; then natural cooling.
+function profile(segs, start = 20) {
+  const pts = [[0, start]]; let t = 0, T = start;
+  for (const [rate, target, hold] of segs) {
+    t += Math.abs(target - T) / rate; T = target; pts.push([t, T]);
+    if (hold) { t += hold / 60; pts.push([t, T]); }
+  }
+  return pts; // [hours, °C]
+}
+function coolTail(pts, hours) {
+  const [t0, T0] = pts[pts.length - 1]; const out = [];
+  for (let i = 1; i <= 24; i++) { const h = (hours * i) / 24; out.push([t0 + h, 20 + (T0 - 20) * Math.exp(-h / (hours / 3.2))]); }
+  return out;
+}
+// deterministic wobble so the logged line reads as measured, not drawn
+const wob = (i, a) => Math.sin(i * 1.7) * a + Math.sin(i * 0.53 + 1) * a * 0.6;
+function sample(pts, step = 0.15) {
+  const out = [];
+  for (let k = 0; k < pts.length - 1; k++) {
+    const [t0, T0] = pts[k], [t1, T1] = pts[k + 1];
+    const n = Math.max(1, Math.round((t1 - t0) / step));
+    for (let j = 0; j < n; j++) out.push([t0 + ((t1 - t0) * j) / n, T0 + ((T1 - T0) * j) / n]);
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+const W = 346, H = 124, TMAX = 18, CMAX = 1400;
+const X = (t) => (t / TMAX) * W, Y = (c) => H - 4 - (c / CMAX) * (H - 12);
+const path = (pts) => pts.map(([t, c], i) => `${i ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(c).toFixed(1)}`).join(' ');
+
+function chart(f) {
+  const plan = [...f.plan, ...coolTail(f.plan, f.cool)];
+  const logged = sample(plan).filter(([t]) => t <= f.now).map(([t, c], i) => [t, Math.max(20, c + wob(i, f.noise))]);
+  const last = logged[logged.length - 1];
+  const live = f.status === 'live';
+  const col = live ? '#c4531f' : f.status === 'done' ? '#1f1b17' : '#6b6359';
+  const coneY = Y(f.coneC);
+  return `<svg class="curve" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    ${[300, 600, 900, 1200].map((c) => `<line x1="0" x2="${W}" y1="${Y(c)}" y2="${Y(c)}" stroke="rgba(31,27,23,0.06)"/>`).join('')}
+    <line x1="0" x2="${W}" y1="${coneY}" y2="${coneY}" stroke="${live ? 'rgba(196,83,31,0.45)' : 'rgba(31,27,23,0.22)'}" stroke-dasharray="3 4"/>
+    <text x="${W}" y="${coneY - 6}" text-anchor="end" font-family="Plex Mono" font-size="11" fill="${live ? '#c4531f' : '#9b9287'}">${f.cone} · ${f.coneC.toLocaleString('en')} °C</text>
+    <path d="${path(plan)}" fill="none" stroke="rgba(31,27,23,0.22)" stroke-width="1.4" stroke-dasharray="2 4"/>
+    ${live ? `<path d="${path(logged)} L${X(last[0]).toFixed(1)} ${H} L0 ${H} Z" fill="rgba(196,83,31,0.08)"/>` : ''}
+    <path d="${path(logged)}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>
+    ${live ? `<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="8" fill="rgba(196,83,31,0.18)"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="4" fill="#c4531f"/>` : ''}
+  </svg>`;
+}
+
+const G6 = [[110, 600, 0], [170, 1100, 0], [60, 1222, 15]];
+const B04 = [[80, 600, 0], [150, 1063, 10]];
+const G10 = [[120, 600, 0], [160, 1020, 0], [55, 1285, 20]];
+const firings = [
+  { id: 216, kind: 'Bisque', kiln: 'Little Gert', cone: 'Cone 04', coneC: 1063, plan: profile(B04), cool: 9, now: 13.4, noise: 4, status: 'cool', badge: 'Cooling', stats: [['Now', '412 °C'], ['Peak', '1,061 °C'], ['Pieces', '38']] },
+  { id: 217, kind: 'Glaze', kiln: 'Big Gert', cone: 'Cone 6', coneC: 1222, plan: profile(G6), cool: 9, now: 10.6, noise: 3, status: 'live', badge: 'Firing now', stats: [['Now', '1,204 °C'], ['Climb', '60 °C/h'], ['Cone 6 at', '11:02']] },
+  { id: 215, kind: 'Glaze', kiln: 'North Gas', cone: 'Cone 10', coneC: 1285, plan: profile(G10), cool: 10, now: 30, noise: 5, status: 'done', badge: 'Unloaded', stats: [['Peak', '1,288 °C'], ['Time', '12 h 41'], ['Pieces', '54']] },
+  { id: 214, kind: 'Glaze', kiln: 'Big Gert', cone: 'Cone 6', coneC: 1222, plan: profile(G6), cool: 9, now: 30, noise: 3, status: 'done', badge: 'Unloaded', stats: [['Peak', '1,224 °C'], ['Time', '11 h 12'], ['Pieces', '41']] },
+  { id: 213, kind: 'Bisque', kiln: 'Big Gert', cone: 'Cone 04', coneC: 1063, plan: profile(B04), cool: 9, now: 30, noise: 4, status: 'done', badge: 'Unloaded', stats: [['Peak', '1,066 °C'], ['Time', '9 h 08'], ['Pieces', '72']] },
+  { id: 212, kind: 'Test', kiln: 'Little Gert', cone: 'Cone 6', coneC: 1222, plan: profile([[150, 1100, 0], [80, 1222, 10]]), cool: 6, now: 30, noise: 5, status: 'done', badge: 'Unloaded', stats: [['Peak', '1,219 °C'], ['Time', '8 h 50'], ['Tiles', '24']] },
+  { id: 211, kind: 'Glaze', kiln: 'North Gas', cone: 'Cone 10', coneC: 1285, plan: profile(G10), cool: 10, now: 30, noise: 6, status: 'done', badge: 'Unloaded', stats: [['Peak', '1,279 °C'], ['Time', '13 h 02'], ['Pieces', '47']] },
+  { id: 210, kind: 'Glaze', kiln: 'Big Gert', cone: 'Cone 6', coneC: 1222, plan: profile(G6), cool: 9, now: 30, noise: 4, status: 'done', badge: 'Unloaded', stats: [['Peak', '1,226 °C'], ['Time', '11 h 20'], ['Pieces', '36']] },
+  { id: 209, kind: 'Bisque', kiln: 'Little Gert', cone: 'Cone 04', coneC: 1063, plan: profile(B04), cool: 9, now: 30, noise: 3, status: 'done', badge: 'Unloaded', stats: [['Peak', '1,058 °C'], ['Time', '9 h 31'], ['Pieces', '29']] },
+];
+document.getElementById('grid').innerHTML = firings.map((f) => `
+  <article class="fc" data-id="${f.id}">
+    <div class="row"><span class="id">FIRING ${f.id}</span><span class="st ${f.status}">${f.badge}</span></div>
+    <h3>${f.kind} · ${f.cone}</h3><div class="sub">${f.kiln} · ${f.kind === 'Test' ? 'glaze test tiles' : f.status === 'live' ? 'loaded 23:40, 41 pieces' : f.kiln === 'North Gas' ? 'gas, reduction' : 'electric, oxidation'}</div>
+    ${chart(f)}
+    <div class="stats">${f.stats.map(([k, v], i) => `<div>${k}<b class="${f.status === 'live' && i === 0 ? 'hot' : ''}">${v}</b></div>`).join('')}</div>
+  </article>`).join('');
+</script>
+</body></html>

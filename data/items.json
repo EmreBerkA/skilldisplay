@@ -203,7 +203,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg", "python"],
     "installCommand": "npx skills add Vincentwei1021/video-shotcraft",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "4f1fa2d735fae349f40500d9b77d4d478cc56609",
     "license": "Apache-2.0",
     "licenseNote": "Apache-2.0 for the skill; it builds on Remotion, which is free for individuals and companies up to 3 people, larger ones need a paid license"

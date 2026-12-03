@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Glazes · Saggar</title>
+<link rel="stylesheet" href="app.css"><script src="shell.js"></script></head>
+<body>
+<div id="side"></div>
+<main class="main"><div class="wrap">
+  <div class="top">
+    <div><div class="crumb">Hollow Pine Studio · Glaze library</div><h1>Glaze tests</h1></div>
+    <div class="btn">+ Log a test tile</div>
+  </div>
+  <div class="chips">
+    <div class="chip on">All<b>24</b></div><div class="chip">Cone 6<b>15</b></div><div class="chip">Cone 10<b>9</b></div>
+    <div class="chip" style="margin-left:auto">Oxidation</div><div class="chip">Reduction</div><div class="chip">Food safe</div>
+  </div>
+  <div class="grid4" id="grid"></div>
+</div></main>
+<script>
+document.getElementById('side').outerHTML = shell('glazes');
+// [name, base, pool (thicker, lower), break (thin edge, upper), cone, atmosphere, firing, clay, tags]
+const G = [
+  ['Pine Celadon', '#8fae9a', '#5f8571', '#c9d8c8', 'Cone 10', 'Reduction', 215, 'Porcelain', ['glossy', 'food safe']],
+  ['Kiln Rust', '#9a4a24', '#5d2a14', '#c98a54', 'Cone 6', 'Oxidation', 214, 'Stoneware', ['satin']],
+  ['Ash Shino', '#e8dccb', '#c99a74', '#f4ede2', 'Cone 10', 'Reduction', 211, 'Stoneware', ['matte', 'crawl']],
+  ['Slate Blue', '#4f6b85', '#2c4258', '#8ea6b9', 'Cone 6', 'Oxidation', 214, 'Porcelain', ['glossy', 'food safe']],
+  ['Iron Saturate', '#5a2c1b', '#2d150d', '#a5562a', 'Cone 10', 'Reduction', 215, 'Stoneware', ['glossy']],
+  ['Oatmeal', '#d8c6a6', '#b39b74', '#ebe0cc', 'Cone 6', 'Oxidation', 212, 'Stoneware', ['matte', 'speckle']],
+  ['Copper Moss', '#5f6f3c', '#38441f', '#9aa66a', 'Cone 6', 'Oxidation', 212, 'Stoneware', ['satin']],
+  ['Chalk White', '#efebe3', '#d8d1c3', '#fbf9f4', 'Cone 6', 'Oxidation', 210, 'Porcelain', ['matte', 'food safe']],
+  ['Ember Red', '#a8321f', '#6a1a10', '#d6684a', 'Cone 10', 'Reduction', 211, 'Porcelain', ['glossy']],
+  ['Tidepool', '#3f7a7a', '#22504f', '#86b6ac', 'Cone 6', 'Oxidation', 212, 'Porcelain', ['glossy', 'flow']],
+  ['Honey Amber', '#b77a2b', '#7a4a14', '#dcae5c', 'Cone 6', 'Oxidation', 210, 'Stoneware', ['glossy', 'food safe']],
+  ['Graphite Matte', '#3a3835', '#22211f', '#65625c', 'Cone 6', 'Oxidation', 214, 'Stoneware', ['matte']],
+  ['Plum Dusk', '#6b4a63', '#40283b', '#a1829a', 'Cone 6', 'Oxidation', 212, 'Porcelain', ['satin']],
+  ['River Jade', '#7fa58f', '#4f7a63', '#b9d1c0', 'Cone 10', 'Reduction', 211, 'Porcelain', ['glossy', 'food safe']],
+  ['Toast', '#a4753f', '#6e4a23', '#cfa36d', 'Cone 10', 'Reduction', 215, 'Stoneware', ['satin', 'speckle']],
+  ['Lichen', '#a3a46a', '#6f7140', '#c9c99a', 'Cone 6', 'Oxidation', 210, 'Stoneware', ['matte']],
+  ['Ink Tenmoku', '#2a1d16', '#120c09', '#7a4a2a', 'Cone 10', 'Reduction', 211, 'Stoneware', ['glossy', 'food safe']],
+  ['Fog', '#c3c7c4', '#9aa19d', '#e0e3e0', 'Cone 6', 'Oxidation', 214, 'Porcelain', ['satin']],
+  ['Persimmon', '#c4652a', '#8a3c14', '#e59a5f', 'Cone 10', 'Reduction', 215, 'Stoneware', ['glossy']],
+  ['Midnight', '#253048', '#141a2a', '#56627e', 'Cone 6', 'Oxidation', 212, 'Porcelain', ['glossy', 'food safe']],
+  ['Sand Dollar', '#dccfb5', '#bba98a', '#efe7d7', 'Cone 6', 'Oxidation', 210, 'Stoneware', ['matte']],
+  ['Verdigris', '#4d8a76', '#2b5a4a', '#94c2ae', 'Cone 6', 'Oxidation', 214, 'Stoneware', ['satin', 'flow']],
+  ['Smoke Shino', '#b9a594', '#7d6857', '#ddd0c2', 'Cone 10', 'Reduction', 211, 'Stoneware', ['matte', 'crawl']],
+  ['Cobalt Rim', '#2f4f8f', '#1a2f5c', '#7b93c4', 'Cone 6', 'Oxidation', 212, 'Porcelain', ['glossy', 'food safe']],
+];
+// stylised swatch: glaze breaks thin at the top edge, pools thicker near the foot, bare clay foot (::after)
+const sp = (i) => Array.from({ length: 7 }, (_, k) => {
+  const x = (i * 37 + k * 53) % 97, y = (i * 23 + k * 41) % 71;
+  return `radial-gradient(circle at ${x}% ${y + 4}%, rgba(30,20,10,0.22) 0 1.2px, transparent 2px)`;
+}).join(', ');
+document.getElementById('grid').innerHTML = G.map(([n, base, pool, brk, cone, atm, fid, clay, tags], i) => `
+  <article class="gt">
+    <div class="tile" style="background: ${tags.includes('speckle') ? sp(i) + ',' : ''}
+      linear-gradient(180deg, ${brk} 0%, ${base} 22%, ${base} 58%, ${pool} 80%, ${pool} 84%);
+      ${clay === 'Porcelain' ? '--bisque:#ece6da' : '--bisque:#d2b998'}"></div>
+    <div class="meta"><h4>${n}</h4><span class="cone">${cone.replace('Cone ', 'Δ')}</span></div>
+    <p>${atm} · ${clay} · firing ${fid}</p>
+    <div class="tags">${tags.map((t) => `<span>${t}</span>`).join('')}</div>
+  </article>`).join('');
+</script>
+</body></html>
