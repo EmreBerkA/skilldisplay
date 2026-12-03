@@ -167,6 +167,20 @@
     "licenseNote": "Apache-2.0 for the skill; it builds on Remotion, which is free for individuals and companies up to 3 people, larger ones need a paid license"
   },
   {
+    "id": "brag",
+    "title": "Brag",
+    "repo": "latent-spaces/brag",
+    "description": "Turns the project you just built into a 20-second launch video with music, sound effects and a ready-to-post caption.",
+    "about": "You open your finished project and ask Claude to brag about it, optionally naming a tone such as polished, cinematic or a deadpan startup parody. Claude reads your code for the real copy, colours, fonts and the main thing a user does, writes a scene-by-scene plan, then builds and renders the video with HeyGen's free Hyperframes tool (or by itself in the slim version), with bundled music and sound effects. You get brag.mp4, a poster frame, the plan and a short share caption. Everything runs on your machine.",
+    "category": "video",
+    "tags": ["generation", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg"],
+    "installCommand": "/plugin marketplace add latent-spaces/brag, then /plugin install brag@brag",
+    "previewStatus": "none",
+    "reviewedCommit": "06379432a9243c951dfcc051153be18d2d261044"
+  },
+  {
     "id": "canvas-design",
     "title": "Canvas Design",
     "repo": "anthropics/skills",
