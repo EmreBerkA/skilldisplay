@@ -451,6 +451,22 @@
     "reviewedCommit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
   },
   {
+    "id": "transitions-dev",
+    "title": "Transitions.dev",
+    "repo": "Jakubantalik/transitions.dev",
+    "description": "Adds tuned UI transitions to your web app and tidies the timing of the motion you already have.",
+    "about": "You ask for a transition, such as a dropdown that grows from its button, a modal, a toast or a success check, or ask Claude to review your app's motion. Claude picks the matching recipe from about 35, proposes it and, once you agree, pastes its CSS and the small script it needs, with a reduced-motion fallback. A second skill suggests shared timing values (tokens) for durations and easing, and a third plays an \"AI is generating this\" dotted reveal over any card, headline or image. Everything stays on your machine.",
+    "category": "motion",
+    "tags": ["animation", "ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "npx skills add Jakubantalik/transitions.dev",
+    "previewStatus": "none",
+    "reviewedCommit": "0216a76779c8832d94ccc70de281a8314280a74a",
+    "license": "Transitions.dev License",
+    "licenseNote": "Own Transitions.dev License: free personal and commercial use and changes, but not repackaged as a competing transitions library; CLI and tooling MIT"
+  },
+  {
     "id": "matt-pocock-skills",
     "title": "Matt Pocock Skills",
     "repo": "mattpocock/skills",
