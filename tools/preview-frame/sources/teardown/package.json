@@ -1,0 +1,6 @@
+{
+  "name": "teardown-regulator-demo",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@fontsource/fraunces": "5.3.0" }
+}

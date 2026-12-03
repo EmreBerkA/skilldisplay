@@ -1,0 +1,32 @@
+{
+  "skill": "Logo Design",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Design a logo for Alcove, our late-night bouldering hall: three concepts, then the full kit.",
+  "process": {
+    "files": [
+      "concepts.png",
+      "alcove-horizontal.svg",
+      "alcove-symbol-small.svg",
+      "board/board.html",
+      "kit/favicon.ico"
+    ],
+    "codeTitle": "svg_audit.py alcove-symbol.svg --bg \"#ecebe8\"",
+    "code": [
+      "viewBox 0 0 256 256 · aspect 1.0 (square)",
+      "colours 2: #1a1918 #f2b134 · gradients 0 · anchors 13",
+      "margins L17.9 R18.3 T24.0 B24.0 · bbox fill 0.698",
+      "▲ WARN [low-contrast] Low contrast on #ecebe8: #f2b134 (1.6:1)",
+      "# after the fix (amber hold #b8650f on light grounds):",
+      "production-readiness score: 100/100 (heuristic)"
+    ],
+    "renderTitle": "Export",
+    "command": "$ export_variants.py alcove-symbol-on-dark.svg --web-icons --favicon-source alcove-symbol-small-on-dark.svg …",
+    "done": "wrote kit/favicon.ico"
+  },
+  "timing": {
+    "typeCps": 42,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

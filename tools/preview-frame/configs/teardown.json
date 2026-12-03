@@ -1,0 +1,36 @@
+{
+  "skill": "Teardown",
+  "meta": "Claude skill · 3D",
+  "color": "#3f9fcc",
+  "request": "Build a teardown of a pendulum regulator clock: how its deadbeat escapement keeps time. Film the tour.",
+  "process": {
+    "files": [
+      "regulator/kin.js",
+      "regulator/clock.js",
+      "regulator/stage.js",
+      "regulator/console.js",
+      "regulator/film.js"
+    ],
+    "codeTitle": "regulator/kin.js",
+    "code": [
+      "export const L_PEND = (G * PERIOD * PERIOD) / (4 * Math.PI * …); // 0.9936 m",
+      "export const D_PIV = R_ESC / Math.cos((SPAN * PITCH) / 2); // 35.4 mm",
+      "// the tooth tip on an impulse face for anchor angle a: bisect …",
+      "export const pendAngle = (tau) => -AMP * Math.sin(Math.PI * tau);",
+      "export const RATIO = (TRAIN.third / TRAIN.escPinion) * …; // 60"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node sims/capture.mjs regulator --size 1600x900 --dpr 1.2 --fps 30",
+    "counter": {
+      "template": "{n}/330 frames",
+      "from": 0,
+      "to": 330
+    },
+    "done": "330/330 frames  815 s  → teardown-out/regulator-v1.mp4"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

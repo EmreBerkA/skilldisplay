@@ -42,6 +42,20 @@
     "reviewedCommit": "0e181866f095b5f06d005133876e926515390d95"
   },
   {
+    "id": "teardown",
+    "title": "Teardown",
+    "repo": "elvarofficial/teardown",
+    "description": "Builds a working 3D model of a real machine that you can take apart, then films a guided tour of it as a video.",
+    "about": "You ask how a machine works, such as an engine, a landing gear or a clock. Claude builds it in 3D from its real dimensions as one offline web page: a single input moves every part, so the gauges and charts around it always show the same numbers as the motion, and a button opens up the part doing the work. Left alone, the page tours itself with a pointer, and the same code records that tour frame by frame into a 60 fps video with a matching sound score.",
+    "category": "3d",
+    "tags": ["animation", "rendering", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg", "python"],
+    "installCommand": "npx skills add elvarofficial/teardown -g -a claude-code",
+    "previewStatus": "done",
+    "reviewedCommit": "a91262ac1109051e014662d42ecb0b7bc1f113b1"
+  },
+  {
     "id": "remotion",
     "title": "Remotion",
     "repo": "remotion-dev/skills",
@@ -275,6 +289,23 @@
     "reviewedCommit": "795eec47fd376e5dda0b9e056a49520060cd2f13"
   },
   {
+    "id": "logo-design",
+    "title": "Logo Design",
+    "repo": "kaankiziltug/logo-design-skill",
+    "path": "skills/logo-design",
+    "description": "Designs a logo from your brief: three tested concepts first, then the colours, lockups, app icons and a usage guide.",
+    "about": "You give the name of your company or project and a few words on what it should feel like. Claude writes a short brief, looks at what others in your field use so it can avoid it, draws three different concepts as clean vector files and tests them at favicon size, in one colour and on dark grounds, then shows you an overview and waits for your pick. For the chosen one you get the colour palette, word and symbol combinations, a small-size version, favicon and app-icon files, mock-ups of it in use and a one-page usage guide.",
+    "category": "design",
+    "tags": ["branding", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "/plugin marketplace add kaankiziltug/logo-design-skill, then /plugin install logo-design@logo-design-skill",
+    "license": "MIT",
+    "licenseNote": "MIT for the skill; the 1,432 reference logos in its library are trademarks of their owners, included for study only",
+    "previewStatus": "done",
+    "reviewedCommit": "e9eaddc07895575253d6663320354a708f53e955"
+  },
+  {
     "id": "gsap-skills",
     "title": "GSAP Skills",
     "repo": "greensock/gsap-skills",
@@ -318,6 +349,20 @@
     "reviewedCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
     "license": "Apache-2.0",
     "licenseNote": "in the skill folder (LICENSE.txt)"
+  },
+  {
+    "id": "pixelfx",
+    "title": "pixelfx",
+    "repo": "patch-gg/pixelfx",
+    "description": "Makes pixel-art game effects in code, from fireballs to gem pickups, acted out by a character and exported as sprites.",
+    "about": "You ask for an effect in a pixel-art game, such as a frost spell, a coin pickup or a hammer blow. Claude starts from a library of 244 ready-made effects written as small pieces of code, recolours or remixes one, or drafts a new one, then renders it, looks at the frames and refines it until it reads well at game size. Effects with a character come with the timing of the wind-up, the freeze on impact and the recovery. You end up with effect code that plays live in a browser game, or sprite sheets for engines such as Godot, Unity or Phaser.",
+    "category": "motion",
+    "tags": ["animation", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "/plugin marketplace add patch-gg/pixelfx, then /plugin install pixelfx@pixelfx",
+    "previewStatus": "done",
+    "reviewedCommit": "5294518ce7c72e48b6100a744596e0acf57f2826"
   },
   {
     "id": "matt-pocock-skills",
