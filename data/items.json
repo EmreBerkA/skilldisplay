@@ -334,6 +334,20 @@
     "licenseNote": "in the skill folder (LICENSE.txt)"
   },
   {
+    "id": "pixelfx",
+    "title": "pixelfx",
+    "repo": "patch-gg/pixelfx",
+    "description": "Makes pixel-art game effects in code, from fireballs to gem pickups, acted out by a character and exported as sprites.",
+    "about": "You ask for an effect in a pixel-art game, such as a frost spell, a coin pickup or a hammer blow. Claude starts from a library of 244 ready-made effects written as small pieces of code, recolours or remixes one, or drafts a new one, then renders it, looks at the frames and refines it until it reads well at game size. Effects with a character come with the timing of the wind-up, the freeze on impact and the recovery. You end up with effect code that plays live in a browser game, or sprite sheets for engines such as Godot, Unity or Phaser.",
+    "category": "motion",
+    "tags": ["animation", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "/plugin marketplace add patch-gg/pixelfx, then /plugin install pixelfx@pixelfx",
+    "previewStatus": "done",
+    "reviewedCommit": "5294518ce7c72e48b6100a744596e0acf57f2826"
+  },
+  {
     "id": "matt-pocock-skills",
     "title": "Matt Pocock Skills",
     "repo": "mattpocock/skills",

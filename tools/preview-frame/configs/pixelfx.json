@@ -1,0 +1,37 @@
+{
+  "skill": "pixelfx",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "Effects for Deepcut, our pixel mining game: a sledgehammer splits a crystal geode, then the gem gets picked up.",
+  "process": {
+    "files": [
+      "fx/nature/geode-split.js",
+      "geode-split/contact.png",
+      "act/nature-geode-split.png",
+      "pickups/gem-spin  (recoloured)",
+      "pickups/collect-burst"
+    ],
+    "codeTitle": "src/fx/nature/geode-split.js",
+    "code": [
+      "const HIT1 = 1.5, HIT2 = 2.55, CRUMBLE = 5.5;",
+      "export const act = {",
+      "  poses: [[0, HOLD], ...swingTo(HIT1 - 0.05), …],",
+      "  hits: [{ t: HIT1, stop: 0.1, shake: 0.2, amp: 2, … },",
+      "         { t: HIT2, stop: 0.18, shake: 0.36, amp: 3, … }],",
+      "// blow one cracks it, light leaks; blow two splits it"
+    ],
+    "renderTitle": "Act it out, then check",
+    "command": "$ node tools/act.mjs nature/geode-split --mp4",
+    "counter": {
+      "template": "nature/geode-split  {n} frames  ->  records/act/nature-geode-split.mp4",
+      "from": 0,
+      "to": 452
+    },
+    "done": "$ node tools/check.mjs nature/geode-split  →  ok  1 pass, 0 fail, 0 with warnings"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}
