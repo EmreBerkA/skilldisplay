@@ -198,6 +198,20 @@
     "reviewedCommit": "1260fa7439b36b18dbf16648ccc7fb44783f6c23"
   },
   {
+    "id": "anatomy",
+    "title": "Anatomy",
+    "repo": "wheresryan22/anatomy",
+    "description": "Explains a technical idea as a detailed, moving isometric machine drawn in SVG, as a web page or React component.",
+    "about": "You name an idea to explain, such as how a rate limiter or a cache works, and where the figure will live. Claude invents a real object whose working is the idea (a lock, a gauge, a plotter), builds it from dozens of small shaded parts in an isometric view with a live readout and calm motion, then checks its own work with screenshots in headless Chrome. You get the build script and a standalone HTML page, SVG file or React component, and on request a printable A4 PDF; nothing leaves your machine unless you ask to share it.",
+    "category": "image",
+    "tags": ["generation", "animation", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "npx skills add wheresryan22/anatomy -g -a claude-code",
+    "previewStatus": "none",
+    "reviewedCommit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80"
+  },
+  {
     "id": "ui-ux-pro-max",
     "title": "UI UX Pro Max",
     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
