@@ -1,0 +1,24 @@
+{
+  "brand": "Alcove",
+  "tagline": "Bouldering hall · open till midnight",
+  "brief": "A bouldering hall in a converted warehouse: steep walls, late nights, a crowd that trains hard and hangs around after. The mark should feel bold, honest and a little raw, and avoid the category's mountains, carabiners and chalky hand prints.",
+  "adjectives": ["bold", "honest", "raw", "late-night"],
+  "industry": "event",
+  "mockups": ["signage", "app-icon", "tshirt", "social", "tote", "badge"],
+  "brand_color": "#1a1918",
+  "tile_color": "#1a1918",
+  "greyscale": false,
+  "final": true,
+  "deck_title": "final identity",
+  "date": "2026-12-03",
+  "concepts": [
+    {"name": "Alcove A", "symbol": "../v2/alcove-symbol.svg", "lockup": "../v2/alcove-horizontal.svg",
+     "symbol_on_tile": "../v2/alcove-symbol-on-dark.svg", "symbol_on_dark": "../v2/alcove-symbol-on-dark.svg",
+     "lockup_on_dark": "../v2/alcove-horizontal-on-dark.svg",
+     "idea": "An A whose counter is the alcove, with one hold bolted to its slab wall.",
+     "rationale": ["The A is the first letter of the name, so the symbol doubles as the wordmark's A.",
+                   "Slab on the left, steep wall on the right: the two angles every boulderer knows (60° and 75°).",
+                   "One route-tape yellow hold is the only colour; on light grounds it turns amber to keep 3:1."]}
+  ],
+  "recommendation": "Use the chalk-on-graphite lockup as the master; the symbol alone from 32 px down uses the small cut."
+}

@@ -17,7 +17,8 @@
     { "id": "compositing", "label": "Compositing" },
     { "id": "captions", "label": "Captions" },
     { "id": "web", "label": "Web" },
-    { "id": "ui", "label": "UI" }
+    { "id": "ui", "label": "UI" },
+    { "id": "branding", "label": "Branding" }
   ],
   "dependencies": [
     { "id": "nodejs", "label": "Node.js" },

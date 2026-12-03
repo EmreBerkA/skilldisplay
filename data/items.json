@@ -289,6 +289,23 @@
     "reviewedCommit": "795eec47fd376e5dda0b9e056a49520060cd2f13"
   },
   {
+    "id": "logo-design",
+    "title": "Logo Design",
+    "repo": "kaankiziltug/logo-design-skill",
+    "path": "skills/logo-design",
+    "description": "Designs a logo from your brief: three tested concepts first, then the colours, lockups, app icons and a usage guide.",
+    "about": "You give the name of your company or project and a few words on what it should feel like. Claude writes a short brief, looks at what others in your field use so it can avoid it, draws three different concepts as clean vector files and tests them at favicon size, in one colour and on dark grounds, then shows you an overview and waits for your pick. For the chosen one you get the colour palette, word and symbol combinations, a small-size version, favicon and app-icon files, mock-ups of it in use and a one-page usage guide.",
+    "category": "design",
+    "tags": ["branding", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "/plugin marketplace add kaankiziltug/logo-design-skill, then /plugin install logo-design@logo-design-skill",
+    "license": "MIT",
+    "licenseNote": "MIT for the skill; the 1,432 reference logos in its library are trademarks of their owners, included for study only",
+    "previewStatus": "done",
+    "reviewedCommit": "e9eaddc07895575253d6663320354a708f53e955"
+  },
+  {
     "id": "gsap-skills",
     "title": "GSAP Skills",
     "repo": "greensock/gsap-skills",
