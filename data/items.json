@@ -409,6 +409,20 @@
     "reviewedCommit": "5294518ce7c72e48b6100a744596e0acf57f2826"
   },
   {
+    "id": "emil-kowalski-skills",
+    "title": "Emil Kowalski Skills",
+    "repo": "emilkowalski/skills",
+    "description": "21 skills for UI motion and polish: build, review, choreograph, speed up or remove animations, web and Expo.",
+    "about": "You ask Claude to animate a component, review the motion in a change, or find what feels off in your app. The skills hold one designer's rules for when to animate at all, which easing curve and duration to use, how gestures and staggered groups should move, and how to keep it smooth on phones; others try worst-case data on a screen or fix content that jumps while loading. You end up with the animation code, a findings table with exact fixes, or written plans another agent can carry out.",
+    "category": "motion",
+    "tags": ["animation", "ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "/plugin marketplace add emilkowalski/skills, then /plugin install emil@emilkowalski",
+    "previewStatus": "none",
+    "reviewedCommit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
+  },
+  {
     "id": "matt-pocock-skills",
     "title": "Matt Pocock Skills",
     "repo": "mattpocock/skills",
