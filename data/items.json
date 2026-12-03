@@ -71,6 +71,20 @@
     "reviewedCommit": "2e3d0b30d9b588d727159cc7e21b4a0dce50bb3e"
   },
   {
+    "id": "threejs-game-skills",
+    "title": "Three.js Game Skills",
+    "repo": "majidmanzarpour/threejs-game-skills",
+    "description": "Ten skills that build a playable, polished Three.js browser game, from the first loop to tested release.",
+    "about": "You ask for a game, such as a tower defense or an arcade racer, or for an upgrade of one you have. A director skill plans it, builds a playable loop in Vite and TypeScript first, then brings in the others for lighting and materials, effects, menus, debugging and browser tests with screenshots. You get a game that runs on your machine and a report of what was checked. With your own Tripo, Gemini or ElevenLabs keys it also makes 3D models, art and sound; without them everything is built in code.",
+    "category": "3d",
+    "tags": ["generation", "web", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "python"],
+    "installCommand": "npx skills add majidmanzarpour/threejs-game-skills --skill '*' -a claude-code -g -y",
+    "previewStatus": "none",
+    "reviewedCommit": "8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2"
+  },
+  {
     "id": "remotion",
     "title": "Remotion",
     "repo": "remotion-dev/skills",
