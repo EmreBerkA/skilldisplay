@@ -494,6 +494,21 @@
     "reviewedCommit": "c75d3c7a832c0452ac59a545667f76e488f04ea8"
   },
   {
+    "id": "nothing-design",
+    "title": "Nothing Design",
+    "repo": "dominikmartn/nothing-design-skill",
+    "path": "nothing-design",
+    "description": "Designs UI in a monochrome, typographic, industrial style inspired by Nothing, in dark and light mode.",
+    "about": "You ask for a screen, a dashboard or a widget \"in Nothing style\". Claude tells you which free Google Fonts to load, asks whether to start in dark or light mode, then builds the UI with strict rules: three levels of importance, black and grey with one red accent, Space Grotesk and Space Mono type, segmented bars and dot-matrix touches, no shadows or gradients. You get HTML and CSS, SwiftUI or React with Tailwind. It is a set of written rules only; nothing is installed or sent anywhere.",
+    "category": "design",
+    "tags": ["ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/dominikmartn/nothing-design-skill.git && cp -r nothing-design-skill/nothing-design ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "6bec3c79022db860c739531e1c3bcecef3922d89"
+  },
+  {
     "id": "gsap-skills",
     "title": "GSAP Skills",
     "repo": "greensock/gsap-skills",

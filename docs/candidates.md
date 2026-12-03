@@ -66,6 +66,7 @@ Columns:
 | 58 | [x] | Frontend Slides | zarazhangrui/frontend-slides | 33.6k | MIT | 2026-06-23 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Animated single-file HTML slide decks: three visual style previews to pick from, PowerPoint conversion, optional PDF or Vercel share. Passed review #40. |
 | 63 | [x] | Draw.io Skill | Agents365-ai/drawio-skill `skills/drawio-skill` | 11.1k | MIT | 2026-12-03 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Editable draw.io diagrams from a description, code, Terraform, Kubernetes, SQL or API schemas, validated and exported. Passed review #45. |
 | 67 | [x] | Kami | tw93/kami | 12.7k | MIT | 2026-12-01 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Typesets resumes, one-pagers, long docs, letters, slides, social cards and landing pages from templates, with checks, as PDF, PNG, PPTX or HTML. Passed review #49. |
+| 70 | [x] | Nothing Design | dominikmartn/nothing-design-skill `nothing-design` | 2.9k | MIT | 2026-11-10 | no | auto | Added 2026-12-03 from the discovery longlist (★★). UI in a Nothing-inspired language: monochrome, typographic, industrial, dot-matrix accents, dark and light. Passed review #52. |
 
 ## Motion
 
@@ -832,4 +833,18 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **API key:** no. The longlist's "optional (Gemini)" is not in this repo: no Gemini or other paid API is called or mentioned by any skill.
 - **Red flags:** none. No hooks, no MCP config shipped, no telemetry, no downloads or remote scripts run by the skills. The pipeline skill's CI recipe tells the user how to download a pinned Blender 5.3.0 tarball in their own GitHub Actions, and `pip install bpy==5.3.*` for plain-Python use; both are guidance, not run by the skill. `blender-core` tells the agent to treat a live session as the user's work: never reset factory settings, never delete data it did not create, and save a backup before destructive batch edits.
 - **Notes:** (1) The plugin copies the whole repo (tests, installers, docs) because its source is `./`; the npm installer copies only `skills/`. (2) With a Blender MCP server, the agent runs Python inside the user's open Blender, which has full access to that session and the file system.
+- **Verdict:** pass.
+
+### #52 Nothing Design: passed (2026-12-03)
+
+- **Found by:** discovery longlist 2026-12-03, ★★ (longlist #91).
+- **Commit:** `6bec3c79022db860c739531e1c3bcecef3922d89` (dominikmartn/nothing-design-skill, main, 2026-11-10, "Merge pull request #9 from dominikmartn/readme-links"); 2.9k stars (longlist).
+- **Folder:** `nothing-design/` (`SKILL.md`, frontmatter `name: nothing-design`, version 3.0.0), matching the longlist, with three references: `tokens.md` (fonts, type scale, dark and light colours, spacing, motion, dot-matrix motif), `components.md`, `platform-mapping.md` (CSS, SwiftUI, React/Tailwind, the Paper design tool). The repo has 7 files, 1.7 MB (mostly `preview.gif`).
+- **Files read:** in full: every text file: `README.md`, `LICENSE`, `SKILL.md`, all three references. Searched: whole tree for hidden Unicode (none), injection phrases and HTML comments (none), URLs, install or fetch commands (none).
+- **License:** MIT (root `LICENSE`, "Copyright (c) 2026 Dominik Martin").
+- **Install:** `git clone https://github.com/dominikmartn/nothing-design-skill.git`, then `cp -r nothing-design-skill/nothing-design ~/.claude/skills/` (README).
+- **Dependencies:** none. The generated UI loads Space Grotesk, Space Mono and Doto from Google Fonts; `SKILL.md` tells the agent to say which fonts to load.
+- **API key:** no.
+- **Red flags:** none. Markdown only: no scripts, hooks or network calls. `allowed-tools` is limited to Read, Write, Edit, Glob and Grep, and the description says to start only when the user asks for the Nothing style, never on its own for general UI work.
+- **Notes:** (1) The style is "inspired by" the visual language of Nothing (the phone maker); the repo is a fan project, not from Nothing, and uses open Google Fonts close to Nothing's own typefaces rather than shipping them. As with Awesome DESIGN.md (#21), brand-inspired design rules, not brand assets. (2) Output can be HTML/CSS, SwiftUI or React/Tailwind.
 - **Verdict:** pass.
