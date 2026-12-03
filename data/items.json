@@ -583,6 +583,22 @@
     "reviewedCommit": "4ae27d2c281fcfd01bce87ab13dc5ad4df81a795"
   },
   {
+    "id": "onetake",
+    "title": "OneTake",
+    "repo": "feitangyuan/onetake",
+    "description": "Makes short product launch films as one continuous camera move, where each beat grows out of the last.",
+    "about": "You ask for a 10 to 30 second launch or demo film for an app, a page or a skill, optionally with a reference clip whose feel you like. Claude measures the reference's rhythm, offers three concepts to pick from, records your real pages or rebuilds the UI, then builds one HTML scene and renders it frame by frame with motion blur and sound. You get an MP4 with checks for pacing and legibility, and optionally a local voice-over and subtitles. Free for noncommercial use only.",
+    "category": "motion",
+    "tags": ["generation", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/feitangyuan/onetake.git ~/.claude/skills/onetake",
+    "previewStatus": "none",
+    "reviewedCommit": "10ca725efa17697e31fd48394df0921b18509d97",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseNote": "Free for personal, study and other noncommercial use only (root LICENSE); client or business films need the author's paid licence"
+  },
+  {
     "id": "matt-pocock-skills",
     "title": "Matt Pocock Skills",
     "repo": "mattpocock/skills",
