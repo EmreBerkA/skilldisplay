@@ -466,6 +466,20 @@
     "reviewedCommit": "9cc31843b5b7f18c9308bec0c374555c489b39fc"
   },
   {
+    "id": "kami",
+    "title": "Kami",
+    "repo": "tw93/kami",
+    "description": "Typesets resumes, one-pagers, reports, letters, slides and social cards as polished PDF, PNG or PPTX files.",
+    "about": "You hand over your notes or a draft and say what you need: a resume, a one-pager, a white paper, a deck, a set of social cards or a landing page. Claude picks a matching template, sorts your content into it without inventing facts (gaps are marked), adds charts or diagrams from your numbers, then renders it and checks page count, fonts and overflow. You get a print-ready PDF, page images, an editable PPTX or HTML in a calm serif style. It works offline; it checks GitHub once a day for updates.",
+    "category": "design",
+    "tags": ["generation", "conversion", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "npx skills add tw93/kami -a claude-code codex cursor -g -y",
+    "previewStatus": "none",
+    "reviewedCommit": "c75d3c7a832c0452ac59a545667f76e488f04ea8"
+  },
+  {
     "id": "gsap-skills",
     "title": "GSAP Skills",
     "repo": "greensock/gsap-skills",
