@@ -212,6 +212,20 @@
     "reviewedCommit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80"
   },
   {
+    "id": "claude-drawing-skill",
+    "title": "Claude Drawing Skill",
+    "repo": "cloveric/claude-drawing-skill",
+    "description": "Paints pictures with code in 83 styles, from ink wash and watercolour to ukiyo-e, with no image model.",
+    "about": "You describe a picture and, if you like, name a style such as ink wash, watercolour, ukiyo-e woodblock, stained glass, pixel art or a chalkboard. Claude plans the composition, writes a short Python scene script using the skill's painting library, renders it, looks at the result and fixes it over a few rounds against a checklist for that style. You end up with a finished image, and on request the in-between stages for a draw-on animation; everything runs offline on your CPU, no image model or key needed.",
+    "category": "image",
+    "tags": ["generation"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "git clone https://github.com/cloveric/claude-drawing-skill.git ~/.claude/skills/claude-drawing && pip install -r ~/.claude/skills/claude-drawing/requirements.txt",
+    "previewStatus": "none",
+    "reviewedCommit": "6af36dc717b63d6ddafb54d2eaa120cacd99ab4d"
+  },
+  {
     "id": "ui-ux-pro-max",
     "title": "UI UX Pro Max",
     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
