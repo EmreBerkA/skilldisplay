@@ -219,17 +219,112 @@
 | 183 | · | Ruic Holo Card | hruiccc/ruic-card-skill | (root) | 3d | 717 | NOASSERTION | 2026-11-01 | no | Three.js, Blender (optional) | yes | license NOASSERTION; docs in Chinese | Draggable holographic 3D trading-card web pages from one line. |
 | 184 | · | Bambu Studio AI | heyixuan2/bambu-studio-ai | (root) | 3d | 302 | MIT | 2026-11-30 | ? | Bambu Studio | yes | — | 3D printing on Bambu Lab printers: finds and prepares models. |
 
-### Development (7)
+### Development (102)
 
 | # | Tier | Title | Repo | Path | Category | Stars | License | Last push | API key | Dependencies | Visual | Flags | What it does / why |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 185 | ★★ | Skill Creator | anthropics/skills | skills/skill-creator | development | 203.9k | none | 2026-12-03 | no | Python | no | license in folder LICENSE.txt | Anthropic's skill for creating, testing and improving skills. Core tool for the ecosystem. |
-| 186 | ★ | PDF | anthropics/skills | skills/pdf | development | 203.9k | none | 2026-12-03 | no | Python | no | source-available license in folder | Read, fill, merge, split and create PDFs. |
-| 187 | ★ | DOCX | anthropics/skills | skills/docx | development | 203.9k | none | 2026-12-03 | no | Python, LibreOffice | no | source-available license in folder | Create and edit Word documents with tracked changes. |
-| 188 | ★ | XLSX | anthropics/skills | skills/xlsx | development | 203.9k | none | 2026-12-03 | no | Python, LibreOffice | no | source-available license in folder | Spreadsheets with formulas, formatting and charts. |
-| 189 | ★ | MCP Builder | anthropics/skills | skills/mcp-builder | development | 203.9k | none | 2026-12-03 | no | Python or Node.js | no | license in folder LICENSE.txt | Guide for building good MCP servers. |
-| 190 | ★ | Webapp Testing | anthropics/skills | skills/webapp-testing | development | 203.9k | none | 2026-12-03 | no | Python, Playwright | no | license in folder LICENSE.txt | Tests local web apps with Playwright and screenshots. |
-| 191 | · | Doc Co-authoring | anthropics/skills | skills/doc-coauthoring | development | 203.9k | none | 2026-12-03 | no | none | no | license in folder LICENSE.txt | Structured workflow for writing docs together. |
+| 186 | ★★ | gstack | garrytan/gstack | whole repo (72 skills) | development | 143.3k | MIT | 2026-12-03 | optional (OpenAI/Gemini second opinion) | Node.js, browser | no | curl|sh in install path; telemetry mention | Garry Tan's skill set: review, QA in a real browser, destructive-command guard, PRs with evidence. |
+| 187 | ★★ | Caveman | juliusbrussee/caveman | whole repo (28 skills) | development | 124.6k | Apache-2.0 | 2026-12-01 | no | local proxy (optional) | no | curl|sh in install path; runs a local proxy | Cuts tokens by making the agent answer tersely; with compress and stats tools. Very popular. |
+| 188 | ★★ | Addy Osmani Agent Skills | addyosmani/agent-skills | whole repo (26 skills) | development | 122.3k | MIT | 2026-12-03 | no | none | no | — | Production engineering skills: accessibility, API design, browser testing, CI/CD, code review, debugging. |
+| 189 | ★★ | Security Audit (Cloudflare) | cloudflare/security-audit-skill | skills/security-audit | development | 81.9k | MIT | 2026-09-14 | no | none | no | official (Cloudflare) | Multi-phase security audits with independently verified findings. Likely the "Security Audit" Emre could not identify. |
+| 190 | ★★ | Last 30 Days | mvanhorn/last30days-skill | skills/last30days | development | 80.0k | MIT | 2026-12-03 | optional (some sources need keys) | Python | no | — | Researches a topic across Reddit, X, YouTube, HN and more for the last 30 days. |
+| 191 | ★★ | Humanizer | blader/humanizer | (root) | development | 76.5k | MIT | 2026-11-19 | no | none | no | — | Removes signs of AI writing from text. Very popular, simple. |
+| 192 | ★★ | Marketing Skills | coreyhaines31/marketingskills | whole repo (53 skills) | development | 64.1k | MIT | 2026-12-03 | optional (some skills) | none | no | — | CRO, copywriting, SEO, analytics and growth skills. The most popular marketing set. |
+| 193 | ★★ | Scientific Agent Skills | k-dense-ai/scientific-agent-skills | whole repo (177 skills) | development | 59.4k | MIT | 2026-11-30 | optional (some skills) | Python | yes | curl|sh in install path | 177 science skills (biology, chemistry, data analysis, plots). Large, well used. |
+| 194 | ★★ | Obsidian Skills | obsidianmd/obsidian-skills | whole repo (7 skills) | development | 56.0k | MIT | 2026-11-26 | no | Obsidian | no | official (Obsidian) | Official skills for Obsidian Markdown, Bases, JSON Canvas and the CLI. |
+| 195 | ★★ | Planning with Files | othmanadi/planning-with-files | whole repo (18 skills) | development | 28.3k | MIT | 2026-11-28 | no | none | no | — | Persistent file-based plans for long agent tasks; survives crashes and context resets. |
+| 196 | ★★ | Trail of Bits Skills | trailofbits/skills | whole repo (99 skills) | development | 8.6k | CC-BY-SA-4.0 | 2026-12-02 | no | varies (Semgrep, CodeQL) | no | CC-BY-SA-4.0; security tooling | Security research and audit skills from Trail of Bits. |
+| 197 | ★ | ECC | affaan-m/ecc | whole repo (1089 skills) | development | 315.6k | MIT | 2026-12-01 | optional (media skills) | Node.js, Python | no | curl|sh in install path; very large (1,000+ skills) | Agent harness: skills, instincts, memory, security, research-first workflow. |
+| 198 | ★ | PDF | anthropics/skills | skills/pdf | development | 203.9k | none | 2026-12-03 | no | Python | no | source-available license in folder | Read, fill, merge, split and create PDFs. |
+| 199 | ★ | DOCX | anthropics/skills | skills/docx | development | 203.9k | none | 2026-12-03 | no | Python, LibreOffice | no | source-available license in folder | Create and edit Word documents with tracked changes. |
+| 200 | ★ | XLSX | anthropics/skills | skills/xlsx | development | 203.9k | none | 2026-12-03 | no | Python, LibreOffice | no | source-available license in folder | Spreadsheets with formulas, formatting and charts. |
+| 201 | ★ | MCP Builder | anthropics/skills | skills/mcp-builder | development | 203.9k | none | 2026-12-03 | no | Python or Node.js | no | license in folder LICENSE.txt | Guide for building good MCP servers. |
+| 202 | ★ | Webapp Testing | anthropics/skills | skills/webapp-testing | development | 203.9k | none | 2026-12-03 | no | Python, Playwright | no | license in folder LICENSE.txt | Tests local web apps with Playwright and screenshots. |
+| 203 | ★ | Claude Mem | thedotmack/claude-mem | whole repo (47 skills) | development | 121.5k | Apache-2.0 | 2026-12-02 | no | Node.js, local worker | no | curl|sh in install path; telemetry mention; runs a background service | Persistent memory across sessions; captures and compresses what the agent did. |
+| 204 | ★ | Understand Anything | egonex-ai/understand-anything | whole repo (9 skills) | development | 95.3k | MIT | 2026-11-25 | no | Node.js | yes | overlaps Graphify | Turns code into an interactive knowledge graph you can explore. |
+| 205 | ★ | Career Ops | career-ops-hq/career-ops | whole repo (11 skills) | development | 86.3k | MIT | 2026-12-03 | no | Node.js, Playwright | no | — | Job search agent: scans boards, scores roles, tailors CVs. |
+| 206 | ★ | I Have ADHD | ayghri/i-have-adhd | whole repo (2 skills) | development | 63.8k | MIT | 2026-12-01 | no | none | no | — | Makes the agent lead with the answer; ADHD-friendly output. |
+| 207 | ★ | Academic Research Skills | imbad0202/academic-research-skills | whole repo (5 skills) | development | 59.5k | NOASSERTION | 2026-12-02 | no | none | no | license NOASSERTION | Research, write, review and revise academic papers. |
+| 208 | ★ | Open Code Review | alibaba/open-code-review | whole repo (4 skills) | development | 58.0k | Apache-2.0 | 2026-12-03 | no | ? | no | telemetry mention | Code review skills from Alibaba with a hybrid local/LLM design. |
+| 209 | ★ | wshobson Agents | wshobson/agents | whole repo (185 skills) | development | 43.2k | MIT | 2026-12-02 | no | none | no | — | Big plugin marketplace: 185 skills plus agents and commands. |
+| 210 | ★ | Nuwa | alchaincyf/nuwa-skill | whole repo (16 skills) | development | 39.7k | MIT | 2026-11-21 | no | none | no | docs in Chinese | Distills a person's thinking (mental models, heuristics) into a skill. |
+| 211 | ★ | Book to Skill | virgiliojr94/book-to-skill | (root) | development | 39.6k | MIT | 2026-12-03 | no | Python | no | — | Turns a technical book PDF into a skill to study and use. |
+| 212 | ★ | Cybersecurity Skills (mukul975) | mukul975/anthropic-cybersecurity-skills | whole repo (818 skills) | development | 37.1k | Apache-2.0 | 2026-08-31 | no | Python | no | name suggests Anthropic but it is not from Anthropic; offensive techniques included | 817 security skills mapped to MITRE ATT&CK and NIST. |
+| 213 | ★ | Context Mode | mksglu/context-mode | whole repo (13 skills) | development | 34.7k | NOASSERTION | 2026-12-03 | no | Node.js | no | license NOASSERTION | Keeps bulky tool output out of the context window. |
+| 214 | ★ | Claude SEO | agricidaniel/claude-seo | whole repo (40 skills) | development | 34.4k | MIT | 2026-12-01 | optional (Ahrefs, DataForSEO) | Python | no | telemetry mention | 29 SEO sub-skills: technical, schema, GEO/AEO. |
+| 215 | ★ | Claude Skills (alirezarezvani) | alirezarezvani/claude-skills | whole repo (502 skills) | development | 30.9k | MIT | 2026-12-03 | no | Python | no | — | 400+ skills across engineering, product, marketing, compliance. |
+| 216 | ★ | PM Skills | phuryn/pm-skills | whole repo (72 skills) | development | 28.5k | MIT | 2026-11-08 | no | none | no | — | 100+ product management skills, discovery to growth. |
+| 217 | ★ | ARIS | wanshuiyin/auto-claude-code-research-in-sleep | whole repo (197 skills) | development | 20.4k | MIT | 2026-12-02 | optional (second model) | none | no | — | Markdown-only skills for autonomous ML research with cross-model review. |
+| 218 | ★ | Context Engineering Skills | muratcankoylan/agent-skills-for-context-engineering | whole repo (26 skills) | development | 18.5k | MIT | 2026-11-27 | no | none | no | — | Context engineering and multi-agent architecture skills. |
+| 219 | ★ | Skill Seekers | yusufkaraaslan/skill_seekers | whole repo (26 skills) | development | 15.4k | MIT | 2026-11-27 | no | Python | no | — | Converts docs sites, repos and PDFs into skills. |
+| 220 | ★ | AI Research Skills | orchestra-research/ai-research-skills | whole repo (98 skills) | development | 15.0k | MIT | 2026-10-11 | no | Python | no | — | 98 AI research and engineering skills (training, inference, evals). |
+| 221 | ★ | Socratic Tutor (Jane Street) | janestreet/agent_skills | socratic-tutor | development | 14.9k | MIT | 2026-11-30 | no | none | no | official (Jane Street) | Socratic tutoring skill from Jane Street. |
+| 222 | ★ | Rust Anything | erkamyaman/rust-anything | whole repo (3 skills) | development | 13.4k | Apache-2.0 | 2026-12-02 | no | Rust toolchain | no | — | Rewrites an app in Rust piece by piece, checked against the original. |
+| 223 | ★ | Hugging Face Skills | huggingface/skills | whole repo (19 skills) | development | 11.5k | Apache-2.0 | 2026-12-02 | optional (HF token) | Python | no | official (Hugging Face) | Hugging Face Hub, datasets, training and cloud skills. |
+| 224 | ★ | CCPM | automazeio/ccpm | skill/ccpm | development | 8.5k | MIT | 2026-11-04 | no | GitHub CLI | no | — | Project management with GitHub Issues and worktrees. |
+| 225 | ★ | Waza | tw93/waza | whole repo (16 skills) | development | 7.7k | MIT | 2026-11-18 | no | none | no | telemetry mention | Everyday engineering habits as skills: check, hunt, think, read. |
+| 226 | ★ | Autoresearch | uditgoenka/autoresearch | whole repo (7 skills) | development | 6.9k | MIT | 2026-12-01 | no | none | no | — | Autonomous goal-directed iteration loops. |
+| 227 | ★ | Dev Browser | sawyerhood/dev-browser | skills/dev-browser | development | 6.8k | MIT | 2026-11-03 | no | Node.js, Chromium | no | — | Gives the agent a web browser it can drive. |
+| 228 | ★ | n8n Skills | czlonkowski/n8n-skills | whole repo (15 skills) | development | 6.8k | MIT | 2026-11-18 | no | n8n | no | — | Build correct n8n workflows. |
+| 229 | ★ | SwiftUI Pro | twostraws/swiftui-agent-skill | swiftui-pro | development | 6.7k | MIT | 2026-10-26 | no | Xcode | no | — | SwiftUI guidance from Paul Hudson (Hacking with Swift). |
+| 230 | ★ | Anthony Fu Skills | antfu/skills | whole repo (15 skills) | development | 6.1k | MIT | 2026-11-27 | no | none | no | — | Curated skills from Anthony Fu: PRs, triage, dependency upgrades. |
+| 231 | ★ | tstack | t3dotgg/tstack | whole repo (9 skills) | development | 4.5k | MIT | 2026-11-11 | no | GitHub CLI | no | — | Theo's daily skills: babysit PRs, council, full send. |
+| 232 | ★ | Expo Skills | expo/skills | whole repo (25 skills) | development | 4.3k | MIT | 2026-12-03 | optional (EAS account) | Node.js | no | official (Expo) | Expo and EAS: app stores, hosting, upgrades. |
+| 233 | ★ | Agent Toolkit for AWS | aws/agent-toolkit-for-aws | whole repo (233 skills) | development | 3.8k | Apache-2.0 | 2026-12-03 | yes (AWS account) | AWS CLI | no | official (AWS) | Official AWS skills, plugins and MCP servers. |
+| 234 | ★ | DeepMind Science Skills | google-deepmind/science-skills | whole repo (40 skills) | development | 3.7k | Apache-2.0 | 2026-11-10 | no | Python | no | official (Google DeepMind) | AlphaFold, AlphaGenome and other science workflows. |
+| 235 | ★ | Cloudflare Skills | cloudflare/skills | whole repo (24 skills) | development | 3.6k | Apache-2.0 | 2026-12-02 | yes (Cloudflare account) | Wrangler | no | official (Cloudflare) | Build on Cloudflare: Workers, Agents SDK, storage. |
+| 236 | ★ | Playwright Skill | lackeyjb/playwright-skill | skills/playwright-skill | development | 3.3k | MIT | 2026-12-01 | no | Playwright | no | — | General-purpose Playwright browser automation. |
+| 237 | ★ | Supabase Skills | supabase/agent-skills | whole repo (2 skills) | development | 3.2k | MIT | 2026-12-02 | no | none | no | official (Supabase) | Supabase and Postgres best practices. |
+| 238 | ★ | Web Quality Skills | addyosmani/web-quality-skills | whole repo (6 skills) | development | 3.2k | MIT | 2026-08-24 | no | Lighthouse | no | — | Web quality via Lighthouse and Core Web Vitals. |
+| 239 | ★ | CC Safety Net | kenryu42/cc-safety-net | skills/cc-safety-net | development | 2.2k | MIT | 2026-12-03 | no | Node.js | no | — | Blocks destructive git and file commands before they run. |
+| 240 | · | Doc Co-authoring | anthropics/skills | skills/doc-coauthoring | development | 203.9k | none | 2026-12-03 | no | none | no | license in folder LICENSE.txt | Structured workflow for writing docs together. |
+| 241 | · | Skills CLI (find-skills) | vercel-labs/skills | whole repo (5 skills) | development | 42.1k | MIT | 2026-12-03 | no | Node.js | no | telemetry mention | The npx skills tool; includes a find-skills skill. |
+| 242 | · | Vercel Agent Skills (rest) | vercel-labs/agent-skills | whole repo (9 skills) | development | 35.4k | none | 2026-11-20 | no | none | no | no license file | React best practices, composition patterns, deploy. Web Design Guidelines from it is already listed. |
+| 243 | · | Claude Bughunter | elementalsouls/claude-bughunter | whole repo (85 skills) | development | 33.9k | MIT | 2026-12-03 | no | security tools | no | offensive security | 85 bug-bounty and red-team skills. |
+| 244 | · | Elephant Goldfish Model | google/elephant-goldfish-model | whole repo (8 skills) | development | 24.7k | Apache-2.0 | 2026-12-03 | no | none | no | from Google | Design and review software with agents. |
+| 245 | · | Humanizer (Chinese) | op7418/humanizer-zh | (root) | development | 24.3k | MIT | 2026-09-23 | no | none | no | docs in Chinese | Chinese version of Humanizer. |
+| 246 | · | Khazix Skills | kkkkhazix/khazix-skills | whole repo (6 skills) | development | 22.8k | MIT | 2026-11-18 | no | none | no | docs in Chinese | Small set: goal setting and personal workflows. |
+| 247 | · | NotebookLM (unofficial) | teng-lin/notebooklm-py | (root) | development | 20.5k | MIT | 2026-12-03 | no (Google login) | Python | no | unofficial API; uses your Google login; curl|sh in install path | Programmatic access to NotebookLM. |
+| 248 | · | SkillOpt | microsoft/skillopt | whole repo (5 skills) | development | 19.5k | MIT | 2026-12-02 | no | Python | no | — | Optimizes natural-language skills from traces. |
+| 249 | · | Prompt Master | nidhinjs/prompt-master | (root) | development | 16.5k | MIT | 2026-10-22 | no | none | no | — | Writes accurate prompts for any AI tool. |
+| 250 | · | Full-Stack Skills (jeffallan) | jeffallan/claude-skills | whole repo (72 skills) | development | 12.6k | MIT | 2026-12-01 | no | none | no | — | 71 full-stack specialist skills. |
+| 251 | · | GEO SEO | zubair-trabzada/geo-seo-claude | whole repo (16 skills) | development | 12.1k | MIT | 2026-12-03 | no | Python | no | curl|sh in install path | AI-search (GEO) optimization audits. Overlaps Claude SEO. |
+| 252 | · | Claude Ads | agricidaniel/claude-ads | whole repo (34 skills) | development | 11.5k | MIT | 2026-12-02 | optional (ad platforms) | none | no | — | Paid-media audits across 12 ad platforms. |
+| 253 | · | App Store Compliance | mjmirza/app-store-compliance | whole repo (5 skills) | development | 10.8k | NOASSERTION | 2026-12-03 | no | none | no | license NOASSERTION | Pre-submission checks to avoid App Store and Play rejections. |
+| 254 | · | Harness | revfactory/harness | whole repo (2 skills) | development | 9.4k | Apache-2.0 | 2026-09-28 | no | none | no | — | Meta-skill that designs agent teams and their skills. |
+| 255 | · | Android Reverse Engineering | simoneavogadro/android-reverse-engineering-skill | plugins/android-reverse-engineering/skills/android-reverse-engineering | development | 8.8k | Apache-2.0 | 2026-10-12 | no | jadx, apktool | no | — | Android app reverse engineering. |
+| 256 | · | Product Manager Skills | deanpeters/product-manager-skills | whole repo (215 skills) | development | 8.2k | NOASSERTION | 2026-11-13 | no | none | no | license NOASSERTION | PM framework skills. Overlaps PM Skills. |
+| 257 | · | GEPA Optimize Anything | gepa-ai/gepa | whole repo (1 skills) | development | 7.7k | MIT | 2026-11-30 | optional (LLM) | Python | no | — | Reflective optimization of prompts and code. |
+| 258 | · | jscpd Skills | kucherenko/jscpd | whole repo (5 skills) | development | 6.7k | MIT | 2026-11-29 | no | jscpd | no | tool repo with skills | Copy/paste detection and refactoring skills. |
+| 259 | · | Avoid AI Writing | conorbronsdon/avoid-ai-writing | whole repo (10 skills) | development | 6.5k | MIT | 2026-12-02 | no | none | no | — | Audits and rewrites AI writing patterns. Overlaps Humanizer. |
+| 260 | · | LinkedIn Skills | sergebulaev/linkedin-skills | whole repo (26 skills) | development | 6.4k | MIT | 2026-12-01 | no | none | no | — | 12 LinkedIn writing and growth skills. |
+| 261 | · | Fast Anything | el4cteo/fast-anything | skills/fast-anything | development | 5.7k | Apache-2.0 | 2026-12-01 | no | profiler of choice | no | — | Profiles an app and ports only the slow 5% to a faster language. |
+| 262 | · | Gemini API Skills | google-gemini/gemini-skills | whole repo (4 skills) | development | 5.0k | Apache-2.0 | 2026-12-03 | yes (Gemini) | none | no | official (Google) | Skills for the Gemini API, SDK and Live API. |
+| 263 | · | Council of High Intelligence | 0xnyk/council-of-high-intelligence | whole repo (2 skills) | development | 4.9k | MIT | 2026-12-03 | no | none | no | — | Structured multi-perspective deliberation for hard decisions. |
+| 264 | · | Builder.io Skills | builderio/skills | whole repo (28 skills) | development | 4.7k | MIT | 2026-12-03 | no | none | no | — | Skills from Builder.io. |
+| 265 | · | Continuous Claude | parcadei/continuous-claude-v3 | whole repo (160 skills) | development | 4.0k | MIT | 2026-11-16 | no | hooks | no | — | Context management with ledgers and handoffs. |
+| 266 | · | SwiftUI Expert | avdlee/swiftui-agent-skill | skills/swiftui-expert-skill | development | 4.0k | MIT | 2026-11-06 | no | Xcode | no | — | SwiftUI best practices; overlaps SwiftUI Pro. |
+| 267 | · | CTF Skills | ljagiello/ctf-skills | whole repo (12 skills) | development | 3.8k | MIT | 2026-12-03 | no | security tools | no | — | Solves CTF challenges: web, pwn, crypto, forensics. |
+| 268 | · | cc-sdd | gotalab/cc-sdd | whole repo (154 skills) | development | 3.8k | MIT | 2026-10-22 | no | none | no | — | Spec-driven development harness. |
+| 269 | · | Browserbase Skills | browserbase/skills | whole repo (19 skills) | development | 3.8k | none | 2026-11-17 | yes (Browserbase) | none | no | no license file | Official web-access skills for Browserbase. |
+| 270 | · | Vue Skills | vuejs-ai/skills | whole repo (8 skills) | development | 3.4k | MIT | 2026-10-23 | no | none | no | — | Vue 3 best practices and composables. |
+| 271 | · | Microsoft Skills | microsoft/skills | whole repo (215 skills) | development | 3.3k | MIT | 2026-12-03 | optional (Azure) | varies | no | official (Microsoft) | Skills for Microsoft SDKs and Azure. |
+| 272 | · | Delegate Skills | amelnagdy/delegate-skills | whole repo (20 skills) | development | 2.7k | MIT | 2026-12-02 | no | other agent CLIs | no | telemetry mention | Delegates a task to another coding agent CLI, reviews the diff. |
+| 273 | · | Deep Research Skills | weizhena/deep-research-skills | whole repo (20 skills) | development | 2.6k | MIT | 2026-08-23 | no | none | no | — | Structured deep research with human checkpoints. |
+| 274 | · | Apify Skills | apify/agent-skills | whole repo (7 skills) | development | 2.5k | none | 2026-11-23 | yes (Apify) | none | no | no license file; curl|sh in install path | Apify actor development and web data skills. |
+| 275 | · | Terraform Skill | antonbabenko/terraform-skill | skills/terraform-skill | development | 2.5k | NOASSERTION | 2026-11-19 | no | Terraform | no | license NOASSERTION | Terraform/OpenTofu testing, modules, CI/CD. |
+| 276 | · | WordPress Skills | wordpress/agent-skills | whole repo (20 skills) | development | 2.4k | NOASSERTION | 2026-11-30 | no | WordPress | no | license NOASSERTION | Blocks, themes, plugins, Playground blueprints. |
+| 277 | · | Code Review Skill | awesome-skills/code-review-skill | (root) | development | 2.4k | MIT | 2026-09-08 | no | none | no | — | Code review guidance across React, Vue, Rust, TypeScript and more. |
+| 278 | · | Brooks Lint | hyhmrright/brooks-lint | whole repo (13 skills) | development | 1.6k | MIT | 2026-12-02 | no | none | no | — | Code quality reviews based on classic engineering books. |
+| 279 | · | Launch Your Agent | anthropics/launch-your-agent | whole repo (2 skills) | development | 1.6k | Apache-2.0 | 2026-09-23 | yes (Anthropic API) | none | no | official (Anthropic) | Takes a founder from idea to a live Claude Managed Agent. |
+| 280 | · | Skill Codex | skills-directory/skill-codex | plugins/skill-codex/skills/codex | development | 1.5k | MIT | 2026-10-21 | yes (OpenAI Codex) | Codex CLI | no | — | Delegates prompts to Codex. |
+| 281 | · | WebPerf Snippets | nucliweb/webperf-snippets | whole repo (18 skills) | development | 1.5k | MIT | 2026-12-03 | no | browser | no | — | Tested JS snippets to measure and debug web performance. |
+| 282 | · | VibeSec | behisecc/vibesec-skill | (root) | development | 1.4k | Apache-2.0 | 2026-11-26 | no | none | no | — | Helps write secure code and avoid common vulnerabilities. |
+| 283 | · | SAST Skills | utkusen/sast-skills | whole repo (32 skills) | development | 1.4k | MIT | 2026-10-23 | no | none | no | — | Finds vulnerabilities in web and mobile code. |
+| 284 | · | iOS Simulator Skill | conorluddy/ios-simulator-skill | ios-simulator-skill/skills/ios-simulator-skill | development | 1.3k | MIT | 2026-11-08 | no | Xcode | no | — | Xcode CLI and Simulator control with compact output. |
+| 285 | · | Docker Skills | docker/skills | whole repo (11 skills) | development | 663 | Apache-2.0 | 2026-12-02 | no | Docker | no | official (Docker) | Build, run and debug containers. |
+| 286 | · | DevOps Skills | akin-ozer/cc-devops-skills | whole repo (31 skills) | development | 347 | Apache-2.0 | 2026-07-26 | no | varies | no | — | 31 DevOps skills. |
 
 ## Dropped
 
@@ -247,6 +342,6 @@ Looked at and dropped, so they are not looked at again.
 | Design | 13 | 28 | 33 | 74 |
 | Motion | 5 | 15 | 12 | 32 |
 | 3D | 4 | 7 | 8 | 19 |
-| Development | 1 | 5 | 1 | 7 |
-| **All** | 31 | 75 | 85 | 191 |
+| Development | 12 | 43 | 47 | 102 |
+| **All** | 42 | 113 | 131 | 286 |
 
