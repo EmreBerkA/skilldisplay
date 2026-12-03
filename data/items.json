@@ -628,6 +628,21 @@
     "licenseNote": "Free for personal, study and other noncommercial use only (root LICENSE); client or business films need the author's paid licence"
   },
   {
+    "id": "huashu-motion",
+    "title": "Huashu Motion",
+    "repo": "alchaincyf/huashu-motion",
+    "path": "skills/huashu-motion",
+    "description": "Makes launch films and explainers as editable code with music; point at a frame to change it.",
+    "about": "You ask for a launch film, an explainer or a loop for your product. Claude collects your real screenshots, logo and colours, proposes three directions, writes the film as one HTML page with GSAP animation, composes a score and sound effects, then checks frames before rendering in your own Chrome. A local studio opens in your browser: click a spot in the frame, type what to change, and Claude changes just that. You get MP4, MOV, GIF or WebM, optionally with a local voice-over and subtitles.",
+    "category": "motion",
+    "tags": ["generation", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg"],
+    "installCommand": "npx skills add alchaincyf/huashu-motion",
+    "previewStatus": "none",
+    "reviewedCommit": "f4f38bfe295a3f768753857be9236cc3277c7dad"
+  },
+  {
     "id": "matt-pocock-skills",
     "title": "Matt Pocock Skills",
     "repo": "mattpocock/skills",
