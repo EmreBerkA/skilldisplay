@@ -85,6 +85,20 @@
     "reviewedCommit": "8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2"
   },
   {
+    "id": "blender-skills",
+    "title": "Blender Skills",
+    "repo": "EL4CTEO/blender-skills",
+    "description": "28 tested Blender 5.3 workflows: model, texture, rig, animate, light, render and export game-ready 3D assets.",
+    "about": "You ask for something in Blender, such as a game prop, a rigged character, a terrain with scattered plants, a rainy night scene or an export for Roblox or Unity. Claude routes the task to the matching skill and runs tested Python scripts in Blender, either in the background or in your open Blender through a Blender MCP server, then checks the result with numbers and a rendered view. You get a .blend file, renders and exported assets. Everything runs on your machine; it needs Blender 5.2 or newer.",
+    "category": "3d",
+    "tags": ["generation", "rendering", "animation"],
+    "requiresApiKey": false,
+    "dependencies": ["blender", "python"],
+    "installCommand": "claude plugin marketplace add EL4CTEO/blender-skills && claude plugin install blender-agent-skills@blender-agent-skills",
+    "previewStatus": "none",
+    "reviewedCommit": "71f20f214239fa50b39b5a5fce7bc374899c9848"
+  },
+  {
     "id": "remotion",
     "title": "Remotion",
     "repo": "remotion-dev/skills",
