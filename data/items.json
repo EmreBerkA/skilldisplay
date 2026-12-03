@@ -136,6 +136,22 @@
     "licenseNote": "copyleft: if you share a changed version, even as an online service, you must publish its source under the same license"
   },
   {
+    "id": "video-shotcraft",
+    "title": "Video Shotcraft",
+    "repo": "Vincentwei1021/video-shotcraft",
+    "description": "Turns your web app into a cinematic promo film: real page captures, tuned shot recipes, beat sync and sound.",
+    "about": "You point Claude at your web project or site and say what the film is for. It screenshots your real pages, picks moves from a library of 124 tuned shot recipes, writes a storyboard (you can approve each step or let it run), animates everything in Remotion (a tool that draws video with code), times cuts to the music and adds free Freesound effects. You end up with an MP4 plus the editable project, opened in a browser editor. Only your sound searches go out to Freesound; social posting is optional and needs an Upload-Post key.",
+    "category": "video",
+    "tags": ["animation", "rendering", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg", "python"],
+    "installCommand": "npx skills add Vincentwei1021/video-shotcraft",
+    "previewStatus": "none",
+    "reviewedCommit": "4f1fa2d735fae349f40500d9b77d4d478cc56609",
+    "license": "Apache-2.0",
+    "licenseNote": "Apache-2.0 for the skill; it builds on Remotion, which is free for individuals and companies up to 3 people, larger ones need a paid license"
+  },
+  {
     "id": "canvas-design",
     "title": "Canvas Design",
     "repo": "anthropics/skills",
