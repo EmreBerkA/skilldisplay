@@ -195,6 +195,22 @@
     "reviewedCommit": "06379432a9243c951dfcc051153be18d2d261044"
   },
   {
+    "id": "claude-video-effects",
+    "title": "Claude Video Effects",
+    "repo": "Vibha-Ramprakash/claude-video-effects",
+    "description": "Adds 56 effects to talking-head videos, such as orbiting reels, a giant word behind your head or a spotlight.",
+    "about": "You give Claude a video of yourself talking, often a vertical phone clip, and name an effect or describe one, maybe on a certain word. Claude finds the word timing, tracks your face and body, checks a few still frames, then renders the effect in, for example reels circling your head, text dropping in behind you or a glass graph under your chin. You get a 1080p or 4K MP4 with your original audio. Everything runs on your machine; the first run installs Python packages and FFmpeg if missing.",
+    "category": "video",
+    "tags": ["editing", "compositing"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/.claude/skills/effects",
+    "previewStatus": "none",
+    "reviewedCommit": "21f5af896a351e2e33156cf390d4806e37c84161",
+    "license": "PolyForm-Shield-1.0.0",
+    "licenseNote": "Source-available (root LICENSE): free to use and change in your own and client videos, but no resale or use in a competing product"
+  },
+  {
     "id": "canvas-design",
     "title": "Canvas Design",
     "repo": "anthropics/skills",
