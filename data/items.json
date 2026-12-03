@@ -421,6 +421,21 @@
     "reviewedCommit": "9906a34d640d2111f724544cbc50f7f130569ae1"
   },
   {
+    "id": "drawio-skill",
+    "title": "Draw.io Skill",
+    "repo": "Agents365-ai/drawio-skill",
+    "path": "skills/drawio-skill",
+    "description": "Turns a description, your code, Terraform, Kubernetes, SQL or API schemas into editable, checked draw.io diagrams.",
+    "about": "You call /drawio-skill and ask for a diagram, such as an architecture overview, a sequence or an ER diagram, or point it at code, Terraform, Kubernetes files, SQL or an API schema. Claude writes a native .drawio file, with local Python scripts to read the source and lay out big graphs, validates it, looks at a draft render and fixes overlaps. You end up with an editable .drawio, plus PNG, SVG or PDF if the draw.io app is installed. Brand icons are the only thing it fetches from the web.",
+    "category": "design",
+    "tags": ["generation", "conversion"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "npx skills add Agents365-ai/drawio-skill -g",
+    "previewStatus": "none",
+    "reviewedCommit": "9cc31843b5b7f18c9308bec0c374555c489b39fc"
+  },
+  {
     "id": "gsap-skills",
     "title": "GSAP Skills",
     "repo": "greensock/gsap-skills",
