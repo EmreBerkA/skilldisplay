@@ -56,6 +56,21 @@
     "reviewedCommit": "a91262ac1109051e014662d42ecb0b7bc1f113b1"
   },
   {
+    "id": "shader-skills",
+    "title": "Shader Skills",
+    "repo": "gokayfem/shader-skills",
+    "path": "skills/shader-art-coding",
+    "description": "Writes and fixes Shadertoy and WebGL2 shaders from a tested library of noise, shape and lighting functions.",
+    "about": "You describe a scene or effect, such as a snowy valley, ocean water or clouds, or hand over a broken shader. Claude starts from a close example (it may look one up in the author's public shader collection on GitHub), builds the image step by step from pre-tested functions for shapes, noise, light and color, and adds debug views. A small Python script gathers only the functions used into one file and checks it. You get a paste-ready shader with named controls and a short tuning guide; none of your data is sent anywhere.",
+    "category": "3d",
+    "tags": ["generation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "claude plugin marketplace add gokayfem/shader-skills && claude plugin install shader-skills@shader-skills",
+    "previewStatus": "none",
+    "reviewedCommit": "2e3d0b30d9b588d727159cc7e21b4a0dce50bb3e"
+  },
+  {
     "id": "remotion",
     "title": "Remotion",
     "repo": "remotion-dev/skills",
