@@ -79,6 +79,7 @@ Columns:
 | 38 | [ ] | Claude Design Skills | freshtechbro/claudedesignskills | 1.5k | MIT | 2025-11-20 ⚠ | no | auto | Three.js/WebGL, R3F, Lottie skills. ⚠ No update in a year. |
 | 39 | [ ] | Blender Toolkit | Dev-GOM/claude-code-marketplace `?` | 97 | Apache-2.0 | 2026-01-17 ⚠ | no | gpu | The only Blender skill with a clear license. ⚠ Needs Blender; ~10 months without updates. |
 | 40 | [ ] | Shaders | b-open-io/prompts `?` | 15 ⚠ | none ⚠ | 2026-11-25 | no | auto | Three.js TSL/GLSL shader recipes. ⚠ Tiny adoption, no license. |
+| 48 | [x] | Teardown | elvarofficial/teardown | 4.6k | MIT | 2026-11-25 | no | auto | Added 2026-12-03 by the nightly job (slot 1). Builds a real machine as an interactive 3D simulator you can take apart and films its tour. Passed review #30. |
 
 ## Development
 
@@ -101,7 +102,7 @@ Not added yet: **Security Audit** (many unrelated repos use this name; the one o
 | Image | 4 (#9–12) |
 | Design | 10 (#18–23, #41–43) |
 | Motion | 6 (#26–29, #32, #33) |
-| 3D | 1 (#34) ⚠ thin |
+| 3D | 2 (#34, #48) |
 | Development | 4 (#44–47) |
 
 Keys: #11 and #12 need a paid API key, maybe #5 too. Their previews cannot be made in the nightly sandbox; they would need a one-off manual run or a still image.
@@ -491,3 +492,21 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Red flags:** none. No install hooks, no telemetry, no obfuscation; credential files (`.ssh`, `.env*`, `.netrc` …) are skipped when indexing.
 - **Notes:** (1) SKILL.md step 1 installs `graphifyy` itself if it is missing (uv, or pip with `--break-system-packages` as a last resort), without asking. (2) The optional `graphify claude install` adds an always-on block to the project's CLAUDE.md and PreToolUse hooks that steer the agent to `graphify query` before grep/read. (3) The optional git hooks run a stored interpreter path from `graphify-out/` if the usual one is missing (allowlisted and checked, but do not commit `graphify-out/` from untrusted sources). (4) The skill suggests the paid Graphify Cloud once per session. (5) Queries are logged locally to `~/.cache/graphify-queries.log` (opt-out documented).
 - **Verdict:** pass.
+
+### #30 Teardown: passed (2026-12-03)
+
+- **Found by:** the nightly job, slot 1 (categories video or 3D; 3D picked because the gallery had 1 item there against 4 in video). GitHub search API (`search/repositories`, queries `claude skill 3d`, `claude skill threejs`, `claude skill blender`, `agent skills 3d`), sorted by stars; metadata read through the search API on 2026-12-03 (the per-repo API was not reachable). Runners-up: EL4CTEO/blender-skills (4.4k, MIT; needs Blender, and its renders need more than this sandbox's software GL), majidmanzarpour/threejs-game-skills (3.3k, MIT; overlaps Three.js Skills), viettranx/3dviz-pro-max (1.6k, MIT; last push 2026-09-11, at the edge of the 3-month rule). Not in `items.json` on main or nightly, not rejected before.
+- **Commit:** `a91262ac1109051e014662d42ecb0b7bc1f113b1` (elvarofficial/teardown, main, 2026-10-31, "README: show the robotic bee, scorpion and octopus"); repo pushed 2026-11-25, 4,597 stars, not archived.
+- **Folder:** the repo root is the skill (`SKILL.md`, frontmatter `name: teardown`). 73 files, 16 MB: `sims/kit/` (runtime, shader warm-up, stage, HUD, director), `sims/build.mjs` (esbuild bundle to one offline HTML page), `sims/capture.mjs` (frame-by-frame capture to MP4 or still sheets), `sheet.mjs`, `wave.mjs`, three example machines (V8, Cessna 337 gear, Strandbeest; `-shared`, `-live`, `-film` each), `sfx/` (procedural sound in pure Python) with 12 CC0 OGG samples, `sims/beats.py`, three README GIFs.
+- **Files read:** in full: `SKILL.md`, `README.md`, `LICENSE`, `package.json`, `paths.mjs`, `run_sfx.py`, `sheet.mjs`, `wave.mjs`, `sims/build.mjs`, `sims/capture.mjs`, `sims/beats.py`, every file in `sims/kit/`, `sfx/__main__.py`, `sfx/__init__.py`, `sfx/samples/SOURCES.md`, the V8 `stage.js` and `film.js`, the `-film`/`-live` entry files. Read in part and searched: the other example machines, `sfx/dsp.py`, `mix.py`, `synth.py`, `loudness.py`, `score_kit.py`, `package-lock.json`. Whole tree searched for network calls, child processes, eval, base64, credentials, injection phrases, HTML comments, long lines and hidden Unicode (none; only ordinary symbols such as °, ×, →).
+- **License:** MIT (root `LICENSE`, "Copyright (c) 2026 elvarofficial"). Credits whaleyxbt/claude-motion (MIT) for the kit, capture, sfx engine and review rules; samples CC0 from Freesound via Barty-Bart/motion-graphics (MIT). npm dependencies MIT, Apache-2.0 and OFL-1.1 (fonts).
+- **Install:** `npx skills add elvarofficial/teardown -g -a claude-code` (README), then once in the installed folder `npm install && npx playwright install chromium`.
+- **Dependencies:** Node.js 20+; npm `three` 0.186.1, `esbuild` 0.28.1, `playwright` 1.58.2, `@fontsource-variable/inter` and `@fontsource/jetbrains-mono` 5.3.0, all pinned, all from registry.npmjs.org (33 packages in the lock file; install scripts only in `esbuild` and the macOS-only `fsevents`). FFmpeg for video, Python 3 (standard library only) for the score.
+- **API key:** no. No account, no network use at run time: pages are self-contained (three.js and fonts inlined); the only child processes are FFmpeg, FFprobe and Python on local files.
+- **Red flags:** none. No hooks, no telemetry, no downloads beyond `npm install` and Playwright's own Chromium, no obfuscated code (the bundle minification happens at build time from the readable source), nothing aimed at the agent beyond building and reviewing the machine.
+- **Notes:** (1) `capture.mjs` passes GPU flags to Chromium (`--ignore-gpu-blocklist` and similar) for speed; harmless, and here it fell back to SwiftShader. (2) `sheet.mjs` labels tiles with a Windows font path and falls back to no labels elsewhere.
+- **Verdict:** pass.
+- **Preview (2026-12-03, nightly slot 1):** done.
+  - Signature feature: a real mechanism rebuilt from its real numbers as a 3D simulator, one input posing every part and every readout, with a self-driving tour (pointer clicks a view, isolates the working part, drops to slow motion) recorded frame by frame.
+  - Subject: horology, a weight-driven skeleton regulator clock with a Graham deadbeat escapement and a seconds pendulum (invented, unbranded; the name on screen is the mechanism's own, "Deadbeat Regulator").
+  - Brief: "Build a teardown of a pendulum regulator clock: show how the deadbeat escapement keeps time, then film the tour." Real numbers: seconds pendulum 993.6 mm (T = 2 s), ±2.2° swing, 1.6° lift, 30-tooth escape wheel spanned by the pallets over 7.5 teeth (6° a beat, 5.5° impulse, 0.5° drop), going train 75/10 × 80/10 = 60:1, great wheel 96/12, weight on a gut line. The escape wheel's angle is solved from tooth-on-pallet contact (bisection on the impulse faces); a 2D check over four seconds of clock time finds no tooth inside a pallet (0.2 µm) and the tip always touching outside the drop. The skill's light studio and one accent: warm plaster wall, raking key light that throws the pendulum's shadow, brass and blued steel, the accent marking the working pallet and tooth. Fraunces (OFL) for names and readouts, JetBrains Mono from the kit for labels. 11 s film: crane from the bob up the rod past the weight to the movement (real time), the pointer opens the escapement and drops to ¼ speed for one entry-pallet beat (lock, impulse, drop), then pulls back to the going train at real time. Captured with the skill's own `capture.mjs` in headless Chromium with software WebGL (SwiftShader). Card: the whole 11 s film; the explainer uses 0.4–10.6 s of it so it fits 6 MB at CRF 20. Source in `tools/preview-frame/sources/teardown/`.

@@ -42,6 +42,20 @@
     "reviewedCommit": "0e181866f095b5f06d005133876e926515390d95"
   },
   {
+    "id": "teardown",
+    "title": "Teardown",
+    "repo": "elvarofficial/teardown",
+    "description": "Builds a working 3D model of a real machine that you can take apart, then films a guided tour of it as a video.",
+    "about": "You ask how a machine works, such as an engine, a landing gear or a clock. Claude builds it in 3D from its real dimensions as one offline web page: a single input moves every part, so the gauges and charts around it always show the same numbers as the motion, and a button opens up the part doing the work. Left alone, the page tours itself with a pointer, and the same code records that tour frame by frame into a 60 fps video with a matching sound score.",
+    "category": "3d",
+    "tags": ["animation", "rendering", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg", "python"],
+    "installCommand": "npx skills add elvarofficial/teardown -g -a claude-code",
+    "previewStatus": "done",
+    "reviewedCommit": "a91262ac1109051e014662d42ecb0b7bc1f113b1"
+  },
+  {
     "id": "remotion",
     "title": "Remotion",
     "repo": "remotion-dev/skills",
