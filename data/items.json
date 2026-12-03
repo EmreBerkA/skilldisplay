@@ -255,6 +255,20 @@
     "reviewedCommit": "6af36dc717b63d6ddafb54d2eaa120cacd99ab4d"
   },
   {
+    "id": "agent-sprite-forge",
+    "title": "Agent Sprite Forge",
+    "repo": "0x0funky/agent-sprite-forge",
+    "description": "Makes game-ready 2D sprites, animated sprite sets, tile maps and backgrounds, exported for Godot, Tiled and the web.",
+    "about": "You describe a character, a prop or a level for your 2D game. Claude has an image model draw one approved still, animates each action (walk, run, attack) as a short video clip, then local Python tools cut out the background, line up and loop the frames, and export sprite sheets, maps and collision data for Godot, Tiled, LDtk or a web game. It needs a paid key for OpenAI, Gemini, xAI, BytePlus or fal.ai, or a signed-in Codex, Antigravity or Grok CLI; your prompts and images go to that provider.",
+    "category": "image",
+    "tags": ["generation", "animation", "conversion"],
+    "requiresApiKey": true,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "claude plugin marketplace add 0x0funky/agent-sprite-forge --sparse .claude-plugin skills && claude plugin install agent-sprite-forge@agent-sprite-forge",
+    "previewStatus": "needs-api-key",
+    "reviewedCommit": "539cdd6646ffd77355a2a2c9ce2fe78326561489"
+  },
+  {
     "id": "ui-ux-pro-max",
     "title": "UI UX Pro Max",
     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
