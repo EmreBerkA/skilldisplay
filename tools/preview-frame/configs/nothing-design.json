@@ -1,0 +1,30 @@
+{
+  "skill": "Nothing Design",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "In Nothing style: design Catch, a stroke coach for rowers. Live in dark, the summary in light.",
+  "process": {
+    "files": [
+      "SPEC.md",
+      "index.html",
+      "film.mjs"
+    ],
+    "codeTitle": "index.html",
+    "code": [
+      "/* Fonts declared first: Doto, Space Grotesk, Space Mono */",
+      ".light { --black: #F5F5F5; --text-display: #000000; … }",
+      ":root { --accent: #D71921; --warning: #D4A843; … }",
+      ".hero { font-family: \"Doto\"; font-size: 236px; letter-spacing: -0.03em; }",
+      "#seg { display: flex; gap: 2px; }  /* 50 segments, final 250 m */",
+      "// shutter: 12 bands flip from dark to light, 25 ms apart"
+    ],
+    "renderTitle": "Film",
+    "command": "$ node film.mjs --out catch.mp4",
+    "done": "wrote 330 frames to catch.mp4"
+  },
+  "timing": {
+    "typeCps": 42,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

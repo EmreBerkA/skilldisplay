@@ -519,7 +519,7 @@
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "git clone https://github.com/dominikmartn/nothing-design-skill.git && cp -r nothing-design-skill/nothing-design ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "6bec3c79022db860c739531e1c3bcecef3922d89"
   },
   {
