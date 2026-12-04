@@ -67,7 +67,7 @@
     "requiresApiKey": false,
     "dependencies": ["python"],
     "installCommand": "claude plugin marketplace add gokayfem/shader-skills && claude plugin install shader-skills@shader-skills",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "2e3d0b30d9b588d727159cc7e21b4a0dce50bb3e"
   },
   {

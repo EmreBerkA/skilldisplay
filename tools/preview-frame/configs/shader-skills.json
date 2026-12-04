@@ -1,0 +1,32 @@
+{
+  "skill": "Shader Skills",
+  "meta": "Claude skill · 3D",
+  "color": "#3f9fcc",
+  "request": "Opening shot for Last Light, our planetarium show: fly in on a black hole as its disk bends over the shadow.",
+  "process": {
+    "files": [
+      "buffer-a.glsl",
+      "image.glsl",
+      "build/buffer-a.glsl",
+      "build/image.glsl",
+      "player.html"
+    ],
+    "codeTitle": "buffer-a.glsl",
+    "code": [
+      "vec2 next = nullOrbitStep(orbit, ANGLE_STEP);",
+      "float g = sqrt((1.0 - 1.0 / r) * (1.0 - speed * speed)) / …;",
+      "vec3 light = blackbody(tObs) * DISK_GAIN * pow(g, BEAMING) * …",
+      "col += transmit * gas.rgb;",
+      "transmit *= 1.0 - gas.a;",
+      "s.incline = mix(0.022, 0.155, rise);"
+    ],
+    "renderTitle": "Bundle and check",
+    "command": "$ python3 scripts/glsl_tools.py check build/buffer-a.glsl build/image.glsl",
+    "done": "0 error(s), 0 warning(s)"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}
