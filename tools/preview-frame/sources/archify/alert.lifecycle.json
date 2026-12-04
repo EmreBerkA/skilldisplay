@@ -1,0 +1,95 @@
+{
+ "schema_version": 3,
+ "diagram_type": "lifecycle",
+ "meta": {
+  "title": "Mount Tolva aviation colour code",
+  "output": "alert.html",
+  "quality_profile": "showcase",
+  "visual_preset": "editorial",
+  "locale": "en",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "mainPath": [
+  "green",
+  "yellow",
+  "orange",
+  "red"
+ ],
+ "states": [
+  {
+   "id": "green",
+   "type": "success",
+   "label": "Green",
+   "sublabel": "background activity",
+   "tag": "normal",
+   "step": "01"
+  },
+  {
+   "id": "yellow",
+   "type": "waiting",
+   "label": "Yellow",
+   "sublabel": "unrest above background",
+   "tag": "advisory",
+   "step": "02"
+  },
+  {
+   "id": "orange",
+   "type": "failure",
+   "label": "Orange",
+   "sublabel": "eruption likely",
+   "tag": "watch",
+   "step": "03"
+  },
+  {
+   "id": "red",
+   "type": "failure",
+   "label": "Red",
+   "sublabel": "ash into the airspace",
+   "tag": "warning",
+   "step": "04",
+   "emphasis": true
+  }
+ ],
+ "transitions": [
+  {
+   "id": "green-yellow",
+   "from": "green",
+   "to": "yellow",
+   "label": "swarm or uplift"
+  },
+  {
+   "id": "yellow-orange",
+   "from": "yellow",
+   "to": "orange",
+   "label": "tremor + SO₂ rise",
+   "variant": "security"
+  },
+  {
+   "id": "orange-red",
+   "from": "orange",
+   "to": "red",
+   "label": "ash column seen",
+   "variant": "security"
+  },
+  {
+   "id": "red-orange",
+   "from": "red",
+   "to": "orange",
+   "label": "ash emission ends"
+  },
+  {
+   "id": "orange-yellow",
+   "from": "orange",
+   "to": "yellow",
+   "label": "unrest declines"
+  },
+  {
+   "id": "yellow-green",
+   "from": "yellow",
+   "to": "green",
+   "label": "quiet for 30 days"
+  }
+ ]
+}

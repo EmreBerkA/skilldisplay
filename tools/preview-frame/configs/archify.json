@@ -1,0 +1,30 @@
+{
+  "skill": "Archify",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Map how Mount Tolva's sensors raise an aviation alert, and film the walkthrough.",
+  "process": {
+    "files": [
+      "network.architecture.json",
+      "alert.lifecycle.json",
+      "tolva.story.json"
+    ],
+    "codeTitle": "tolva.story.json",
+    "code": [
+      "\"views\": [{ \"id\": \"net\", \"type\": \"architecture\", … },",
+      "          { \"id\": \"alert\", \"type\": \"lifecycle\", … }],",
+      "\"title\": \"02:14 · a swarm trips the detector\",",
+      "\"trace\": { \"edges\": [\"ingest-detect\", \"detect-locate\", …] },",
+      "\"metrics\": [{ \"node\": \"detect\", \"before\": 4, \"after\": 186 }]",
+      "\"transition\": { \"from\": \"net\", \"shared\": [{ \"id\": \"level\", … }] }"
+    ],
+    "renderTitle": "Finalize, then film",
+    "command": "$ archify finalize architecture network.architecture.json network.html",
+    "done": "gates validate:pass deliver:pass check:pass browser-check:pass"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

@@ -1,0 +1,127 @@
+{
+ "schema_version": 1,
+ "kind": "story-choreography",
+ "id": "tolva-night",
+ "title": "Mount Tolva: from tremor to alert",
+ "preset": "editorial",
+ "theme": "dark",
+ "views": [
+  {
+   "id": "net",
+   "type": "architecture",
+   "input": "network.architecture.json"
+  },
+  {
+   "id": "alert",
+   "type": "lifecycle",
+   "input": "alert.lifecycle.json"
+  }
+ ],
+ "steps": [
+  {
+   "view": "net",
+   "title": "Twelve instruments listen to the north flank",
+   "body": "Waveforms, positions and gas scans reach the observatory in 2 s packets.",
+   "enter": {
+    "nodes": [
+     "seis",
+     "gnss",
+     "gas"
+    ],
+    "stagger": 0.15
+   },
+   "trace": {
+    "edges": [
+     "seis-relay",
+     "relay-ingest"
+    ],
+    "action": "trace"
+   },
+   "at": 0,
+   "duration": 3.1,
+   "focus": {
+    "nodes": [
+     "seis",
+     "gnss",
+     "gas",
+     "relay",
+     "ingest",
+     "archive"
+    ],
+    "area": "center"
+   }
+  },
+  {
+   "view": "net",
+   "title": "02:14 · a swarm trips the detector",
+   "body": "186 events an hour, 3 km under the summit. The duty volcanologist decides.",
+   "trace": {
+    "edges": [
+     "ingest-detect",
+     "detect-locate",
+     "locate-duty",
+     "duty-level"
+    ],
+    "action": "trace",
+    "travel": 0.7
+   },
+   "metrics": [
+    {
+     "node": "detect",
+     "label": "events per hour",
+     "before": 4,
+     "after": 186,
+     "tone": "accent"
+    }
+   ],
+   "at": 3.1,
+   "duration": 3.6,
+   "focus": {
+    "nodes": [
+     "detect",
+     "locate",
+     "duty",
+     "level"
+    ],
+    "area": "center"
+   }
+  },
+  {
+   "view": "alert",
+   "transition": {
+    "from": "net",
+    "shared": [
+     {
+      "id": "level",
+      "targetId": "orange",
+      "label": "Orange",
+      "subtitle": "eruption likely"
+     }
+    ],
+    "duration": 0.6
+   },
+   "title": "Aviation colour code: Green to Orange",
+   "body": "Tremor and SO₂ keep rising. A VONA warns aircraft away from the ash.",
+   "trace": {
+    "edges": [
+     "green-yellow",
+     "yellow-orange"
+    ],
+    "action": "trace",
+    "travel": 1.0
+   },
+   "at": 6.7,
+   "duration": 4.5,
+   "focus": {
+    "nodes": [
+     "green",
+     "yellow",
+     "orange",
+     "red"
+    ],
+    "area": "center"
+   }
+  }
+ ],
+ "duration": 11.2
+}
