@@ -1,0 +1,30 @@
+{
+  "skill": "Anatomy",
+  "meta": "Claude skill · Image",
+  "color": "#4fae7b",
+  "request": "Show how a lavender still separates oil from water: a live isometric figure for our perfumery guide.",
+  "process": {
+    "files": [
+      "still/model.mjs",
+      "still/build.mjs",
+      "still/live.js",
+      "still/still.html"
+    ],
+    "codeTitle": "still/model.mjs",
+    "code": [
+      "export const OIL_DENSITY = 0.885; // g/ml at 20 °C",
+      "export const NECK_AREA_CM2 = Math.PI * NECK_R_CM * NECK_R_CM; // 7.07 cm²",
+      "//   ρw · arm = ρw · interface + ρo · oil",
+      "const interfaceCm = ARM_CM - OIL_DENSITY * oilCm;",
+      "return OIL_TOTAL_ML * (1 - Math.exp(-t / OIL_TAU_MIN));"
+    ],
+    "renderTitle": "Audit",
+    "command": "$ node build.mjs --audit",
+    "done": "audit · 7 tubes · 61 solids · 118 items … audit passed"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

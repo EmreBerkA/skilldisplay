@@ -295,7 +295,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "npx skills add wheresryan22/anatomy -g -a claude-code",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80"
   },
   {
