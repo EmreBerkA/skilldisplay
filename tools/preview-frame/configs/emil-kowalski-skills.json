@@ -1,0 +1,26 @@
+{
+  "skill": "Emil Kowalski Skills",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "Animate Safelight, our darkroom timer: temperature menu, start, toasts, hold to end early.",
+  "process": {
+    "files": [
+      "safelight/CHOREOGRAPHY.md",
+      "safelight/index.html",
+      "safelight/film.mjs"
+    ],
+    "codeTitle": "safelight/index.html",
+    "code": [
+      "--ease-out: cubic-bezier(0.23, 1, 0.32, 1);",
+      "/* hold: slow and linear while pressed, snappy on release */",
+      ".holding .fillcopy { clip-path: inset(0); transition: clip-path 2s linear; }",
+      ".row.done .ck { animation: draw 0.4s var(--ease-draw) 0.5s forwards; }",
+      "el.style.transform = `translateY(${y}px) scale(${sc})`;"
+    ],
+    "renderTitle": "Film",
+    "command": "$ node film.mjs --out safelight.mp4",
+    "counter": { "template": "frame {n}/339", "from": 0, "to": 339 },
+    "done": "wrote 339 frames to safelight.mp4"
+  },
+  "timing": { "typeCps": 40, "hold": 1.6, "workFor": 2.0 }
+}

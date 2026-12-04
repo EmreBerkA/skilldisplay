@@ -592,7 +592,7 @@
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "/plugin marketplace add emilkowalski/skills, then /plugin install emil@emilkowalski",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
   },
   {
