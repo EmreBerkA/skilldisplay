@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What the lamp found</title>
+<!-- Stencil & Tablet: Stardos Stencil + Barlow Condensed, bone / black / print accents -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&family=Barlow+Condensed:wght@600;800&display=swap">
+<style>
+/* === THEME === */
+:root {
+    --stage-bg: #E2DCC9; --slide-bg: #E2DCC9;
+    --ink: #0A0A0A; --paper: #F4EFE0; --sienna: #A06A3C; --teal: #2D7E73; --orange: #EE7A2E;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/*@viewport-base.css@*/
+
+/* === REVEALS === */
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity .6s ease, transform .8s var(--ease-out-expo); transition-delay: var(--delay, 0s); }
+.tab { opacity: 0; transform: translateY(60px) rotate(var(--r, 0deg)); transition: opacity .5s ease, transform .9s var(--ease-out-expo); transition-delay: var(--delay, 0s); }
+.slide.visible .reveal { opacity: 1; transform: none; }
+.slide.visible .tab { opacity: 1; transform: rotate(var(--r, 0deg)); }
+
+/* === CHROME === */
+.chrome { position: absolute; left: 80px; right: 80px; top: 64px; display: flex; justify-content: space-between;
+          font: 800 24px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+.chrome b { color: var(--sienna); }
+
+/* === TITLE === */
+h1 { position: absolute; left: 72px; top: 190px; font: 400 232px/0.84 'Stardos Stencil', serif; text-transform: uppercase; color: var(--ink); letter-spacing: -0.01em; }
+h1 span { display: block; }
+.tab { position: absolute; border-radius: 24px; padding: 34px 40px; }
+.tab.depth { left: 1180px; top: 700px; width: 640px; height: 250px; background: var(--sienna); color: var(--paper); --r: -2deg; }
+.tab.depth strong { display: block; white-space: nowrap; margin-bottom: 26px; font: 700 118px/0.9 'Stardos Stencil', serif; letter-spacing: -0.02em; }
+.tab.depth span, .tab.dives span { font: 800 24px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+.tab.dives { left: 840px; top: 740px; width: 300px; height: 250px; background: var(--teal); color: var(--paper); --r: 3deg; }
+.tab.dives strong { display: block; margin-bottom: 22px; font: 700 118px/0.9 'Stardos Stencil', serif; }
+.sub { position: absolute; left: 80px; bottom: 96px; font: 600 30px/1.25 'Barlow Condensed', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.sub b { display: block; font-weight: 800; color: var(--orange); }
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+    <section class="slide">
+        <div class="chrome reveal"><span>Merrow Deep Survey</span><span><b>Season report</b> 2026</span></div>
+        <h1><span class="reveal" style="--delay:.12s">What the</span><span class="reveal" style="--delay:.24s">lamp found</span></h1>
+        <div class="tab dives" style="--delay:.45s"><strong>9</strong><span>Dives with Lantern</span></div>
+        <div class="tab depth" style="--delay:.6s"><strong>10,412 M</strong><span>Deepest, dive 07</span></div>
+        <p class="sub reveal" style="--delay:.5s"><b>Oriel Trench</b>Field season, March to June</p>
+    </section>
+</main>
+</div>
+<script>
+/* === STAGE SCALE + REVEAL === */
+class SlidePresentation {
+    constructor({ autoStart = true } = {}) {
+        this.stage = document.getElementById('deckStage');
+        this.slides = document.querySelectorAll('.slide');
+        const scale = () => { const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`; };
+        scale(); addEventListener('resize', scale);
+        if (autoStart) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => this.showSlide(0))));
+    }
+    showSlide(i) { this.slides.forEach((s, n) => { s.classList.toggle('active', n === i); s.classList.toggle('visible', n === i); }); }
+}
+window.deck = new SlidePresentation({ autoStart: !location.search.includes('film') });
+</script>
+</body>
+</html>

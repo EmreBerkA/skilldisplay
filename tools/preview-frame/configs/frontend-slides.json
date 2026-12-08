@@ -1,0 +1,31 @@
+{
+  "skill": "Frontend Slides",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Make a deck for my talk on our deep-sea dive season. Show me three styles first.",
+  "process": {
+    "files": [
+      "slide-previews/style-a.html",
+      "slide-previews/style-b.html",
+      "slide-previews/style-c.html",
+      "what-the-lamp-found.html"
+    ],
+    "codeTitle": "what-the-lamp-found.html",
+    "code": [
+      "/* === CSS CUSTOM PROPERTIES (THEME) === */",
+      ":root { --bone: #ece4d2; --lamp: #f2a541; … }",
+      ".deck-stage { width: 1920px; height: 1080px; }",
+      "<section class=\"slide descent\" data-depth=\"10412\">",
+      "<div class=\"count count-p reveal\" data-to=\"10412\">",
+      "// the gauge falls with the counter"
+    ],
+    "renderTitle": "Style C picked · full deck",
+    "command": "$ open what-the-lamp-found.html",
+    "done": "5 slides · one HTML file · arrows, swipe, E to edit"
+  },
+  "timing": {
+    "typeCps": 46,
+    "hold": 1.6,
+    "workFor": 2.1
+  }
+}

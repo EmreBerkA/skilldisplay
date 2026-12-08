@@ -475,7 +475,7 @@
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "/plugin marketplace add https://github.com/zarazhangrui/frontend-slides, then /plugin install frontend-slides@frontend-slides",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "9906a34d640d2111f724544cbc50f7f130569ae1"
   },
   {
