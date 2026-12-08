@@ -455,7 +455,7 @@
     "title": "Archify",
     "repo": "tt-a1i/archify",
     "description": "Turns a described system, plan or codebase into a checked, interactive HTML diagram, and can film a guided walkthrough.",
-    "about": "You describe a system, a process, a database or an everyday plan, or point Claude at a code repository. Claude picks one of ten diagram types (architecture, workflow, sequence, data flow, states, tables, classes, tree, timeline, timing), writes it as structured data and renders it locally, checking layout in a real browser. You get a standalone HTML file with light and dark themes, search and path tracing, plus SVG, image or video export. A companion skill can draw what a pull request changes. Nothing is sent anywhere except an optional daily update check.",
+    "about": "You describe a system, a process, a database or an everyday plan, or point Claude at a code repository. Claude picks one of ten diagram types (architecture, workflow, sequence, data flow, states, tables, classes, tree, timeline, timing), writes it as structured data and renders it locally, checking layout in a real browser. You get a standalone HTML file with light and dark themes, search and path tracing, plus SVG, image or video export. A companion skill can draw what a pull request changes. Apart from a daily update check (can be turned off) and PR uploads you ask for, nothing is sent.",
     "category": "design",
     "tags": ["generation", "web"],
     "requiresApiKey": false,
