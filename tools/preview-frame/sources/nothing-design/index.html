@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Catch · stroke coach</title>
+<style>
+/* Fonts declared first (Nothing Design workflow, step 1): Doto, Space Grotesk, Space Mono.
+   Same faces as on Google Fonts, here from @fontsource (npm, pinned in package.json). */
+@font-face { font-family: "Doto"; src: url("node_modules/@fontsource-variable/doto/files/doto-latin-full-normal.woff2") format("woff2-variations"); font-weight: 100 900; }
+@font-face { font-family: "Space Grotesk"; src: url("node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 300 700; }
+@font-face { font-family: "Space Mono"; src: url("node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Space Mono"; src: url("node_modules/@fontsource/space-mono/files/space-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+
+/* Tokens (dark = on the water, light = on land). Accent and status colours are the same in both. */
+.dark {
+  --black: #000000; --surface: #111111; --surface-raised: #1A1A1A; --border: #222222; --border-visible: #333333;
+  --text-disabled: #666666; --text-secondary: #999999; --text-primary: #E8E8E8; --text-display: #FFFFFF; --seg-empty: #222222;
+}
+.light {
+  --black: #F5F5F5; --surface: #FFFFFF; --surface-raised: #F0F0F0; --border: #E8E8E8; --border-visible: #CCCCCC;
+  --text-disabled: #999999; --text-secondary: #666666; --text-primary: #1A1A1A; --text-display: #000000; --seg-empty: #E0E0E0;
+}
+:root { --accent: #D71921; --success: #4A9E5C; --warning: #D4A843; --ease: cubic-bezier(0.25, 0.1, 0.25, 1); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1440px; height: 810px; overflow: hidden; background: #000; }
+#page { position: absolute; inset: 0; width: 1440px; height: 810px; }
+.screen { position: absolute; inset: 0; background: var(--black); color: var(--text-primary); font-family: "Space Grotesk", sans-serif; }
+
+/* type: one large (Doto), one medium (mono values), one small (mono labels) */
+.label { font-family: "Space Mono", monospace; font-size: 12px; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.dim { color: var(--text-disabled); }
+.val { font-family: "Space Mono", monospace; font-size: 22px; line-height: 1; color: var(--text-primary); letter-spacing: 0; }
+.val .u { font-size: 12px; letter-spacing: 0.08em; color: var(--text-secondary); margin-left: 6px; position: relative; top: -6px; }
+.hero { font-family: "Doto", monospace; font-weight: 800; font-size: 236px; line-height: 1; letter-spacing: -0.03em; color: var(--text-display); font-variation-settings: "ROND" 100; }
+
+.top { position: absolute; left: 64px; right: 64px; top: 40px; display: flex; justify-content: space-between; align-items: center; }
+.top .l, .top .r { display: flex; gap: 28px; align-items: center; }
+.wm { font-family: "Space Mono", monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: var(--text-display); }
+.tick { width: 8px; height: 8px; border-radius: 50%; background: var(--text-display); display: inline-block; margin-right: 10px; vertical-align: 1px; }
+
+/* live piece */
+#d-hero { position: absolute; left: 56px; top: 150px; }
+#d-hero .label, #l-hero .label { margin-left: 8px; margin-bottom: 18px; }
+.rows { position: absolute; left: 968px; width: 408px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; padding: 17px 0 16px; border-bottom: 1px solid var(--border); }
+.row:first-child { border-top: 1px solid var(--border); }
+.row .label span { margin-left: 14px; }
+#d-rows { top: 166px; }
+.red { color: var(--accent) !important; }
+.amber { color: var(--warning) !important; }
+
+#force { position: absolute; left: 64px; top: 470px; }
+#force-head { position: absolute; left: 64px; top: 444px; width: 704px; display: flex; justify-content: space-between; }
+#force-foot { position: absolute; left: 64px; top: 640px; width: 704px; display: flex; justify-content: space-between; }
+
+#seg-head { position: absolute; left: 64px; right: 64px; top: 690px; display: flex; justify-content: space-between; }
+#seg { position: absolute; left: 64px; top: 714px; width: 1312px; height: 18px; display: flex; gap: 2px; }
+#seg i { flex: 1; background: var(--seg-empty); }
+#seg i.on { background: var(--text-display); }
+
+/* summary */
+#l-hero { position: absolute; left: 56px; top: 150px; }
+#l-stats { position: absolute; left: 64px; top: 432px; display: flex; gap: 56px; }
+#l-stats .val { margin-top: 12px; display: block; }
+#l-table { position: absolute; left: 968px; top: 166px; width: 408px; }
+.th { display: grid; grid-template-columns: 112px 92px 56px 1fr; padding-bottom: 12px; border-bottom: 1px solid var(--border-visible); }
+.tr { z-index: 0; display: grid; grid-template-columns: 112px 92px 56px 1fr; align-items: center; padding: 15px 0 14px; border-bottom: 1px solid var(--border); position: relative; }
+.tr .val { font-size: 22px; }
+.tr .num { text-align: right; padding-right: 16px; }
+.th .num { text-align: right; padding-right: 16px; }
+.tr .bar { height: 4px; background: var(--seg-empty); position: relative; margin-left: 8px; }
+.tr .bar b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--text-display); }
+.tr .act { position: absolute; left: -16px; right: 0; top: 0; bottom: 0; background: var(--surface-raised); border-left: 2px solid var(--accent); z-index: -1; opacity: 0; }
+#l-table .tr > :not(.act) { position: relative; }
+#l-note { margin-top: 14px; }
+#chart { position: absolute; left: 64px; top: 556px; width: 1312px; height: 140px; }
+#chart .b { position: absolute; bottom: 0; background: var(--text-display); }
+#chart .avg { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--text-secondary); }
+#chart .avgl { position: absolute; right: 0; transform: translateY(50%); }
+#chart-head { position: absolute; left: 64px; right: 64px; top: 528px; display: flex; justify-content: space-between; }
+#chart-axis { position: absolute; left: 64px; width: 1192px; top: 710px; height: 14px; white-space: nowrap; }
+#chart-axis span { position: absolute; top: 0; transform: translateX(-50%); }
+#chart-axis span:first-child { transform: none; }
+#chart-axis span:last-child { transform: translateX(-100%); }
+.nav b { color: var(--text-display); font-weight: 400; }
+</style>
+</head>
+<body>
+<div id="page">
+
+  <!-- ON LAND: summary, light (under the shutter) -->
+  <section class="screen light" id="light">
+    <div class="top" data-in="-1">
+      <div class="l"><span class="wm">CATCH</span><span class="label">Fri 04 Dec · 07:14 · Quad · Piece 2 of 3</span></div>
+      <div class="r label nav"><b>[ Summary ]</b><span>Strokes</span><span>Export</span></div>
+    </div>
+    <div id="l-hero">
+      <div class="label" data-in="-1">2000 m · Final time</div>
+      <div class="hero" data-in="-1">6:42.3</div>
+    </div>
+    <div id="l-stats">
+      <div data-in="0.57"><span class="label">Avg split</span><span class="val">1:40.6<span class="u">/500 m</span></span></div>
+      <div data-in="0.62"><span class="label">Avg rate</span><span class="val">33.4<span class="u">spm</span></span></div>
+      <div data-in="0.67"><span class="label">Strokes</span><span class="val">224</span></div>
+      <div data-in="0.72"><span class="label">Per stroke</span><span class="val">8.9<span class="u">m</span></span></div>
+      <div data-in="0.77"><span class="label">Max heart</span><span class="val amber">186<span class="u">bpm</span></span></div>
+    </div>
+    <div id="l-table">
+      <div class="th label" data-in="0.55"><span>Splits</span><span class="num">/500 m</span><span class="num">spm</span><span></span></div>
+      <div id="l-rows"></div>
+      <div class="label dim" id="l-note" data-in="1.27">Target 1:41.5</div>
+    </div>
+    <div id="chart-head" data-in="0.8"><span class="label">Split per 100 m</span><span class="label dim">Faster ↑</span></div>
+    <div id="chart"></div>
+    <div id="chart-axis" class="label" data-in="0.85"><span>0</span><span style="left:25%">500</span><span style="left:50%">1000</span><span style="left:75%">1500</span><span style="left:100%">2000 m</span></div>
+  </section>
+
+  <!-- ON THE WATER: live piece, dark -->
+  <section class="screen dark" id="dark">
+    <div class="top">
+      <div class="l"><span class="wm" data-on="0.00">CATCH</span><span class="label" data-on="0.06"><i class="tick" id="tick"></i><span id="state">[ Live ]</span></span><span class="label" data-on="0.10">Piece 2 of 3 · 2000 m</span></div>
+      <div class="r"><span class="label" data-on="0.14">Seat 3 · GPS 11</span><span class="label" data-on="0.18">07:13</span></div>
+    </div>
+    <div id="d-hero">
+      <div class="label" data-on="0.22" id="d-hlabel">Split /500 m</div>
+      <div class="hero" id="split" data-on="0.30">1:39.4</div>
+    </div>
+    <div class="rows" id="d-rows">
+      <div class="row" data-on="0.34"><span class="label">Stroke rate<span class="dim">Target 36</span></span><span class="val" id="rate">35<span class="u">spm</span></span></div>
+      <div class="row" data-on="0.40"><span class="label">Elapsed</span><span class="val" id="elapsed">6:36.4</span></div>
+      <div class="row" data-on="0.46"><span class="label">Distance</span><span class="val" id="dist">1 974<span class="u">m</span></span></div>
+      <div class="row" data-on="0.52"><span class="label">Heart rate</span><span class="val amber" id="hr">183<span class="u">bpm</span></span></div>
+      <div class="row" data-on="0.58"><span class="label">Stroke</span><span class="val" id="stroke">220</span></div>
+    </div>
+    <div id="force-head" data-on="0.50"><span class="label">Force curve · <span id="fstroke">Stroke 220</span></span><span class="label" id="peak">Peak 791 N</span></div>
+    <canvas id="force" width="704" height="160" style="width:704px;height:160px"></canvas>
+    <div id="force-foot" data-on="0.62"><span class="label dim">Catch</span><span class="label dim">Drive</span><span class="label dim">Finish</span></div>
+    <div id="seg-head" data-on="0.66"><span class="label">Final 250 m</span><span class="label"><span id="segv">1 974</span> / 2 000 m</span></div>
+    <div id="seg" data-on="0.70"></div>
+  </section>
+</div>
+
+<script>
+// Every state is a pure function of time t (seconds), so the film is frame-exact.
+// Open plainly and it plays in real time on a loop; with ?film the clock is set from outside (window.__frame).
+const FILM = location.search.includes('film');
+const $ = s => document.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+// stepped switch-on: 0 -> 0.45 -> 1 over two 40 ms ticks (percussive, not a fade)
+const ticks = (t, at) => t < at ? 0 : t < at + 0.04 ? 0.45 : 1;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const fmt = s => { const m = Math.floor(s / 60), r = s - m * 60; return `${m}:${r.toFixed(1).padStart(4, '0')}`; };
+const sp = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+// ---------- data (invented, consistent: see SPEC.md) ----------
+const CATCH = [0.25, 1.88, 3.50, 5.10], DRIVE = 0.62, TF = 5.9;   // catches, drive length, the 2000 m line
+const SPLIT = [99.4, 98.9, 98.2, 97.6, 97.1];      // /500 m shown before / after each catch
+const RATE = [35, 36, 36, 37, 37], TARGET = 36;
+const PEAK = [791, 803, 818, 836, 852];
+const E0 = 396.4, D0 = 1974, D1 = 2000;              // elapsed 6:36.4 at t = 0, 1974 m
+const HR = [[0, 183], [1.2, 184], [3.1, 185], [4.9, 186]];
+const SHUT = 6.5, L0 = 6.5;                          // the shutter, the summary's start
+const SPLITS500 = [[101.2, 32], [100.9, 33], [101.8, 33], [98.4, 36]];
+const P100 = [99.0, 101.4, 102.0, 101.9, 101.7, 100.6, 100.9, 101.2, 100.8, 101.0, 101.3, 101.8, 102.4, 102.1, 101.4, 100.2, 99.4, 98.6, 97.4, 96.4];
+const AVG = 100.6, TGT = 101.5;
+const ACTIVE = [[9.0, 2], [9.9, 3]];                 // the summary's selected 500 m row over time
+
+// force profile of one drive, x in 0..1 -> 0..1; each stroke a little different
+function force(x, k) {
+  const skew = [0.80, 0.78, 0.74, 0.72, 0.70][k] ?? 0.75;
+  const v = Math.sin(Math.PI * Math.pow(x, skew));
+  return Math.pow(Math.max(0, v), 1.9) * (0.9 + 0.025 * k);
+}
+
+// ---------- build ----------
+const seg = $('#seg');
+for (let i = 0; i < 50; i++) seg.appendChild(document.createElement('i'));
+const segs = [...seg.children];
+
+const lrows = $('#l-rows');
+SPLITS500.forEach(([s, r], i) => {
+  const d = document.createElement('div'); d.className = 'tr'; d.dataset.in = String(0.61 + i * 0.07);
+  d.innerHTML = `<i class="act"></i><span class="label">${i * 500}–${(i + 1) * 500}</span><span class="val num${s > TGT ? ' red' : ''}">${fmt(s)}</span><span class="val num">${r}</span><span class="bar"><b></b></span>`;
+  lrows.appendChild(d);
+});
+const trs = [...lrows.children];
+
+const chart = $('#chart'), CW = 1192, CH = 140, GAP = 8, BW = (CW - GAP * 19) / 20;
+const hOf = v => clamp((104 - v) / 9) * CH;
+const bars = P100.map((v, i) => {
+  const b = document.createElement('div'); b.className = 'b';
+  b.style.left = (i * (BW + GAP)) + 'px'; b.style.width = BW + 'px';
+  chart.appendChild(b); return b;
+});
+const avg = document.createElement('div'); avg.className = 'avg'; avg.style.right = (1312 - CW - 14) + 'px'; avg.style.bottom = hOf(AVG) + 'px'; chart.appendChild(avg);
+const avgl = document.createElement('div'); avgl.className = 'avgl label'; avgl.textContent = 'Avg 1:40.6';
+avgl.style.bottom = hOf(AVG) + 'px'; chart.appendChild(avgl);
+
+// force grid on a canvas, drawn at the device pixel ratio
+const cv = $('#force'), dpr = window.devicePixelRatio || 1;
+cv.width = 704 * dpr; cv.height = 160 * dpr;
+const g = cv.getContext('2d'); g.scale(dpr, dpr);
+const COLS = 44, ROWS = 10, PITCH = 16;
+
+function drawForce(t, onA) {
+  g.clearRect(0, 0, 704, 160);
+  // which stroke is current: the last catch at or before t
+  let k = -1; for (let i = 0; i < CATCH.length; i++) if (t >= CATCH[i]) k = i;
+  const prog = k < 0 ? 1 : clamp((t - CATCH[k]) / DRIVE);
+  const heights = (kk, upTo) => Array.from({ length: COLS }, (_, c) => c / (COLS - 1) <= upTo ? Math.round(force(c / (COLS - 1), kk) * ROWS) : 0);
+  const cur = heights(k < 0 ? -1 : k, prog);     // before the first catch: the stroke that was on screen (k = -1 uses the default)
+  const prev = k < 0 ? heights(-1, 1).map(h => Math.max(0, h - 1)) : heights(k - 1, 1);
+  for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+    const x = c * PITCH + PITCH / 2, y = 160 - (r * PITCH + PITCH / 2);
+    let a, rad;
+    if (r < cur[c]) { a = 1; rad = 3.2; }
+    else if (r < prev[c]) { a = 0.3; rad = 3.2; }
+    else { a = 1; rad = 1.2; }
+    g.globalAlpha = (rad > 2 ? a : 1) * onA;
+    g.fillStyle = rad > 2 ? '#FFFFFF' : '#333333';
+    g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 1;
+}
+
+function setText(el, html) { if (el.__h !== html) { el.innerHTML = html; el.__h = html; } }
+
+// ---------- the frame ----------
+function frame(t) {
+  // live
+  const dark = $('#dark');
+  document.querySelectorAll('#dark [data-on]').forEach(el => { el.style.opacity = ticks(t, +el.dataset.on); });
+  let k = -1; for (let i = 0; i < CATCH.length; i++) if (t >= CATCH[i]) k = i;
+  const ki = k + 1;
+  const done = t >= TF;
+  const fin = t >= TF + 0.12;
+  setText($('#split'), fin ? fmt(E0 + TF) : fmt(SPLIT[ki]));
+  setText($('#d-hlabel'), fin ? '2000 m · Final time' : 'Split /500 m');
+  setText($('#rate'), `${RATE[ki]}<span class="u">spm</span>`);
+  $('#rate').classList.toggle('red', RATE[ki] > TARGET);
+  const tc = Math.min(t, TF);
+  setText($('#elapsed'), fmt(Math.floor((E0 + tc) * 10 + 1e-6) / 10));
+  const d = Math.min(D1, Math.floor(D0 + (D1 - D0) * clamp(tc / TF) + 1e-6));
+  setText($('#dist'), `${sp(d)}<span class="u">m</span>`);
+  setText($('#segv'), sp(d));
+  const lit = Math.floor((d - 1750) / 5 + 1e-6);
+  segs.forEach((s, i) => s.classList.toggle('on', i < lit));
+  let hr = HR[0][1]; for (const [ht, hv] of HR) if (t >= ht) hr = hv;
+  setText($('#hr'), `${hr}<span class="u">bpm</span>`);
+  setText($('#stroke'), String(220 + ki));
+  setText($('#fstroke'), `Stroke ${220 + ki}`);
+  // peak force reads out when the drive is through
+  let pk = 0; for (let i = 0; i < CATCH.length; i++) if (t >= CATCH[i] + DRIVE) pk = i + 1;
+  setText($('#peak'), `Peak ${PEAK[pk]} N`);
+  // the catch indicator: on for 90 ms at each catch, else dim
+  const flash = CATCH.some(c => t >= c && t < c + 0.09);
+  $('#tick').style.opacity = done ? 1 : flash ? 1 : 0.25;
+  setText($('#state'), done ? '[ Piece complete ]' : '[ Live ]');
+  drawForce(t, ticks(t, 0.42));
+
+  // shutter: 12 bands flip from dark to light, left to right, 25 ms apart
+  const n = clamp(Math.floor((t - SHUT) / 0.025) + 1, 0, 12);
+  if (n <= 0) { dark.style.webkitMaskImage = dark.style.maskImage = 'none'; dark.style.visibility = 'visible'; }
+  else if (n >= 12) { dark.style.visibility = 'hidden'; }
+  else {
+    const w = 1440 / 12, m = `linear-gradient(to right, transparent 0 ${n * w}px, #000 ${n * w}px 100%)`;
+    dark.style.visibility = 'visible'; dark.style.webkitMaskImage = dark.style.maskImage = m;
+  }
+
+  // summary
+  const lt = t - L0;
+  document.querySelectorAll('#light [data-in]').forEach(el => { el.style.opacity = ticks(lt, +el.dataset.in); });
+  trs.forEach((tr, i) => {
+    const p = clamp((lt - (0.69 + i * 0.07)) / 0.3);
+    tr.querySelector('.bar b').style.width = (Math.floor(easeOut(p) * 12) / 12 * clamp((104 - SPLITS500[i][0]) / 8) * 100) + '%';
+  });
+  let act = -1; for (const [at, r] of ACTIVE) if (t >= at) act = r;
+  trs.forEach((tr, i) => { tr.querySelector('.act').style.opacity = i === act ? 1 : 0; });
+  bars.forEach((b, i) => {
+    const p = clamp((lt - (0.85 + i * 0.03)) / 0.32);
+    const h = hOf(P100[i]);
+    b.style.height = (Math.floor(easeOut(p) * h / 6) * 6 + (p >= 1 ? h % 6 : 0)) + 'px';
+    const inAct = act < 0 || Math.floor(i / 5) === act;
+    b.style.opacity = inAct ? 1 : 0.3;
+  });
+  avg.style.opacity = avgl.style.opacity = ticks(lt, 1.6);
+}
+
+window.__frame = frame;
+document.fonts.ready.then(() => {
+  window.__ready = true;
+  if (!FILM) {
+    const t0 = performance.now();
+    const loop = () => { frame(((performance.now() - t0) / 1000) % 11); requestAnimationFrame(loop); };
+    loop();
+  } else frame(0);
+});
+</script>
+</body>
+</html>

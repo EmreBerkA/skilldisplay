@@ -1,0 +1,75 @@
+/* Saggar — an invented kiln-firing log for small pottery studios (demo product for the preview). */
+@font-face { font-family: 'Bricolage'; src: url(fonts/brico.woff2) format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: 'Plex Mono'; src: url(fonts/plexmono-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Plex Mono'; src: url(fonts/plexmono-500.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Plex Mono'; src: url(fonts/plexmono-600.woff2) format('woff2'); font-weight: 600; }
+
+:root {
+  --paper: #f2ede4;      /* bone */
+  --surface: #fbf8f2;
+  --ink: #1f1b17;
+  --ink2: #6b6359;
+  --ink3: #9b9287;
+  --line: rgba(31, 27, 23, 0.10);
+  --kiln: #c4531f;       /* flame orange: live temperature, the one accent */
+  --kiln-soft: #f3dccd;
+  --celadon: #5f8571;    /* done / reached */
+  --sans: 'Bricolage', system-ui, sans-serif;
+  --mono: 'Plex Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { position: relative; } body { min-height: 100%; } html, body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body { width: 1920px; }
+
+/* shell */
+.side { position: absolute; left: 0; top: 0; bottom: 0; width: 248px; padding: 34px 26px; border-right: 1px solid var(--line); background: #ece6db; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 720; font-size: 25px; letter-spacing: -0.03em; margin-bottom: 44px; }
+.logo svg { display: block; }
+.nav a { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 520; color: var(--ink2); text-decoration: none; padding: 10px 12px; margin: 0 -12px 2px; border-radius: 8px; }
+.nav a.on { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.nav a span { font-family: var(--mono); font-size: 12.5px; color: var(--ink3); }
+.side .kilns { margin-top: 40px; font-size: 13px; }
+.side h6 { font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; }
+.side .k { display: flex; align-items: center; gap: 9px; padding: 7px 0; font-size: 14.5px; font-weight: 500; }
+.side .k i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink3); }
+.side .k i.live { background: var(--kiln); box-shadow: 0 0 0 3px var(--kiln-soft); }
+.side .k em { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 12.5px; color: var(--ink2); }
+
+.main { margin-left: 248px; padding: 40px 0 80px; }
+.wrap { width: 1216px; margin: 0 auto; }
+.top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 26px; }
+.crumb { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 8px; }
+h1 { font-size: 46px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+.btn { font-family: var(--sans); font-weight: 600; font-size: 15px; background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 8px; }
+.chips { display: flex; gap: 8px; margin-bottom: 26px; }
+.chip { font-size: 14px; font-weight: 520; padding: 7px 13px; border-radius: 7px; border: 1px solid var(--line); color: var(--ink2); background: transparent; }
+.chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip b { font-family: var(--mono); font-weight: 500; font-size: 12px; margin-left: 6px; opacity: 0.7; }
+
+/* firing cards */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.fc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px 18px; position: relative; }
+.fc .row { display: flex; justify-content: space-between; align-items: baseline; }
+.fc .id { font-family: var(--mono); font-size: 12.5px; color: var(--ink3); letter-spacing: 0.04em; }
+.fc h3 { font-size: 22px; font-weight: 680; letter-spacing: -0.02em; margin: 6px 0 2px; }
+.fc .sub { font-size: 14px; color: var(--ink2); }
+.st { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px; border-radius: 5px; border: 1px solid var(--line); color: var(--ink2); }
+.st.live { color: var(--kiln); border-color: rgba(196, 83, 31, 0.35); background: rgba(196, 83, 31, 0.07); }
+.st.done { color: var(--celadon); border-color: rgba(95, 133, 113, 0.35); }
+.fc svg.curve { display: block; margin: 16px 0 12px; }
+.fc .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding-top: 12px; }
+.fc .stats div { font-size: 12px; color: var(--ink3); font-family: var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.fc .stats b { display: block; font-family: var(--sans); font-size: 20px; font-weight: 640; letter-spacing: -0.02em; color: var(--ink); text-transform: none; margin-top: 3px; }
+.fc .stats b.hot { color: var(--kiln); }
+
+/* glaze tiles */
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.gt { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 16px; }
+.gt .tile { height: 214px; border-radius: 8px 8px 30px 30px; position: relative; overflow: hidden; }
+.gt .tile::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: var(--bisque, #d9c3a5); }
+.gt .meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; }
+.gt h4 { font-size: 19px; font-weight: 660; letter-spacing: -0.02em; }
+.gt .cone { font-family: var(--mono); font-size: 12px; color: var(--ink2); }
+.gt p { font-size: 13.5px; color: var(--ink2); margin-top: 3px; }
+.gt .tags { display: flex; gap: 6px; margin-top: 11px; }
+.gt .tags span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }

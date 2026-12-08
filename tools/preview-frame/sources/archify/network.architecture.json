@@ -1,0 +1,334 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Mount Tolva monitoring network",
+  "output": "network.html",
+  "quality_profile": "showcase",
+  "visual_preset": "editorial",
+  "locale": "en",
+  "legend": {
+   "entries": {
+    "external": {
+     "label": "Field instruments"
+    },
+    "messagebus": {
+     "label": "Telemetry"
+    },
+    "backend": {
+     "label": "Processing"
+    },
+    "database": {
+     "label": "Archive"
+    },
+    "security": {
+     "label": "Human decision"
+    },
+    "cloud": {
+     "label": "Alert level"
+    },
+    "frontend": {
+     "label": "Warnings out"
+    }
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "seis",
+   "type": "external",
+   "label": "Seismometers",
+   "sublabel": "6 broadband · 100 Hz",
+   "pos": [
+    30,
+    80
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "gnss",
+   "type": "external",
+   "label": "GNSS stations",
+   "sublabel": "4 receivers · 1 Hz",
+   "pos": [
+    30,
+    220
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "gas",
+   "type": "external",
+   "label": "Gas scanners",
+   "sublabel": "2 DOAS · SO₂ flux",
+   "pos": [
+    30,
+    360
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "relay",
+   "type": "messagebus",
+   "label": "Summit relay",
+   "sublabel": "UHF radio link",
+   "pos": [
+    280,
+    220
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "ingest",
+   "type": "messagebus",
+   "label": "Ingest server",
+   "sublabel": "SeedLink · 2 s packets",
+   "pos": [
+    530,
+    220
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "archive",
+   "type": "database",
+   "label": "Waveform archive",
+   "sublabel": "miniSEED · 30 days",
+   "pos": [
+    530,
+    390
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "detect",
+   "type": "backend",
+   "label": "Event detector",
+   "sublabel": "STA/LTA trigger",
+   "pos": [
+    780,
+    220
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "locate",
+   "type": "backend",
+   "label": "Locator",
+   "sublabel": "depth + magnitude",
+   "pos": [
+    1030,
+    220
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "tremor",
+   "type": "backend",
+   "label": "Tremor monitor",
+   "sublabel": "RSAM every 10 min",
+   "pos": [
+    780,
+    60
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "duty",
+   "type": "security",
+   "label": "Duty volcanologist",
+   "sublabel": "on call 24/7",
+   "icon": "person",
+   "pos": [
+    1280,
+    220
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "level",
+   "type": "cloud",
+   "label": "Alert level",
+   "sublabel": "aviation colour code",
+   "icon": "flag",
+   "pos": [
+    1280,
+    400
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "vona",
+   "type": "frontend",
+   "label": "VONA",
+   "sublabel": "notice to aviation",
+   "pos": [
+    1530,
+    400
+   ],
+   "size": [
+    150,
+    64
+   ]
+  },
+  {
+   "id": "bulletin",
+   "type": "frontend",
+   "label": "Public bulletin",
+   "sublabel": "civil protection",
+   "pos": [
+    1530,
+    540
+   ],
+   "size": [
+    150,
+    64
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "North flank · 1,900–2,600 m",
+   "wraps": [
+    "seis",
+    "gnss",
+    "gas",
+    "relay"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Observatory · Varden",
+   "wraps": [
+    "ingest",
+    "archive",
+    "detect",
+    "locate",
+    "tremor",
+    "duty",
+    "level"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "seis-relay",
+   "from": "seis",
+   "to": "relay",
+   "label": "waveforms",
+   "variant": "emphasis"
+  },
+  {
+   "id": "gnss-relay",
+   "from": "gnss",
+   "to": "relay",
+   "label": "positions"
+  },
+  {
+   "id": "gas-relay",
+   "from": "gas",
+   "to": "relay",
+   "label": "SO₂ scans"
+  },
+  {
+   "id": "relay-ingest",
+   "from": "relay",
+   "to": "ingest",
+   "label": "UHF to fibre",
+   "variant": "emphasis"
+  },
+  {
+   "id": "ingest-archive",
+   "from": "ingest",
+   "to": "archive",
+   "label": "store",
+   "variant": "dashed"
+  },
+  {
+   "id": "ingest-detect",
+   "from": "ingest",
+   "to": "detect",
+   "label": "live stream",
+   "variant": "emphasis"
+  },
+  {
+   "id": "ingest-tremor",
+   "from": "ingest",
+   "to": "tremor",
+   "label": "amplitude"
+  },
+  {
+   "id": "detect-locate",
+   "from": "detect",
+   "to": "locate",
+   "label": "triggers",
+   "variant": "emphasis"
+  },
+  {
+   "id": "locate-duty",
+   "from": "locate",
+   "to": "duty",
+   "label": "event list",
+   "variant": "emphasis"
+  },
+  {
+   "id": "tremor-duty",
+   "from": "tremor",
+   "to": "duty",
+   "label": "RSAM rise"
+  },
+  {
+   "id": "duty-level",
+   "from": "duty",
+   "to": "level",
+   "label": "raise or lower",
+   "variant": "security"
+  },
+  {
+   "id": "level-vona",
+   "from": "level",
+   "to": "vona",
+   "label": "issue"
+  },
+  {
+   "id": "level-bulletin",
+   "from": "level",
+   "to": "bulletin",
+   "label": "publish"
+  }
+ ]
+}

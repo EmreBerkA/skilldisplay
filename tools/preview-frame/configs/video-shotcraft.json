@@ -1,0 +1,36 @@
+{
+  "skill": "Video Shotcraft",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "A launch film for Saggar, our kiln log app: real screens, the live firing as hero.",
+  "process": {
+    "files": [
+      "capture/capture.mjs",
+      "src/live-layout.json",
+      "src/Spotlight.tsx",
+      "src/Deal.tsx",
+      "src/Promo.tsx"
+    ],
+    "codeTitle": "src/Deal.tsx",
+    "code": [
+      "// deck-deal-flyin: 24 real tile cutouts dealt into the page grid",
+      "cue: START + 3.6 * k - 0.07 * k * (k - 1),",
+      "const z = f < c.cue ? c.pz : zDive * (1 - settle);",
+      "const SETTLE = Easing.bezier(0.3, 0, 0.25, 1.15);",
+      "<Img src={staticFile('textures/live/glazes-empty.png')} … />"
+    ],
+    "renderTitle": "Render",
+    "command": "$ npx remotion render src/index.ts SaggarPromo out/promo-v4.mp4",
+    "counter": {
+      "template": "Rendered {n}/360",
+      "from": 1,
+      "to": 360
+    },
+    "done": "+  out/promo-v4.mp4 41 MB"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.0
+  }
+}
