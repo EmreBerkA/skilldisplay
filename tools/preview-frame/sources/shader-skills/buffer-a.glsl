@@ -63,31 +63,78 @@ vec4 diskSample(vec3 p, float g, float t) {
 }
 
 // ---- sky (seen through the lens) ------------------------------------------------------------------
-vec3 sky(vec3 dir) {
-        vec3 col = vec3(0.0016, 0.0015, 0.0014);
-    // A faint warm dust band tilted across the sky.
-    float band = exp(-14.0 * pow(dot(dir, normalize(vec3(0.25, 0.92, -0.3))), 2.0));
-    float dust = 0.5 + 0.5 * fbm(dir * 3.0, 5, 2.02, 0.52);
-    col += vec3(0.020, 0.0145, 0.010) * band * dust * dust;
-    // Two layers of stars in 3D direction cells (no stretching at the poles); colour and brightness per cell.
-    for (int k = 0; k < 2; k++) {
-        float scale = k == 0 ? 34.0 : 80.0;
-        vec3 cell = dir * scale + float(k) * 19.0;
-        vec3 id = floor(cell);
-        vec3 h = hash33(id + 113.0 * float(k));
-        vec3 star = id + mix(vec3(0.25), vec3(0.75), h);
-        float d2 = dot2(cell - star) - pow(dot(cell - star, dir), 2.0);
-        float on = step(STAR_DENSITY - 0.03 * float(k), hash13(id * 1.31 + 7.0));
-        float sigma = 0.7 * scale * 2.0 / (iResolution.y * 3.0); // about 0.7 px, in cell units
-        float mag = (k == 0 ? 6.0 : 2.2) * (0.15 + 0.85 * h.z * h.z * h.z);
-        col += on * mag * exp(-0.5 * d2 / (sigma * sigma))
-             * mix(vec3(1.0, 0.72, 0.46), vec3(0.85, 0.9, 1.0), h.x);
+// The sky is at infinity, so stars move only when the camera turns or the lens changes. Each pixel
+// knows how its four rays map onto the sky (the lens Jacobian J, in radians per pixel), and every star
+// is drawn as the camera's own point-spread function carried back through J: an anisotropic Gaussian
+// with the star's whole flux. Far from the hole that is a steady 0.6 px point; near it the same star
+// stretches into a thin arc and brightens with the magnification, as a real lens would show it.
+const float STAR_PSF     = 0.62;    // camera point-spread, sigma in pixels
+const float STAR_FLUX    = 0.36;    // flux of the faintest catalogue star (linear HDR x pixels^2)
+const float STAR_RANGE   = 300.0;   // brightest / faintest
+const float MAX_MAGNIFY  = 3.0;     // brightest a lensed star image may get (a star crossing the ring flares, but never pops)
+const float STAR_MARGIN  = 0.03;    // keeps stars off the cube-face seams (in cells)
+
+// A cube map with an equal-angle warp gives near-uniform cells and no pole; each layer turns the cube
+// differently so face seams and grids never line up.
+mat3 layerFrame(int k) {
+    vec3 a = normalize(k == 0 ? vec3(0.31, 0.87, -0.39) : k == 1 ? vec3(-0.72, 0.18, 0.67) : vec3(0.12, -0.53, 0.84));
+    vec3 b = normalize(cross(a, k == 1 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+    return mat3(b, cross(a, b), a);
+}
+
+// Adds the stars of one layer near direction d: the 3 x 3 cells around it, so a kernel is never cut.
+// P is the 2x2 inverse covariance in the tangent basis (e1, e2) at d; norm turns flux into radiance.
+vec3 starLayer(vec3 d, vec3 e1, vec3 e2, mat2 P, float norm, int k, float cells, float occupancy) {
+    mat3 F = layerFrame(k);
+    vec3 q = d * F;                                   // direction in the layer's frame
+    vec3 aq = abs(q);
+    int axis = aq.x > aq.y ? (aq.x > aq.z ? 0 : 2) : (aq.y > aq.z ? 1 : 2);
+    float major = q[axis];
+    vec2 fc = axis == 0 ? q.yz : axis == 1 ? q.zx : q.xy;
+    vec2 w = atan(fc / abs(major)) * (4.0 / PI);      // equal-angle face coordinates in [-1, 1]
+    vec2 base = floor((w * 0.5 + 0.5) * cells);
+    float face = float(axis) * 2.0 + (major > 0.0 ? 1.0 : 0.0);
+    vec3 col = vec3(0.0);
+    for (int j = 0; j < 9; j++) {
+        vec2 cell = base + vec2(float(j % 3) - 1.0, float(j / 3) - 1.0);
+        if (cell.x < 0.0 || cell.y < 0.0 || cell.x >= cells || cell.y >= cells) continue;
+        vec3 h = hash33(vec3(cell, face + 8.0 * float(k)));
+        if (h.z > occupancy) continue;
+        vec3 h2 = hash33(vec3(cell + 517.0, face + 8.0 * float(k) + 61.0));
+        vec2 sg = cell + mix(vec2(STAR_MARGIN), vec2(1.0 - STAR_MARGIN), h.xy);
+        vec2 sf = tan((sg / cells * 2.0 - 1.0) * (PI / 4.0));
+        vec3 sq = axis == 0 ? vec3(sign(major), sf.x, sf.y) : axis == 1 ? vec3(sf.y, sign(major), sf.x) : vec3(sf.x, sf.y, sign(major));
+        vec3 off = F * normalize(sq) - d;             // star direction minus view direction
+        vec2 o = vec2(dot(off, e1), dot(off, e2));
+        float m = dot(o, P * o);
+        if (!(m >= 0.0 && m < 25.0)) continue;
+        // Power-law counts, N(>F) ~ F^-1.5 (stars spread evenly through space): many faint, very few bright.
+        float flux = STAR_FLUX * min(pow(max(h2.x, 1e-4), -1.0 / 1.5), STAR_RANGE);
+        // Colour temperature: mostly warm to cool white, a few hot blue-white; desaturated as the eye sees them.
+        float kelvin = h2.y < 0.12 ? mix(9000.0, 15000.0, h2.z) : mix(3300.0, 7600.0, h2.z * h2.z);
+        vec3 tint = blackbody(kelvin);
+        tint = mix(vec3(1.0), tint / luminance(tint), 0.55);
+        col += tint * flux * norm * exp(-0.5 * m);
     }
     return col;
 }
 
+vec3 sky(vec3 dir, vec3 e1, vec3 e2, mat2 P, float norm) {
+    vec3 col = vec3(0.0016, 0.0015, 0.0014);
+    // A faint warm dust band tilted across the sky.
+    float band = exp(-14.0 * pow(dot(dir, normalize(vec3(0.25, 0.92, -0.3))), 2.0));
+    float dust = 0.5 + 0.5 * fbm(dir * 3.0, 5, 2.02, 0.52);
+    col += vec3(0.020, 0.0145, 0.010) * band * dust * dust;
+    col += starLayer(dir, e1, e2, P, norm, 0, 34.0, 0.55);
+    col += starLayer(dir, e1, e2, P, norm, 1, 52.0, 0.55);
+    col += starLayer(dir, e1, e2, P, norm, 2, 78.0, 0.60);
+    return col;
+}
+
 // ---- one ray --------------------------------------------------------------------------------------
-vec3 traceRay(vec2 uv, Shot s, float t) {
+vec3 traceRay(vec2 uv, Shot s, float t, out float transmitOut, out vec3 skyDir) {
+    transmitOut = 0.0;
+    skyDir = vec3(0.0);
     vec3 radial = vec3(0.0, sin(s.incline), cos(s.incline));
     vec3 ro = s.radius * radial;
     vec3 rd = cameraRay(cameraMatrix(ro, vec3(0.0), 0.0), rot2(s.roll) * (uv + s.offset), s.focal);
@@ -133,13 +180,19 @@ vec3 traceRay(vec2 uv, Shot s, float t) {
         }
         if (transmit < 0.01) return col;
         if (next.x >= 1.0 || sine < 1e-7) return col; // captured: the shadow
+        if (next.x <= 0.0 && orbit.y >= 0.0) return col; // a steep inbound ray overshot in one step: captured
         if (next.x <= 0.0) {
-            float escape = phi + ANGLE_STEP * orbit.x / (orbit.x - next.x);
-            vec3 dir = cos(escape) * radial + sin(escape) * side;
+            // Escaped. From the last state, the rest of the path is a straight line (the remaining bend
+            // out here is far below a pixel), so its direction at infinity is exact and smooth from
+            // pixel to pixel: no interpolation inside the integration step.
+            float escape = phi + atan(orbit.x, -orbit.y);
+            skyDir = cos(escape) * radial + sin(escape) * side;
+            transmitOut = transmit;
 #if DEBUG_MODE >= 3
+            transmitOut = 0.0;
             return col + transmit * vec3(0.02);
 #else
-            return col + transmit * sky(dir);
+            return col;
 #endif
         }
         orbit = next;
@@ -150,15 +203,63 @@ vec3 traceRay(vec2 uv, Shot s, float t) {
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float t = iTime;
     Shot s = shotAt(t);
-    // Four rotated-grid rays. Average in a compressed space (c / (1 + luma)) so hot disk edges
-    // against the shadow stay antialiased in HDR, then expand back for the bloom pass.
+    // Four rotated-grid rays. The disk is averaged in a compressed space (c / (1 + luma)) so hot edges
+    // against the shadow stay antialiased in HDR. The sky is added linearly afterwards, so a star's
+    // brightness never depends on where it falls between the four rays.
     const vec2 grid[4] = vec2[4](vec2(0.125, 0.375), vec2(-0.375, 0.125), vec2(0.375, -0.125), vec2(-0.125, -0.375));
     vec3 sum = vec3(0.0);
+    vec3 dirs[4];
+    float trans[4];
+    int escaped = 0;
     for (int k = 0; k < 4; k++) {
         vec2 uv = (2.0 * (fragCoord + grid[k]) - iResolution.xy) / iResolution.y;
-        vec3 c = traceRay(uv, s, t);
+        vec3 c = traceRay(uv, s, t, trans[k], dirs[k]);
         sum += c / (1.0 + luminance(c));
+        if (dot(dirs[k], dirs[k]) > 0.5) escaped++;
     }
     sum *= 0.25;
-    fragColor = vec4(sum / max(1.0 - luminance(sum), 1e-3), 1.0);
+    vec3 col = sum / max(1.0 - luminance(sum), 1e-3);
+
+#if DEBUG_MODE < 3
+    if (escaped > 0) {
+        // The lens Jacobian from the four rays (least squares; the grid's second moment is 0.3125 I).
+        vec3 mean = vec3(0.0);
+        float meanTrans = 0.0;
+        for (int k = 0; k < 4; k++) { mean += dirs[k]; meanTrans += 0.25 * trans[k]; }
+        mean = normalize(mean);
+        vec3 e1 = normalize(cross(mean, abs(mean.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+        vec3 e2 = cross(mean, e1);
+        float pixelAngle = 2.0 / (iResolution.y * s.focal); // unlensed: radians per pixel
+        mat2 J = mat2(pixelAngle, 0.0, 0.0, pixelAngle);
+        if (escaped == 4) {
+            vec2 cx = vec2(0.0), cy = vec2(0.0);
+            for (int k = 0; k < 4; k++) {
+                vec3 dd = dirs[k] - mean;
+                vec2 o = vec2(dot(dd, e1), dot(dd, e2));
+                cx += o * grid[k].x;
+                cy += o * grid[k].y;
+            }
+            J = mat2(cx, cy) / 0.3125;
+        }
+        // Star kernel in sky angles: the camera PSF pulled back through J, never narrower than a tiny
+        // intrinsic size and never wider than the cell margin (only inside the caustic, where it is a blur).
+        float sig = STAR_PSF;
+        mat2 C = J * transpose(J) * (sig * sig);
+        // Keep C well conditioned (it is near singular on the caustics around the photon ring).
+        float floorVar = max(pow(0.04 * pixelAngle, 2.0), 1e-3 * (C[0][0] + C[1][1]));
+        C += mat2(floorVar, 0.0, 0.0, floorVar);
+        float detC = max(determinant(C), 1e-30);
+        // Radiance per unit flux: a Gaussian of sigma STAR_PSF pixels whose total is the star's flux times
+        // the lens magnification mu = pixelAngle^2 / |det J| (dimmer where the sky is squeezed, brighter
+        // along the Einstein ring). Written with det C so it stays finite on the caustics; mu is capped.
+        float norm = min(pixelAngle * pixelAngle / (TAU * sqrt(detC)), MAX_MAGNIFY / (TAU * sig * sig));
+        float capVar = pow(0.5 * PI / 78.0 / 3.0, 2.0); // 3 sigma within one cell of the finest layer
+        float tr = C[0][0] + C[1][1];
+        if (tr > capVar) C *= capVar / tr;      // only on the caustics, where a star is a blur anyway
+        mat2 P = inverse(C);
+        // One sky lookup per pixel: the kernel already spans the pixel footprint.
+        col += meanTrans * sky(mean, e1, e2, P, norm);
+    }
+#endif
+    fragColor = vec4(col, 1.0);
 }
