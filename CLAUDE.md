@@ -33,4 +33,5 @@ Owner: Emre. He reviews every change and makes commits himself.
 - Secrets (API keys, tokens) never go into the repo. Use GitHub Secrets / environment variables.
 - Do not commit or push unless Emre explicitly asks. In scheduled background runs, commit only to the `nightly` branch, never to `main`.
 - No `Co-Authored-By` lines or any Claude/AI attribution in commits, PRs or code.
+- Commit as Emre: before the first commit in any run, set `git config user.name "Emre Berk Aktepe"` and `git config user.email "268146031+EmreBerkA@users.noreply.github.com"` (his GitHub noreply address).
 - Work from `BACKLOG.md`: take the first unchecked task, do only that task, check it off, and add a short note under it on what was done.
