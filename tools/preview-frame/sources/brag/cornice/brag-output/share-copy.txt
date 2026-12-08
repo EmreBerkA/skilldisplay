@@ -1,0 +1,1 @@
+Cornice: the Skarda avalanche bulletin, slope by slope. Tap the direction your line faces, set its elevation and angle, and see the danger there, not just the region's average.

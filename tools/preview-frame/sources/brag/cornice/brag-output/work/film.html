@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cornice · brag</title>
+<!-- the project's own stylesheet, fonts and components -->
+<link rel="stylesheet" href="/styles.css">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--night); }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(1100px 820px at 72% 46%, #1d1d1b 0%, var(--night) 70%); }
+  #cam { position: absolute; left: 0; top: 0; width: 1440px; transform-origin: 0 0; }
+  #cam .app { padding-bottom: 0; }
+
+  #s1 { position: absolute; left: 150px; top: 0; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+  #s1 .kick { display: flex; align-items: center; gap: 16px; font: 650 22px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist); margin-bottom: 34px; }
+  #s1 .kick .mark { width: 40px; height: 27px; fill: var(--snow); }
+  #s1 h1 { font: 760 128px/0.94 var(--cond); letter-spacing: -0.012em; color: var(--snow); }
+  #s1 h1 span { display: block; }
+  #s1 h1 .accent { color: var(--l3); }
+  #hookRose { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #hookRose .rose-label { font-size: 15px; }
+  #hookRose .rose-label.minor { font-size: 11.5px; }
+
+  #outro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #outro .lock { display: flex; align-items: center; gap: 34px; }
+  #outro .mark { width: 150px; height: 100px; fill: var(--snow); }
+  #outro .wm { font: 760 196px/0.8 var(--cond); letter-spacing: -0.01em; color: var(--snow); padding-top: 10px; }
+  #outro p { margin-top: 44px; font: 450 38px/1.2 var(--sans); color: var(--mist); }
+  #outro p b { color: var(--snow); font-weight: 650; }
+  #outro .rule { width: 120px; height: 4px; background: var(--l3); margin-top: 40px; transform-origin: 0 50%; }
+
+  #pointer { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  #pointer .dot { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: rgba(237,236,235,0.92); box-shadow: 0 6px 18px rgba(0,0,0,0.45); }
+  #pointer .ring { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--snow); }
+  .caret { display: inline-block; width: 3px; height: 0.82em; margin-left: 3px; background: var(--snow); vertical-align: -0.04em; }
+</style>
+<script>window.__BRAG__ = true;</script>
+</head>
+<body>
+<div id="stage">
+  <div id="cam"><div id="app" class="app"></div></div>
+  <div id="s1">
+    <div class="kick"><span id="kmark"></span>Cornice · Skarda Range</div>
+    <h1><span class="l1">Avalanche danger,</span><span class="l2 accent">slope by slope.</span></h1>
+  </div>
+  <div id="hookRose"></div>
+  <div id="outro">
+    <div class="lock"><span id="omark"></span><span class="wm">Cornice</span></div>
+    <p>The Skarda bulletin, <b>every morning at 07:30.</b></p>
+    <div class="rule"></div>
+  </div>
+  <div id="pointer"><div class="ring"></div><div class="dot"></div></div>
+</div>
+<script type="module">
+import { bulletin as b } from "/bulletin.js";
+import { rose, mark, levelAt } from "/components.js";
+import { mount, pick, showVerdict } from "/app.js";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, d) => clamp((t - a) / d);
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eOut5 = (x) => 1 - Math.pow(1 - x, 5);
+const eIn = (x) => x * x * x;
+const eIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => `rgb(${hex(a).map((v, i) => Math.round(lerp(v, hex(b)[i], t))).join(",")})`;
+const LV = { 0: "#2a2a28", 1: "#6fa85a", 2: "#e6c24a", 3: "#ee8a35" };
+
+// ---------- build: the real app, the hook rose, the marks ----------
+const app = mount($("#app"));
+const cam = $("#cam");
+$("#kmark").innerHTML = mark();
+$("#omark").innerHTML = mark();
+const hook = $("#hookRose");
+hook.innerHTML = rose(b);
+const HOOK = { x: 1092, y: 176, w: 728 };
+const ASPECT = 1, ELEV = 2450, ANGLE = 38; // NE, 2450 m, 38°
+const BAND = levelAt(b, ASPECT, ELEV).band;
+
+await document.fonts.ready;
+await Promise.all([...document.fonts].map((f) => f.load()));
+
+// camera: scale s, app point (ax, ay) at screen centre
+function camAt(s, ax, ay) { cam.style.transform = `translate(${960 - ax * s}px, ${540 - ay * s}px) scale(${s})`; }
+const rectIn = (el) => { // element rect in app coordinates (camera at identity)
+  const r = el.getBoundingClientRect(), a = $("#app").getBoundingClientRect();
+  return { x: r.left - a.left, y: r.top - a.top, w: r.width, h: r.height };
+};
+cam.style.transform = "none";
+showVerdict(app, ASPECT, ELEV, ANGLE);
+const R = {
+  rose: rectIn($(".check-rose svg")),
+  check: rectIn($(".check")),
+  checkRose: rectIn($(".check-rose")),
+  verdict: rectIn($(".verdict")),
+  knobTrack: rectIn($(".slider")),
+  angle: rectIn($(".f-angle")),
+};
+$(".verdict").hidden = true;
+const verdictIn = () => $(".verdict-in");
+showVerdict(app, ASPECT, ELEV, ANGLE); $(".verdict").hidden = true;
+
+// camera keyframes (app coordinates)
+const WIDE0 = { s: 1.19, x: 720, y: 470 }, WIDE1 = { s: 1.225, x: 724, y: 462 };
+const fy0 = R.checkRose.y - 26, fy1 = R.verdict.y + R.verdict.h + 58;
+const FOCUS = { s: Math.min(1080 / (fy1 - fy0), 1.6), x: R.check.x + R.check.w / 2, y: (fy0 + fy1) / 2 };
+function camState(t) {
+  if (t < 5.0) { const k = prog(t, 2.5, 2.5); return { s: lerp(WIDE0.s, WIDE1.s, k), x: lerp(WIDE0.x, WIDE1.x, k), y: lerp(WIDE0.y, WIDE1.y, k) }; }
+  const k = eIO(prog(t, 5.0, 0.8)), d = prog(t, 5.8, 2.7) * 0.02;
+  return { s: lerp(WIDE1.s, FOCUS.s, k) * (1 + d), x: lerp(WIDE1.x, FOCUS.x, k), y: lerp(WIDE1.y, FOCUS.y, k) };
+}
+const LAND = 3.3;
+const roseAt = (c) => ({ x: 960 + (R.rose.x - c.x) * c.s, y: 540 + (R.rose.y - c.y) * c.s, w: R.rose.w * c.s });
+const LANDRECT = roseAt(camState(LAND));
+
+// page blocks and when they arrive (s)
+const BLOCKS = [
+  [".check", 2.62], [".top", 2.78], [".hero .eyebrow", 2.86], [".hero .tile--xl", 2.92], [".hero-level", 3.0], [".hero-line", 3.1],
+  [".check-head", 3.2], [".fields", 3.3], [".split-row:nth-child(1)", 3.36], [".split-row:nth-child(2)", 3.44],
+  [".problems .eyebrow", 3.5], [".problem:nth-of-type(1)", 3.56], [".problem:nth-of-type(2)", 3.64],
+].map(([s, t]) => [$(s, app), t]);
+const massif = $(".massif", app);
+const appRose = $(".check-rose", app);
+const hookCells = $$(".cell", hook);
+const RING = { low: 0.22, mid: 0.62, high: 1.02 };
+
+function setOp(el, t, a, d = 0.5, dy = 22) {
+  const k = eOut(prog(t, a, d));
+  el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`;
+}
+
+// ---------- the timeline: every frame a pure function of t ----------
+function seek(t) {
+  // scene 1: hook
+  const s1out = eIn(prog(t, 2.5, 0.28));
+  const lines = $$("#s1 .kick, #s1 h1 span");
+  [0.12, 0.34, 0.52].forEach((a, i) => {
+    const k = eOut5(prog(t, a, 0.6));
+    lines[i].style.opacity = k * (1 - s1out);
+    lines[i].style.transform = `translateY(${(1 - k) * 46 - s1out * 30}px)`;
+  });
+  // rose: grey base, then colour climbs from the valley ring to the summit
+  hookCells.forEach((c) => {
+    const band = c.dataset.band, i = +c.dataset.aspect, lvl = b.rose[band][i];
+    const a = RING[band] + ((i + 8 - 0) % 8) * 0.045;
+    const k = eOut(prog(t, a, 0.42));
+    c.style.fill = mix(LV[0], LV[lvl], k);
+    c.style.transform = `scale(${1 - (1 - eOut(prog(t, a, 0.5))) * 0.035})`;
+  });
+  const base = eOut(prog(t, 0.0, 0.45));
+  // rose flight into the page
+  const f = eIO(prog(t, 2.55, LAND - 2.55));
+  const push = 1 + prog(t, 0, 2.55) * 0.03;
+  const r0 = { x: HOOK.x - HOOK.w * (push - 1) / 2, y: HOOK.y - HOOK.w * (push - 1) / 2, w: HOOK.w * push };
+  const rr = t < 2.55 ? r0 : { x: lerp(r0.x, LANDRECT.x, f), y: lerp(r0.y, LANDRECT.y, f), w: lerp(r0.w, LANDRECT.w, f) };
+  hook.style.transform = `translate(${rr.x}px, ${rr.y}px) scale(${rr.w / 432})`;
+  hook.style.width = "432px";
+  hook.style.opacity = t < LAND ? base : 0;
+  appRose.style.visibility = t < LAND ? "hidden" : "visible";
+
+  // scene 2-3: the page
+  const c = camState(t);
+  camAt(c.s, c.x, c.y);
+  const out = eIn(prog(t, 8.45, 0.4));
+  cam.style.opacity = t < 2.5 ? 0 : 1 - out;
+  cam.style.transform += ` scale(${1 + out * 0.04})`;
+  BLOCKS.forEach(([el, a]) => setOp(el, t, a, 0.55, 20));
+  $(".check", app).style.transform = "none";
+  const mk = eIO(prog(t, 3.14, 0.7));
+  massif.style.clipPath = `inset(0 ${100 - mk * 100}% 0 0)`;
+  // dim everything but the slope check
+  const dim = 1 - 0.9 * eIO(prog(t, 5.0, 0.7));
+  [$(".col-a", app), $(".top", app)].forEach((el) => (el.style.opacity = dim));
+
+  // scene 3: the slope check in use
+  const tapped = t >= 5.95;
+  const drag = eIO(prog(t, 6.2, 0.5));
+  const elev = Math.round(lerp(1900, ELEV, drag) / 10) * 10;
+  pick(app, tapped ? ASPECT : -1, levelAt(b, ASPECT, elev).band); // the outline climbs a ring as the slider passes 2200 m
+  if (!tapped) $(".f-aspect", app).textContent = "–";
+  const pk = $(".check .pick", app);
+  pk.style.opacity = tapped ? eOut(prog(t, 5.95, 0.15)) : 0;
+  $(".f-elev", app).textContent = `${elev.toLocaleString("en-GB")} m`;
+  const pct = ((elev - 1000) / 2500) * 100;
+  $(".slider-fill", app).style.width = pct + "%";
+  $(".slider-knob", app).style.left = pct + "%";
+  const typed = t >= 6.96 ? "38" : t >= 6.84 ? "3" : "";
+  const caret = t >= 6.74 && t < 7.2 && Math.floor((t - 6.74) / 0.25) % 2 === 0;
+  $(".f-angle", app).innerHTML = typed
+    ? `<span class="f-angle-v">${typed}</span>${caret ? '<i class="caret"></i>' : ""}°`
+    : `<span class="f-angle-v" style="color:var(--dim)">–</span>${caret ? '<i class="caret"></i>' : ""}`;
+  const vd = $(".verdict", app);
+  vd.hidden = t < 7.02;
+  if (!vd.hidden) {
+    const k = eOut5(prog(t, 7.02, 0.5));
+    const v = verdictIn();
+    v.style.opacity = k; v.style.transform = `translateY(${(1 - k) * 26}px)`;
+  }
+
+  // pointer (screen space, follows the camera)
+  const sc = (ax, ay) => ({ x: 960 + (ax - c.x) * c.s, y: 540 + (ay - c.y) * c.s });
+  const cellEl = $(`.check .cell[data-aspect="${ASPECT}"][data-band="mid"]`, app); // tapped at 1,900 m
+  const cr = cellEl.getBoundingClientRect();
+  const pCell = { x: cr.left + cr.width * 0.5, y: cr.top + cr.height * 0.52 };
+  const pKnob0 = sc(R.knobTrack.x + R.knobTrack.w * 0.36, R.knobTrack.y + 1);
+  const pKnob1 = sc(R.knobTrack.x + R.knobTrack.w * ((ELEV - 1000) / 2500), R.knobTrack.y + 1);
+  const pAngle = sc(R.angle.x + 112, R.angle.y + 30);
+  const pIn = { x: 1700, y: 1180 };
+  let p = pIn;
+  if (t >= 5.35) p = pCell;
+  for (const [a, z, from, to] of [[5.35, 5.88, pIn, pCell], [6.0, 6.2, pCell, pKnob0], [6.2, 6.7, pKnob0, pKnob1], [6.72, 6.9, pKnob1, pAngle]]) {
+    if (t >= a) { const k = z > a ? eIO(prog(t, a, z - a)) : 1; p = { x: lerp(from.x, to.x, k), y: lerp(from.y, to.y, k) }; }
+  }
+  const po = $("#pointer");
+  po.style.transform = `translate(${p.x}px, ${p.y}px)`;
+  po.style.opacity = t < 5.35 ? 0 : 1 - prog(t, 6.95, 0.3);
+  const press = (at) => Math.sin(Math.PI * prog(t, at - 0.06, 0.16));
+  const pr = Math.max(press(5.95), press(6.2) * 0.6, press(6.82));
+  $("#pointer .dot").style.transform = `scale(${1 - 0.2 * pr})`;
+  const rp = (at) => prog(t, at, 0.36);
+  const ring = t >= 6.82 ? rp(6.82) : t >= 5.95 ? rp(5.95) : 0;
+  $("#pointer .ring").style.opacity = ring > 0 && ring < 1 ? (1 - ring) * 0.9 : 0;
+  $("#pointer .ring").style.transform = `scale(${1 + eOut(ring) * 1.6})`;
+
+  // scene 4: outro
+  const o = $("#outro");
+  o.style.display = t < 8.7 ? "none" : "flex";
+  const fin = 1 - prog(t, 10.6, 0.4);
+  const mw = eOut(prog(t, 8.8, 0.5));
+  $("#omark svg").style.clipPath = `inset(${(1 - mw) * 100}% 0 0 0)`;
+  setOp($("#omark"), t, 8.8, 0.5, 30);
+  setOp($("#outro .wm"), t, 8.92, 0.55, 40);
+  setOp($("#outro p"), t, 9.12, 0.55, 26);
+  $("#outro .rule").style.transform = `scaleX(${eOut(prog(t, 9.3, 0.6))})`;
+  o.style.opacity = fin;
+  $("#outro .lock").parentElement.style.transform = `scale(${1 + prog(t, 8.8, 2.2) * 0.025})`;
+}
+window.seek = seek;
+window.ready = true;
+seek(0);
+</script>
+</body>
+</html>
