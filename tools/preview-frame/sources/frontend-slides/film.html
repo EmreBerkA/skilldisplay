@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>film</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,200..600&display=swap">
 <style>
   /* The film stage: 1920x1080 on the site's graphite ground. Everything inside the frames is the skill's output. */
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #141413; }
@@ -11,6 +12,9 @@
   .frame .sel { position: absolute; inset: -14px; border: 6px solid #f2a541; opacity: 0; pointer-events: none; }
   #deck { opacity: 0; }
   #dip { position: fixed; inset: 0; background: #141413; opacity: 0; }
+  /* explainer only (?credits): the end line on where the images come from */
+  #credit { position: fixed; left: 132px; bottom: 44px; font: 400 17px/1 'Martian Mono', monospace; font-variation-settings: 'wdth' 87.5;
+            letter-spacing: 0.06em; color: #9d9a93; opacity: 0; display: none; }
 </style>
 </head>
 <body>
@@ -18,6 +22,7 @@
   <div class="frame" id="b"><iframe src="style-b.html?film"></iframe></div>
   <div class="frame" id="deck"><iframe src="what-the-lamp-found.html?film"></iframe></div>
   <div class="frame" id="c"><iframe src="style-c.html?film"></iframe><div class="sel"></div></div>
+  <div id="credit">Images: drawn for this preview (procedural plates and renders), no photos. See source README.</div>
   <div id="dip"></div>
 <script>
 // Every frame is a pure function of t: CSS animations and transitions inside each frame are paused
@@ -29,11 +34,11 @@ const lin = (t, a, b) => clamp((t - a) / (b - a));
 
 const T = {
   show: { a: 0.15, b: 0.45, c: 0.75 },        // previews appear and play their own title reveals
-  pick: 2.65,                                  // the chosen preview is outlined, the others dim
-  zoom: [3.15, 4.25],                          // camera pushes into the chosen preview
-  deckIn: [4.15, 4.45],                        // the real deck takes over under it (same title slide)
-  slides: [[5.45, 1], [8.75, 3]],              // arrow-key advances: the descent, then the finds
-  end: 11.8,
+  pick: 2.5,                                   // the chosen preview is outlined, the others dim
+  zoom: [3.0, 4.1],                            // camera pushes into the chosen preview
+  deckIn: [4.0, 4.3],                          // the real deck takes over under it (same title slide)
+  slides: [[5.75, 1], [8.95, 3]],              // arrow-key advances: the descent, then the finds
+  end: 12.0,
 };
 // thumbnails: 560x315, 52 px apart, centred
 const W = 560, G = 52, S = W / 1920, X0 = (1920 - 3 * W - 2 * G) / 2, Y0 = Math.round((1080 - 1080 * S) / 2);
@@ -103,6 +108,8 @@ window.__frame = (t) => {
   });
   document.getElementById('deck').style.opacity = lin(t, T.deckIn[0], T.deckIn[1]);
   document.getElementById('dip').style.opacity = lin(t, T.end - 0.4, T.end);
+  const cr = document.getElementById('credit');
+  if (location.search.includes('credits')) { cr.style.display = 'block'; cr.style.opacity = 0.9 * out(lin(t, 10.3, 10.8)); }
 };
 window.__end = T.end;
 </script>

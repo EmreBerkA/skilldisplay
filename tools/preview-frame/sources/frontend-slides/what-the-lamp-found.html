@@ -136,6 +136,27 @@
 .slide.visible .reveal-rule { transform: scaleX(1); transition: transform 1.2s var(--ease-out-expo) calc(0.2s + var(--delay, 0s)); }
 
 /* ===========================================
+   IMAGES: the plates and survey renders from the talk's image folder (assets/)
+   They come up as if the lamp were finding them: from dark, a slow drift into place.
+   =========================================== */
+.img { position: absolute; pointer-events: none; }
+.img img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
+.lamp-in {
+    opacity: 0; filter: brightness(0.2); transform: translateX(-36px);
+    transition: opacity 0s 0.5s, filter 0s 0.5s, transform 0s 0.5s;
+}
+.slide.visible .lamp-in {
+    opacity: 1; filter: none; transform: none;
+    transition: opacity 1.3s ease calc(0.1s + var(--delay, 0s)), filter 2.6s var(--ease-out-expo) calc(0.1s + var(--delay, 0s)), transform 3.4s var(--ease-out-expo) calc(0.1s + var(--delay, 0s));
+}
+.drift { width: 100%; height: 100%; animation: drift 9s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-22px, 9px) rotate(-0.5deg); } }
+.plate-cap {
+    position: absolute; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cold);
+}
+.plate-cap b { color: var(--bone-dim); font-weight: 400; }
+
+/* ===========================================
    SHARED TYPE AND CHROME
    =========================================== */
 .content { position: absolute; inset: var(--pad-y) var(--pad-x); }
@@ -158,8 +179,15 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
 /* ===========================================
    SLIDE 1: TITLE
    =========================================== */
+/* the snailfish swims in from the dark toward the lamp, behind the title */
+.title-slide .hero {
+    left: 250px; top: 250px; width: 1500px; height: 750px;
+    -webkit-mask-image: linear-gradient(100deg, transparent 6%, rgba(0,0,0,0.28) 34%, rgba(0,0,0,0.9) 62%, #000 80%);
+            mask-image: linear-gradient(100deg, transparent 6%, rgba(0,0,0,0.28) 34%, rgba(0,0,0,0.9) 62%, #000 80%);
+}
+.title-slide .plate-cap { right: 250px; bottom: 88px; }
 .title-slide h1 {
-    position: absolute; left: var(--pad-x); top: 300px;
+    position: absolute; left: var(--pad-x); top: 250px;
     font-size: var(--title-size);
     line-height: 0.94;
     letter-spacing: -0.025em;
@@ -167,9 +195,9 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
 .title-slide h1 span { display: block; }
 .title-slide .kicker.top { position: absolute; left: var(--pad-x); top: var(--pad-y); }
 .title-slide .meta {
-    position: absolute; left: var(--pad-x); top: 760px; width: 1000px;
+    position: absolute; left: var(--pad-x); top: 880px; width: 1000px;
 }
-.title-slide .meta .rule { width: 980px; margin-bottom: 30px; }
+.title-slide .meta .rule { width: 760px; margin-bottom: 30px; }
 .title-slide .meta p { font-size: var(--body-size); color: var(--bone-dim); letter-spacing: 0.02em; }
 .title-slide .meta p em { font-style: normal; color: var(--bone); }
 
@@ -191,11 +219,23 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
     font-size: var(--body-size); line-height: 1.55; color: var(--bone-dim);
 }
 .descent .note em { font-style: normal; color: var(--bone); }
+.descent .seafloor {
+    left: 0; top: 360px; width: 1920px; height: 720px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 30%, #000 55%), linear-gradient(to right, transparent 8%, #000 55%);
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 30%, #000 55%), linear-gradient(to right, transparent 8%, #000 55%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+    opacity: 0; transition: opacity 0s 0.5s;
+}
+/* the floor comes up as the lamp gets near it, late in the descent */
+.slide.visible .seafloor { opacity: 0.7; transition: opacity 1.8s ease calc(var(--descent) * 0.5 + 0.55s); }
+.descent .plate-cap { left: 1200px; top: 400px; }
 .profile { position: absolute; left: var(--pad-x); top: 556px; width: 1600px; height: 400px; overflow: visible; }
-.profile .grid line { stroke: var(--cold); stroke-width: 1; opacity: 0.45; }
+.profile .grid line { stroke: var(--cold); stroke-width: 1; opacity: 0.4; }
+.profile .path-under { fill: none; stroke: #0e1213; stroke-width: 14; opacity: 0.7; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s 0.5s; }
+.slide.visible .profile .path-under { stroke-dashoffset: 0; transition: stroke-dashoffset var(--descent) var(--ease-descent) 0.55s; }
 .profile .grid text, .profile .axis text { fill: var(--cold); font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.08em; }
 .profile .path {
-    fill: none; stroke: var(--lamp); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
+    fill: none; stroke: var(--lamp); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round;
     stroke-dasharray: 1; stroke-dashoffset: 1;
     transition: stroke-dashoffset 0s 0.5s;
 }
@@ -204,7 +244,7 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
 .slide.visible .profile .floor { opacity: 1; transform: none; transition: opacity 0.3s ease calc(var(--descent) + 0.5s), transform 0.7s var(--ease-out-expo) calc(var(--descent) + 0.5s); }
 .profile .floor-halo { fill: none; stroke: var(--lamp); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity 0s 0.5s, transform 0s 0.5s; }
 .slide.visible .profile .floor-halo { opacity: 0.6; transform: scale(2.6); transition: opacity 0.4s ease calc(var(--descent) + 0.6s), transform 1.4s var(--ease-out-expo) calc(var(--descent) + 0.6s); }
-.profile .tag { fill: var(--bone-dim); font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.06em; opacity: 0; transition: opacity 0s 0.5s; }
+.profile .tag { fill: var(--bone); paint-order: stroke; stroke: #0e1213; stroke-width: 6px; stroke-linejoin: round; font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.06em; opacity: 0; transition: opacity 0s 0.5s; }
 .slide.visible .profile .tag { opacity: 1; transition: opacity 0.8s ease calc(var(--descent) + 0.65s); }
 .slide.visible .profile .tag.mid { transition-delay: 1.5s; }
 
@@ -223,14 +263,20 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
    SLIDE 4: THREE FINDS (columns hung from a depth line)
    =========================================== */
 .finds .kicker { position: absolute; left: var(--pad-x); top: var(--pad-y); }
-.finds h2 { position: absolute; left: var(--pad-x); top: 170px; font-size: var(--h2-size); line-height: 1; letter-spacing: -0.015em; }
-.finds .cols { position: absolute; left: var(--pad-x); top: 430px; width: 1560px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 72px; }
-.find { position: relative; padding-top: 44px; }
-.find .rule { position: absolute; left: 0; right: 0; top: 0; }
-.find .depth { font-size: 46px; color: var(--lamp); letter-spacing: -0.01em; font-weight: 300; font-variation-settings: 'wdth' 75; }
-.find h3 { font-family: var(--font-display); font-weight: 400; font-size: 60px; line-height: 1.05; margin: 26px 0 22px; }
-.find p { font-size: 22px; line-height: 1.6; color: var(--bone-dim); max-width: 440px; min-height: calc(3 * 1.6em); }
-.find .bar { position: relative; height: 3px; margin-top: 46px; background: rgba(95,116,115,0.35); }
+.finds h2 { position: absolute; left: var(--pad-x); top: 160px; font-size: 84px; line-height: 1; letter-spacing: -0.015em; }
+.finds .cols { position: absolute; left: var(--pad-x); top: 290px; width: 1560px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 72px; }
+.find { position: relative; padding-top: 330px; }
+.find .plate { position: absolute; left: -10px; right: -10px; top: 0; height: 292px; }
+.find .plate img { object-fit: contain; }
+.find .plate.cover img { object-fit: cover; }
+.find .plate .plate-cap { left: 10px; top: 4px; }
+.find .plate.fish img { transform: scale(1.22) translateX(-1%); }
+.find .plate.cover img { -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 55%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 60% 62% at 50% 55%, #000 55%, transparent 100%); }
+.find .rule { position: absolute; left: 0; right: 0; top: 314px; }
+.find .depth { margin-top: 30px; font-size: 46px; color: var(--lamp); letter-spacing: -0.01em; font-weight: 300; font-variation-settings: 'wdth' 75; }
+.find h3 { font-family: var(--font-display); font-weight: 400; font-size: 58px; line-height: 1.05; margin: 18px 0 18px; }
+.find p { font-size: 22px; line-height: 1.6; color: var(--bone-dim); max-width: 440px; min-height: calc(2 * 1.6em); }
+.find .bar { position: relative; height: 3px; margin-top: 34px; background: rgba(95,116,115,0.35); }
 .find .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: var(--lamp); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0s 0.5s; }
 .slide.visible .find .bar i { transform: scaleX(1); transition: transform 1.4s var(--ease-descent) calc(0.2s + var(--delay, 0s)); }
 .find .bar span { position: absolute; right: 0; top: 14px; font-size: 14px; letter-spacing: 0.12em; color: var(--cold); }
@@ -238,6 +284,17 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
 /* ===========================================
    SLIDE 5: CLOSING
    =========================================== */
+.closing .map {
+    left: 700px; top: 0; width: 1220px; height: 1080px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 75% at 58% 62%, #000 40%, transparent 85%);
+            mask-image: radial-gradient(ellipse 70% 75% at 58% 62%, #000 40%, transparent 85%);
+}
+.closing .map img { object-fit: cover; }
+.closing .sites { position: absolute; left: 700px; top: 0; width: 1220px; height: 1080px; overflow: visible; }
+.closing .sites circle { fill: var(--slide-bg); stroke: var(--lamp); stroke-width: 3; opacity: 0; transform: scale(0.3); transform-box: fill-box; transform-origin: center; transition: opacity 0s 0.5s, transform 0s 0.5s; }
+.slide.visible .sites circle { opacity: 1; transform: none; transition: opacity 0.4s ease calc(0.9s + var(--i) * 0.07s), transform 0.8s var(--ease-out-expo) calc(0.9s + var(--i) * 0.07s); }
+.closing .sites text { fill: var(--bone); font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; paint-order: stroke; stroke: #0e1213; stroke-width: 6px; }
+.closing .plate-cap { right: 250px; bottom: 56px; }
 .closing h2 { position: absolute; left: var(--pad-x); top: 330px; font-size: 168px; line-height: 0.96; letter-spacing: -0.025em; }
 .closing h2 span { display: block; }
 .closing .kicker { position: absolute; left: var(--pad-x); top: var(--pad-y); }
@@ -287,12 +344,14 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
     <!-- === SLIDE 1: TITLE === -->
     <section class="slide title-slide" data-depth="0" aria-label="Title">
         <div class="water"></div><div class="beam"></div><div class="snow"></div>
+        <div class="img hero lamp-in" style="--delay:.25s"><div class="drift"><img src="assets/snailfish.png" alt="Plate I: a hadal snailfish"></div></div>
         <p class="kicker top reveal" style="--delay:.05s">Merrow Deep Survey <b>/</b> Season report 2026</p>
         <h1><span class="reveal" style="--delay:.18s">What the</span><span class="reveal" style="--delay:.34s"><em class="lit" style="font-style:normal">lamp</em> found</span></h1>
         <div class="meta">
             <div class="rule reveal-rule" style="--delay:.55s"></div>
             <p class="reveal" style="--delay:.7s"><em>Oriel Trench</em> &nbsp;·&nbsp; 9 dives with <em>Lantern</em> &nbsp;·&nbsp; deepest 10,412 m</p>
         </div>
+        <p class="plate-cap reveal" style="--delay:1.1s">Plate I &nbsp;<b>Snailfish, 8,190 m</b></p>
         <div class="grain"></div>
     </section>
 
@@ -302,6 +361,8 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
         <p class="kicker reveal" style="--delay:.05s">Dive 07 &nbsp;<b>/</b>&nbsp; 14 May &nbsp;<b>/</b>&nbsp; 4 h 10 min down</p>
         <div class="count count-p reveal" data-to="10412">0<small>m</small></div>
         <p class="note reveal" style="--delay:.5s">Six thousand metres, a stop to check ballast, then on to <em>the trench floor</em>.</p>
+        <div class="img seafloor"><img src="assets/floor.png" alt="The trench floor in the lamp, from the multibeam survey"></div>
+        <p class="plate-cap reveal" style="--delay:2.6s">Multibeam render &nbsp;<b>Oriel Trench floor</b></p>
         <svg class="profile" viewBox="0 0 1600 400" aria-hidden="true">
             <g class="grid">
                 <line x1="0" y1="0" x2="1600" y2="0"/><text x="0" y="-12">0 M</text>
@@ -310,6 +371,7 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
                 <line x1="0" y1="346" x2="1600" y2="346"/><text x="0" y="334">10,412</text>
             </g>
             <!-- time on x (0 to 250 min), depth on y (0 to 10,412 m) -->
+            <path class="path-under" pathLength="1" d="M0,0 C120,40 360,170 600,199 L700,199 C860,226 1120,318 1440,346"/>
             <path class="path" pathLength="1" d="M0,0 C120,40 360,170 600,199 L700,199 C860,226 1120,318 1440,346"/>
             <circle class="floor-halo" cx="1440" cy="346" r="9"/>
             <circle class="floor" cx="1440" cy="346" r="9"/>
@@ -335,13 +397,15 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
         <h2 class="reveal" style="--delay:.1s">Three finds, three depths</h2>
         <div class="cols">
             <article class="find">
+                <div class="img plate fish lamp-in" style="--delay:.15s"><img src="assets/snailfish.png" alt="Plate I: snailfish"><p class="plate-cap">Pl. I</p></div>
                 <div class="rule reveal-rule" style="--delay:.2s"></div>
                 <div class="depth reveal" style="--delay:.3s">8,190 m</div>
                 <h3 class="reveal" style="--delay:.38s">Snailfish</h3>
-                <p class="reveal" style="--delay:.46s">The deepest fish on our cameras, feeding at the bait for 40 minutes.</p>
+                <p class="reveal" style="--delay:.46s">Our deepest fish on camera, 40 min at the bait.</p>
                 <div class="bar"><i style="--w:74.5%;--delay:.5s"></i><span class="reveal" style="--delay:.9s">of 11,000 m</span></div>
             </article>
             <article class="find">
+                <div class="img plate lamp-in" style="--delay:.3s"><img src="assets/amphipod.png" alt="Plate II: amphipod"><p class="plate-cap">Pl. II</p></div>
                 <div class="rule reveal-rule" style="--delay:.35s"></div>
                 <div class="depth reveal" style="--delay:.45s">10,380 m</div>
                 <h3 class="reveal" style="--delay:.53s">Amphipods</h3>
@@ -349,10 +413,11 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
                 <div class="bar"><i style="--w:94.4%;--delay:.65s"></i><span class="reveal" style="--delay:1.05s">of 11,000 m</span></div>
             </article>
             <article class="find">
+                <div class="img plate cover lamp-in" style="--delay:.45s"><img src="assets/xenophyophore.png" alt="Plate III: xenophyophore"><p class="plate-cap">Pl. III</p></div>
                 <div class="rule reveal-rule" style="--delay:.5s"></div>
                 <div class="depth reveal" style="--delay:.6s">10,412 m</div>
                 <h3 class="reveal" style="--delay:.68s">Xenophyophores</h3>
-                <p class="reveal" style="--delay:.76s">Single cells the size of a fist, lying on the trench floor.</p>
+                <p class="reveal" style="--delay:.76s">Single cells the size of a fist, lying on the floor.</p>
                 <div class="bar"><i style="--w:94.7%;--delay:.8s"></i><span class="reveal" style="--delay:1.2s">of 11,000 m</span></div>
             </article>
         </div>
@@ -362,6 +427,11 @@ h1, h2, .statement, .count { font-family: var(--font-display); font-weight: 400;
     <!-- === SLIDE 5: CLOSING === -->
     <section class="slide closing" data-depth="0" aria-label="Next season">
         <div class="water"></div><div class="beam"></div><div class="snow"></div>
+        <div class="img map lamp-in" style="--delay:.1s"><img src="assets/bathymetry.png" alt="Sonar map of the Oriel Trench with next season's dive sites"></div>
+        <svg class="sites" viewBox="0 0 1220 1080" aria-hidden="true">
+            <circle cx="229" cy="773" r="8" style="--i:0"/><circle cx="315" cy="812" r="8" style="--i:1"/><circle cx="402" cy="804" r="8" style="--i:2"/><circle cx="488" cy="805" r="8" style="--i:3"/><circle cx="575" cy="841" r="8" style="--i:4"/><circle cx="661" cy="852" r="8" style="--i:5"/><circle cx="748" cy="826" r="8" style="--i:6"/><circle cx="835" cy="826" r="8" style="--i:7"/><circle cx="921" cy="850" r="8" style="--i:8"/><circle cx="1008" cy="835" r="8" style="--i:9"/><circle cx="1094" cy="800" r="8" style="--i:10"/><circle cx="1052" cy="770" r="8" style="--i:11"/>
+            <text x="229" y="740">12 sites, southern wall</text>
+        </svg>
         <p class="kicker reveal">Season 2027</p>
         <h2><span class="reveal" style="--delay:.15s">Lantern goes</span><span class="reveal" style="--delay:.3s">back <em class="lit" style="font-style:normal">down</em>.</span></h2>
         <div class="meta">

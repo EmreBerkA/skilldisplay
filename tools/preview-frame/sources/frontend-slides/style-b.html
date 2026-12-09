@@ -36,19 +36,20 @@ h1 span { display: block; }
 .tab.depth span, .tab.dives span { font: 800 24px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
 .tab.dives { left: 840px; top: 740px; width: 300px; height: 250px; background: var(--teal); color: var(--paper); --r: 3deg; }
 .tab.dives strong { display: block; margin-bottom: 22px; font: 700 118px/0.9 'Stardos Stencil', serif; }
-.sub { position: absolute; left: 80px; bottom: 96px; font: 600 30px/1.25 'Barlow Condensed', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
-.sub b { display: block; font-weight: 800; color: var(--orange); }
+.tab.plate { left: 72px; top: 640px; width: 720px; height: 340px; padding: 0; overflow: hidden; background: #14130f; --r: -1.5deg; }
+.tab.plate img { position: absolute; left: 70px; top: -30px; width: 600px; height: 412px; max-width: none; max-height: none; }
+.tab.plate span { position: absolute; left: 30px; bottom: 26px; font: 800 22px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); }
 </style>
 </head>
 <body>
 <div class="deck-viewport">
 <main class="deck-stage" id="deckStage">
     <section class="slide">
-        <div class="chrome reveal"><span>Merrow Deep Survey</span><span><b>Season report</b> 2026</span></div>
+        <div class="chrome reveal"><span>Merrow Deep Survey &nbsp;/&nbsp; Oriel Trench</span><span><b>Season report</b> 2026</span></div>
         <h1><span class="reveal" style="--delay:.12s">What the</span><span class="reveal" style="--delay:.24s">lamp found</span></h1>
         <div class="tab dives" style="--delay:.45s"><strong>9</strong><span>Dives with Lantern</span></div>
         <div class="tab depth" style="--delay:.6s"><strong>10,412 M</strong><span>Deepest, dive 07</span></div>
-        <p class="sub reveal" style="--delay:.5s"><b>Oriel Trench</b>Field season, March to June</p>
+        <div class="tab plate" style="--delay:.35s"><img src="assets/amphipod-small.png" alt="Plate II: amphipod"><span>Pl. II &nbsp;Amphipod, 10,380 m</span></div>
     </section>
 </main>
 </div>
