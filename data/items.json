@@ -223,22 +223,6 @@
     "reviewedCommit": "06379432a9243c951dfcc051153be18d2d261044"
   },
   {
-    "id": "claude-video-effects",
-    "title": "Claude Video Effects",
-    "repo": "Vibha-Ramprakash/claude-video-effects",
-    "description": "Adds 56 effects to talking-head videos, such as orbiting reels, a giant word behind your head or a spotlight.",
-    "about": "You give Claude a video of yourself talking, often a vertical phone clip, and name an effect or describe one, maybe on a certain word. Claude finds the word timing, tracks your face and body, checks a few still frames, then renders the effect in, for example reels circling your head, text dropping in behind you or a glass graph under your chin. You get a 1080p or 4K MP4 with your original audio. Everything runs on your machine; the first run installs Python packages and FFmpeg if missing.",
-    "category": "video",
-    "tags": ["editing", "compositing"],
-    "requiresApiKey": false,
-    "dependencies": ["python", "ffmpeg"],
-    "installCommand": "git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/.claude/skills/effects",
-    "previewStatus": "none",
-    "reviewedCommit": "21f5af896a351e2e33156cf390d4806e37c84161",
-    "license": "PolyForm-Shield-1.0.0",
-    "licenseNote": "Source-available (root LICENSE): free to use and change in your own and client videos, but no resale or use in a competing product"
-  },
-  {
     "id": "canvas-design",
     "title": "Canvas Design",
     "repo": "anthropics/skills",
@@ -596,22 +580,6 @@
     "reviewedCommit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
   },
   {
-    "id": "transitions-dev",
-    "title": "Transitions.dev",
-    "repo": "Jakubantalik/transitions.dev",
-    "description": "Adds tuned UI transitions to your web app and tidies the timing of the motion you already have.",
-    "about": "You ask for a transition, such as a dropdown that grows from its button, a modal, a toast or a success check, or ask Claude to review your app's motion. Claude picks the matching recipe from about 35, proposes it and, once you agree, pastes its CSS and the small script it needs, with a reduced-motion fallback. A second skill suggests shared timing values (tokens) for durations and easing, and a third plays an \"AI is generating this\" dotted reveal over any card, headline or image. Everything stays on your machine.",
-    "category": "motion",
-    "tags": ["animation", "ui", "web"],
-    "requiresApiKey": false,
-    "dependencies": [],
-    "installCommand": "npx skills add Jakubantalik/transitions.dev",
-    "previewStatus": "none",
-    "reviewedCommit": "0216a76779c8832d94ccc70de281a8314280a74a",
-    "license": "Transitions.dev License",
-    "licenseNote": "Own Transitions.dev License: free personal and commercial use and changes, but not repackaged as a competing transitions library; CLI and tooling MIT"
-  },
-  {
     "id": "anidoodle",
     "title": "Anidoodle",
     "repo": "alexgreensh/anidoodle",
@@ -626,28 +594,12 @@
     "reviewedCommit": "4ae27d2c281fcfd01bce87ab13dc5ad4df81a795"
   },
   {
-    "id": "onetake",
-    "title": "OneTake",
-    "repo": "feitangyuan/onetake",
-    "description": "Makes short product launch films as one continuous camera move, where each beat grows out of the last.",
-    "about": "You ask for a 10 to 30 second launch or demo film for an app, a page or a skill, optionally with a reference clip whose feel you like. Claude measures the reference's rhythm, offers three concepts to pick from, records your real pages or rebuilds the UI, then builds one HTML scene and renders it frame by frame with motion blur and sound. You get an MP4 with checks for pacing and legibility, and optionally a local voice-over and subtitles. Free for noncommercial use only.",
-    "category": "motion",
-    "tags": ["generation", "animation", "rendering"],
-    "requiresApiKey": false,
-    "dependencies": ["python", "ffmpeg"],
-    "installCommand": "git clone https://github.com/feitangyuan/onetake.git ~/.claude/skills/onetake",
-    "previewStatus": "none",
-    "reviewedCommit": "10ca725efa17697e31fd48394df0921b18509d97",
-    "license": "PolyForm-Noncommercial-1.0.0",
-    "licenseNote": "Free for personal, study and other noncommercial use only (root LICENSE); client or business films need the author's paid licence"
-  },
-  {
     "id": "huashu-motion",
     "title": "Huashu Motion",
     "repo": "alchaincyf/huashu-motion",
     "path": "skills/huashu-motion",
     "description": "Makes launch films and explainers as editable code with music; point at a frame to change it.",
-    "about": "You ask for a launch film, an explainer or a loop for your product. Claude collects your real screenshots, logo and colours, proposes three directions, writes the film as one HTML page with GSAP animation, composes a score and sound effects, then checks frames before rendering in your own Chrome. A local studio opens in your browser: click a spot in the frame, type what to change, and Claude changes just that. You get MP4, MOV, GIF or WebM, optionally with a local voice-over and subtitles.",
+    "about": "You ask for a launch film, an explainer or a loop for your product. Claude collects your real screenshots, logo and colours, proposes three directions, writes the film as one HTML page with GSAP animation, composes a score and sound effects, then checks frames before rendering in your own Chrome. A local studio opens in your browser: click a spot in the frame, type what to change, and Claude changes just that. You get MP4, MOV, GIF or WebM, optionally with a local voice-over and subtitles. Note: it runs the newest npm release of the author's CLI each time; we reviewed 0.6.1.",
     "category": "motion",
     "tags": ["generation", "animation", "rendering"],
     "requiresApiKey": false,

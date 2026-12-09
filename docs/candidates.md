@@ -27,7 +27,7 @@ Columns:
 | 51 | [x] | Video Shotcraft | Vincentwei1021/video-shotcraft | 24.5k | Apache-2.0 | 2026-12-02 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Cinematic product promos in Remotion from your real pages, 124 shot recipe cards, beat sync and Freesound SFX. Passed review #33. |
 | 56 | [ ] | Lemo Opuscar | lemomo-ai/lemo-opuscar | 24.6k | NOASSERTION | 2026-11-26 | no | — | Added 2026-12-03 from the discovery longlist (★★). 99 film styles rendered in code, each a reusable style prompt. Rejected in review #38 (setup clones and runs unpinned main on every use). |
 | 61 | [x] | Brag | latent-spaces/brag | 23.3k | MIT | 2026-11-15 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Turns the project you just built into a 15–25 s launch video with music, motion and share copy. Passed review #43. |
-| 66 | [x] | Claude Video Effects | Vibha-Ramprakash/claude-video-effects | 1.3k | PolyForm Shield 1.0.0 ⚠ | 2026-12-03 | no | input | Added 2026-12-03 from the discovery longlist (★★). 56 effects for talking-head clips that track the face and can sit behind the head, rendered locally. Source-available licence. Passed review #48. |
+| 66 | [x] | Claude Video Effects | Vibha-Ramprakash/claude-video-effects | 1.3k | PolyForm Shield 1.0.0 ⚠ | 2026-12-03 | no | input | Added 2026-12-03 from the discovery longlist (★★). 56 effects for talking-head clips that track the face and can sit behind the head, rendered locally. Source-available licence. Passed review #48. Not listed: removed 2026-12-09 (Emre, licence doubt, no preview). |
 
 ## Image
 
@@ -82,9 +82,9 @@ Columns:
 | 33 | [x] | Slack GIF Creator | anthropics/skills `skills/slack-gif-creator` | 202k | none ⚠ | 2026-11-16 | no | auto | Small animated GIFs with size validation. Fun, quick previews. |
 | 49 | [x] | pixelfx | patch-gg/pixelfx | 10.6k | MIT | 2026-11-12 | no | auto | Added 2026-12-03 by the nightly job (slot 2). 244 pixel-art game effects as code, acted out by a character, exported as sprite sheets; the skill drafts new ones in a render-look-refine loop. Passed review #31. |
 | 54 | [x] | Emil Kowalski Skills | emilkowalski/skills | 62.4k | MIT | 2026-12-02 | no | auto | Added 2026-12-03 from the discovery longlist (★★). UI animation craft from a well-known design engineer: 21 skills to build, review, choreograph, speed up or remove web and Expo motion. Passed review #36. |
-| 59 | [x] | Transitions.dev | Jakubantalik/transitions.dev | 6.7k | NOASSERTION | 2026-12-03 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Copy-ready UI transitions with motion tokens, plus skills to tune existing motion and play "AI is generating this" reveals. Passed review #41. |
+| 59 | [x] | Transitions.dev | Jakubantalik/transitions.dev | 6.7k | NOASSERTION | 2026-12-03 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Copy-ready UI transitions with motion tokens, plus skills to tune existing motion and play "AI is generating this" reveals. Passed review #41. Not listed: removed 2026-12-09 (Emre, licence doubt, no preview). |
 | 64 | [x] | Anidoodle | alexgreensh/anidoodle | 2.6k | Apache-2.0 | 2026-11-05 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Stills, drawing timelapses, films and web animations drawn in code in 32 styles, with scores composed in code. Passed review #46. |
-| 68 | [x] | OneTake | feitangyuan/onetake | 4.7k | PolyForm Noncommercial ⚠ | 2026-12-03 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Short product films in one continuous camera move, each beat growing out of the last, rendered frame by frame from HTML. Noncommercial licence. Passed review #50. |
+| 68 | [x] | OneTake | feitangyuan/onetake | 4.7k | PolyForm Noncommercial ⚠ | 2026-12-03 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Short product films in one continuous camera move, each beat growing out of the last, rendered frame by frame from HTML. Noncommercial licence. Passed review #50. Not listed: removed 2026-12-09 (Emre, noncommercial licence). |
 | 71 | [x] | Huashu Motion | alchaincyf/huashu-motion `skills/huashu-motion` | 3.4k | MIT | 2026-11-23 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Launch films and explainers as editable HTML and GSAP with a composed score; point at a frame in the studio to change it. Passed review #53. |
 
 ## 3D
@@ -757,7 +757,10 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - Files: card `frontend-slides.webm` 1.33 MB (CRF 24), explainer 2.87 MB (1920x1080, CRF 12, 17.9 s), poster 48 KB (the descent slide after landing). Source in `tools/preview-frame/sources/frontend-slides/` without the skill's `viewport-base.css`, which `film.mjs` fills in from a checkout.
   - Redo (2026-12-09): Emre found it read as text, not a product; rebuilt so images carry the deck. Real open-licensed photos were the first choice, but this run's sandbox refused Wikimedia Commons, Openverse, NASA and NOAA, so every image is made for this preview: procedural lamp-lit engraving plates (snailfish, amphipod, xenophyophore), a perspective render of the trench floor and a hillshaded sonar map, all seeded and drawn by `plates/plates.html` (list in the source README; no AI images, nothing passed off as a photo). The snailfish now swims toward the lamp behind the title, the lit floor comes up under the dive profile, each find has its plate, the closing slide plots 12 sites on the sonar map, and all three style previews show a plate (smaller, bolder renders for A and B against aliasing). Lamp system, depth gauge, invented survey and numbers kept. Card 12.0 s, poster now the title slide with the fish; explainer ends with the image credit line. Refine passes: snailfish anatomy (head, taper, fins; turned to face the lamp), amphipod rebuilt, floor render lighting and camera, finds layout and bars, preview moiré. Files: card 2.33 MB (CRF 24, 12.0 s), explainer 5.81 MB (1920x1080, CRF 14, 17.9 s, 5,809,111 bytes), poster 74 KB.
 
-### #41 Transitions.dev: passed (2026-12-03)
+### #41 Transitions.dev: passed (2026-12-03), not listed (2026-12-09)
+
+**Not listed (Emre, 2026-12-09):** removed from `data/items.json`. Its source-available licence (own Transitions.dev License) leaves some legal doubt, other listed skills cover similar work, and it would have no preview. Do not propose it again unless the licence changes.
+
 
 - **Found by:** discovery longlist 2026-12-03, ★★ (longlist #164).
 - **Commit:** `0216a76779c8832d94ccc70de281a8314280a74a` (Jakubantalik/transitions.dev, main, 2026-12-03, "feat(agent): show the allowance before the wall, and what a block cost"); 6.7k stars (longlist).
@@ -899,7 +902,10 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - Refine passes: (1) look: a lens-wide white wash traced to additive ice chips behind the camera, then to the bloom of the sun disc and the sun's specular on the glassy ice (sky capped, threshold raised, direct sun specular removed from the ice); powder changed from cotton-ball discs to soft gaussian dust; ice darkened so it reads as ice, not water; (2) story and readability: gate number in the banner, mirrored sail number on the far side, wind arrow direction, chase framing, ghost start so the overtake lands on camera, a gate light-sheet that flooded the lens when the camera crossed the line, heel made readable (the windward runner lifts 0.5 m), camera blends routed wide of the rig; (3) encoding: the explainer was 11.5 MB at CRF 16 and 7.9 MB at CRF 20, so detail was reduced instead of raising CRF: grain to 0.007, high-frequency ice noise filtered by pixel footprint (it also shimmered), the per-frame camera chatter replaced by a slow rise and fall, sparser spray and chips, fewer far pines and snow wisps.
   - Files: card `threejs-game-skills.webm` 2.88 MB (10.0 s, CRF 30), explainer `threejs-game-skills-explainer.webm` 5.86 MB (15.07 s, 1080p, CRF 20, result from 1.1 s to 9.27 s), poster `threejs-game-skills.jpg` 99 KB (3.7 s, the sail against the low sun). Source in `tools/preview-frame/sources/threejs-game-skills/`.
 
-### #48 Claude Video Effects: passed (2026-12-03)
+### #48 Claude Video Effects: passed (2026-12-03), not listed (2026-12-09)
+
+**Not listed (Emre, 2026-12-09):** removed from `data/items.json`. Its source-available licence (PolyForm Shield 1.0.0) leaves some legal doubt, other listed skills cover similar work, and it would have no preview. Do not propose it again unless the licence changes.
+
 
 - **Found by:** discovery longlist 2026-12-03, ★★ (longlist #4).
 - **Commit:** `21f5af896a351e2e33156cf390d4806e37c84161` (Vibha-Ramprakash/claude-video-effects, main, 2026-12-03, "56 effects: fire-word, knockout-text, logo-pop, confetti-slam, speed-ramp (from the FX-2 reel)"); 1.3k stars (longlist).
@@ -938,7 +944,10 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Earlier entry checked:** red-flag conclusions hold (update check sends nothing and runs nothing; fonts are data; MathJax locked, registry-only, `--ignore-scripts`; brand fetch only on a user-given site; argument lists only). Corrections: (1) the font mirrors are `tsanger.cn`, `cdn.jsdmirror.com` and `cdn.jsdelivr.net`, not only tsanger.cn or jsDelivr; (2) up to four font files are downloaded (the Korean Source Han Serif K too), not two; (3) the installed skill folder has no CJK fonts, so the download is the normal path, not a fallback; (4) child processes also include `fc-cache`, `npm ci` and Python for the slide scripts. Item `about` changed: "It works offline;" became "It works offline once its fonts are in place (Chinese and Korean fonts download on first use);". Everything earlier listed as "read in part", "searched" or "not read line by line" that can cause harm is now read in full or by function as listed above.
 - **Verdict:** PASSED (targeted). `reviewedCommit` unchanged.
 
-### #50 OneTake: passed (2026-12-03)
+### #50 OneTake: passed (2026-12-03), not listed (2026-12-09)
+
+**Not listed (Emre, 2026-12-09):** removed from `data/items.json` because of its noncommercial licence (PolyForm Noncommercial 1.0.0; client or business use needs the author's paid licence). The security review below stays valid for reviewedCommit `10ca725efa17697e31fd48394df0921b18509d97`; do not propose it again unless the licence changes.
+
 
 - **Found by:** discovery longlist 2026-12-03, ★★ (longlist #165).
 - **Commit:** `10ca725efa17697e31fd48394df0921b18509d97` (feitangyuan/onetake, main, 2026-12-03, "docs(cases): bring the 2.0 case README and GIF in line with the current film"); 4.7k stars (longlist).
