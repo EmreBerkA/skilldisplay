@@ -27,7 +27,7 @@ Columns:
 | 51 | [x] | Video Shotcraft | Vincentwei1021/video-shotcraft | 24.5k | Apache-2.0 | 2026-12-02 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Cinematic product promos in Remotion from your real pages, 124 shot recipe cards, beat sync and Freesound SFX. Passed review #33. |
 | 56 | [ ] | Lemo Opuscar | lemomo-ai/lemo-opuscar | 24.6k | NOASSERTION | 2026-11-26 | no | — | Added 2026-12-03 from the discovery longlist (★★). 99 film styles rendered in code, each a reusable style prompt. Rejected in review #38 (setup clones and runs unpinned main on every use). |
 | 61 | [x] | Brag | latent-spaces/brag | 23.3k | MIT | 2026-11-15 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Turns the project you just built into a 15–25 s launch video with music, motion and share copy. Passed review #43. |
-| 66 | [x] | Claude Video Effects | Vibha-Ramprakash/claude-video-effects | 1.3k | PolyForm Shield 1.0.0 ⚠ | 2026-12-03 | no | input | Added 2026-12-03 from the discovery longlist (★★). 56 effects for talking-head clips that track the face and can sit behind the head, rendered locally. Source-available licence. Passed review #48. |
+| 66 | [x] | Claude Video Effects | Vibha-Ramprakash/claude-video-effects | 1.3k | PolyForm Shield 1.0.0 ⚠ | 2026-12-03 | no | input | Added 2026-12-03 from the discovery longlist (★★). 56 effects for talking-head clips that track the face and can sit behind the head, rendered locally. Source-available licence. Passed review #48. Not listed: removed 2026-12-09 (Emre, licence doubt, no preview). |
 
 ## Image
 
@@ -82,9 +82,9 @@ Columns:
 | 33 | [x] | Slack GIF Creator | anthropics/skills `skills/slack-gif-creator` | 202k | none ⚠ | 2026-11-16 | no | auto | Small animated GIFs with size validation. Fun, quick previews. |
 | 49 | [x] | pixelfx | patch-gg/pixelfx | 10.6k | MIT | 2026-11-12 | no | auto | Added 2026-12-03 by the nightly job (slot 2). 244 pixel-art game effects as code, acted out by a character, exported as sprite sheets; the skill drafts new ones in a render-look-refine loop. Passed review #31. |
 | 54 | [x] | Emil Kowalski Skills | emilkowalski/skills | 62.4k | MIT | 2026-12-02 | no | auto | Added 2026-12-03 from the discovery longlist (★★). UI animation craft from a well-known design engineer: 21 skills to build, review, choreograph, speed up or remove web and Expo motion. Passed review #36. |
-| 59 | [x] | Transitions.dev | Jakubantalik/transitions.dev | 6.7k | NOASSERTION | 2026-12-03 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Copy-ready UI transitions with motion tokens, plus skills to tune existing motion and play "AI is generating this" reveals. Passed review #41. |
+| 59 | [x] | Transitions.dev | Jakubantalik/transitions.dev | 6.7k | NOASSERTION | 2026-12-03 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Copy-ready UI transitions with motion tokens, plus skills to tune existing motion and play "AI is generating this" reveals. Passed review #41. Not listed: removed 2026-12-09 (Emre, licence doubt, no preview). |
 | 64 | [x] | Anidoodle | alexgreensh/anidoodle | 2.6k | Apache-2.0 | 2026-11-05 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Stills, drawing timelapses, films and web animations drawn in code in 32 styles, with scores composed in code. Passed review #46. |
-| 68 | [x] | OneTake | feitangyuan/onetake | 4.7k | PolyForm Noncommercial ⚠ | 2026-12-03 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Short product films in one continuous camera move, each beat growing out of the last, rendered frame by frame from HTML. Noncommercial licence. Passed review #50. |
+| 68 | [x] | OneTake | feitangyuan/onetake | 4.7k | PolyForm Noncommercial ⚠ | 2026-12-03 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Short product films in one continuous camera move, each beat growing out of the last, rendered frame by frame from HTML. Noncommercial licence. Passed review #50. Not listed: removed 2026-12-09 (Emre, noncommercial licence). |
 | 71 | [x] | Huashu Motion | alchaincyf/huashu-motion `skills/huashu-motion` | 3.4k | MIT | 2026-11-23 | no | auto | Added 2026-12-03 from the discovery longlist (★★). Launch films and explainers as editable HTML and GSAP with a composed score; point at a frame in the studio to change it. Passed review #53. |
 
 ## 3D
@@ -749,7 +749,10 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** (1) Last push 2026-06-23, more than 5 months before this review; the skill works offline and has no pinned dependencies to age, but it is not actively maintained right now. (2) The optional sharing step (Phase 6, only after the skill asks and the user picks it) installs unpinned npm packages: `deploy.sh` uses `npx --yes vercel` or falls back to `npm install -g vercel` (a global install), then publishes the deck to a public Vercel production URL; `export-pdf.sh` runs `npm install playwright` (latest) in a temp folder and downloads Chromium (~150 MB). Both are from the npm registry, disclosed in `SKILL.md` and the README, and never run unasked. (3) `export-pdf.sh` serves the deck's folder over a localhost server on a random port while it screenshots; it does not guard against `../` paths, which matters only for that short local run. (4) Generated decks load fonts from Google Fonts or Fontshare (and, for CJK text in some templates, jsDelivr or chinese-fonts-cdn.deno.dev) when opened, so the viewer's browser contacts those hosts. (5) `deck-stage.js` posts the current slide number to the page's own window (`postMessage(..., '*')`); harmless. (6) The skill opens previews, the finished deck and the PDF in the browser automatically (`open`).
 - **Verdict:** pass.
 
-### #41 Transitions.dev: passed (2026-12-03)
+### #41 Transitions.dev: passed (2026-12-03), not listed (2026-12-09)
+
+**Not listed (Emre, 2026-12-09):** removed from `data/items.json`. Its source-available licence (own Transitions.dev License) leaves some legal doubt, other listed skills cover similar work, and it would have no preview. Do not propose it again unless the licence changes.
+
 
 - **Found by:** discovery longlist 2026-12-03, ★★ (longlist #164).
 - **Commit:** `0216a76779c8832d94ccc70de281a8314280a74a` (Jakubantalik/transitions.dev, main, 2026-12-03, "feat(agent): show the allowance before the wall, and what a block cost"); 6.7k stars (longlist).
@@ -877,7 +880,10 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Earlier entry corrected:** note (1) now also covers the paid-helper launch in a profile-loaded shell (the earlier text mentioned only the probe). Everything else in the earlier entry matches what was read, including the hosts, key handling and the install route.
 - **Verdict:** PASSED (deep). `reviewedCommit` unchanged.
 
-### #48 Claude Video Effects: passed (2026-12-03)
+### #48 Claude Video Effects: passed (2026-12-03), not listed (2026-12-09)
+
+**Not listed (Emre, 2026-12-09):** removed from `data/items.json`. Its source-available licence (PolyForm Shield 1.0.0) leaves some legal doubt, other listed skills cover similar work, and it would have no preview. Do not propose it again unless the licence changes.
+
 
 - **Found by:** discovery longlist 2026-12-03, ★★ (longlist #4).
 - **Commit:** `21f5af896a351e2e33156cf390d4806e37c84161` (Vibha-Ramprakash/claude-video-effects, main, 2026-12-03, "56 effects: fire-word, knockout-text, logo-pop, confetti-slam, speed-ramp (from the FX-2 reel)"); 1.3k stars (longlist).
@@ -905,7 +911,10 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** (1) The default Chinese font is free for personal use only; a company document typeset in it may need a TsangerJinKai licence (the skill switches to Source Han Serif SC for company documents in Simplified Chinese). (2) The Marp route uses `npx @marp-team/marp-cli@latest` (unpinned), only when the user asks for a Markdown deck. (3) The daily update check is on by default and contacts GitHub. (4) The optional MCP server renders local HTML with the process's file and network access, as its header warns.
 - **Verdict:** pass.
 
-### #50 OneTake: passed (2026-12-03)
+### #50 OneTake: passed (2026-12-03), not listed (2026-12-09)
+
+**Not listed (Emre, 2026-12-09):** removed from `data/items.json` because of its noncommercial licence (PolyForm Noncommercial 1.0.0; client or business use needs the author's paid licence). The security review below stays valid for reviewedCommit `10ca725efa17697e31fd48394df0921b18509d97`; do not propose it again unless the licence changes.
+
 
 - **Found by:** discovery longlist 2026-12-03, ★★ (longlist #165).
 - **Commit:** `10ca725efa17697e31fd48394df0921b18509d97` (feitangyuan/onetake, main, 2026-12-03, "docs(cases): bring the 2.0 case README and GIF in line with the current film"); 4.7k stars (longlist).
