@@ -81,7 +81,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "python"],
     "installCommand": "npx skills add majidmanzarpour/threejs-game-skills --skill '*' -a claude-code -g -y",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2"
   },
   {

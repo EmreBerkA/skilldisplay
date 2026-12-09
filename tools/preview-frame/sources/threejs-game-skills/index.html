@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d0f" />
+    <link rel="icon" href="data:," />
+    <title>Skerrow</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="Skerrow, an iceboat race on black ice"></canvas>
+      <div id="hud" aria-live="polite">
+        <div class="scrim top"></div>
+        <div class="scrim bottom"></div>
+
+        <section class="cluster gate-cluster">
+          <div class="label">Gate</div>
+          <div class="gate-count"><span id="gate-now">1</span><span class="of">/<span id="gate-total">8</span></span></div>
+          <div id="gate-ticks" class="ticks"></div>
+          <div class="label sub">Lap <span id="lap-now">1</span>/<span id="lap-total">2</span></div>
+        </section>
+
+        <section class="cluster time-cluster">
+          <div class="label">Race</div>
+          <div id="race-time" class="race-time">0:00.00</div>
+          <div class="delta-row"><span class="label">vs record</span><span id="delta" class="delta">+0.00</span></div>
+        </section>
+
+        <section class="cluster map-cluster">
+          <svg id="minimap" viewBox="0 0 200 200" aria-hidden="true">
+            <path id="map-course" d="" />
+            <g id="map-gates"></g>
+            <circle id="map-ghost" r="3.2" />
+            <path id="map-boat" d="M0,-6 L4,5 L0,3 L-4,5 Z" />
+          </svg>
+          <div class="wind">
+            <svg id="wind-arrow" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0,-14 L6,2 L1.6,0 L1.6,13 L-1.6,13 L-1.6,0 L-6,2 Z" /></svg>
+            <div>
+              <div class="label">Wind</div>
+              <div class="wind-value"><span id="wind-speed">14</span><small>kn</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cluster speed-cluster">
+          <div class="heel">
+            <div class="label">Heel</div>
+            <div class="heel-gauge"><div id="heel-line"></div><div class="heel-zero"></div></div>
+            <div id="runner-up" class="runner-up">Runner up</div>
+          </div>
+          <div class="speed">
+            <div class="speed-value"><span id="speed">0</span><small>kn</small></div>
+            <div id="speed-bar" class="speed-bar"></div>
+            <div class="label trim-label">Sheet <span id="trim-state">trimmed</span></div>
+          </div>
+        </section>
+
+        <div id="banner" class="banner">
+          <div class="banner-kicker" id="banner-kicker">Gate 2</div>
+          <div class="banner-main" id="banner-main">0:30.02</div>
+          <div class="banner-delta" id="banner-delta">-0.42</div>
+        </div>
+        <div id="gust-alert" class="gust-alert"><span class="chev"></span><span class="chev"></span><span class="chev"></span><b>Gust</b></div>
+
+        <div id="overlay" class="overlay" hidden>
+          <div class="overlay-panel">
+            <div class="label" id="overlay-kicker">Paused</div>
+            <div class="overlay-title" id="overlay-title">Skerrow</div>
+            <div class="overlay-actions"><button id="overlay-primary" type="button">Resume</button><button id="overlay-secondary" type="button">Restart</button></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
