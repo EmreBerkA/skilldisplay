@@ -1,0 +1,32 @@
+{
+  "skill": "Three.js Game Skills",
+  "meta": "Claude skill · 3D",
+  "color": "#3f9fcc",
+  "request": "Build Skerrow, an iceboat racer on black ice at dusk: gates, gusts, a record ghost. Premium.",
+  "process": {
+    "files": [
+      "src/game/BoatSim.ts",
+      "src/world/Ice.ts",
+      "src/vfx/Particles.ts",
+      "src/vfx/GateFx.ts",
+      "src/systems/Hud.ts"
+    ],
+    "codeTitle": "src/game/BoatSim.ts · src/world/Ice.ts",
+    "code": [
+      "// apparent wind = true wind (with gust) minus boat velocity",
+      "this.gust = gustAt(this.x, this.z, t);",
+      "const drive = … sailArea * q * driveCoefficient(this.apparentAngle) * trim;",
+      "if (lifted !== this.lifted) { events.push({ type: lifted ? 'lift' : 'touchdown', … }) }",
+      "outgoingLight += refl * fres * mirror * vec3(0.52, 0.6, 0.66);",
+      "this.trails[i].push(p.x, p.z, onIce, this.simTime);"
+    ],
+    "renderTitle": "Scaffold",
+    "command": "$ python3 threejs-gameplay-systems/scripts/create_threejs_game.py ./skerrow",
+    "done": "Created Three.js game scaffold at …/skerrow"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.7,
+    "workFor": 2.2
+  }
+}

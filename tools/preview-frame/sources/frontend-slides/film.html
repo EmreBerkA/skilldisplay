@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>film</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,200..600&display=swap">
+<style>
+  /* The film stage: 1920x1080 on the site's graphite ground. Everything inside the frames is the skill's output. */
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #141413; }
+  .frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; opacity: 0; }
+  .frame iframe { display: block; width: 1920px; height: 1080px; border: 0; }
+  .frame .sel { position: absolute; inset: -14px; border: 6px solid #f2a541; opacity: 0; pointer-events: none; }
+  #deck { opacity: 0; }
+  #dip { position: fixed; inset: 0; background: #141413; opacity: 0; }
+  /* explainer only (?credits): the end line on where the images come from */
+  #credit { position: fixed; left: 132px; bottom: 44px; font: 400 17px/1 'Martian Mono', monospace; font-variation-settings: 'wdth' 87.5;
+            letter-spacing: 0.06em; color: #9d9a93; opacity: 0; display: none; }
+</style>
+</head>
+<body>
+  <div class="frame" id="a"><iframe src="style-a.html?film"></iframe></div>
+  <div class="frame" id="b"><iframe src="style-b.html?film"></iframe></div>
+  <div class="frame" id="deck"><iframe src="what-the-lamp-found.html?film"></iframe></div>
+  <div class="frame" id="c"><iframe src="style-c.html?film"></iframe><div class="sel"></div></div>
+  <div id="credit">Images: drawn for this preview (procedural plates and renders), no photos. See source README.</div>
+  <div id="dip"></div>
+<script>
+// Every frame is a pure function of t: CSS animations and transitions inside each frame are paused
+// and set to (t - the moment they were started). Events fire in order as t moves forward.
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const out = p => 1 - Math.pow(1 - p, 3);
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+
+const T = {
+  show: { a: 0.15, b: 0.45, c: 0.75 },        // previews appear and play their own title reveals
+  pick: 2.5,                                   // the chosen preview is outlined, the others dim
+  zoom: [3.0, 4.1],                            // camera pushes into the chosen preview
+  deckIn: [4.0, 4.3],                          // the real deck takes over under it (same title slide)
+  slides: [[5.75, 1], [8.95, 3]],              // arrow-key advances: the descent, then the finds
+  end: 12.0,
+};
+// thumbnails: 560x315, 52 px apart, centred
+const W = 560, G = 52, S = W / 1920, X0 = (1920 - 3 * W - 2 * G) / 2, Y0 = Math.round((1080 - 1080 * S) / 2);
+const slot = i => [X0 + i * (W + G), Y0];
+
+const docs = {};
+const ids = ['a', 'b', 'c', 'deck'];
+window.__ready = Promise.all(ids.map(id => new Promise(res => {
+  const f = document.querySelector('#' + id + ' iframe');
+  const go = async () => {
+    const w = f.contentWindow, d = f.contentDocument;
+    await d.fonts.ready;
+    docs[id] = { w, d, anims: new Map() };
+    res();
+  };
+  const poll = () => { const d = f.contentDocument;
+    if (d && d.readyState === 'complete' && d.location.href.includes('?film') && f.contentWindow.deck) go(); else setTimeout(poll, 50); };
+  poll();
+}))).then(() => true);
+
+function capture(id, t0) {
+  const D = docs[id];
+  for (const a of D.d.getAnimations()) if (!D.anims.has(a)) { a.pause(); D.anims.set(a, t0); }
+}
+const events = [
+  { t: 0, fn: () => ids.forEach(id => capture(id, 0)) },     // ambient loops (marine snow) start together
+  { t: T.show.a, fn: () => { docs.a.w.deck.showSlide(0); capture('a', T.show.a); } },
+  { t: T.show.b, fn: () => { docs.b.w.deck.showSlide(0); capture('b', T.show.b); } },
+  { t: T.show.c, fn: () => { docs.c.w.deck.showSlide(0); capture('c', T.show.c);
+                             docs.deck.w.deck.showSlide(0); capture('deck', T.show.c); } },
+  ...T.slides.map(([t, n]) => ({ t, fn: () => { docs.deck.w.deck.showSlide(n); capture('deck', t); } })),
+];
+let fired = 0;
+
+window.__frame = (t) => {
+  while (fired < events.length && events[fired].t <= t + 1e-6) events[fired++].fn();
+  for (const id of ids) {
+    const D = docs[id];
+    for (const [a, t0] of D.anims) {
+      if (a.playState === 'idle') { D.anims.delete(a); continue; }
+      a.currentTime = Math.max(0, t - t0) * 1000;
+    }
+    if (D.w.deck.renderCounters) D.w.deck.renderCounters();
+  }
+  // thumbnails, on a slow push-in (k) around the frame centre until the pick
+  const k = 1 + 0.045 * io(lin(t, 0, T.zoom[0] + 0.3));
+  ['a', 'b', 'c'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    const [x0, y0] = slot(i);
+    const p = out(lin(t, T.show[id] - 0.05, T.show[id] + 0.55));
+    const x = 960 + (x0 - 960) * k, y = 540 + (y0 + 24 * (1 - p) - 540) * k;
+    let s = S * k, X = x, Y = y, o = p;
+    if (id !== 'c') {
+      o *= 1 - 0.62 * out(lin(t, T.pick + 0.1, T.pick + 0.55));          // dim
+      o *= 1 - out(lin(t, T.zoom[0], T.zoom[0] + 0.5));                    // leave
+    } else {
+      const z = io(lin(t, T.zoom[0], T.zoom[1]));
+      s = s + (1 - s) * z; X = x * (1 - z); Y = y * (1 - z);
+      const sel = el.querySelector('.sel');
+      sel.style.opacity = out(lin(t, T.pick, T.pick + 0.35)) * (1 - out(lin(t, T.zoom[0], T.zoom[0] + 0.4)));
+      sel.style.borderWidth = (4 / s) + 'px';
+      sel.style.inset = (-12 / s) + 'px';
+      o *= 1 - lin(t, T.deckIn[1], T.deckIn[1] + 0.05);
+    }
+    el.style.transform = `translate(${X}px, ${Y}px) scale(${s})`;
+    el.style.opacity = o;
+  });
+  document.getElementById('deck').style.opacity = lin(t, T.deckIn[0], T.deckIn[1]);
+  document.getElementById('dip').style.opacity = lin(t, T.end - 0.4, T.end);
+  const cr = document.getElementById('credit');
+  if (location.search.includes('credits')) { cr.style.display = 'block'; cr.style.opacity = 0.9 * out(lin(t, 10.3, 10.8)); }
+};
+window.__end = T.end;
+</script>
+</body>
+</html>

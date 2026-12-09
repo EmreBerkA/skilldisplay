@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>plates</title>
+<style>html, body { margin: 0; background: #0e1213; }</style>
+</head>
+<body>
+<script>
+/* Made-for-this-preview images for "What the lamp found".
+   Everything here is drawn procedurally on a 2D canvas, seeded, so a re-render is identical.
+   Animals are "lamp-lit engravings": light lines on dark, each line a ribbon whose width follows how
+   much lamp light that part of a modelled 3D surface catches. Seafloor images come from a seeded
+   fractal height field of the invented Oriel Trench.
+   make-images.mjs calls window.render(name) and saves the canvas it returns as PNG. */
+
+// ---------- seeded random + gradient noise ----------
+function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+function makeNoise(seed) {
+  const r = rng(seed), p = new Uint8Array(512), g = [];
+  for (let i = 0; i < 256; i++) { p[i] = i; const a = r() * Math.PI * 2; g.push([Math.cos(a), Math.sin(a)]); }
+  for (let i = 255; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+  for (let i = 0; i < 256; i++) p[i + 256] = p[i];
+  const f = t => t * t * t * (t * (t * 6 - 15) + 10);
+  return (x, y) => {
+    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, xf = x - Math.floor(x), yf = y - Math.floor(y);
+    const d = (h, dx, dy) => { const q = g[h]; return q[0] * dx + q[1] * dy; };
+    const aa = d(p[p[X] + Y], xf, yf), ba = d(p[p[X + 1] + Y], xf - 1, yf);
+    const ab = d(p[p[X] + Y + 1], xf, yf - 1), bb = d(p[p[X + 1] + Y + 1], xf - 1, yf - 1);
+    const u = f(xf), v = f(yf);
+    return (aa + u * (ba - aa)) + v * ((ab + u * (bb - ab)) - (aa + u * (ba - aa)));
+  };
+}
+const fbm = (n, x, y, oct = 5, lac = 2, gain = 0.5) => { let s = 0, a = 1, f = 1, t = 0; for (let i = 0; i < oct; i++) { s += a * n(x * f, y * f); t += a; a *= gain; f *= lac; } return s / t; };
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
+const norm = v => { const l = Math.hypot(...v) || 1; return v.map(c => c / l); };
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+// Light: the lamp is above, right and in front (screen y grows downward, z toward the viewer).
+const LAMP = norm([0.55, -0.62, 0.56]);
+
+// ---------- ribbon: a polyline drawn with a width that varies per point ----------
+// pts: [[x, y, w], ...]; zero-width runs break the ribbon so it reads as an engraved line that fades out.
+function ribbon(ctx, pts, minW = 0.18) {
+  let run = [];
+  const flush = () => {
+    if (run.length < 2) { run = []; return; }
+    const L = [], R = [];
+    for (let i = 0; i < run.length; i++) {
+      const a = run[Math.max(0, i - 1)], b = run[Math.min(run.length - 1, i + 1)];
+      let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+      const w = run[i][2] / 2;
+      L.push([run[i][0] - ty * w, run[i][1] + tx * w]); R.push([run[i][0] + ty * w, run[i][1] - tx * w]);
+    }
+    ctx.beginPath(); ctx.moveTo(L[0][0], L[0][1]);
+    for (const q of L) ctx.lineTo(q[0], q[1]);
+    for (let i = R.length - 1; i >= 0; i--) ctx.lineTo(R[i][0], R[i][1]);
+    ctx.closePath(); ctx.fill();
+    run = [];
+  };
+  for (const q of pts) { if (q[2] < minW) { flush(); } else run.push(q); }
+  flush();
+}
+
+// ---------- a body of revolution-ish surface, drawn as engraved lines ----------
+// shape: { X(u), C(u), top(u), bot(u), depth } in pixels; u from 0 (snout) to 1 (tail).
+// shade(u, v, n, P) -> brightness 0..1. Lines run along u at fixed v (contour lines of the body).
+function surfacePoint(S, u, v) {
+  const H = v < 0 ? S.top(u) : S.bot(u);
+  const z = Math.sqrt(Math.max(0, 1 - v * v)) * (S.top(u) + S.bot(u)) * 0.5 * S.depth;
+  return [S.X(u), S.C(u) + v * H, z];
+}
+function surfaceNormal(S, u, v) {
+  const e = 0.0015;
+  const a = surfacePoint(S, u - e, v), b = surfacePoint(S, u + e, v);
+  const c = surfacePoint(S, u, clamp(v - e * 4, -0.9999, 0.9999)), d = surfacePoint(S, u, clamp(v + e * 4, -0.9999, 0.9999));
+  let n = norm(cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [d[0] - c[0], d[1] - c[1], d[2] - c[2]]));
+  if (n[2] < 0) n = n.map(x => -x);
+  return n;
+}
+function engraveBody(ctx, S, { lines = 70, steps = 900, maxW = 2.6, shade, u0 = 0, u1 = 1 }) {
+  for (let k = 0; k < lines; k++) {
+    // lines spaced evenly in angle around the cross-section, so they crowd toward the silhouette like an engraving
+    const th = -Math.PI / 2 + Math.PI * (k + 0.5) / lines;
+    const v = Math.sin(th);
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const u = u0 + (u1 - u0) * i / steps;
+      const P = surfacePoint(S, u, v), n = surfaceNormal(S, u, v);
+      const H = (S.top(u) + S.bot(u)) * 0.5;
+      const gap = Math.PI * H / lines * Math.cos(th);           // local spacing between neighbouring lines
+      const b = clamp(shade(u, v, n, P));
+      pts.push([P[0], P[1], Math.min(maxW, gap * 0.92) * b]);
+    }
+    ribbon(ctx, pts);
+  }
+}
+
+// a tapered stroke (fin ray, leg, antenna)
+function taper(ctx, pts, w0, w1) {
+  const q = pts.map((p, i) => [p[0], p[1], mix(w0, w1, i / (pts.length - 1))]);
+  ribbon(ctx, q, 0.05);
+}
+function bez(p0, p1, p2, p3, n = 40) {
+  const o = [];
+  for (let i = 0; i <= n; i++) { const t = i / n, m = 1 - t;
+    o.push([m*m*m*p0[0] + 3*m*m*t*p1[0] + 3*m*t*t*p2[0] + t*t*t*p3[0], m*m*m*p0[1] + 3*m*m*t*p1[1] + 3*m*t*t*p2[1] + t*t*t*p3[1]]); }
+  return o;
+}
+
+const BONE = '#efe5d0', WARM = '#f7d6a0';
+
+// ---------- generic engraving of a parametric surface ----------
+// P(u, v) -> [x, y, z] (screen px, z toward the viewer); lines run along u at fixed v = sin(theta).
+// Thin parts of a line break into dashes and dots, as a burin does when the tone gets dark.
+function numNormal(P, u, v) {
+  const e = 0.0012, ev = 0.004;
+  const a = P(u - e, v), b = P(u + e, v), c = P(u, clamp(v - ev, -0.9995, 0.9995)), d = P(u, clamp(v + ev, -0.9995, 0.9995));
+  let n = norm(cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [d[0] - c[0], d[1] - c[1], d[2] - c[2]]));
+  return n[2] < 0 ? n.map(x => -x) : n;
+}
+function engrave(ctx, { P, half, lines, steps = 900, maxW = 3, shade, u0 = 0, u1 = 1, dash = 7, seed = 1, wobble = 0 }) {
+  const nz = makeNoise(seed);
+  for (let k = 0; k < lines; k++) {
+    const th = -Math.PI / 2 + Math.PI * (k + 0.5) / lines;
+    const v0 = Math.sin(th);
+    const pts = [];
+    let arc = 0, prev = null;
+    for (let i = 0; i <= steps; i++) {
+      const u = u0 + (u1 - u0) * i / steps;
+      const v = clamp(v0 + wobble * nz(u * 9, k * 0.37), -0.999, 0.999);
+      const p = P(u, v), n = numNormal(P, u, v);
+      if (prev) arc += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+      prev = p;
+      const gap = Math.PI * half(u) / lines * Math.cos(th);
+      let w = Math.min(maxW, gap * 0.86) * clamp(shade(u, v, n, p));
+      // in the dark, the line breaks up: dashes first, then dots, then nothing
+      const lim = Math.min(maxW, gap * 0.86) * 0.38;
+      if (w < lim) { const ph = (arc / dash + k * 0.41) % 1; const keep = w / lim; if (ph > keep * 0.9 + 0.08) w = 0; else w = Math.max(w, lim * 0.55); }
+      pts.push([p[0], p[1], w]);
+    }
+    ribbon(ctx, pts, 0.25);
+  }
+}
+const HALF_H = [0, 0, 0];
+
+// =====================================================================
+// SNAILFISH (hadal snailfish, side view, facing left)
+// A big soft head, tiny eye, a pectoral fan behind the gill, and a long
+// tapering body fringed by dorsal and anal fins that meet at the tail.
+// Gelatinous and translucent: the lamp catches its edges and back.
+// =====================================================================
+function snailfish(W = 2600, H = 1300, opts = {}) {
+  const cv = canvas(W, H), ctx = cv.getContext('2d');
+  const n = makeNoise(11);
+  const L = W * 0.8, x0 = W * 0.085, cy = H * 0.5, Hm = H * 0.215;
+  // drawn facing left with the light from the upper left, then mirrored: it swims toward the lamp
+  const LT = norm([-LAMP[0] * 0.8, LAMP[1], LAMP[2]]);
+  const ell = (u, a) => Math.sqrt(Math.max(0, 1 - Math.pow(1 - Math.min(u, a) / a, 2)));
+  const tp = (u, s, p) => u < s ? 1 : Math.pow(Math.cos(clamp((u - s) / (1 - s)) * Math.PI / 2), p);
+  const top = u => Hm * 0.92 * ell(u, 0.16) * tp(u, 0.17, 1.9) * (1 - 0.05 * smooth(0.06, 0.18, u)) + 2.5;
+  const bot = u => Hm * (1 + 0.12 * Math.exp(-Math.pow((u - 0.18) / 0.08, 2))) * ell(u, 0.2) * tp(u, 0.2, 1.75) + 2.5;
+  const C = u => cy + Hm * (0.06 * smooth(0, 0.3, u) - 0.3 * smooth(0.4, 1, u) + 0.06 * Math.sin(u * 6.3 + 0.6) * u);
+  const X = u => x0 + u * L;
+  const P = (u, v) => {
+    const h = v < 0 ? top(u) : bot(u);
+    const z = Math.sqrt(Math.max(0, 1 - v * v)) * (top(u) + bot(u)) * 0.5 * 0.9;
+    return [X(u), C(u) + v * h, z];
+  };
+  const half = u => (top(u) + bot(u)) * 0.5;
+  const edge = (u, side) => { const p = P(u, side * 0.9995); return [p[0], p[1]]; };
+  const outward = (u, side) => {     // outline normal, pointing away from the body
+    const a = edge(u - 0.002, side), b = edge(u + 0.002, side);
+    let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    return side < 0 ? [ty, -tx] : [-ty, tx];
+  };
+
+  // ---- median fins: dorsal (side -1) and anal (+1), meeting at the tail ----
+  const fin = (u0, side, hmax, rays) => {
+    const ht = u => hmax * Math.sqrt(smooth(u0, u0 + 0.14, u)) * (0.45 + 0.55 * Math.pow(tp(u, 0.3, 0.8), 0.6)) * (1 + 0.06 * n(u * 30, side)) + 6;
+    const dirAt = u => {                       // rays lean back, and turn to point straight back at the tail
+      const o = outward(u, side), back = smooth(0.82, 1.0, u);
+      const lean = 0.5;
+      const d = [o[0] * (1 - lean) + lean, o[1] * (1 - lean)];
+      const l = Math.hypot(...d); const dd = [d[0] / l, d[1] / l];
+      const m = [mix(dd[0], 1, back), mix(dd[1], side * 0.08, back)]; const l2 = Math.hypot(...m);
+      return [m[0] / l2, m[1] / l2];
+    };
+    const tips = [];
+    for (let i = 0; i <= 160; i++) { const u = mix(u0, 0.999, i / 160); const e = edge(u, side), d = dirAt(u), h = ht(u); tips.push([e[0], e[1], e[0] + d[0] * h, e[1] + d[1] * h]); }
+    // membrane veil
+    ctx.fillStyle = BONE; ctx.globalAlpha = 0.04;
+    ctx.beginPath(); ctx.moveTo(tips[0][0], tips[0][1]);
+    for (const q of tips) ctx.lineTo(q[2], q[3]);
+    for (let i = tips.length - 1; i >= 0; i--) ctx.lineTo(tips[i][0], tips[i][1]);
+    ctx.closePath(); ctx.fill();
+    // fine lines along the membrane, parallel to the body edge
+    for (const f of [0.35, 0.7]) {
+      ctx.globalAlpha = 0.1;
+      ribbon(ctx, tips.map((q, i) => [mix(q[0], q[2], f), mix(q[1], q[3], f), 0.9 * (0.5 + 0.5 * n(i * 0.15, f * 9))]), 0.3);
+    }
+    // rays
+    for (let i = 0; i <= rays; i++) {
+      const u = mix(u0 + 0.01, 0.995, Math.pow(i / rays, 0.92));
+      const e = edge(u, side), d = dirAt(u), h = ht(u);
+      const t = [e[0] + d[0] * h, e[1] + d[1] * h];
+      const lit = (side < 0 ? 0.78 : 0.5) * (0.75 + 0.25 * n(i * 0.7, side * 3));
+      ctx.globalAlpha = lit * (1 - 0.5 * smooth(0.7, 1, u));
+      const bend = 0.12 * h * (0.5 + n(i * 0.5, side * 7));
+      taper(ctx, bez(e, [e[0] + d[0] * h * 0.35 + bend * 0.3, e[1] + d[1] * h * 0.35], [t[0] - d[0] * h * 0.25 + bend, t[1] - d[1] * h * 0.25], t, 16), 2.2, 0.3);
+    }
+    // the free edge
+    ctx.globalAlpha = side < 0 ? 0.6 : 0.35;
+    ribbon(ctx, tips.map(q => [q[2], q[3], 1.3]), 0.3);
+    ctx.globalAlpha = 1;
+  };
+  ctx.fillStyle = BONE;
+  fin(0.3, -1, Hm * 0.36, 40);
+  fin(0.33, 1, Hm * 0.32, 36);
+
+  // ---- body ----
+  const H2 = norm([LT[0], LT[1], LT[2] + 1]);
+  const shade = (u, v, nn, p) => {
+    const diff = Math.max(0, dot(nn, LT));
+    const rim = Math.pow(1 - nn[2], 2.5) * (v < 0 ? 0.55 : 0.32);
+    const spec = Math.pow(Math.max(0, dot(H2, nn)), 30);
+    const gut = 0.42 * Math.exp(-Math.pow((u - 0.27) / 0.075, 2) - Math.pow((v - 0.38) / 0.3, 2));   // organs through the skin
+    const spine = 0.12 * Math.exp(-Math.pow((v + 0.08) / 0.07, 2)) * smooth(0.22, 0.35, u);           // a faint backbone
+    const mottle = 0.86 + 0.14 * n(p[0] * 0.01, p[1] * 0.014);
+    const fade = 1 - 0.55 * smooth(0.5, 1, u);
+    return (0.02 + 0.95 * Math.pow(diff, 1.25) + rim + 0.65 * spec + spine - gut) * mottle * fade;
+  };
+  ctx.fillStyle = BONE;
+  engrave(ctx, { P, half, lines: opts.lines || 54, steps: 1400, maxW: opts.maxW || 4.2, shade, u0: 0.0015, u1: 0.997, dash: 9, seed: 4, wobble: 0.006 });
+
+  // ---- pectoral fin: a fan behind the gill, lower rays longer and free ----
+  const bA = P(0.2, -0.05), bB = P(0.215, 0.42);
+  const fan = [];
+  for (let i = 0; i <= 34; i++) {
+    const t = i / 34, ang = mix(-0.45, 1.3, t);
+    const lower = smooth(0.6, 0.85, t);
+    const len = Hm * (0.78 + 0.16 * Math.sin(t * Math.PI) + 0.36 * lower) * (t > 0.57 && t < 0.66 ? 0.8 : 1) * (0.96 + 0.08 * n(i * 0.9, 2));
+    const b = [mix(bA[0], bB[0], t), mix(bA[1], bB[1], t)];
+    fan.push([b[0] + Math.cos(ang) * len, b[1] + Math.sin(ang) * len * 0.8, ang, len, b]);
+  }
+  ctx.globalAlpha = 0.16; ctx.fillStyle = '#0e1213';
+  ctx.beginPath(); ctx.moveTo(bA[0], bA[1]); for (const f of fan.slice(0, 22)) ctx.lineTo(f[0], f[1]); ctx.lineTo(fan[21][4][0], fan[21][4][1]); ctx.closePath(); ctx.fill();
+  ctx.globalAlpha = 0.06; ctx.fillStyle = BONE; ctx.fill();
+  ctx.fillStyle = BONE;
+  fan.forEach(([x, y, ang, len, b], i) => {
+    const t = i / 34;
+    ctx.globalAlpha = (0.9 - 0.5 * t) * (0.8 + 0.2 * n(i, 5));
+    const m = [b[0] + Math.cos(ang - 0.1) * len * 0.5, b[1] + Math.sin(ang - 0.1) * len * 0.5 * 0.8];
+    taper(ctx, bez(b, m, m, [x, y], 24), 2.6, 0.15);
+  });
+  ctx.globalAlpha = 0.22;
+  ribbon(ctx, fan.slice(0, 22).map(f => [f[0], f[1], 0.9]), 0.3);
+  ctx.globalAlpha = 1;
+
+  // ---- gill opening, mouth, eye ----
+  ctx.strokeStyle = '#0e1213'; ctx.lineCap = 'round';
+  const g0 = P(0.175, -0.2), g1 = P(0.183, 0.1);
+  ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(g0[0], g0[1]); ctx.quadraticCurveTo(g0[0] + 22, (g0[1] + g1[1]) / 2, g1[0], g1[1]); ctx.stroke();
+  const m0 = P(0.004, 0.3), m1 = P(0.09, 0.52);
+  ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(m0[0] - 6, m0[1]); ctx.quadraticCurveTo(m0[0] + 70, m1[1] + 16, m1[0], m1[1]); ctx.stroke();
+  ctx.strokeStyle = WARM; ctx.globalAlpha = 0.7; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(m0[0] - 2, m0[1] - 5); ctx.quadraticCurveTo(m0[0] + 70, m1[1] + 10, m1[0], m1[1] - 6); ctx.stroke();
+  ctx.globalAlpha = 1; ctx.strokeStyle = '#0e1213';
+  const e = P(0.062, -0.34);
+  const er = Hm * 0.055;
+  ctx.fillStyle = '#0b0f10'; ctx.beginPath(); ctx.ellipse(e[0], e[1], er * 1.25, er * 1.15, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = WARM; ctx.lineWidth = 2.4; ctx.globalAlpha = 0.85;
+  ctx.beginPath(); ctx.ellipse(e[0], e[1], er * 1.25, er * 1.15, 0, Math.PI * 1.05, Math.PI * 2.1); ctx.stroke();
+  ctx.globalAlpha = 1; ctx.fillStyle = '#fff1d8';
+  ctx.beginPath(); ctx.arc(e[0] - er * 0.45, e[1] - er * 0.4, er * 0.24, 0, Math.PI * 2); ctx.fill();
+  // mirror: it now faces right, toward the lamp
+  const out = canvas(W, H), o = out.getContext('2d');
+  o.translate(W, 0); o.scale(-1, 1); o.drawImage(cv, 0, 0);
+  return out;
+}
+
+// =====================================================================
+// AMPHIPOD (hadal scavenger, side view, facing left)
+// Plump, pale and glossy: head with eye and two antennae, seven body
+// segments with deep coxal plates along the flank, three larger tail
+// segments bending down, jointed legs beneath.
+// =====================================================================
+function amphipod(W = 1600, H = 1100, opts = {}) {
+  const cv = canvas(W, H), ctx = cv.getContext('2d');
+  const n = makeNoise(23);
+  const p0 = [0.17 * W, 0.47 * H], p1 = [0.36 * W, 0.2 * H], p2 = [0.76 * W, 0.17 * H], p3 = [0.9 * W, 0.66 * H];
+  const cb = (u) => { const m = 1 - u; return [m*m*m*p0[0] + 3*m*m*u*p1[0] + 3*m*u*u*p2[0] + u*u*u*p3[0], m*m*m*p0[1] + 3*m*m*u*p1[1] + 3*m*u*u*p2[1] + u*u*u*p3[1]]; };
+  // arc-length parameterisation so segments have even lengths
+  const tbl = [[0, 0]]; { let s = 0, q = cb(0); for (let i = 1; i <= 2000; i++) { const r = cb(i / 2000); s += Math.hypot(r[0] - q[0], r[1] - q[1]); tbl.push([i / 2000, s]); q = r; } }
+  const total = tbl[tbl.length - 1][1];
+  const tOf = u => { const s = u * total; let lo = 0, hi = tbl.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (tbl[m][1] < s) lo = m; else hi = m; } return tbl[lo][0]; };
+  const ctr = u => cb(tOf(clamp(u)));
+  const nrm = u => { const a = ctr(u - 0.002), b = ctr(u + 0.002); let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty) || 1; return [ty / l, -tx / l]; }; // points to the back (up)
+  const D = H * 0.15;
+  const ell = (u, a) => Math.sqrt(Math.max(0, 1 - Math.pow(1 - Math.min(u, a) / a, 2)));
+  const top = u => D * (0.62 + 0.38 * smooth(0.0, 0.35, u)) * ell(u, 0.05) * (1 - 0.62 * smooth(0.6, 1, u)) + 2;
+  const bot = u => D * (0.75 + 0.35 * smooth(0.05, 0.4, u)) * ell(u, 0.06) * (1 - 0.6 * smooth(0.58, 1, u)) + 2;
+  const P = (u, v) => {
+    const c = ctr(u), nn = nrm(u), h = v < 0 ? top(u) : bot(u);
+    const z = Math.sqrt(Math.max(0, 1 - v * v)) * (top(u) + bot(u)) * 0.5;
+    return [c[0] - nn[0] * v * h, c[1] - nn[1] * v * h, z];
+  };
+  const half = u => (top(u) + bot(u)) * 0.5;
+  const SEG = [0, 0.1, 0.165, 0.23, 0.295, 0.36, 0.425, 0.49, 0.575, 0.66, 0.745, 0.81, 0.865, 0.915, 1];
+  const segOf = u => { for (let i = 0; i < SEG.length - 1; i++) if (u < SEG[i + 1]) return [i, (u - SEG[i]) / (SEG[i + 1] - SEG[i])]; return [SEG.length - 2, 1]; };
+  const H2 = norm([LAMP[0], LAMP[1], LAMP[2] + 1]);
+  ctx.fillStyle = BONE;
+
+  // ---- legs, in shadow under the body (drawn first) ----
+  const jointed = (base, segs, w0, alpha) => {
+    let p = base; ctx.globalAlpha = alpha;
+    segs.forEach(([dx, dy], i) => {
+      const q = [p[0] + dx, p[1] + dy];
+      const wa = w0 * Math.pow(0.78, i), wb = w0 * Math.pow(0.78, i + 1) * (i === segs.length - 1 ? 0.15 : 1);
+      taper(ctx, bez(p, [mix(p[0], q[0], 0.33), mix(p[1], q[1], 0.33) - 3], [mix(p[0], q[0], 0.66), mix(p[1], q[1], 0.66) - 2], q, 12), wa, wb);
+      if (i < segs.length - 1) { ctx.beginPath(); ctx.arc(q[0], q[1], wb * 0.62, 0, Math.PI * 2); ctx.fill(); }
+      p = q;
+    });
+    ctx.globalAlpha = 1;
+  };
+  const S = D;
+  const legDefs = [
+    // u along body, segments [dx, dy] in units of D
+    [0.13, [[-0.3, 0.9], [-0.45, 0.3], [-0.35, -0.1], [-0.12, 0.2]], 0.07],      // gnathopod 1, folded forward
+    [0.2, [[-0.15, 1.0], [-0.5, 0.35], [-0.35, 0.05], [-0.1, 0.25]], 0.07],      // gnathopod 2
+    [0.27, [[0.0, 1.15], [-0.35, 0.65], [-0.15, 0.55], [-0.08, 0.3]], 0.065],    // pereopod 3
+    [0.34, [[0.05, 1.2], [-0.2, 0.7], [-0.05, 0.6], [0.0, 0.32]], 0.065],        // pereopod 4
+    [0.41, [[0.25, 1.05], [0.35, 0.65], [0.3, 0.55], [0.18, 0.3]], 0.065],       // pereopod 5
+    [0.47, [[0.35, 1.0], [0.5, 0.6], [0.45, 0.55], [0.25, 0.3]], 0.065],         // pereopod 6
+    [0.53, [[0.45, 0.85], [0.6, 0.55], [0.55, 0.5], [0.3, 0.25]], 0.06],         // pereopod 7
+  ];
+  for (const [u, segs, w] of legDefs) {
+    const b = P(u, 0.85);
+    jointed([b[0], b[1]], segs.map(([x, y]) => [x * S, y * S]), w * S, 0.62);
+  }
+  // pleopods: small paddles under the tail segments; uropods: the forked tail
+  for (const u of [0.62, 0.7, 0.78]) { const b = P(u, 0.8); jointed([b[0], b[1]], [[0.18 * S, 0.35 * S], [0.12 * S, 0.22 * S]], 0.05 * S, 0.4); }
+  for (const [dx, dy] of [[0.55, 0.32], [0.5, 0.5]]) { const b = P(0.99, 0); jointed([b[0], b[1]], [[dx * S * 0.6, dy * S * 0.6], [dx * S * 0.5, dy * S * 0.45]], 0.06 * S, 0.7); }
+
+  // ---- antennae: two segmented whips, forward and up ----
+  const h0 = P(0.02, -0.35), h1 = P(0.015, 0.1);
+  const whip = (b, dir, len, w, beads, alpha) => {
+    const pts = []; ctx.globalAlpha = alpha;
+    for (let i = 0; i <= 80; i++) { const t = i / 80; pts.push([b[0] + dir[0] * len * t + Math.sin(t * 2.2) * dir[1] * len * 0.12, b[1] + dir[1] * len * t - Math.sin(t * 2.2) * dir[0] * len * 0.08]); }
+    ribbon(ctx, pts.map((p, i) => [p[0], p[1], w * (1 - 0.8 * i / 80)]), 0.05);
+    for (let i = 4; i < 80; i += beads) { const t = i / 80; ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], w * (1 - 0.8 * t) * 0.85, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  };
+  whip([h0[0], h0[1]], norm([-0.82, -0.57, 0]).slice(0, 2), D * 2.3, 0.075 * D, 4, 0.85);
+  whip([h1[0], h1[1]], norm([-0.95, 0.05, 0]).slice(0, 2), D * 3.0, 0.065 * D, 5, 0.7);
+
+  // ---- body ----
+  const shade = (u, v, nn, p) => {
+    const [i, f] = segOf(u);
+    const lap = smooth(0.0, 0.22, f) * (1 - 0.7 * smooth(0.78, 1, f));    // each segment's rear edge overlaps the next
+    const diff = Math.max(0, dot(nn, LAMP));
+    const spec = Math.pow(Math.max(0, dot(H2, nn)), 26) * (0.6 + 0.6 * smooth(0.6, 1, f));
+    const rim = Math.pow(1 - nn[2], 3) * 0.25;
+    return (0.03 + 0.95 * Math.pow(diff, 1.2) + 0.75 * spec + rim) * (0.2 + 0.8 * lap) * (0.9 + 0.1 * n(u * 40, v * 3));
+  };
+  ctx.fillStyle = BONE;
+  engrave(ctx, { P, half, lines: opts.lines || 40, steps: 1300, maxW: opts.maxW || 3.6, shade, u0: 0.003, u1: 0.995, dash: 7, seed: 6 });
+
+  // ---- coxal and epimeral plates: shields on the flank, each with its own engraved lines ----
+  const plate = (ua, ub, depth, backRound, lit) => {
+    const pa = P(ua, 0.7), pb = P(ub, 0.7);
+    const down = (() => { const q = nrm((ua + ub) / 2); return [-q[0], -q[1]]; })();
+    const outline = [];
+    for (let i = 0; i <= 40; i++) {    // front edge down, round bottom, back edge up
+      const t = i / 40;
+      const along = [mix(pa[0], pb[0], t), mix(pa[1], pb[1], t)];
+      const d = depth * Math.pow(Math.sin(Math.PI * Math.pow(t, backRound)), 0.45);
+      outline.push([along[0] + down[0] * d + (t - 0.5) * depth * 0.12, along[1] + down[1] * d]);
+    }
+    ctx.globalAlpha = 0.92; ctx.fillStyle = '#0e1213';
+    ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); for (const q of outline) ctx.lineTo(q[0], q[1]); ctx.lineTo(pb[0], pb[1]); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = BONE;
+    const N = 16;
+    for (let j = 1; j < N; j++) {
+      const t = j / N;
+      const a = [mix(pa[0], pb[0], t), mix(pa[1], pb[1], t)], o = outline[Math.round(t * 40)];
+      const pts = [];
+      for (let i = 0; i <= 30; i++) {
+        const s = i / 30;
+        const nn = norm([(t - 0.5) * 0.9, (s - 0.35) * 0.8, 1]);
+        const b = clamp((0.05 + 0.95 * Math.max(0, dot(nn, LAMP))) * lit * (1 - 0.55 * s));
+        pts.push([mix(a[0], o[0], s), mix(a[1], o[1], s), 2.6 * b]);
+      }
+      ribbon(ctx, pts, 0.3);
+    }
+    ctx.globalAlpha = 0.55; ribbon(ctx, outline.map(q => [q[0], q[1], 1.2]), 0.3); ctx.globalAlpha = 1;
+  };
+  const plates = [[0.1, 0.18, 0.72, 1, 0.8], [0.165, 0.245, 0.82, 1, 0.9], [0.23, 0.31, 0.9, 1, 0.95], [0.295, 0.39, 1.0, 0.8, 1.0],
+                  [0.36, 0.44, 0.55, 1.2, 0.8], [0.425, 0.5, 0.45, 1.3, 0.7], [0.49, 0.575, 0.4, 1.3, 0.65],
+                  [0.575, 0.665, 0.5, 1.4, 0.75], [0.66, 0.75, 0.48, 1.4, 0.7], [0.745, 0.815, 0.4, 1.4, 0.6]];
+  for (let i = plates.length - 1; i >= 0; i--) { const [a, b, d, r, l] = plates[i]; plate(a, b, d * D, r, l); }
+
+  // ---- eye: a dark kidney on the head ----
+  const e = P(0.045, -0.2);
+  ctx.fillStyle = '#0b0f10'; ctx.beginPath(); ctx.ellipse(e[0], e[1], D * 0.11, D * 0.17, -0.35, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = WARM; ctx.globalAlpha = 0.6; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(e[0], e[1], D * 0.11, D * 0.17, -0.35, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); ctx.globalAlpha = 1;
+  return cv;
+}
+
+// =====================================================================
+// XENOPHYOPHORE: a single-celled organism the size of a fist, a lumpy
+// mass of folded plates resting on the sediment. Lines run horizontally
+// across the form and are lifted by its height, like a relief engraving.
+// =====================================================================
+function xenophyophore(W = 1600, H = 1100) {
+  const cv = canvas(W, H), ctx = cv.getContext('2d');
+  const n1 = makeNoise(5), n2 = makeNoise(9), n3 = makeNoise(41);
+  const cx = W * 0.5, cy = H * 0.6, R = Math.min(W, H) * 0.32;
+  // height of the organism at (x, y) in screen space, seen from slightly above
+  const shape = (x, y) => {
+    const dx = (x - cx) / (R * 1.25), dy = (y - cy) / (R * 0.78);
+    const a = Math.atan2(dy, dx);
+    const rad = 1 + 0.16 * n1(Math.cos(a) * 1.6 + 3, Math.sin(a) * 1.6 + 3) + 0.06 * n1(Math.cos(a) * 4, Math.sin(a) * 4);
+    const d = Math.hypot(dx, dy) / rad;
+    if (d >= 1) return -1;
+    const dome = Math.sqrt(1 - d * d);
+    // folds: ridged noise gives the convoluted plates and tubes
+    const f = 1 - Math.abs(fbm(n2, x * 0.0075, y * 0.011, 3));
+    const folds = Math.pow(f, 5);
+    const pits = smooth(0.15, 0.4, n3(x * 0.03, y * 0.04));
+    return R * (0.7 * dome + 0.22 * folds * dome - 0.05 * pits * dome);
+  };
+  const hAt = (x, y) => Math.max(0, shape(x, y));
+  ctx.fillStyle = BONE;
+  // the sediment: fine horizontal lines, slightly dimpled, fading out from the lamp pool
+  const nS = makeNoise(77);
+  for (let y = H * 0.36; y < H; y += 7) {
+    const pts = [];
+    for (let x = 0; x <= W; x += 3) {
+      const inside = shape(x, y) > 0 || shape(x, y - 40) > 0;
+      const pool = Math.exp(-Math.pow((x - cx) / (W * 0.42), 2) - Math.pow((y - cy - R * 0.15) / (H * 0.32), 2));
+      const tex = 0.55 + 0.45 * nS(x * 0.02, y * 0.05);
+      // contact shadow under the organism
+      const sh = 1 - 0.85 * Math.exp(-Math.pow((x - cx) / (R * 1.35), 2) - Math.pow((y - cy - R * 0.55) / (R * 0.35), 2));
+      pts.push([x, y + 2.5 * nS(x * 0.01, y * 0.02), inside ? 0 : 1.7 * pool * tex * sh]);
+    }
+    ribbon(ctx, pts, 0.15);
+  }
+  // the organism: lines of constant ground-y, lifted by height
+  const shadeAt = (x, y) => {
+    const e = 2, hx = hAt(x + e, y) - hAt(x - e, y), hy = hAt(x, y + e) - hAt(x, y - e);
+    const nn = norm([-hx / (2 * e), -hy / (2 * e), 1]);
+    const diff = Math.max(0, dot(nn, LAMP));
+    const spec = Math.pow(Math.max(0, dot(norm([LAMP[0], LAMP[1], LAMP[2] + 1]), nn)), 10);
+    return 0.06 + 0.95 * diff * diff + 0.3 * spec;
+  };
+  for (let gy = cy - R * 1.0; gy < cy + R * 0.95; gy += 5.2) {
+    const pts = [];
+    for (let x = cx - R * 1.6; x <= cx + R * 1.6; x += 2) {
+      const h = shape(x, gy);
+      if (h < 0) { pts.push([x, gy, 0]); continue; }
+      const y = gy - h * 0.55;
+      pts.push([x, y, 3.0 * clamp(shadeAt(x, gy))]);
+    }
+    ribbon(ctx, pts, 0.2);
+  }
+  return cv;
+}
+
+// =====================================================================
+// SEAFLOOR: a seeded height field of the invented Oriel Trench
+// depth in metres; the trench axis runs from upper left to lower right.
+// =====================================================================
+function trenchDepth(nA, nB, x, y) {         // x, y in km, 0..120 x 0..68
+  const ax = 0.5 * x + 4, ay = y * 0.88;                    // axis: a gentle diagonal
+  const axisY = 30 + 9 * Math.sin(x / 34) + 0.12 * x;
+  const d = (y - axisY);
+  const across = d < 0 ? d / 17 : d / 13;                   // inner wall steeper than outer
+  const v = Math.exp(-Math.pow(across, 2) * 1.2);
+  let z = 6000 + 4300 * v;                                  // floor near 10,300 m
+  // fault terraces on the inner wall: steps
+  const step = (t) => Math.floor(t) + smooth(0.75, 1, t - Math.floor(t));
+  if (d < 0) z += -260 * (step(-d / 4.2) - (-d / 4.2)) * v;
+  // horst-and-graben ridges on the outer slope, parallel to the axis
+  z += 380 * Math.sin(d * 0.7 + 0.3 * fbm(nA, x * 0.04, y * 0.04, 2)) * smooth(4, 14, d) * (1 - smooth(18, 38, d));
+  z += 520 * fbm(nA, x * 0.045, y * 0.045, 6);
+  z += 120 * fbm(nB, x * 0.25, y * 0.25, 4);
+  // seamount on the outer plate
+  z -= 2400 * Math.exp(-(Math.pow((x - 94) / 7, 2) + Math.pow((y - 58) / 6, 2)));
+  return z;
+}
+
+function bathymetry(W = 2400, H = 1360, opts = {}) {
+  const cv = canvas(W, H), ctx = cv.getContext('2d');
+  const nA = makeNoise(3), nB = makeNoise(8);
+  const KX = 120 / W, KY = 68 / H;
+  const Z = new Float32Array(W * H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) Z[j * W + i] = trenchDepth(nA, nB, i * KX, j * KY);
+  const img = ctx.createImageData(W, H);
+  // palette: shallow = warm bone, deep = petrol dark; the lamp's amber only appears in the hillshade highlights
+  const ramp = [[5000, [86, 98, 93]], [6500, [56, 72, 72]], [8000, [34, 50, 52]], [9300, [22, 34, 37]], [10500, [12, 19, 21]]];
+  const col = z => { if (z <= ramp[0][0]) return ramp[0][1]; for (let i = 1; i < ramp.length; i++) if (z <= ramp[i][0]) { const t = (z - ramp[i - 1][0]) / (ramp[i][0] - ramp[i - 1][0]); return ramp[i - 1][1].map((c, k) => mix(c, ramp[i][1][k], t)); } return ramp[ramp.length - 1][1]; };
+  const SUN = norm([0.62, -0.55, 0.55]), cell = 1000 * KX;
+  for (let j = 1; j < H - 1; j++) for (let i = 1; i < W - 1; i++) {
+    const k = j * W + i;
+    const dzx = (Z[k + 1] - Z[k - 1]) / (2 * cell), dzy = (Z[k + W] - Z[k - W]) / (2 * cell);
+    const nn = norm([dzx * 1.6, dzy * 1.6, 1]);           // depth grows downward, so +dz means the floor drops away
+    const hs = clamp(dot(nn, SUN));
+    const c = col(Z[k]);
+    const light = 0.35 + 0.95 * hs;
+    const warm = Math.pow(hs, 6) * 0.5;
+    img.data[k * 4] = clamp((c[0] * light + 170 * warm) / 255) * 255;
+    img.data[k * 4 + 1] = clamp((c[1] * light + 120 * warm) / 255) * 255;
+    img.data[k * 4 + 2] = clamp((c[2] * light + 60 * warm) / 255) * 255;
+    img.data[k * 4 + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  // isobaths every 250 m, heavier every 1000 m (marching squares, segments only)
+  const iso = (lev, w, a) => {
+    ctx.strokeStyle = `rgba(236,228,210,${a})`; ctx.lineWidth = w; ctx.beginPath();
+    const st = 2;
+    for (let j = 0; j < H - st; j += st) for (let i = 0; i < W - st; i += st) {
+      const a0 = Z[j * W + i] - lev, b0 = Z[j * W + i + st] - lev, c0 = Z[(j + st) * W + i + st] - lev, d0 = Z[(j + st) * W + i] - lev;
+      const e = [];
+      if (a0 * b0 < 0) e.push([i + st * a0 / (a0 - b0), j]);
+      if (b0 * c0 < 0) e.push([i + st, j + st * b0 / (b0 - c0)]);
+      if (c0 * d0 < 0) e.push([i + st * (1 - c0 / (c0 - d0)), j + st]);
+      if (d0 * a0 < 0) e.push([i, j + st * (1 - d0 / (d0 - a0))]);
+      if (e.length >= 2) { ctx.moveTo(e[0][0], e[0][1]); ctx.lineTo(e[1][0], e[1][1]); }
+      if (e.length === 4) { ctx.moveTo(e[2][0], e[2][1]); ctx.lineTo(e[3][0], e[3][1]); }
+    }
+    ctx.stroke();
+  };
+  for (let lev = 6500; lev <= 10500; lev += 250) iso(lev, lev % 1000 === 0 ? 1.6 : 0.8, lev % 1000 === 0 ? 0.42 : 0.16);
+  cv.Z = Z; cv.KX = KX; cv.KY = KY;
+  return cv;
+}
+
+// The trench floor in perspective, as the lamp finds it: swath lines across the trench, drawn far to near
+// (each one hides what is behind it), lit by a lamp near the camera, so the floor fades into the dark.
+// opts: { cx: screen x of the trench axis, hy: horizon y, lamp: [x, y] centre of the lit pool }
+function floor3d(W = 1920, H = 720, opts = {}) {
+  const SC = 1.5;
+  const cv = canvas(Math.round(W * SC), Math.round(H * SC)), ctx = cv.getContext('2d');
+  ctx.scale(SC, SC);
+  const nA = makeNoise(31), nB = makeNoise(37), nC = makeNoise(43);
+  const axisX = opts.axis ?? 0.18;                       // the trench axis, in world units across (x)
+  // world: x across (-1.6..1.6), z forward (0.25..6), y up; height in "km"
+  const height = (x, z) => {
+    const ax = axisX + 0.18 * Math.sin(z * 0.55) ;
+    const d = x - ax;
+    let y = 1.25 * (1 - Math.exp(-Math.pow(d / (d < 0 ? (opts.wl ?? 1.4) : (opts.wr ?? 1.15)), 2) * 1.3));   // V-shaped trench, flat-ish floor
+    y += 0.12 * fbm(nA, x * 1.4, z * 0.9, 6, 2.1, 0.52);
+    y += 0.035 * fbm(nB, x * 6, z * 5, 3);
+    // a few slumped blocks on the walls
+    y += 0.08 * smooth(0.3, 0.6, nC(x * 1.1, z * 0.6)) * smooth(0.25, 0.7, Math.abs(d));
+    y += 0.02 * smooth(0.15, 0.0, Math.abs(d)) * nB(x * 14, z * 14);               // pitted sediment on the floor
+    return y;
+  };
+  const cam = { y: opts.camY ?? 2.1, f: W * (opts.f ?? 0.55), cx: W * (opts.cx ?? 0.62), hy: H * (opts.hy ?? 0.55) };
+  const pitch = opts.pitch ?? 0.36, cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const proj = (x, y, z) => { const dy = y - cam.y; const zc = z * cp - dy * sp, yc = dy * cp + z * sp; return [cam.cx + cam.f * x / zc, cam.hy - cam.f * yc / zc]; };
+  const lamp = norm(opts.lamp ?? [0.25, 0.8, -0.55]);       // toward the lamp: above, slightly right, and behind the camera
+  const rows = [];
+  for (let z = opts.far ?? 9; z >= (opts.near ?? 1.4); z /= (opts.step ?? 1.009)) rows.push(z);
+  for (const z of rows) {
+    const pts = [];
+    for (let i = 0; i <= 600; i++) {
+      const zz = z * cp + cam.y * sp; const x = mix(-(cam.cx + 60) / cam.f * zz, (W - cam.cx + 60) / cam.f * zz, i / 600);
+      const y = height(x, z);
+      const e = 0.01;
+      const gx = (height(x + e, z) - height(x - e, z)) / (2 * e), gz = (height(x, z + e) - height(x, z - e)) / (2 * e);
+      const nn = norm([-gx, 1, -gz]);
+      const L = norm([lamp[0] - x * 0.08, lamp[1], lamp[2]]);
+      const diff = Math.max(0, dot(nn, L));
+      // the lamp's pool: strongest ahead of the camera, falling off with distance and to the sides
+      const pool = Math.exp(-Math.pow((z - (opts.poolZ ?? 2.6)) / (opts.poolLen ?? 2.6), 2)) * Math.exp(-Math.pow((x - (opts.poolX ?? 0.2)) / ((opts.poolW ?? 0.7) + 0.18 * z), 2)) * Math.exp(-Math.max(0, y - 0.25) * (opts.poolUp ?? 1.6));
+      const b = clamp((0.08 + 1.1 * Math.pow(diff, 1.4)) * (0.08 + 1.05 * pool));
+      const [sx, sy] = proj(x, y, z);
+      pts.push([sx, sy, b]);
+    }
+    // occlude what lies behind
+    ctx.fillStyle = '#0e1213';
+    ctx.beginPath(); ctx.moveTo(pts[0][0], H + 20);
+    for (const q of pts) ctx.lineTo(q[0], q[1] + 0.6);
+    ctx.lineTo(pts[pts.length - 1][0], H + 20); ctx.closePath(); ctx.fill();
+    // the swath line
+    const wMax = clamp(2.6 / z + 0.25, 0.4, 2.6);
+    ctx.fillStyle = BONE;
+    ribbon(ctx, pts.map(([x, y, b], i) => {
+      let w = wMax * b;
+      if (w < 0.45) { const ph = ((x * 0.13 + z * 7.1) % 1 + 1) % 1; w = (w > 0.22 && ph < (w - 0.22) * 3) ? 0.42 : 0; }
+      return [x, y, w];
+    }), 0.2);
+  }
+  return cv;
+}
+
+const REG = { floor3d, snailfish, amphipod, xenophyophore, bathymetry };
+window.render = (name, ...args) => {
+  const c = REG[name](...args);
+  return c.toDataURL('image/png');
+};
+window.ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "frontend-slides-preview",
+  "private": true,
+  "description": "Fonts for filming the Frontend Slides preview (the decks themselves load them from Google Fonts).",
+  "dependencies": {
+    "@fontsource/archivo": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/gloock": "5.3.1",
+    "@fontsource-variable/martian-mono": "5.3.1",
+    "@fontsource/nunito": "5.3.1",
+    "@fontsource/stardos-stencil": "5.3.1"
+  }
+}

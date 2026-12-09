@@ -81,7 +81,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "python"],
     "installCommand": "npx skills add majidmanzarpour/threejs-game-skills --skill '*' -a claude-code -g -y",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2"
   },
   {
@@ -213,13 +213,13 @@
     "title": "Brag",
     "repo": "latent-spaces/brag",
     "description": "Turns the project you just built into a 20-second launch video with music, sound effects and a ready-to-post caption.",
-    "about": "You open your finished project and ask Claude to brag about it, optionally naming a tone such as polished, cinematic or a deadpan startup parody. Claude reads your code for the real copy, colours, fonts and the main thing a user does, writes a scene-by-scene plan, then builds and renders the video with HeyGen's free Hyperframes tool (or by itself in the slim version), with bundled music and sound effects. You get brag.mp4, a poster frame, the plan and a short share caption. Everything runs on your machine.",
+    "about": "You open your finished project and ask Claude to brag about it, optionally naming a tone such as polished, cinematic or a deadpan startup parody. Claude reads your code for the real copy, colours, fonts and the main thing a user does, writes a scene-by-scene plan, then builds and renders the video with music and sound effects: on the newest Claude models entirely by itself, otherwise with HeyGen's free Hyperframes tool. You get brag.mp4, a poster frame, the plan and a short share caption. Everything runs on your machine.",
     "category": "video",
     "tags": ["generation", "animation", "rendering"],
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "/plugin marketplace add latent-spaces/brag, then /plugin install brag@brag",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "06379432a9243c951dfcc051153be18d2d261044"
   },
   {
@@ -459,7 +459,7 @@
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "/plugin marketplace add https://github.com/zarazhangrui/frontend-slides, then /plugin install frontend-slides@frontend-slides",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "9906a34d640d2111f724544cbc50f7f130569ae1"
   },
   {
@@ -482,7 +482,7 @@
     "title": "Kami",
     "repo": "tw93/kami",
     "description": "Typesets resumes, one-pagers, reports, letters, slides and social cards as polished PDF, PNG or PPTX files.",
-    "about": "You hand over your notes or a draft and say what you need: a resume, a one-pager, a white paper, a deck, a set of social cards or a landing page. Claude picks a matching template, sorts your content into it without inventing facts (gaps are marked), adds charts or diagrams from your numbers, then renders it and checks page count, fonts and overflow. You get a print-ready PDF, page images, an editable PPTX or HTML in a calm serif style. It works offline; it checks GitHub once a day for updates.",
+    "about": "You hand over your notes or a draft and say what you need: a resume, a one-pager, a white paper, a deck, a set of social cards or a landing page. Claude picks a matching template, sorts your content into it without inventing facts (gaps are marked), adds charts or diagrams from your numbers, then renders it and checks page count, fonts and overflow. You get a print-ready PDF, page images, an editable PPTX or HTML in a calm serif style. It works offline once its fonts are in place (Chinese and Korean fonts download on first use); it checks GitHub once a day for updates.",
     "category": "design",
     "tags": ["generation", "conversion", "web"],
     "requiresApiKey": false,

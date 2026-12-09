@@ -1,0 +1,37 @@
+{
+  "skill": "Brag",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "/brag about Cornice, the avalanche app I just built. Polished, 11 seconds.",
+  "process": {
+    "files": [
+      "brag-output/brag-plan.md",
+      "brag-output/work/film.html",
+      "brag-output/work/render.mjs",
+      "brag-output/work/music.py",
+      "brag-output/share-copy.txt"
+    ],
+    "codeTitle": "brag-output/work/film.html",
+    "code": [
+      "<!-- the project's own stylesheet, fonts, components and images -->",
+      "import { mount, pick, showVerdict } from \"/app.js\";",
+      "// scene 1: hook, the cover image full frame",
+      "fly.style.transform = `translate(${r.x}px, ${r.y}px) scale(${ks})`;",
+      "el.style.fill = mix(LV[0], LV[lvl], k);",
+      "pick(app, tapped ? ASPECT : -1, levelAt(b, ASPECT, elev).band);"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node work/render.mjs …/film.html work/frames",
+    "counter": {
+      "template": "frame {n}/330",
+      "from": 1,
+      "to": 330
+    },
+    "done": "brag.mp4 · 11.0 s · 330 frames · poster baked as frame 0"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<title>Cornice · brag</title>
+<!-- the project's own stylesheet, fonts, components and images -->
+<link rel="stylesheet" href="/styles.css">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--night); }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: var(--night); }
+  #cam { position: absolute; left: 0; top: 0; width: 1440px; transform-origin: 0 0; }
+  #cam .app { padding-bottom: 0; }
+
+  /* the cover image: full frame in the hook, then it lands as the app's hero */
+  #fly { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; background: #1f2229; }
+  #fly img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transform-origin: 62% 40%; }
+  #fly .shade { position: absolute; inset: 0; background:
+    linear-gradient(90deg, rgba(12,13,16,0.72) 0%, rgba(12,13,16,0.38) 40%, rgba(12,13,16,0) 66%),
+    linear-gradient(0deg, rgba(12,13,16,0.5) 0%, rgba(12,13,16,0) 30%); }
+
+  #s1 { position: absolute; left: 150px; top: 0; height: 1080px; display: flex; flex-direction: column; justify-content: center; padding-bottom: 150px; box-sizing: border-box; }
+  #s1 .kick { display: flex; align-items: center; gap: 16px; font: 650 22px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: #d6d4cf; margin-bottom: 34px; }
+  #s1 .kick .mark { width: 40px; height: 27px; fill: var(--snow); }
+  #s1 h1 { font: 760 132px/0.94 var(--cond); letter-spacing: -0.012em; color: var(--snow); text-shadow: 0 2px 30px rgba(10,12,16,0.35); }
+  #s1 h1 span { display: block; }
+  #s1 h1 .accent { color: var(--l3); }
+
+  #outro { position: absolute; inset: 0; overflow: hidden; }
+  #outro .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform-origin: 30% 30%; }
+  #outro .shade { position: absolute; inset: 0; background:
+    linear-gradient(90deg, rgba(12,13,16,0.82) 0%, rgba(12,13,16,0.5) 45%, rgba(12,13,16,0.15) 75%),
+    linear-gradient(0deg, rgba(12,13,16,0.6) 0%, rgba(12,13,16,0) 40%); }
+  #outro .body { position: absolute; left: 150px; top: 0; height: 1080px; display: flex; flex-direction: column; justify-content: center; padding-bottom: 80px; box-sizing: border-box; }
+  #outro .lock { display: flex; align-items: center; gap: 30px; }
+  #outro .mark { width: 132px; height: 88px; fill: var(--snow); }
+  #outro .wm { font: 760 180px/0.8 var(--cond); letter-spacing: -0.01em; color: var(--snow); padding-top: 10px; }
+  #outro p { margin-top: 42px; font: 450 38px/1.2 var(--sans); color: #c9c7c2; }
+  #outro p b { color: var(--snow); font-weight: 650; }
+  #outro .rule { width: 120px; height: 4px; background: var(--l3); margin-top: 38px; transform-origin: 0 50%; }
+  #outro .credit { position: absolute; left: 150px; bottom: 54px; font: 500 17px/1 var(--sans); letter-spacing: 0.02em; color: rgba(237,236,235,0.62); }
+
+  #pointer { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  #pointer .dot { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: rgba(237,236,235,0.94); box-shadow: 0 6px 18px rgba(0,0,0,0.45); }
+  #pointer .ring { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--snow); }
+  .caret { display: inline-block; width: 3px; height: 0.82em; margin-left: 3px; background: var(--snow); vertical-align: -0.04em; }
+  #grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.028; mix-blend-mode: overlay; }
+</style>
+<script>window.__BRAG__ = true;</script>
+</head>
+<body>
+<div id="stage">
+  <div id="cam"><div id="app" class="app"></div></div>
+  <div id="fly"><img src="/img/ridge.jpg" alt=""><div class="shade"></div></div>
+  <div id="s1">
+    <div class="kick"><span id="kmark"></span>Cornice · Skarda Range</div>
+    <h1><span class="l1">Avalanche danger,</span><span class="l2 accent">slope by slope.</span></h1>
+  </div>
+  <div id="outro">
+    <img class="bg" src="/img/cornice.jpg" alt="">
+    <div class="shade"></div>
+    <div class="body">
+      <div class="lock"><span id="omark"></span><span class="wm">Cornice</span></div>
+      <p>The Skarda bulletin, <b>every morning at 07:30.</b></p>
+      <div class="rule"></div>
+    </div>
+    <div class="credit">Mountain images rendered for this film · Skarda Range and bulletin are fictional</div>
+  </div>
+  <div id="pointer"><div class="ring"></div><div class="dot"></div></div>
+  <canvas id="grain" width="960" height="540"></canvas>
+</div>
+<script type="module">
+import { bulletin as b } from "/bulletin.js";
+import { mark, levelAt } from "/components.js";
+import { mount, pick, showVerdict } from "/app.js";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, d) => clamp((t - a) / d);
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eOut5 = (x) => 1 - Math.pow(1 - x, 5);
+const eIn = (x) => x * x * x;
+const eIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eIO5 = (x) => (x < 0.5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2);
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => `rgb(${hex(a).map((v, i) => Math.round(lerp(v, hex(b)[i], t))).join(",")})`;
+const LV = { 0: "#2a2a28", 1: "#6fa85a", 2: "#e6c24a", 3: "#ee8a35" };
+
+// ---------- build: the real app, the marks ----------
+const app = mount($("#app"));
+const cam = $("#cam");
+$("#kmark").innerHTML = mark();
+$("#omark").innerHTML = mark();
+const ASPECT = 1, ELEV = 2450, ANGLE = 38; // NE, 2450 m, 38°
+
+await Promise.all($$("img").map((im) => (im.complete ? im.decode().catch(() => {}) : new Promise((r) => { im.onload = im.onerror = r; }))));
+await document.fonts.ready;
+await Promise.all([...document.fonts].map((f) => f.load()));
+
+function camAt(s, ax, ay) { cam.style.transform = `translate(${960 - ax * s}px, ${540 - ay * s}px) scale(${s})`; }
+const rectIn = (el) => { // element rect in app coordinates (camera at identity)
+  const r = el.getBoundingClientRect(), a = $("#app").getBoundingClientRect();
+  return { x: r.left - a.left, y: r.top - a.top, w: r.width, h: r.height };
+};
+cam.style.transform = "none";
+showVerdict(app, ASPECT, ELEV, ANGLE);
+const R = {
+  hero: rectIn($(".hero")),
+  check: rectIn($(".check")),
+  body: rectIn($(".check-body")),
+  verdict: rectIn($(".verdict")),
+  knobTrack: rectIn($(".slider")),
+  angle: rectIn($(".f-angle")),
+};
+$(".verdict").hidden = true;
+
+// camera keyframes (app coordinates)
+const WIDE0 = { s: 1.2, x: 720, y: 452 }, WIDE1 = { s: 1.235, x: 724, y: 500 };
+const fy0 = R.check.y + 8, fy1 = R.verdict.y + R.verdict.h + 40;
+const FOCUS = { s: Math.min(1080 / (fy1 - fy0), 1.6), x: R.check.x + R.check.w / 2, y: (fy0 + fy1) / 2 };
+function camState(t) {
+  if (t < 5.0) { const k = eIO(prog(t, 2.5, 2.5)) * 0.6 + prog(t, 2.5, 2.5) * 0.4; return { s: lerp(WIDE0.s, WIDE1.s, k), x: lerp(WIDE0.x, WIDE1.x, k), y: lerp(WIDE0.y, WIDE1.y, k) }; }
+  const k = eIO(prog(t, 5.0, 0.85)), d = prog(t, 5.85, 2.65) * 0.02;
+  return { s: lerp(WIDE1.s, FOCUS.s, k) * (1 + d), x: lerp(WIDE1.x, FOCUS.x, k), y: lerp(WIDE1.y, FOCUS.y, k) };
+}
+const scr = (c, r) => ({ x: 960 + (r.x - c.x) * c.s, y: 540 + (r.y - c.y) * c.s, w: r.w * c.s, h: r.h * c.s });
+const LAND = 3.35;
+const HERO_AT_LAND = scr(camState(LAND), R.hero);
+
+// page blocks and when they arrive (s)
+const BLOCKS = [
+  [".top", 2.95], [".hero .eyebrow", 3.05], [".hero .tile--xl", 3.12], [".hero-level", 3.2], [".hero-line", 3.3],
+  [".split-row:nth-child(2)", 3.62], [".split-row:nth-child(3)", 3.7],
+  [".problems .eyebrow", 3.3], [".problem:nth-of-type(1)", 3.4], [".problem:nth-of-type(2)", 3.52],
+  [".check", 3.36], [".check-head", 3.5], [".shot", 3.6], [".fields", 3.74],
+].map(([s, t]) => [$(s, app), t]);
+const heroImg = $(".hero-img", app), heroShade = $(".hero-shade", app);
+const splitLine = $(".split-line", app);
+const cells = $$(".check .cell", app);
+const RING = { low: 3.62, mid: 3.86, high: 4.1 };
+const shotPath = $(".shot-line path", app);
+function setOp(el, t, a, d = 0.5, dy = 22) {
+  const k = eOut(prog(t, a, d));
+  el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`;
+}
+
+// grain: a few fixed patterns, cycled (pure function of the frame)
+const gctx = $("#grain").getContext("2d");
+const GR = [...Array(6)].map((_, k) => { const d = gctx.createImageData(960, 540); let s = 1234 + k * 999;
+  for (let i = 0; i < d.data.length; i += 4) { s = (s * 1664525 + 1013904223) >>> 0; const v = s >>> 24; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } return d; });
+
+// ---------- the timeline: every frame a pure function of t ----------
+function seek(t) {
+  gctx.putImageData(GR[Math.floor(t * 30) % GR.length], 0, 0);
+
+  // scene 1: hook, the cover image full frame
+  const s1out = eIn(prog(t, 2.45, 0.3));
+  const lines = $$("#s1 .kick, #s1 h1 span");
+  [0.2, 0.42, 0.62].forEach((a, i) => {
+    const k = eOut5(prog(t, a, 0.7));
+    lines[i].style.opacity = k * (1 - s1out);
+    lines[i].style.transform = `translateY(${(1 - k) * 46 - s1out * 30}px)`;
+  });
+  const fly = $("#fly"), flyImg = $("#fly img"), flyShade = $("#fly .shade");
+  const f = eIO5(prog(t, 2.55, LAND - 2.55));
+  const full = { x: 0, y: 0, w: 1920, h: 1080 };
+  const r = { x: lerp(full.x, HERO_AT_LAND.x, f), y: lerp(full.y, HERO_AT_LAND.y, f), w: lerp(full.w, HERO_AT_LAND.w, f), h: lerp(full.h, HERO_AT_LAND.h, f) };
+  // the box is laid out at the hero's size in app px, scaled to screen, so object-fit and position match the app exactly
+  const ks = HERO_AT_LAND.w / R.hero.w; // the camera scale at landing
+  fly.style.width = r.w / ks + "px"; fly.style.height = r.h / ks + "px";
+  fly.style.transform = `translate(${r.x}px, ${r.y}px) scale(${ks})`;
+  const push = 1.1 - 0.06 * eOut(prog(t, 0, 2.6)); // a slow settle into the frame
+  flyImg.style.transform = `scale(${lerp(push, 1, f)})`;
+  fly.style.opacity = t < 0.0 ? 0 : 1;
+  fly.style.display = t < LAND ? "block" : "none";
+  flyShade.style.opacity = 1 - f;
+  // fade up from the ground at the very start, for a clean loop
+  $("#stage").style.opacity = 1;
+  fly.style.filter = `brightness(${lerp(0.0, 1, eOut(prog(t, 0, 0.5)))})`;
+
+  // scene 2-3: the page
+  const c = camState(t);
+  camAt(c.s, c.x, c.y);
+  const out = eIn(prog(t, 8.42, 0.3));
+  cam.style.opacity = t < 2.55 ? 0 : 1 - out;
+  cam.style.transform += ` scale(${1 + out * 0.04})`;
+  heroImg.style.visibility = t < LAND ? "hidden" : "visible";
+  heroShade.style.opacity = eOut(prog(t, LAND - 0.25, 0.5));
+  $(".hero", app).style.background = t < LAND ? "transparent" : "";
+  BLOCKS.forEach(([el, a]) => setOp(el, t, a, 0.55, 20));
+  splitLine.style.clipPath = `inset(-30px ${100 - eIO(prog(t, 3.45, 0.8)) * 100}% -2px 0)`;
+  // the rose: grey base, then colour climbs from the valley ring to the summit
+  cells.forEach((el) => {
+    const band = el.dataset.band, i = +el.dataset.aspect, lvl = b.rose[band][i];
+    const k = eOut(prog(t, RING[band] + i * 0.03, 0.4));
+    el.style.fill = mix(LV[0], LV[lvl], k);
+  });
+  // dim everything but the slope check
+  const dim = 1 - 0.88 * eIO(prog(t, 5.0, 0.7));
+  [$(".col-a", app), $(".top", app), $(".hero", app)].forEach((el) => (el.style.opacity = el.classList.contains("top") ? Math.min(dim, +el.style.opacity || 1) : dim));
+
+  // scene 3: the slope check in use
+  // your line draws down the photo
+  const ld = eIO(prog(t, 5.2, 0.7));
+  $(".shot-line", app).style.clipPath = `inset(0 0 ${100 - ld * 100}% 0)`;
+  const tapped = t >= 5.95;
+  const drag = eIO(prog(t, 6.15, 0.45));
+  const elev = Math.round(lerp(1900, ELEV, drag) / 10) * 10;
+  pick(app, tapped ? ASPECT : -1, levelAt(b, ASPECT, elev).band); // the outline climbs a ring as the slider passes 2200 m
+  if (!tapped) $(".f-aspect", app).textContent = "–";
+  const pk = $(".check .pick", app);
+  pk.style.opacity = tapped ? eOut(prog(t, 5.95, 0.15)) : 0;
+  $(".f-elev", app).textContent = `${elev.toLocaleString("en-GB")} m`;
+  const pct = ((elev - 1000) / 2500) * 100;
+  $(".slider-fill", app).style.width = pct + "%";
+  $(".slider-knob", app).style.left = pct + "%";
+  const typed = t >= 6.84 ? "38" : t >= 6.72 ? "3" : "";
+  const caret = t >= 6.64 && t < 7.06 && Math.floor((t - 6.64) / 0.25) % 2 === 0;
+  $(".f-angle", app).innerHTML = typed
+    ? `<span class="f-angle-v">${typed}</span>${caret ? '<i class="caret"></i>' : ""}°`
+    : `<span class="f-angle-v" style="color:var(--dim)">–</span>${caret ? '<i class="caret"></i>' : ""}`;
+  const vd = $(".verdict", app);
+  vd.hidden = t < 6.92;
+  if (!vd.hidden) {
+    const k = eOut5(prog(t, 6.92, 0.5));
+    const v = $(".verdict-in", app);
+    v.style.opacity = k; v.style.transform = `translateY(${(1 - k) * 26}px)`;
+  }
+
+  // pointer (screen space, follows the camera)
+  const sc = (ax, ay) => ({ x: 960 + (ax - c.x) * c.s, y: 540 + (ay - c.y) * c.s });
+  const cellEl = $(`.check .cell[data-aspect="${ASPECT}"][data-band="mid"]`, app); // tapped at 1,900 m
+  const cr = cellEl.getBoundingClientRect();
+  const pCell = { x: cr.left + cr.width * 0.5, y: cr.top + cr.height * 0.52 };
+  const pKnob0 = sc(R.knobTrack.x + R.knobTrack.w * 0.36, R.knobTrack.y + 1);
+  const pKnob1 = sc(R.knobTrack.x + R.knobTrack.w * ((ELEV - 1000) / 2500), R.knobTrack.y + 1);
+  const pAngle = sc(R.angle.x + 90, R.angle.y + 22);
+  const pIn = { x: 1500, y: 1180 };
+  let p = pIn;
+  for (const [a, z, from, to] of [[5.4, 5.88, pIn, pCell], [6.0, 6.15, pCell, pKnob0], [6.15, 6.6, pKnob0, pKnob1], [6.62, 6.76, pKnob1, pAngle]]) {
+    if (t >= a) { const k = z > a ? eIO(prog(t, a, z - a)) : 1; p = { x: lerp(from.x, to.x, k), y: lerp(from.y, to.y, k) }; }
+  }
+  const po = $("#pointer");
+  po.style.transform = `translate(${p.x}px, ${p.y}px)`;
+  po.style.opacity = t < 5.4 ? 0 : 1 - prog(t, 6.9, 0.3);
+  const press = (at) => Math.sin(Math.PI * prog(t, at - 0.06, 0.16));
+  const pr = Math.max(press(5.95), press(6.15) * 0.6, press(6.7));
+  $("#pointer .dot").style.transform = `scale(${1 - 0.2 * pr})`;
+  const rp = (at) => prog(t, at, 0.36);
+  const ring = t >= 6.7 ? rp(6.7) : t >= 5.95 ? rp(5.95) : 0;
+  $("#pointer .ring").style.opacity = ring > 0 && ring < 1 ? (1 - ring) * 0.9 : 0;
+  $("#pointer .ring").style.transform = `scale(${1 + eOut(ring) * 1.6})`;
+
+  // scene 4: outro over the cornice
+  const o = $("#outro");
+  o.style.display = t < 8.7 ? "none" : "block";
+  const oin = eOut(prog(t, 8.7, 0.55));
+  $("#outro .bg").style.opacity = oin;
+  $("#outro .bg").style.transform = `scale(${1.06 - 0.05 * eOut(prog(t, 8.7, 2.3))})`;
+  $("#outro .shade").style.opacity = oin;
+  const mw = eOut(prog(t, 8.82, 0.5));
+  $("#omark svg").style.clipPath = `inset(${(1 - mw) * 100}% 0 0 0)`;
+  setOp($("#omark"), t, 8.82, 0.5, 30);
+  setOp($("#outro .wm"), t, 8.9, 0.55, 40);
+  setOp($("#outro p"), t, 9.0, 0.5, 26);
+  setOp($("#outro .credit"), t, 9.3, 0.5, 0);
+  $("#outro .rule").style.transform = `scaleX(${eOut(prog(t, 9.15, 0.6))})`;
+  o.style.opacity = 1 - prog(t, 10.6, 0.4);
+}
+window.seek = seek;
+window.ready = true;
+seek(0);
+</script>
+</body>
+</html>
