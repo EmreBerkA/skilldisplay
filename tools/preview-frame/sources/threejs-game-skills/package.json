@@ -25,7 +25,7 @@
     "@types/three": "0.184.1",
     "pngjs": "7.0.0",
     "typescript": "6.0.3",
-    "vite": "8.0.13"
+    "vite": "8.1.6"
   },
   "description": "Skerrow, the iceboat racer built for the Three.js Game Skills preview (scaffold from threejs-gameplay-systems)."
 }
