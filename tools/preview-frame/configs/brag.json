@@ -13,12 +13,12 @@
     ],
     "codeTitle": "brag-output/work/film.html",
     "code": [
-      "// the project's own components, styles and sample bulletin",
-      "import { rose, mark, levelAt } from \"/components.js\";",
+      "<!-- the project's own stylesheet, fonts, components and images -->",
       "import { mount, pick, showVerdict } from \"/app.js\";",
-      "// colour climbs from the valley ring to the summit",
-      "c.style.fill = mix(LV[0], LV[lvl], k);",
-      "pick(app, ASPECT, levelAt(b, ASPECT, elev).band);"
+      "// scene 1: hook, the cover image full frame",
+      "fly.style.transform = `translate(${r.x}px, ${r.y}px) scale(${ks})`;",
+      "el.style.fill = mix(LV[0], LV[lvl], k);",
+      "pick(app, tapped ? ASPECT : -1, levelAt(b, ASPECT, elev).band);"
     ],
     "renderTitle": "Render",
     "command": "$ node work/render.mjs …/film.html work/frames",

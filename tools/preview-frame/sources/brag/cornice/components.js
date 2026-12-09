@@ -1,5 +1,5 @@
 // Cornice UI components. Each returns markup for one part of the bulletin.
-import { LEVELS, ASPECTS } from "./bulletin.js";
+import { LEVELS, ASPECTS, sampleSlope } from "./bulletin.js";
 
 const RINGS = { high: [24, 74], mid: [74, 124], low: [124, 172] };
 
@@ -40,25 +40,23 @@ export function dangerTile(lvl, size = "") {
   return `<div class="tile lvl-${lvl} ${size}"><span class="tile-n">${lvl}</span></div>`;
 }
 
-// Today's danger: the level, its name and the elevation split.
+// Today's danger over the zone's cover image, with the elevation split drawn across it.
 export function hero(b) {
   return `<section class="hero">
-    <p class="eyebrow">Avalanche danger today</p>
-    <div class="hero-row">
-      ${dangerTile(3, "tile--xl")}
-      <div>
-        <h1 class="hero-level">Considerable</h1>
-        <p class="hero-line">${b.headline}</p>
+    <img class="hero-img" src="${b.cover}" alt="">
+    <div class="hero-shade"></div>
+    <div class="hero-body">
+      <p class="eyebrow">Avalanche danger today</p>
+      <div class="hero-row">
+        ${dangerTile(3, "tile--xl")}
+        <div>
+          <h1 class="hero-level">Considerable</h1>
+          <p class="hero-line">${b.headline}</p>
+        </div>
       </div>
     </div>
-    <svg class="massif" viewBox="0 0 520 150" aria-hidden="true">
-      <path class="massif-lo" d="M0 150 L0 118 L70 96 L120 104 L180 72 L232 84 L280 52 L330 66 L372 40 L420 60 L470 44 L520 70 L520 150 Z"/>
-      <clipPath id="above"><rect x="0" y="0" width="520" height="70"/></clipPath>
-      <path class="massif-hi" clip-path="url(#above)" d="M0 150 L0 118 L70 96 L120 104 L180 72 L232 84 L280 52 L330 66 L372 40 L420 60 L470 44 L520 70 L520 150 Z"/>
-      <line class="massif-line" x1="0" y1="70" x2="520" y2="70"/>
-      <text class="massif-t" x="0" y="62">2200 m</text>
-    </svg>
     <div class="split">
+      <div class="split-line"><span>2200 m</span></div>
       <div class="split-row"><span>${b.bands[0].label}</span>${dangerTile(3, "tile--s")}<b>${LEVELS[3]}</b></div>
       <div class="split-row"><span>Below 2200 m</span>${dangerTile(2, "tile--s")}<b>${LEVELS[2]}</b></div>
     </div>
@@ -68,6 +66,7 @@ export function hero(b) {
 export function problem(b, p) {
   const hl = (i, band) => p.aspects.includes(i) && (band === "high" || (band === "mid" && p.above < 2200));
   return `<article class="problem" data-id="${p.id}">
+    <img class="problem-img" src="${p.photo}" alt="">
     <div class="problem-rose">${rose({ rose: { high: [3, 3, 3, 3, 3, 3, 3, 3], mid: [3, 3, 3, 3, 3, 3, 3, 3], low: [3, 3, 3, 3, 3, 3, 3, 3] } }, { labels: false, mini: true, highlight: hl })}</div>
     <div>
       <h3>${p.name}</h3>
@@ -81,8 +80,15 @@ export function problem(b, p) {
 // The slope check: pick an aspect on the rose, set elevation and angle.
 export function slopeCheck(b) {
   return `<section class="check">
-    <header class="check-head"><h2>Check a slope</h2><p>Tap the direction it faces.</p></header>
-    <div class="check-rose">${rose(b)}</div>
+    <header class="check-head"><h2>Check a slope</h2><p>Add a photo of your line, tap the way it faces.</p></header>
+    <div class="check-body">
+      <div class="check-rose">${rose(b)}</div>
+      <figure class="shot">
+        <img src="${sampleSlope.photo}" alt="">
+        <svg class="shot-line" viewBox="0 0 1 1" preserveAspectRatio="none"><path class="halo" d="${sampleSlope.line}"/><path class="trace" d="${sampleSlope.line}"/></svg>
+        <figcaption>Your line</figcaption>
+      </figure>
+    </div>
     <div class="fields">
       <label class="field"><span>Faces</span><output class="f-aspect">–</output></label>
       <label class="field"><span>Elevation</span><output class="f-elev">1900 m</output>

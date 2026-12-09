@@ -11,7 +11,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 page.on("pageerror", (e) => console.error("pageerror", e.message));
 await page.goto(url);
-await page.waitForFunction(() => window.ready === true);
+await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
 const times = stills ? stills.split(",").map(Number) : [...Array(Math.round(fps * dur)).keys()].map((i) => i / fps);
 for (const [i, t] of times.entries()) {
   await page.evaluate((t) => window.seek(t), t);

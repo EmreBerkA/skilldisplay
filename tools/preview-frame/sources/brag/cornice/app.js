@@ -4,8 +4,9 @@ import { topbar, hero, problem, slopeCheck, verdict, levelAt } from "./component
 
 export function mount(root) {
   root.innerHTML = `${topbar(b)}
+  ${hero(b)}
   <main class="grid">
-    <div class="col-a">${hero(b)}
+    <div class="col-a">
       <section class="problems"><p class="eyebrow">Avalanche problems</p>${b.problems.map((p) => problem(b, p)).join("")}</section>
     </div>
     <div class="col-b">${slopeCheck(b)}</div>

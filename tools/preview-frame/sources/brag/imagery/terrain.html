@@ -1,0 +1,311 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script id="fs" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+out vec4 outColor;
+uniform vec2 uRes;      // full image size
+uniform vec2 uOff;      // tile offset (pixels)
+uniform int uScene;
+uniform vec3 uCam, uTgt;
+uniform float uFov, uRoll;
+uniform vec3 uSun;      // direction to the sun
+uniform vec3 uSunCol, uSkyCol, uHorCol, uFogCol;
+uniform float uFog;
+uniform float uSeed;
+uniform int uAA;
+
+// ---------- noise ----------
+float hash1(vec2 p){ p = 50.0*fract(p*0.3183099 + vec2(0.71,0.113)); return -1.0+2.0*fract(p.x*p.y*(p.x+p.y)); }
+float hash01(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+vec3 noised(vec2 x){
+  vec2 p = floor(x), w = fract(x);
+  vec2 u = w*w*w*(w*(w*6.0-15.0)+10.0);
+  vec2 du = 30.0*w*w*(w*(w-2.0)+1.0);
+  float a = hash1(p+vec2(0,0)), b = hash1(p+vec2(1,0)), c = hash1(p+vec2(0,1)), d = hash1(p+vec2(1,1));
+  float k0=a, k1=b-a, k2=c-a, k4=a-b-c+d;
+  return vec3(k0+k1*u.x+k2*u.y+k4*u.x*u.y, du*(vec2(k1,k2)+k4*u.yx));
+}
+float noise(vec2 x){ return noised(x).x; }
+const mat2 m2 = mat2(0.80,0.60,-0.60,0.80);
+const mat2 m2i = mat2(0.80,-0.60,0.60,0.80);
+
+// eroded fbm (derivative damped): sharp ridges, smooth valleys
+float efbm(vec2 p, int oct){
+  float a = 0.0, b = 1.0; vec2 d = vec2(0);
+  for(int i=0;i<16;i++){ if(i>=oct) break;
+    vec3 n = noised(p);
+    d += n.yz; a += b*n.x/(1.0+dot(d,d));
+    b *= 0.5; p = m2*p*2.0;
+  }
+  return a;
+}
+float fbm(vec2 p, int oct){ float a=0.0,b=0.5; for(int i=0;i<12;i++){ if(i>=oct)break; a+=b*noise(p); b*=0.5; p=m2*p*2.03; } return a; }
+// ridged
+float rfbm(vec2 p, int oct){ float a=0.0,b=0.5,w=1.0; for(int i=0;i<12;i++){ if(i>=oct)break; float n=1.0-abs(noise(p)); n*=n; a+=b*n*w; w=clamp(n*1.6,0.0,1.0); b*=0.5; p=m2*p*2.05; } return a; }
+
+// ---------- scenes (units: 10 m) ----------
+// scene 0: a corniced ridge seen from below on its lee side
+// scene 1: a steep slope / gully across a valley
+// scene 2: wind-drifted snow close up
+// scene 3: shaded north face
+// scene 4: a range at dawn, wide
+float ridgeZ(float x){ return 0.12*x + 3.0*sin(0.045*x+uSeed) + 1.2*sin(0.13*x+1.7); }
+float crestH(float x){ return 60.0 + 9.0*sin(0.03*x+0.4) + 4.0*noise(vec2(x*0.05, 3.1)) ; }
+float crestTop(float x){ float rz = ridgeZ(x); return crestH(x) + 6.0*efbm(vec2(x,rz)*0.03 + vec2(uSeed,1.3), 7); }
+
+float macro(vec2 p, int detail){
+  if(uScene==0){
+    float rz = ridgeZ(p.x);
+    float u = p.y - rz;                  // >0: lee side (toward camera)
+    float H = crestH(p.x);
+    float lee = H - 1.35*pow(max(u,0.0), 1.0) - 0.004*u*u;
+    float wind = H - 0.55*max(-u,0.0);
+    float h = u>0.0 ? lee : wind;
+    // smooth the crest
+    h = mix(h, H - 0.15*u*u, exp(-u*u*0.08));
+    // eroded detail, stronger on steep lee face (rock ribs and gullies)
+    float e = efbm(vec2(p.x, rz)*0.03 + vec2(uSeed,1.3), detail);   // crest profile
+    float e2 = efbm(p*0.035 + vec2(4.0,uSeed), detail);
+    float r = rfbm(p*vec2(0.045,0.03) + 7.0, max(detail-2,1));
+    // spine-and-flute: ridges along the fall line on the steep lee face
+    float wx = p.x + 6.0*noise(vec2(p.x*0.03, u*0.05)) + 2.0*noise(vec2(p.x*0.1,u*0.12));
+    float fl = 1.0 - abs(noise(vec2(wx*0.42, u*0.03)));
+    fl = fl*fl*(0.5+0.8*noise(vec2(p.x*0.05, u*0.02)+3.0));
+    float fl2 = 1.0 - abs(noise(vec2(wx*1.1+5.0, u*0.06)));
+    fl += 0.35*fl2*fl2;
+    float onLee = smoothstep(1.0, 8.0, u)*smoothstep(70.0, 25.0, u);
+    float but = smoothstep(0.55, 0.85, noise(vec2(p.x*0.07, u*0.03)+11.0)*0.5+0.5 + 0.2*noise(p*0.3));
+    h += 6.0*e + 4.0*e2*smoothstep(0.0,10.0,abs(u)) + 3.0*r*smoothstep(12.0, 45.0, u) + 0.9*fl*onLee
+       + 2.5*but*smoothstep(10.0,22.0,u) + 0.8*but*rfbm(p*0.4,4)*smoothstep(10.0,22.0,u);
+    // valley floor
+    h = max(h, -10.0 + 4.0*fbm(p*0.02, 4) + 0.02*p.y);
+    // distant range behind the ridge
+    float far = 40.0 + 110.0*rfbm(p*0.0045 + vec2(3.0,uSeed), detail) - 0.0*p.y;
+    h = max(h, far*smoothstep(-200.0,-600.0,p.y+0.0));
+    return h;
+  }
+  if(uScene==1){
+    // a valley; opposite wall rises in +z; a gully runs down the wall
+    float wall = 0.62*(p.y-60.0);
+    float h = wall + 50.0*efbm(p*0.012+vec2(uSeed,2.0), detail);
+    float r = rfbm(p*vec2(0.03,0.012)+3.0, max(detail-1,1));
+    h += 30.0*r*smoothstep(40.0,160.0,p.y);
+    // gully: a curving channel down the wall
+    float gx = 18.0*sin(p.y*0.016+0.6) + 6.0*sin(p.y*0.05);
+    float g = exp(-pow((p.x-gx)/14.0,2.0));
+    h -= 16.0*g*smoothstep(40.0,120.0,p.y);
+    // fan of snow at its base
+    h += 6.0*exp(-pow((p.x-gx)/30.0,2.0))*exp(-pow((p.y-60.0)/30.0,2.0));
+    h = max(h, -2.0 + 2.0*fbm(p*0.02,4) + 0.04*p.y);
+    // peaks behind
+    float far = 200.0 + 180.0*rfbm(p*0.004+vec2(1.0,uSeed),detail);
+    h = max(h, far*smoothstep(260.0,420.0,p.y));
+    return h;
+  }
+  if(uScene==2){
+    // gentle slope with drifts and sastrugi; a rock and its drift pillow
+    float h = 0.08*p.y + 1.6*fbm(p*0.04+uSeed, 5);
+    vec2 q = m2*p;
+    float sas = fbm(vec2(q.x*0.9, q.y*0.22)+3.0, 4);
+    h += 0.35*smoothstep(0.05,0.35,sas) + 0.08*fbm(p*vec2(1.6,0.5),4);
+    // ridge line far back
+    float far = 20.0 + 30.0*rfbm(p*0.01+vec2(uSeed,4.0),detail);
+    h = max(h, far*smoothstep(60.0,140.0,p.y));
+    return h;
+  }
+  if(uScene==3){
+    float h = 1.15*(p.y-40.0) + 40.0*efbm(p*0.012+vec2(uSeed,0.3),detail);
+    h += 40.0*rfbm(p*vec2(0.022,0.01)+1.0, detail)*smoothstep(30.0,140.0,p.y);
+    h = max(h, 0.0 + 3.0*fbm(p*0.02,4));
+    return h;
+  }
+  // scene 4: a range
+  float h = 160.0*rfbm(p*0.0028 + vec2(uSeed, 0.0), detail) + 40.0*efbm(p*0.006+2.0, detail);
+  h = h*smoothstep(0.0, 1.0, 0.25 + p.y*0.0012) - 40.0;
+  return h;
+}
+
+// cornice along the scene-0 crest: a lip overhanging the lee side
+float cornice(vec3 p){
+  float rz = ridgeZ(p.x);
+  float H = crestTop(p.x);
+  float seg = noise(vec2(p.x*0.22, 9.0));
+  float w = 3.4 + 2.2*noise(vec2(p.x*0.05, 9.0)) + 1.0*seg + 0.4*noise(vec2(p.x*0.9,2.0));
+  vec2 q = vec2(p.z - rz, p.y - H);      // across, up
+  // body: a flattened ellipse leaning out over the lee side
+  vec2 c = vec2(0.5*w - 0.4, -0.25);
+  vec2 rr = vec2(0.5*w + 0.6, 1.1);
+  vec2 d = (q - c)/rr;
+  float e = (length(d)-1.0)*min(rr.x,rr.y);
+  // flat, wind-smoothed top that blends into the windward slope
+  e = max(e, q.y - 0.35 - 0.1*noise(vec2(p.x*0.7,1.0)));
+  // the lip's face: vertical striations and drips, an undercut below
+  float face = smoothstep(0.3, -0.6, q.y);
+  float ribs = abs(noise(vec2(p.x*2.1 + 1.5*noise(vec2(p.x*0.5,q.y*0.8)), 1.7)));
+  e += (0.07 + 0.10*smoothstep(0.2,0.8,noise(vec2(p.x*0.35,5.0))*0.5+0.5))*ribs*face + 0.05*noise(vec2(p.x*7.0, q.y*0.9))*face;
+  // lumpy, uneven top and lip
+  e += 0.18*noise(vec2(p.x*0.9, q.x*0.7)+2.0);
+  // a sharper wind-cut edge on top
+  e = max(e, -(q.x - w*1.02 - 0.35*noise(vec2(p.x*0.8,4.0))) - 3.0);
+  return e;
+}
+
+float mapH(vec2 p, int d){ return macro(p, d); }
+
+float sdScene(vec3 p, int d){
+  float h = (p.y - mapH(p.xz, d))*0.55;
+  if(uScene==0) h = min(h, cornice(p));
+  return h;
+}
+
+vec3 calcNormal(vec3 p, float t){
+  vec2 e = vec2(max(0.002*t,0.01), 0.0);
+  int d = 9;
+  return normalize(vec3(
+    sdScene(p+e.xyy,d)-sdScene(p-e.xyy,d),
+    sdScene(p+e.yxy,d)-sdScene(p-e.yxy,d),
+    sdScene(p+e.yyx,d)-sdScene(p-e.yyx,d)));
+}
+
+float march(vec3 ro, vec3 rd, float tmax){
+  float t = 0.5;
+  for(int i=0;i<700;i++){
+    vec3 p = ro + rd*t;
+    float d = sdScene(p, 7);
+    if(abs(d) < 0.0006*t || t>tmax) break;
+    t += d*0.8;
+  }
+  return t;
+}
+
+float softShadow(vec3 ro, vec3 rd){
+  float res = 1.0, t = 0.3;
+  for(int i=0;i<140;i++){
+    vec3 p = ro + rd*t;
+    float h = sdScene(p, 5);
+    res = min(res, 10.0*h/t);
+    if(res<0.001 || t>1600.0) break;
+    t += clamp(h, 0.2+0.01*t, 40.0);
+  }
+  return clamp(res,0.0,1.0);
+}
+
+vec3 sky(vec3 rd){
+  float y = max(rd.y, -0.05);
+  vec3 c = mix(uHorCol, uSkyCol, pow(clamp(y*1.4,0.0,1.0), 0.5)); c *= 1.0 - 0.35*smoothstep(0.2,1.0,y);
+  float s = max(dot(rd, uSun), 0.0);
+  c += uSunCol*0.25*pow(s, 8.0) + uSunCol*0.6*pow(s, 300.0);
+  return c;
+}
+
+vec3 shade(vec3 ro, vec3 rd, float t){
+  vec3 p = ro + rd*t;
+  vec3 n = calcNormal(p, t);
+  // snow cover: on anything not too steep, broken by noise
+  float steep = n.y;
+  float hn = fbm(p.xz*0.15, 4);
+  float snow = smoothstep(0.34, 0.37, steep + 0.20*hn + 0.10*fbm(p.xz*1.3,3) + 0.06*fbm(p.xz*6.0,3));
+  if(uScene==0 && cornice(p) < 0.2) snow = 1.0;
+  // rock: dark, slightly warm, with strata
+  float strata = 0.5+0.5*sin(p.y*1.7 + 3.0*fbm(p.xz*0.1,3));
+  vec3 rock = mix(vec3(0.075,0.07,0.068), vec3(0.15,0.14,0.13), strata*0.6+0.4*fbm(p.xz*0.8,3));
+  // snow micro relief: ripples across the wind
+  vec3 nn = n;
+  float rip = noise(vec2(dot(p.xz, vec2(0.6,0.8))*3.0, dot(p.xz,vec2(-0.8,0.6))*0.7));
+  vec2 g2 = vec2(fbm(p.xz*2.2+1.0,4), fbm(p.xz*2.2+7.0,4)) - 0.25;
+  nn = normalize(n + snow*0.06*vec3(rip, 0.0, -rip) + 0.18*exp(-t*0.006)*vec3(g2.x,0.0,g2.y));
+  vec3 alb = mix(rock, vec3(0.80,0.82,0.85), snow);
+  // lighting
+  float sh = softShadow(p + n*0.15, uSun);
+  float dif = clamp(dot(nn, uSun), 0.0, 1.0);
+  float wrap = clamp((dot(nn,uSun)+0.25)/1.25, 0.0, 1.0);
+  float lit = mix(dif, wrap, 0.35*snow)*sh;
+  float occ = clamp(0.55 + 0.45*nn.y, 0.0, 1.0);
+  // cheap AO from heightfield
+  float ao = 1.0;
+  if(t<900.0){ float hh = mapH(p.xz + n.xz*3.0, 5); ao = clamp(1.0 - 0.08*max(hh - p.y - 1.0, 0.0), 0.35, 1.0); }
+  vec3 skyl = (uSkyCol*0.75*occ + uHorCol*0.18*clamp(0.6-0.6*dot(nn,uSun),0.0,1.0)*(1.0-nn.y))*ao;
+  vec3 bounce = vec3(0.9,0.85,0.8)*0.12*clamp(-nn.y*0.5+0.5,0.0,1.0)*snow*ao;
+  vec3 col = alb*(uSunCol*lit*2.4 + skyl + bounce);
+  // blue subsurface in snow shadows
+  col += snow*vec3(0.03,0.07,0.13)*(1.0-sh)*occ;
+  // glints
+  float g = hash01(floor(p.xz*40.0));
+  col += snow*sh*dif*uSunCol*smoothstep(0.995,1.0,g)*0.8*exp(-t*0.02);
+  // aerial perspective
+  float fo = 1.0 - exp(-uFog*t);
+  vec3 fc = mix(uFogCol, uSunCol*0.9, 0.35*pow(max(dot(rd,uSun),0.0),6.0));
+  col = mix(col, fc, fo);
+  return col;
+}
+
+vec3 render(vec2 frag){
+  vec2 uv = (2.0*frag - uRes)/uRes.y;
+  vec3 ww = normalize(uTgt - uCam);
+  vec3 up = vec3(sin(uRoll),cos(uRoll),0.0);
+  vec3 uu = normalize(cross(ww, up)), vv = cross(uu, ww);
+  vec3 rd = normalize(uv.x*uu + uv.y*vv + uFov*ww);
+  float tmax = 3000.0;
+  float t = march(uCam, rd, tmax);
+  vec3 col = t < tmax ? shade(uCam, rd, t) : sky(rd);
+  if(t>=tmax){ // haze near the horizon
+    col = mix(col, uFogCol, exp(-max(rd.y,0.0)*14.0)*0.6);
+  }
+  return col;
+}
+
+void main(){
+  vec2 f = gl_FragCoord.xy + uOff;
+  vec3 c = vec3(0);
+  int n = uAA;
+  for(int j=0;j<4;j++){ if(j>=n) break; for(int i=0;i<4;i++){ if(i>=n) break;
+    c += render(f + (vec2(i,j)+0.5)/float(n) - 0.5);
+  }}
+  c /= float(n*n);
+  outColor = vec4(c, 1.0); // linear, tonemapped later
+}
+</script>
+<script>
+const P = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const cv = document.getElementById("c");
+cv.width = P.w; cv.height = P.h;
+const gl = cv.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
+gl.getExtension("EXT_color_buffer_float");
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if(!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}"));
+gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, document.getElementById("fs").textContent));
+gl.linkProgram(pr); gl.useProgram(pr);
+const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+const U = (n) => gl.getUniformLocation(pr, n);
+// float target to keep the linear range
+const fb = gl.createFramebuffer(), tex = gl.createTexture();
+window.renderTile = (tx, ty, tw, th) => {
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, tw, th, 0, gl.RGBA, gl.FLOAT, null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  gl.viewport(0, 0, tw, th);
+  gl.uniform2f(U("uRes"), P.w, P.h); gl.uniform2f(U("uOff"), tx, ty);
+  gl.uniform1i(U("uScene"), P.scene); gl.uniform1i(U("uAA"), P.aa || 1);
+  gl.uniform3fv(U("uCam"), P.cam); gl.uniform3fv(U("uTgt"), P.tgt);
+  gl.uniform1f(U("uFov"), P.fov); gl.uniform1f(U("uRoll"), P.roll || 0);
+  const s = P.sun; const l = Math.hypot(...s);
+  gl.uniform3f(U("uSun"), s[0]/l, s[1]/l, s[2]/l);
+  for (const k of ["SunCol","SkyCol","HorCol","FogCol"]) gl.uniform3fv(U("u"+k), P[k[0].toLowerCase()+k.slice(1)]);
+  gl.uniform1f(U("uFog"), P.fog); gl.uniform1f(U("uSeed"), P.seed || 0);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const px = new Float32Array(tw*th*4);
+  gl.readPixels(0, 0, tw, th, gl.RGBA, gl.FLOAT, px);
+  // pack as RGB float16-ish: return base64 of float32 rgb
+  const rgb = new Float32Array(tw*th*3);
+  for (let i=0;i<tw*th;i++){ rgb[i*3]=px[i*4]; rgb[i*3+1]=px[i*4+1]; rgb[i*3+2]=px[i*4+2]; }
+  const u8 = new Uint8Array(rgb.buffer); let s2 = "";
+  for (let i=0;i<u8.length;i+=0x8000) s2 += String.fromCharCode.apply(null, u8.subarray(i, i+0x8000));
+  return btoa(s2);
+};
+window.ready = true;
+</script></body></html>
