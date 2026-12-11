@@ -735,6 +735,19 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Findings:** none new. One correction: the earlier "about 320 MB" was the clone with git history; the files are 164 MB.
 - **Verdict:** not finished. Nothing harmful found in what was checked; the item stays listed with `reviewedCommit` unchanged, but it has not passed a deep review yet.
 
+**Targeted risk scan (2026-12-12): not finished.**
+
+- **Done:** same commit `6af36dc7`, fetched fresh. Nothing installed or run. The Python risky surface is fully covered: every import in the 172 `.py` files is numpy, Pillow, the standard library or the repo's own modules. There is no subprocess, socket, urllib/requests/http, pickle/marshal, ctypes, `eval`/`exec`/`compile`, `importlib`, base64, `tempfile`, `shutil` or file deletion. The single `__import__('inkpaint')` (`examples/bawansiqian.py:39`) loads the repo's own module. Every function with a file write or environment read was read whole:
+  - the stage/`save()` writers in 22 style modules (e.g. `lib/nocturne.py` `stage`/`save`), which write PNGs only to the output path and stage folder the caller gives;
+  - `listing()` in `lib/lineprinter.py` and `lib/crt.py` (a text file at a given path);
+  - `_strip_local_tables` in `lib/storybook.py` (rewrites the GIF it just wrote);
+  - `cjk_font()` in `lib/core.py`, which stands in for the 30 font finders that all follow its pattern: an `INKPAINT_FONT*` path if it exists, else `glob` over system font folders. Every hard-coded path is under `/System/Library/Fonts`, `/System/Library/AssetsV2/…Font…`, `/usr/share/fonts`, `/Library/Fonts` or `C:/Windows/Fonts`, and there is no home-folder access (the one `'~'` is a CRT glyph).
+  - The other environment reads are `*_TIMING` switches in examples that only print timings. The 88 examples add their own `../lib` to `sys.path`.
+- **`SKILL.md` checks done so far:** the workflow section (lines 190–205: plan, write a scene script, `python3 scene.py out.png`, look at the PNG, 2–4 rounds, deliver a JPG, `--stages DIR` for animation) was read in full. The whole file was searched again: no installs, `curl` (the one hit is "steam curl", a drawing term), `sudo`, `rm -rf`, URLs, home-folder paths, upload or download instructions (the one 下载 is macOS on-demand fonts), Chinese or English injection phrases, HTML comments or hidden Unicode.
+- **Left for the next run:** read lines 1–400 of `SKILL.md` in full (194 KB, including the 66 KB frontmatter description). This run did not have room left to read them. After that, read every section that tells the agent to run, install, fetch, download, delete or change anything. The searches found no such section besides the workflow, but they have not been read whole.
+- **Findings so far:** none new. The earlier entries' Python conclusions hold.
+- **Verdict:** not finished. The item stays listed with `reviewedCommit` unchanged.
+
 ### #40 Frontend Slides: passed (2026-12-03)
 
 - **Found by:** discovery longlist 2026-12-03, ★★ (longlist #81).
