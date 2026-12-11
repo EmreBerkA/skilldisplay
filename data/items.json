@@ -488,7 +488,7 @@
     "requiresApiKey": false,
     "dependencies": ["python"],
     "installCommand": "npx skills add tw93/kami -a claude-code codex cursor -g -y",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "c75d3c7a832c0452ac59a545667f76e488f04ea8"
   },
   {

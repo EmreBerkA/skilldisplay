@@ -1,0 +1,69 @@
+{
+  "type": "one-pager",
+  "lang": "en",
+  "brief": {
+    "audience": "Tailors and cutters on Kelda Mill's trade list",
+    "job": "Get sample bunches requested and orders placed before 30 October",
+    "template": "one-pager-en",
+    "formats": [
+      "html",
+      "pdf"
+    ],
+    "page_target": 1,
+    "narrative": "Scarcity first (one run), then the cloths, then how to order",
+    "required_facts": [
+      "4 cloths",
+      "1,200 m",
+      "380 g per metre",
+      "150 cm",
+      "30 October",
+      "6 September",
+      "£64 per metre",
+      "3 m minimum",
+      "20 November"
+    ],
+    "required_assets": [
+      "images/bunch.png"
+    ],
+    "acceptance_checks": [
+      "one page",
+      "every cloth with weave and metres",
+      "image captioned as a render"
+    ],
+    "preserve": [],
+    "explicit_deviations": []
+  },
+  "content": {
+    "title": "Four tweeds from the Kelda, woven for one season only",
+    "subtitle": "The Fell range: 1,200 metres in all, and the looms stop when it is gone.",
+    "metrics": [
+      {
+        "value": "4",
+        "label": "cloths"
+      },
+      {
+        "value": "1,200 m",
+        "label": "woven in all"
+      },
+      {
+        "value": "380 g",
+        "label": "per metre"
+      },
+      {
+        "value": "150 cm",
+        "label": "wide"
+      }
+    ],
+    "argument": [
+      "Six looms on the River Kelda wove the Fell range from local fleece, spun in the Varne valley. Each cloth is a single run: orders close on 30 October, and what is not cut by then goes back on the shelf as blankets."
+    ],
+    "evidence": [
+      "Herringbone, peat and oat",
+      "Barleycorn, moss and bark",
+      "Houndstooth, slate and bone",
+      "Overcheck, bracken and loch"
+    ],
+    "next_step": "Sample bunches post on 6 September. Minimum cut 3 m, £64 per metre to the trade. Cloth ships from 20 November, cut to order.",
+    "contact": "cloth@kelda-mill.example"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "skill": "Kami",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Kelda Mill's autumn cloth launch, from my notes and cloth renders: a one-pager, a letter to tailors, a deck and social cards.",
+  "process": {
+    "files": [
+      "one-pager/kelda-one-pager.html + content.json",
+      "letter/kelda-letter.html",
+      "slides/kelda-open-day.html",
+      "cards/kelda-cards.html",
+      "*.pdf + page images"
+    ],
+    "codeTitle": "one-pager/kelda-one-pager.html",
+    "code": [
+      "<!-- one-pager-en template, CSS untouched -->",
+      "<h1>Four tweeds from the Kelda, woven for one season only</h1>",
+      "<div class=\"metric-value\">1,200 m</div>",
+      "<img src=\"../images/bunch.png\" alt=\"The four Fell cloths …\">",
+      "<body class=\"paper-espresso\">  <!-- cards: one paper -->",
+      "<section class=\"card cover\"> … </section>"
+    ],
+    "renderTitle": "Deliver",
+    "command": "$ python3 scripts/build.py --deliver kelda-cards.html content.json",
+    "done": "OK card fit · OK card orphans · READY: 0 errors, 0 warning(s)"
+  },
+  "timing": {
+    "typeCps": 50,
+    "hold": 1.5,
+    "workFor": 1.9
+  }
+}

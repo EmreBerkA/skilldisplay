@@ -1,0 +1,236 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>cloth</title></head>
+<body style="margin:0;background:#222">
+<script>
+// Procedural woven cloth, rendered yarn by yarn. Seeded, so a re-render is identical.
+// window.renderCloth(spec) -> canvas; window.renderBunch(specs, w, h) -> canvas
+
+function hash(x, y, s) {
+  let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h = h ^ (h >>> 16);
+  return (h >>> 0) / 4294967296;
+}
+function vnoise(x, y, s) {
+  const xi = Math.floor(x), yi = Math.floor(y);
+  const xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash(xi, yi, s), b = hash(xi + 1, yi, s), c = hash(xi, yi + 1, s), d = hash(xi + 1, yi + 1, s);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+function fbm(x, y, s) { return 0.55 * vnoise(x, y, s) + 0.3 * vnoise(x * 2.1, y * 2.1, s + 7) + 0.15 * vnoise(x * 4.3, y * 4.3, s + 13); }
+function hex(c) { return [parseInt(c.slice(1, 3), 16) / 255, parseInt(c.slice(3, 5), 16) / 255, parseInt(c.slice(5, 7), 16) / 255]; }
+// srgb <-> linear for honest mixing
+const toLin = c => c.map(v => Math.pow(v, 2.2));
+const toSrgb = v => Math.pow(Math.max(0, Math.min(1, v)), 1 / 2.2);
+
+// weave structures: returns true when the WARP is on top at (i = warp index, j = weft index)
+const WEAVES = {
+  twill: (i, j) => ((i + j) % 4 + 4) % 4 < 2,
+  herringbone: (i, j, p) => { const blk = Math.floor(i / p.hb); const d = blk % 2 ? -1 : 1; return (((d * i + j) % 4) + 4) % 4 < 2; },
+  // barleycorn: a small broken-twill figure
+  barleycorn: (i, j) => { const P = ["110100", "011010", "001101", "100110", "010011", "101001"]; return P[((j % 6) + 6) % 6][((i % 6) + 6) % 6] === "1"; },
+  plain: (i, j) => (i + j) % 2 === 0,
+};
+
+// colour sequence helpers: seq is [[colourKey, count], ...]
+function seqLookup(seq) {
+  const arr = [];
+  for (const [k, n] of seq) for (let t = 0; t < n; t++) arr.push(k);
+  return idx => arr[((idx % arr.length) + arr.length) % arr.length];
+}
+
+// a yarn colour is a heather: a base and fibres of other colours, plus rare bright neps (tweed flecks)
+function yarnColour(yarn, fx, fy, seed) {
+  // fx along fibre, fy across: fibres are long thin streaks
+  const n = vnoise(fx * 0.18, fy * 3.2, seed);
+  let col;
+  const fib = yarn.fibres; // [[hex, weight], ...]
+  let acc = 0, pick = fib[0][0];
+  for (const [c, w] of fib) { acc += w; if (n < acc) { pick = c; break; } }
+  col = pick;
+  // neps: small bright specks
+  if (yarn.neps) {
+    const nx = Math.floor(fx * 0.12), ny = Math.floor(fy * 1.4);
+    const h = hash(nx, ny, seed + 99);
+    if (h > 1 - yarn.neps[1]) {
+      const cx = (fx * 0.12) - nx - 0.5, cy = (fy * 1.4) - ny - 0.5;
+      if (cx * cx * 4 + cy * cy < 0.2) col = yarn.neps[0][Math.floor(hash(nx, ny, seed + 5) * yarn.neps[0].length)];
+    }
+  }
+  return col;
+}
+
+function renderCloth(spec) {
+  const W = spec.w, H = spec.h, ss = spec.ss || 2;
+  const w = W * ss, h = H * ss;
+  const pitch = spec.pitch * ss; // px per thread
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  const ctx = cv.getContext("2d");
+  const img = ctx.createImageData(w, h); const D = img.data;
+  const weave = WEAVES[spec.weave];
+  const warpC = seqLookup(spec.warp), weftC = seqLookup(spec.weft);
+  const yarns = {}; for (const k in spec.yarns) { const y = spec.yarns[k]; yarns[k] = { ...y, fibres: y.fibres.map(([c, wgt]) => [toLin(hex(c)), wgt]), neps: y.neps ? [y.neps[0].map(c => toLin(hex(c))), y.neps[1]] : null }; }
+  const L = [-0.55, -0.62, 0.56]; { const m = Math.hypot(...L); L[0] /= m; L[1] /= m; L[2] /= m; }
+  const seed = spec.seed || 1;
+  const rot = spec.rot || 0, cr = Math.cos(rot), sr = Math.sin(rot);
+  const ox = spec.ox || 0, oy = spec.oy || 0;
+  const isUp = (i, j) => weave(i, j, spec);
+  for (let py = 0; py < h; py++) {
+    for (let px = 0; px < w; px++) {
+      // cloth coordinates (in thread units), slight irregularity in thread positions
+      let X = ((px - w / 2) * cr - (py - h / 2) * sr) / pitch + ox;
+      let Y = ((px - w / 2) * sr + (py - h / 2) * cr) / pitch + oy;
+      X += (vnoise(Y * 0.07, 3.1, seed) - 0.5) * 0.35; // warp threads wander a little
+      Y += (vnoise(X * 0.07, 8.7, seed) - 0.5) * 0.35;
+      const i = Math.floor(X), j = Math.floor(Y);
+      const u = X - i, v = Y - j;
+      const up = isUp(i, j);
+      // float run along the visible yarn, to shape where it dives under
+      let start = 0, len = 1;
+      if (up) { let a = j; while (isUp(i, a - 1) && j - a < 6) a--; let b = j; while (isUp(i, b + 1) && b - j < 6) b++; start = a; len = b - a + 1; }
+      else { let a = i; while (!isUp(a - 1, j) && i - a < 6) a--; let b = i; while (!isUp(b + 1, j) && b - i < 6) b++; start = a; len = b - a + 1; }
+      // across (c) and along (t) the visible yarn
+      const across = up ? u : v;              // 0..1 across the yarn
+      const along = up ? (Y - start) / len : (X - start) / len; // 0..1 along float
+      const yi = up ? i : j;
+      const ykey = up ? warpC(i) : weftC(j);
+      const yarn = yarns[ykey];
+      // yarn width varies along length (slubs) for a woollen spun look
+      const slub = 0.93 + 0.16 * fbm((up ? Y : X) * 0.6, yi * 3.7, seed + (up ? 1 : 2));
+      // dive: yarn sinks at float ends, and pinches a little where it is gripped
+      const dive = Math.sin(Math.PI * Math.min(1, Math.max(0, along))) ;
+      const pinch = 0.80 + 0.20 * Math.pow(dive, 0.5);
+      const cx = (across - 0.5) * 2 / (slub * pinch);
+      let height = 0, nx = 0, nz = 1, gap = 0;
+      if (Math.abs(cx) < 1) {
+        const prof = Math.pow(1 - cx * cx, 0.35);
+        height = prof * (0.35 + 0.65 * Math.pow(dive, 0.6));
+        // normal: across-profile plus along-dive slope
+        const dAlong = Math.cos(Math.PI * along) * (len > 1 ? 0.6 / len : 1.1);
+        let nAcross = cx / Math.max(0.25, prof) * 0.85;
+        // twist: diagonal ply ridges
+        const tw = (up ? Y : X) * 2.6 + across * 1.1 + yi * 0.37;
+        const ridge = Math.sin(tw * Math.PI * 2);
+        nAcross += ridge * 0.14;
+        const along_n = dAlong + ridge * 0.12;
+        if (up) { nx = nAcross; var ny = along_n; } else { var ny = nAcross; nx = along_n; }
+        nz = 1; const m = Math.hypot(nx, ny, nz); nx /= m; ny /= m; nz /= m;
+        var NY = ny;
+      } else { gap = 1; var NY = 0; }
+      // fibre coordinates
+      const fAlong = (up ? Y : X) * pitch / ss, fAcross = across * 6 + yi * 13.1;
+      let col;
+      if (!gap) col = yarnColour(yarn, fAlong, fAcross, seed + (up ? 11 : 23));
+      else { // the gap shows the crossing yarn deep in shadow
+        const k2 = up ? weftC(j) : warpC(i); col = yarns[k2].fibres[0][0];
+      }
+      // lighting
+      let diff = gap ? 0.05 : Math.max(0, nx * L[0] + NY * L[1] + nz * L[2]);
+      const ao = gap ? 0.18 : (0.42 + 0.58 * height);
+      // halo: wool hairs catch light softly
+      const hair = gap ? 0 : 0.10 * Math.pow(fbm(fAlong * 0.9, fAcross * 0.5, seed + 3), 3);
+      const spec_ = gap ? 0 : 0.035 * Math.pow(Math.max(0, nz * 0.9 + nx * L[0] * 0.3), 18);
+      // each thread is dyed and spun a touch differently; the cloth mottles at a larger scale
+      const tvar = 1 + (hash(yi, up ? 1 : 2, seed) - 0.5) * 0.14;
+      const mott = 1 + (fbm(X * 0.05, Y * 0.05, seed + 41) - 0.5) * 0.16;
+      const lum = (0.34 + 0.78 * diff) * ao * tvar * mott;
+      // global soft light falloff across the frame (studio light from top-left)
+      const fx = px / w, fy = py / h;
+      const fall = spec.falloff === false ? 1 : (1.08 - 0.30 * Math.hypot(fx * 0.8, fy) );
+      const o = (py * w + px) * 4;
+      for (let c = 0; c < 3; c++) {
+        let lin = col[c] * lum * fall + hair * col[c] * 1.2 + spec_;
+        D[o + c] = toSrgb(lin) * 255;
+      }
+      D[o + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  // loose wool hairs lying over the weave: what makes it read as wool, not plastic
+  const hairCols = []; for (const k in spec.yarns) { if (!spec.warp.some(s => s[0] === k) && !spec.weft.some(s => s[0] === k)) continue; for (const [c] of spec.yarns[k].fibres) hairCols.push(c); }
+  const NH = Math.round(w * h / (spec.hairDensity || 120));
+  ctx.lineCap = "round";
+  for (let k = 0; k < NH; k++) {
+    const x = hash(k, 1, seed) * w, y = hash(k, 2, seed) * h;
+    const ang = hash(k, 3, seed) * Math.PI * 2;
+    const len = pitch * (0.4 + hash(k, 4, seed) * 1.6);
+    const bend = (hash(k, 5, seed) - 0.5) * len * 0.8;
+    const c = hairCols[Math.floor(hash(k, 6, seed) * hairCols.length)];
+    ctx.strokeStyle = c; ctx.globalAlpha = 0.10 + hash(k, 7, seed) * 0.28;
+    ctx.lineWidth = ss * (0.35 + hash(k, 8, seed) * 0.5);
+    const ex = x + Math.cos(ang) * len, ey = y + Math.sin(ang) * len;
+    const mx = (x + ex) / 2 - Math.sin(ang) * bend, my = (y + ey) / 2 + Math.cos(ang) * bend;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  if (ss === 1) return cv;
+  const out = document.createElement("canvas"); out.width = W; out.height = H;
+  const oc = out.getContext("2d"); oc.imageSmoothingQuality = "high";
+  // soft fibre halo: slight blur pass mixed in
+  oc.filter = `blur(${0.35 * ss}px)`; oc.drawImage(cv, 0, 0, W, H);
+  oc.filter = "none"; oc.globalAlpha = 0.6; oc.drawImage(cv, 0, 0, W, H); oc.globalAlpha = 1;
+  return out;
+}
+
+// a tailor's sample bunch: pinked swatches, stacked and fanned, on a dark ground with a directional light
+function pinkedPath(ctx, x, y, w, h, tooth) {
+  ctx.beginPath();
+  const n = Math.round(w / tooth), m = Math.round(h / tooth);
+  const tx = w / n, ty = h / m, d = tooth * 0.45;
+  ctx.moveTo(x, y);
+  for (let k = 0; k < n; k++) { ctx.lineTo(x + (k + 0.5) * tx, y - d); ctx.lineTo(x + (k + 1) * tx, y); }
+  for (let k = 0; k < m; k++) { ctx.lineTo(x + w + d, y + (k + 0.5) * ty); ctx.lineTo(x + w, y + (k + 1) * ty); }
+  for (let k = n - 1; k >= 0; k--) { ctx.lineTo(x + (k + 0.5) * tx, y + h + d); ctx.lineTo(x + k * tx, y + h); }
+  for (let k = m - 1; k >= 0; k--) { ctx.lineTo(x - d, y + (k + 0.5) * ty); ctx.lineTo(x, y + k * ty); }
+  ctx.closePath();
+}
+
+function renderBunch(opts) {
+  const { w, h, swatches, ground } = opts;
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  const ctx = cv.getContext("2d");
+  // ground: warm dark linen-free board with a soft pool of light top-left
+  const g = ctx.createRadialGradient(w * 0.30, h * 0.15, 0, w * 0.35, h * 0.2, Math.max(w, h) * 0.95);
+  g.addColorStop(0, ground[0]); g.addColorStop(1, ground[1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  // fine grain on the ground
+  const gd = ctx.getImageData(0, 0, w, h);
+  for (let p = 0; p < gd.data.length; p += 4) { const n = (hash(p, 7, 3) - 0.5) * 6; gd.data[p] += n; gd.data[p + 1] += n; gd.data[p + 2] += n; }
+  ctx.putImageData(gd, 0, 0);
+  for (const s of swatches) {
+    ctx.save();
+    ctx.translate(s.x, s.y); ctx.rotate(s.r || 0);
+    // shadow: long soft one from the light, then a tight contact one
+    ctx.save(); pinkedPath(ctx, 0, 0, s.w, s.h, s.tooth);
+    ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = s.sb || 40; ctx.shadowOffsetX = s.sx || 18; ctx.shadowOffsetY = s.sy || 26;
+    ctx.fillStyle = "#000"; ctx.fill(); ctx.restore();
+    ctx.save(); pinkedPath(ctx, 0, 0, s.w, s.h, s.tooth);
+    ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = 6; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = "#000"; ctx.fill(); ctx.restore();
+    ctx.save(); pinkedPath(ctx, 0, 0, s.w, s.h, s.tooth); ctx.clip();
+    const d = s.tooth;
+    ctx.drawImage(s.canvas, -d, -d, s.w + 2 * d, s.h + 2 * d);
+    // light falloff across the swatch and a faint lift at the pinked edge
+    const lg = ctx.createLinearGradient(0, 0, s.w, s.h);
+    lg.addColorStop(0, "rgba(255,244,225,0.06)"); lg.addColorStop(1, "rgba(0,0,0,0.22)");
+    ctx.fillStyle = lg; ctx.fillRect(-d, -d, s.w + 2 * d, s.h + 2 * d);
+    ctx.restore();
+    // cut fibres at the pinked edge: a few loose hairs
+    ctx.save(); ctx.globalAlpha = 0.35; ctx.strokeStyle = s.hair || "#b8a68a"; ctx.lineWidth = 0.8;
+    for (let k = 0; k < (s.w + s.h) * 0.25; k++) {
+      const side = hash(k, 1, s.seed || 3), t = hash(k, 2, s.seed || 3);
+      let x0, y0, ax, ay;
+      if (side < 0.5) { x0 = t * s.w; y0 = side < 0.25 ? -d * 0.5 : s.h + d * 0.5; ax = 0; ay = side < 0.25 ? -1 : 1; }
+      else { y0 = t * s.h; x0 = side < 0.75 ? -d * 0.5 : s.w + d * 0.5; ax = side < 0.75 ? -1 : 1; ay = 0; }
+      const L = 3 + hash(k, 4, 9) * 7;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x0 + ax * L * 0.5 + (hash(k, 5, 1) - 0.5) * 4, y0 + ay * L * 0.5 + (hash(k, 6, 1) - 0.5) * 4, x0 + ax * L + (hash(k, 7, 1) - 0.5) * 5, y0 + ay * L + (hash(k, 8, 1) - 0.5) * 5); ctx.stroke();
+    }
+    ctx.restore();
+    ctx.restore();
+  }
+  return cv;
+}
+window.renderCloth = renderCloth; window.renderBunch = renderBunch;
+</script>
+</body></html>

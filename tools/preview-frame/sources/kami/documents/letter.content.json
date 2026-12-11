@@ -1,0 +1,49 @@
+{
+  "type": "letter",
+  "lang": "en",
+  "brief": {
+    "audience": "Tailors and cutters on the trade list",
+    "job": "Put the sample bunch in their hands with the closing date clear",
+    "template": "letter-en",
+    "formats": [
+      "html",
+      "pdf"
+    ],
+    "page_target": 1,
+    "narrative": "Purpose, the cloths, scarcity and terms, the ask",
+    "required_facts": [
+      "1,200 metres",
+      "30 October",
+      "20 November",
+      "3 m",
+      "£64 per metre",
+      "12 September"
+    ],
+    "required_assets": [],
+    "acceptance_checks": [
+      "one page",
+      "purpose in the first sentence"
+    ],
+    "preserve": [],
+    "explicit_deviations": []
+  },
+  "content": {
+    "sender": "Kelda Mill",
+    "date": "6 September 2027",
+    "recipient": "The cutting room",
+    "salutation": "Dear cutters,",
+    "subject": "Your sample bunch of the Fell range, and the date orders close",
+    "paragraphs": [
+      "Your sample bunch of the Fell range is in this envelope: four tweeds we wove this summer for one season only.",
+      "Scaur is a herringbone in peat and oat, Gill a barleycorn in moss and bark, Tarn a houndstooth in slate and bone, Rigg a bracken twill with a loch-blue overcheck. All four are 380 g per metre and 150 cm wide.",
+      "We wove 1,200 metres in all, and there will be no second run. Orders close on 30 October; cloth ships from 20 November, cut to order, minimum 3 m at £64 per metre.",
+      "The mill is open to the trade on 12 September if you would rather see the cloth on the loom. Reply to this letter and we will hold your lengths while you decide."
+    ],
+    "signoff": "With best regards,",
+    "signature": "Ines Garrow",
+    "enclosures": [
+      "Fell range sample bunch, four cloths",
+      "Trade price list, autumn 2027"
+    ]
+  }
+}
