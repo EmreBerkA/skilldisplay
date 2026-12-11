@@ -468,7 +468,7 @@
     "repo": "Agents365-ai/drawio-skill",
     "path": "skills/drawio-skill",
     "description": "Turns a description, your code, Terraform, Kubernetes, SQL or API schemas into editable, checked draw.io diagrams.",
-    "about": "You call /drawio-skill and ask for a diagram, such as an architecture overview, a sequence or an ER diagram, or point it at code, Terraform, Kubernetes files, SQL or an API schema. Claude writes a native .drawio file, with local Python scripts to read the source and lay out big graphs, validates it, looks at a draft render and fixes overlaps. You end up with an editable .drawio, plus PNG, SVG or PDF if the draw.io app is installed. Brand icons are the only thing it fetches from the web.",
+    "about": "You call /drawio-skill and ask for a diagram, such as an architecture overview, a sequence or an ER diagram, or point it at code, Terraform, Kubernetes files, SQL or an API schema. Claude writes a native .drawio file, with local Python scripts to read the source and lay out big graphs, validates it, looks at a draft render and fixes overlaps. You end up with an editable .drawio, plus PNG, SVG or PDF if the draw.io app is installed. It goes online only for brand icons, or, without the app, to check a draft render in the diagrams.net web viewer.",
     "category": "design",
     "tags": ["generation", "conversion"],
     "requiresApiKey": false,
