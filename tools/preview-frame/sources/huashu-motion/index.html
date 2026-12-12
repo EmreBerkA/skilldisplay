@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[
+  {"id":"title","type":"string","label":"Product name","default":"Tamber One"},
+  {"id":"kind","type":"string","label":"What it is","default":"The countertop drum roaster"},
+  {"id":"specs","type":"string","label":"Spec line","default":"250 g a batch · 8 saved profiles"},
+  {"id":"profile","type":"string","label":"Profile shown on the curve","default":"Profile 04 · Light filter"},
+  {"id":"ground","type":"color","label":"Studio ground","default":"#1b1815"},
+  {"id":"ink","type":"color","label":"Text","default":"#efe7da"},
+  {"id":"muted","type":"color","label":"Muted text","default":"#a59a8b"},
+  {"id":"copper","type":"color","label":"Copper accent","default":"#d4834b"},
+  {"id":"enamel","type":"color","label":"Body enamel","default":"#e6ded0"},
+  {"id":"endHold","type":"number","label":"End hold (s)","default":2.02,"min":0,"max":6,"step":0.01,"group":"Rhythm"}
+]'>
+<head>
+<meta charset="utf-8">
+<title>Tamber One · launch film</title>
+<script type="application/json" id="om-beats">{"version":1,"src":"assets/music/forward-motion.mp3","name":"Forward Motion","start":0,"bpm":120,"confidence":0.574,"usable":true,"looped":false,"arranged":true,"arrange":{"score":-1.197,"pickup":0,"steps":[[0,0],[2.37,1],[4.37,2],[6.37,3],[8.37,4]],"joins":[],"ending":{"kind":"fade","type":"fade","why":"the track's own ending (fade, 21.8 s) has no stable join leading into it at this length","bar":4,"chord":"B","tonic":true,"landing":null,"fadeFrom":8.37,"musicEnds":10.39,"slack":0}},"duration":10.39,"beats":[0.37,0.87,1.37,1.87,2.37,2.87,3.37,3.87,4.37,4.87,5.37,5.87,6.37,6.87,7.37,7.87,8.37,8.87,9.37,9.87,10.369,10.869,11.369,11.869,12.369,12.869,13.369,13.869,14.369,14.869,15.369,15.869,16.369,16.869,17.369,17.869,18.369,18.869,19.369,19.869,20.369],"downbeats":[0.37,2.37,4.37,6.37,8.37,10.369,12.369,14.369,16.369,18.369,20.369],"sections":[{"start":0,"end":2.37,"energy":0.213},{"start":2.37,"end":6.37,"energy":0.549},{"start":6.37,"end":12.369,"energy":0.873},{"start":12.369,"end":18.369,"energy":0.573},{"start":18.369,"end":20.39,"energy":0.892}],"drops":[{"t":4.37,"score":0.286}]}</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="vendor/om-three.js"></script>
+<style id="om-fonts">
+@font-face { font-family: "Young Serif"; src: url("assets/fonts/young-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Spline Sans Mono"; src: url("assets/fonts/spline-sans-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Spline Sans Mono"; src: url("assets/fonts/spline-sans-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+</style>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--ground); }
+  #film { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); color: var(--ink);
+          font-family: "Spline Sans Mono", monospace; }
+  #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+  .tag, .readout, .curve, .shade, .type, .scrim { opacity: 0; }
+  .scrim { position: absolute; inset: 0; pointer-events: none;
+           background: linear-gradient(180deg, rgba(14,10,8,0.62) 0%, rgba(14,10,8,0) 22%, rgba(14,10,8,0) 62%, rgba(14,10,8,0.78) 100%); }
+  .vig { position: absolute; inset: 0; pointer-events: none;
+         background: radial-gradient(120% 95% at 50% 48%, rgba(0,0,0,0) 55%, rgba(8,6,4,0.55) 100%); }
+  .shade { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+           background: linear-gradient(90deg, rgba(16,13,11,0.92) 0%, rgba(16,13,11,0.78) 38%, rgba(16,13,11,0) 64%); }
+  .mono { font-family: "Spline Sans Mono", monospace; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  .serif { font-family: "Young Serif", serif; font-weight: 400; }
+
+  /* hook readout */
+  .readout { position: absolute; left: 132px; bottom: 112px; display: flex; gap: 64px; }
+  .readout .k { font-size: 20px; color: var(--muted); }
+  .readout .v { font-size: 46px; margin-top: 10px; letter-spacing: 0.02em; font-feature-settings: "tnum"; }
+  .readout .v b { color: var(--copper); font-weight: 500; }
+  .tag { position: absolute; left: 132px; top: 104px; font-size: 20px; color: var(--muted); }
+  .tag i { font-style: normal; color: var(--copper); }
+
+  /* curve panel */
+  .curve { position: absolute; left: 132px; top: 150px; width: 900px; }
+  .curve .head { display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; color: var(--muted); }
+  .curve .big { font-size: 168px; line-height: 1; margin: 34px 0 6px; letter-spacing: -0.02em; font-feature-settings: "tnum"; }
+  .curve .big small { font-size: 0.42em; color: var(--muted); margin-left: 18px; vertical-align: 0.95em; letter-spacing: 0; }
+  .curve svg { display: block; overflow: visible; }
+  .curve .phases { display: flex; margin-top: 18px; font-size: 18px; color: var(--muted); }
+  .curve .phases span { border-top: 2px solid rgba(239,231,218,0.18); padding-top: 12px; }
+  .curve .phases span.on { border-top-color: var(--copper); color: var(--ink); }
+
+  /* burst stamps */
+  .stamp { position: absolute; top: 0; height: 1080px; display: flex; flex-direction: column; justify-content: center; opacity: 0; }
+  .stamp.l { left: 132px; } .stamp.r { right: 132px; text-align: right; }
+  .stamp .n { font-size: 300px; line-height: 0.9; letter-spacing: -0.03em; font-feature-settings: "tnum"; text-shadow: 0 2px 40px rgba(10,6,3,0.45); }
+  .stamp .lab { font-size: 26px; margin-top: 30px; color: var(--ink); align-self: flex-start; background: rgba(18,13,10,0.72); padding: 10px 16px 10px 14px; }
+  .stamp.r .lab { align-self: flex-end; }
+  .stamp .lab i { font-style: normal; color: var(--copper); }
+
+  /* end type */
+  .type { position: absolute; left: 132px; top: 372px; width: 860px; }
+  .type .bar { width: 96px; height: 6px; background: var(--copper); margin-bottom: 46px; transform-origin: 0 50%; }
+  .type h1 { margin: 0; font-family: "Young Serif", serif; font-weight: 400; font-size: 150px; line-height: 0.95; letter-spacing: -0.02em; white-space: nowrap; }
+  .type p { margin: 38px 0 0; font-size: 26px; color: var(--ink); }
+  .type p + p { margin-top: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="film" data-composition-id="film" data-width="1920" data-height="1080" data-om-signature="top-right">
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="10.39" data-track-index="8" data-volume="1"></audio>
+  <canvas id="gl" width="1920" height="1080" data-om-id="scene"></canvas>
+  <div class="vig"></div>
+  <div class="shade" data-om-id="shade"></div>
+  <div class="scrim" data-om-id="scrim"></div>
+
+  <div class="tag mono" data-om-id="tag"><i>●</i>&nbsp; Charge · 250 g · <span data-var-text="profile">Profile 04 · Light filter</span></div>
+  <div class="readout" data-om-id="readout">
+    <div><div class="k mono">Bean temp</div><div class="v"><b id="rBT">24</b>°C</div></div>
+    <div><div class="k mono">Roast time</div><div class="v" id="rT">0:00</div></div>
+  </div>
+
+  <div class="curve" data-om-id="curve">
+    <div class="head mono"><span data-var-text="profile">Profile 04 · Light filter</span><span>Drying</span></div>
+    <div class="big serif"><span id="cBT">110</span>°<small class="mono" id="cT">2:10</small></div>
+    <svg id="plot" width="900" height="300" viewBox="0 0 900 300" data-om-id="plot"></svg>
+    <div class="phases mono"><span class="on" style="width:338px">Drying</span><span style="width:300px">Maillard</span><span style="width:262px">Development</span></div>
+  </div>
+
+  <div class="stamp l" id="s0" data-om-id="stamp-yellow"><div class="n serif">160°</div><div class="lab mono"><i>4:30</i>&nbsp; Yellow</div></div>
+  <div class="stamp r" id="s1" data-om-id="stamp-cinnamon"><div class="n serif">185°</div><div class="lab mono"><i>7:20</i>&nbsp; Cinnamon</div></div>
+  <div class="stamp l" id="s2" data-om-id="stamp-crack"><div class="n serif">196°</div><div class="lab mono"><i>8:40</i>&nbsp; First crack</div></div>
+  <div class="stamp r" id="s3" data-om-id="stamp-drop"><div class="n serif">210°</div><div class="lab mono"><i>10:30</i>&nbsp; Drop</div></div>
+
+  <div class="type" data-om-id="type">
+    <div class="bar" data-om-id="bar"></div>
+    <h1 data-om-id="title" data-var-text="title">Tamber One</h1>
+    <p class="mono" data-om-id="kind" data-var-text="kind">The countertop drum roaster</p>
+    <p class="mono" data-om-id="specs" data-var-text="specs">250 g a batch · 8 saved profiles</p>
+  </div>
+</div>
+
+<script>
+OM.music({ src: 'assets/music/forward-motion.mp3', name: 'Forward Motion' });
+  const V = OM.vars();
+  const BAR = 2, B0 = 0.37;                              // the track: 120 bpm, first bar line at 0.37 s
+  const bar = (n) => B0 + n * BAR;
+  const FPS = 30, cut = (t) => (Math.floor(t * FPS) + 0.5) / FPS;   // cuts half a frame in
+  const D = bar(4) + V.endHold;                          // the film ends on bar 5 (10.37 s), a bar the track can end on
+  const rnd = OM.random(7);
+
+  // ---------- the studio ----------
+  const stage = OM3.stage(document.getElementById('gl'), { background: V.ground, fov: 30, exposure: 1.0,
+    dof: { aperture: 0.0024, maxblur: 0.01 }, envColors: { top: '#8c8780', horizon: '#4d4842', floor: '#17140f' } });
+  const L = OM3.lights(stage, { span: 7, key: '#fff3e6', keyIntensity: 2.4, rim: '#ffd2a8', rimIntensity: 1.6, from: [4.5, 8, 6] });
+  Object.assign(L.key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, far: 90 }); L.key.shadow.camera.updateProjectionMatrix();
+  OM3.cyc(stage, { color: V.ground, y: 0, depth: 30, radius: 8, z: -3, roughness: 0.92, width: 220 });
+  const { THREE } = stage;
+
+  // ---------- small procedural textures (no image files) ----------
+  function canvasTex(w, h, paint, srgb = true) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
+  // bean surface: fine wrinkles and streaks along the bean, for the bump map
+  const beanBump = canvasTex(512, 256, (g, w, h) => {
+    const r = OM.random(11); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 700; i++) { const v = 105 + r() * 60 | 0; g.fillStyle = `rgba(${v},${v},${v},0.3)`; g.fillRect(r() * w, r() * h, 3 + r() * 6, 2 + r() * 3); }
+    g.globalAlpha = 0.25; for (let i = 0; i < 120; i++) { const y = r() * h, v = r() > 0.5 ? 60 : 190; g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = 0.6 + r(); g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * 0.3, y + r() * 10 - 5, w * 0.6, y + r() * 10 - 5, w, y + r() * 6 - 3); g.stroke(); }
+    g.filter = 'blur(1.5px)'; g.drawImage(g.canvas, 0, 0); g.filter = 'none';
+  }, false);
+  // the drum: solid brushed steel, soft lengthwise streaks (nothing fine that would shimmer as it turns)
+  const perf = canvasTex(1024, 256, (g, w, h) => {
+    const r = OM.random(41); g.fillStyle = '#7d7871'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60; i++) { const y = r() * h, v = 100 + r() * 50 | 0; g.fillStyle = `rgba(${v},${v - 4},${v - 8},0.18)`; g.fillRect(0, y, w, 4 + r() * 14); }
+    g.filter = 'blur(6px)'; g.drawImage(g.canvas, 0, 0); g.filter = 'none';
+  });
+  perf.wrapS = perf.wrapT = THREE.RepeatWrapping; perf.repeat.set(1, 1);
+  // walnut for the hopper lid and the dial cap
+  const walnut = canvasTex(512, 512, (g, w, h) => {
+    const r = OM.random(5); g.fillStyle = '#4a2c1a'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) { const x = r() * w; g.strokeStyle = `rgba(${30 + r() * 40 | 0},${15 + r() * 20 | 0},8,${0.25 + r() * 0.4})`; g.lineWidth = 1 + r() * 4; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + r() * 30 - 15, h * 0.3, x + r() * 40 - 20, h * 0.7, x + r() * 24 - 12, h); g.stroke(); }
+  });
+  // the ember behind the drum: a radial glow
+  const ember = canvasTex(512, 512, (g, w, h) => {
+    const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    gr.addColorStop(0, '#ffd08a'); gr.addColorStop(0.25, '#ff8a2e'); gr.addColorStop(0.6, '#a2300c'); gr.addColorStop(1, 'rgba(40,6,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+
+  // ---------- the roaster ----------
+  const Y0 = 2.25, R = 1.5, DEPTH = 1.8, FZ = DEPTH / 2;          // housing centre height, radius, depth, front face z
+  const RD = 1.02, DZ = 0.74;                                     // drum radius, half depth
+  const enamel = new THREE.MeshPhysicalMaterial({ color: V.enamel, roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.18 });
+  const graphite = new THREE.MeshPhysicalMaterial({ color: '#2a2622', roughness: 0.55, metalness: 0.15, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+  const copper = new THREE.MeshStandardMaterial({ color: V.copper, metalness: 1, roughness: 0.26 });
+  const alu = new THREE.MeshStandardMaterial({ color: '#c9c6c0', metalness: 1, roughness: 0.32 });
+  const wood = new THREE.MeshStandardMaterial({ map: walnut, roughness: 0.5 });
+  const shadowy = (m) => { m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return m; };
+
+  const roaster = new THREE.Group();
+  // housing: a squat cylinder lying on its axis, facing the camera
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(R, R, DEPTH, 128, 1, true), enamel);
+  shell.rotation.x = Math.PI / 2; shell.position.y = Y0;
+  const shellIn = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.04, R - 0.04, DEPTH, 96, 1, true), new THREE.MeshStandardMaterial({ color: '#141210', roughness: 0.9, side: THREE.BackSide }));
+  shellIn.rotation.x = Math.PI / 2; shellIn.position.y = Y0;
+  const face = new THREE.Mesh(new THREE.RingGeometry(1.24, R, 128), enamel); face.position.set(0, Y0, FZ);
+  const back = new THREE.Mesh(new THREE.CircleGeometry(R, 96), enamel); back.position.set(0, Y0, -FZ); back.rotation.y = Math.PI;
+  const lipF = new THREE.Mesh(new THREE.TorusGeometry(R - 0.035, 0.045, 16, 160), enamel); lipF.position.set(0, Y0, FZ - 0.01);
+  const lipB = lipF.clone(); lipB.position.z = -FZ + 0.01;
+  // a thin graphite seam band round the middle of the shell
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.012, R + 0.012, 0.09, 128, 1, true), graphite); band.rotation.x = Math.PI / 2; band.position.set(0, Y0, -0.25);
+  // the copper bezel and the glass
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(1.24, 0.075, 24, 160), copper); bezel.position.set(0, Y0, FZ + 0.02);
+  const bezelIn = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.16, 128, 1, true), new THREE.MeshStandardMaterial({ color: '#1a1714', roughness: 0.6, side: THREE.DoubleSide }));
+  bezelIn.rotation.x = Math.PI / 2; bezelIn.position.set(0, Y0, FZ - 0.06);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(1.2, 128), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.03, metalness: 0, transparent: true, opacity: 0.1, envMapIntensity: 1.6 }));
+  glass.position.set(0, Y0, FZ + 0.005);
+  // the plinth, with the display and the dial
+  const plinth = new THREE.Mesh(new THREE.RoundedBoxGeometry(4.3, 0.74, 2.7, 6, 0.12), graphite); plinth.position.set(0, 0.37, 0.05);
+  const cradle = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.04, R + 0.04, 1.3, 96, 1, true, -0.62, 1.24), graphite); cradle.rotation.x = Math.PI / 2; cradle.position.set(0, Y0, -0.1);
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.05, 2.4), new THREE.MeshStandardMaterial({ color: '#0c0a09', roughness: 0.9 })); foot.position.set(0, 0.025, 0.05);
+  // dial: knurled aluminium, walnut cap, a copper index line
+  const knurl = new THREE.CylinderGeometry(0.27, 0.27, 0.2, 96, 1); { const p = knurl.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z); if (r > 0.2) { const k = 1 + 0.025 * Math.sign(Math.sin(a * 48)); p.setX(i, x * k); p.setZ(i, z * k); } } knurl.computeVertexNormals(); }
+  const dial = new THREE.Group();
+  const dialBody = new THREE.Mesh(knurl, alu); dialBody.rotation.x = Math.PI / 2;
+  const dialCap = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 64), wood); dialCap.rotation.x = Math.PI / 2; dialCap.position.z = 0.11;
+  const dialIdx = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.12, 0.012), copper); dialIdx.position.set(0, 0.12, 0.125);
+  dial.add(dialBody, dialCap, dialIdx); dial.position.set(1.42, 0.37, 1.4 + 0.1);
+  // the round display: the bean temperature, drawn on a canvas, unlit so it glows
+  const dispCanvas = document.createElement('canvas'); dispCanvas.width = dispCanvas.height = 512;
+  const dispTex = new THREE.CanvasTexture(dispCanvas); dispTex.colorSpace = THREE.SRGBColorSpace;
+  const display = new THREE.Group();
+  const dispRing = new THREE.Mesh(new THREE.TorusGeometry(0.255, 0.022, 16, 96), alu);
+  const dispFace = new THREE.Mesh(new THREE.CircleGeometry(0.245, 96), new THREE.MeshBasicMaterial({ map: dispTex, toneMapped: false }));
+  display.add(dispRing, dispFace); display.position.set(-1.42, 0.37, 1.41);
+  let lastDisp = '';
+  function paintDisplay(bt, label) {
+    const key = bt + label; if (key === lastDisp) return; lastDisp = key;
+    const g = dispCanvas.getContext('2d'); g.fillStyle = '#0d0b09'; g.fillRect(0, 0, 512, 512);
+    g.strokeStyle = 'rgba(212,131,75,0.35)'; g.lineWidth = 10; g.beginPath(); g.arc(256, 256, 214, Math.PI * 0.75, Math.PI * 2.25); g.stroke();
+    g.strokeStyle = V.copper; g.beginPath(); g.arc(256, 256, 214, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * Math.min(1, bt / 230))); g.stroke();
+    g.fillStyle = '#f3e9da'; g.textAlign = 'center'; g.font = '400 150px "Young Serif"'; g.fillText(bt + '°', 268, 300);
+    g.fillStyle = V.copper; g.font = '500 34px "Spline Sans Mono"'; g.fillText(label, 256, 380);
+    dispTex.needsUpdate = true;
+  }
+  // hopper on top: a lathed funnel with a walnut lid, and a slim chimney behind
+  const hopperPts = [[0.12, 0], [0.14, 0.18], [0.46, 0.62], [0.5, 0.66], [0.5, 0.7]].map(([x, y]) => new THREE.Vector2(x, y));
+  const hopper = new THREE.Mesh(new THREE.LatheGeometry(hopperPts, 96), new THREE.MeshPhysicalMaterial({ color: '#d7d3cc', metalness: 0.9, roughness: 0.22, side: THREE.DoubleSide }));
+  hopper.position.set(0.45, Y0 + R - 0.06, -0.15);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.49, 0.08, 96), wood); lid.position.set(0.45, Y0 + R + 0.68, -0.15);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.09, 32, 16), wood); knob.position.set(0.45, Y0 + R + 0.75, -0.15); knob.scale.y = 0.7;
+  const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 1.0, 64), graphite); chimney.position.set(-0.75, Y0 + R + 0.25, -0.5);
+  const chimCap = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.05, 64), copper); chimCap.position.set(-0.75, Y0 + R + 0.76, -0.5);
+  roaster.add(shell, shellIn, face, back, lipF, lipB, band, bezel, bezelIn, plinth, cradle, foot, dial, display, hopper, lid, knob, chimney, chimCap);
+  shadowy(roaster);
+  roaster.add(glass);
+
+  // the drum: solid brushed steel, three vanes, turning
+  const drum = new THREE.Group(); drum.position.set(0, Y0, 0);
+  const drumWall = new THREE.Mesh(new THREE.CylinderGeometry(RD, RD, DZ * 2, 96, 1, true), new THREE.MeshStandardMaterial({ map: perf, metalness: 0.75, roughness: 0.42, side: THREE.DoubleSide }));
+  drumWall.rotation.x = Math.PI / 2;
+  const drumBack = new THREE.Mesh(new THREE.CircleGeometry(RD, 96), new THREE.MeshStandardMaterial({ map: perf, metalness: 0.7, roughness: 0.45, transparent: true, opacity: 0.88 })); drumBack.position.z = -DZ;
+  drum.add(drumWall, drumBack);
+  for (let i = 0; i < 3; i++) { const v = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.12, DZ * 2), new THREE.MeshStandardMaterial({ color: '#6f6a63', metalness: 0.8, roughness: 0.45 })); const a = i * Math.PI * 2 / 3; v.position.set(Math.sin(a) * (RD - 0.06), -Math.cos(a) * (RD - 0.06), 0); v.rotation.z = a; drum.add(v); }
+  const emberDisk = new THREE.Mesh(new THREE.CircleGeometry(1.0, 64), new THREE.MeshBasicMaterial({ map: ember, transparent: true, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending }));
+  emberDisk.position.set(0, Y0 - 0.15, -DZ - 0.05);
+  const heat = new THREE.PointLight('#ff7a30', 0, 4, 2); heat.position.set(0, Y0 - 0.25, -0.45);
+  const lamp = new THREE.PointLight('#ffe1bf', 2.2, 5, 2); lamp.position.set(-0.35, Y0 + 0.78, 0.55);
+  roaster.add(drum, emberDisk, heat, lamp);
+  stage.add(roaster);
+
+  // ---------- the beans ----------
+  // a coffee bean: an ellipsoid, flat on one face, with the S-shaped crease down the middle of that face.
+  // Three shapes (lumps, a crease that wanders), the pale silverskin left in the crease as vertex colour.
+  function makeBean(seed) {
+    const r = OM.random(seed), g = new THREE.SphereGeometry(1, 44, 30), p = g.attributes.position, col = [];
+    const f = [r() * 6, r() * 6, r() * 6], amp = 0.05 + r() * 0.04, bend = 0.05 + r() * 0.08, w = 0.065 + r() * 0.03, asym = (r() - 0.5) * 0.12;
+    for (let i = 0; i < p.count; i++) {
+      let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const lump = 1 + amp * (Math.sin(x * 2.3 + f[0]) * Math.sin(y * 1.9 + f[1]) + 0.5 * Math.sin(z * 3.1 + f[2] + y));
+      x *= lump; y *= lump * (1 + asym * x); z *= lump;
+      let c = 1;
+      if (z > 0) { z *= 0.48; const cx = bend * Math.sin(y * 3.2 + f[0] * 0.2); const gq = Math.exp(-(((x - cx) / w) ** 2)) * Math.max(0, 1 - y * y); z -= 0.34 * gq * Math.min(1, z * 8); c = 1 + 0.55 * gq; }
+      p.setXYZ(i, x * 0.4, y * 0.5, z * 0.32); col.push(c, c * 0.98, c * 0.9);
+    }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
+  }
+  const mottle = canvasTex(512, 256, (g, w, h) => {
+    const r = OM.random(23); g.fillStyle = '#e8e8e8'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) { const v = 170 + r() * 85 | 0, rad = 2 + r() * 14; const gr = g.createRadialGradient(0, 0, 0, 0, 0, rad); gr.addColorStop(0, `rgba(${v},${v},${v},0.5)`); gr.addColorStop(1, `rgba(${v},${v},${v},0)`); g.save(); g.translate(r() * w, r() * h); g.scale(1.8, 1); g.fillStyle = gr; g.fillRect(-rad, -rad, rad * 2, rad * 2); g.restore(); }
+  });
+  const BEAN = 0.13, N = 456;
+  const beanMat = new THREE.MeshPhysicalMaterial({ color: '#8e9873', map: mottle, vertexColors: true, roughness: 0.8, roughnessMap: beanBump, sheen: 0.4, sheenRoughness: 0.8, sheenColor: new THREE.Color('#d8cfb8') });
+  const KINDS = [makeBean(3), makeBean(17), makeBean(29)];
+  const beanSets = KINDS.map((g) => { const m = new THREE.InstancedMesh(g, beanMat, Math.ceil(N / 3)); m.castShadow = m.receiveShadow = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.position.set(0, Y0, 0); return m; });
+  const beans = new THREE.Group(); beans.add(...beanSets);
+  const B = [], HS = 0.22;                                  // HS: the bed's free surface, its distance from the drum's axis
+  for (let i = 0; i < N; i++) {
+    const rr = Math.sqrt(HS * HS + rnd() * ((RD - 0.07) ** 2 - HS * HS)) ;   // radius in the drum, spread over the bed's area
+    B.push({ r: rr, u0: rnd(), z: (rnd() * 2 - 1) * (DZ - 0.09), sp: 0.9 + rnd() * 0.2,
+      rx: rnd() * 6.28, ry: rnd() * 6.28, rz: rnd() * 6.28, sx: (rnd() - 0.5) * 1.3, sy: (rnd() - 0.5) * 1.3, sz: (rnd() - 0.5) * 1,
+      size: 0.88 + rnd() * 0.24, pop: rnd() < 0.18 ? rnd() : -1 });
+    const c = 0.8 + rnd() * 0.3; beanSets[i % 3].setColorAt(Math.floor(i / 3), new THREE.Color(c * (0.96 + rnd() * 0.08), c, c * (0.9 + rnd() * 0.14)));
+  }
+  roaster.add(beans);
+  // chaff: paper-thin flakes that lift off at first crack
+  const NC = 90;
+  const chaffGeo = new THREE.CircleGeometry(0.022, 6); chaffGeo.scale(1.4, 0.8, 1);
+  const chaff = new THREE.InstancedMesh(chaffGeo, new THREE.MeshStandardMaterial({ color: '#d9c7a4', roughness: 0.9, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }), NC);
+  chaff.position.set(0, Y0, 0); roaster.add(chaff);
+  const CH = []; for (let i = 0; i < NC; i++) CH.push({ a: rnd() * 6.28, r: 0.2 + rnd() * 0.75, z: (rnd() * 2 - 1) * (DZ - 0.1), w: 0.6 + rnd() * 1.4, ph: rnd() * 6.28, rise: 0.3 + rnd() * 0.6, s: 0.6 + rnd() * 0.8 });
+
+  // roast colour: green → yellow → cinnamon → brown → dark, and the oil that comes with it
+  const ROAST = [[0, '#8e9873'], [0.22, '#c9b679'], [0.4, '#b9884f'], [0.58, '#965f37'], [0.76, '#744628'], [1, '#4a2c1a']].map(([k, c]) => [k, new THREE.Color(c)]);
+  const roastColor = (r, out) => { for (let i = 1; i < ROAST.length; i++) if (r <= ROAST[i][0]) return out.copy(ROAST[i - 1][1]).lerp(ROAST[i][1], (r - ROAST[i - 1][0]) / (ROAST[i][0] - ROAST[i - 1][0])); return out.copy(ROAST[ROAST.length - 1][1]); };
+
+  // where a bean is at time t. The bed is the part of the drum beyond a tilted free surface (angle of repose ~32°):
+  // a bean at radius r rides the wall with the drum from where its circle enters the bed to where it leaves it,
+  // then rolls back down the surface, faster than the wall carried it.
+  const REPOSE = 32 * Math.PI / 180, NX = Math.sin(REPOSE), NY = -Math.cos(REPOSE), W_DRUM = 1.05, V_ROLL = 0.95;
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+  function beanAt(b, t, crack) {
+    const al = Math.acos(Math.min(0.999, HS / b.r)), ta = REPOSE - al, tb = REPOSE + al;
+    const tCarry = (2 * al) / (W_DRUM * b.sp), tRoll = (2 * b.r * Math.sin(al)) / (V_ROLL * b.sp) + 0.05, P = tCarry + tRoll;
+    const u = ((b.u0 * P + t) % P);
+    let x, y;
+    if (u < tCarry) { const th = ta + (tb - ta) * (u / tCarry); x = Math.sin(th) * b.r; y = -Math.cos(th) * b.r; }
+    else {
+      const k = (u - tCarry) / tRoll, kk = k * (2 - k) * 0.6 + k * 0.4;                // quick start, rolling out
+      const x1 = Math.sin(tb) * b.r, y1 = -Math.cos(tb) * b.r, x0 = Math.sin(ta) * b.r, y0 = -Math.cos(ta) * b.r;
+      const lift = Math.sin(k * Math.PI) * 0.05;                                        // tumbling just above the surface
+      x = x1 + (x0 - x1) * kk - NX * lift; y = y1 + (y0 - y1) * kk - NY * lift;
+    }
+    if (b.pop >= 0 && crack > 0) { const pt = (t * 1.2 + b.pop * 7) % 1; const j = crack * 0.17 * Math.max(0, Math.sin(pt * Math.PI * 2)) ** 3; x -= NX * j; y -= NY * j; }
+    return [x, y];
+  }
+
+  // ---------- the roast, as data (the curve, the display, the bean colour) ----------
+  // bean temperature over roast minutes: a cold-start profile through the four marks the film stamps
+  const PTS = [[0, 24], [1.5, 62], [2.17, 110], [4.5, 160], [7.33, 185], [8.67, 196], [10.5, 210], [12, 214]];
+  function bt(m) { for (let i = 1; i < PTS.length; i++) if (m <= PTS[i][0]) { const [a, ya] = PTS[i - 1], [b, yb] = PTS[i], k = (m - a) / (b - a), s = k * k * (3 - 2 * k); return ya + (yb - ya) * (0.5 * k + 0.5 * s); } return 214; }
+  const clock = { m: 0, roast: 0, crack: 0, heat: 0, ap: 0.0024 };     // roast minutes, colour, crack, heat glow, aperture
+
+  // the curve: drawn as SVG paths from the same data
+  const svg = document.getElementById('plot'), NS = 'http://www.w3.org/2000/svg';
+  const PX = (m) => m / 12 * 900, PY = (c) => 290 - (c - 20) / 200 * 270;
+  const mk = (tag, a) => { const el = document.createElementNS(NS, tag); for (const k in a) el.setAttribute(k, a[k]); svg.appendChild(el); return el; };
+  for (let c = 50; c <= 200; c += 50) { mk('line', { x1: 0, x2: 900, y1: PY(c), y2: PY(c), stroke: 'rgba(239,231,218,0.14)', 'stroke-width': 1 }); const tx = mk('text', { x: 0, y: PY(c) - 8, 'text-anchor': 'start', fill: '#8f8578', 'font-size': 15, 'font-family': 'Spline Sans Mono', 'letter-spacing': '0.08em' }); tx.textContent = c + '°'; }
+  [[4.5, 'Yellow'], [8.67, '1st crack']].forEach(([m, l]) => { mk('line', { x1: PX(m), x2: PX(m), y1: 10, y2: 290, stroke: 'rgba(212,131,75,0.38)', 'stroke-width': 1.5, 'stroke-dasharray': '3 6' }); const tx = mk('text', { x: PX(m) + 10, y: 26, fill: '#a59a8b', 'font-size': 15, 'font-family': 'Spline Sans Mono', 'letter-spacing': '0.1em' }); tx.textContent = l.toUpperCase(); });
+  let dBT = '', dRoR = '';
+  for (let i = 0; i <= 240; i++) { const m = i / 20; dBT += (i ? 'L' : 'M') + PX(m).toFixed(1) + ' ' + PY(bt(m)).toFixed(1); const ror = (bt(m + 0.05) - bt(m - 0.05)) / 0.1; dRoR += (i ? 'L' : 'M') + PX(m).toFixed(1) + ' ' + (290 - Math.max(0, Math.min(40, ror)) / 40 * 120).toFixed(1); }
+  const pathTgt = mk('path', { d: dBT, fill: 'none', stroke: 'rgba(239,231,218,0.34)', 'stroke-width': 2, 'stroke-dasharray': '2 8', 'stroke-linecap': 'round' });   // the saved profile: the target the roast follows
+  const tgtLab = mk('text', { x: PX(11.2), y: PY(bt(11.2)) - 18, 'text-anchor': 'end', fill: '#a59a8b', 'font-size': 15, 'font-family': 'Spline Sans Mono', 'letter-spacing': '0.1em' }); tgtLab.textContent = 'TARGET';
+  const pathBT = mk('path', { d: dBT, fill: 'none', stroke: V.copper, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const headDot = mk('circle', { r: 8, fill: V.copper }), headRing = mk('circle', { r: 18, fill: 'none', stroke: V.copper, 'stroke-width': 1.5, opacity: 0.5 });
+  const LEN = pathBT.getTotalLength();
+
+  // ---------- one camera ----------
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  const cam = OM.space(stage.camera, { fov: 30 });
+  const BED = [0.3, Y0 - 0.56, 0.15];                               // the middle of the tumbling bed
+  // 0 s · hook: frame 0 is already inside the drum, low and oblique; the swing settles on the bed
+  tl.addLabel('scene:hook', 0);
+  cam.set({ target: [BED[0] + 0.15, BED[1] + 0.12, 0.25], distance: 1.25, yaw: -38, pitch: 4, roll: 5, fov: 30 });
+  cam.to(tl, 0, { target: [BED[0], BED[1] + 0.2, 0.2], distance: 2.25, yaw: -14, pitch: 13, roll: 0, duration: 2.0, ease: 'expo.out' });
+  cam.to(tl, 2.0, { distance: 2.15, yaw: -11, duration: 0.38, ease: 'none' });
+  // bar 1 · the curve: the porthole on the right, the profile drawing itself on the left
+  const t1 = cut(bar(1));
+  tl.addLabel('scene:curve', t1);
+  cam.to(tl, t1, { target: [-1.95, Y0 - 0.05, 0.6], distance: 5.6, yaw: 14, pitch: 6, roll: 0, duration: 1e-6 });
+  cam.to(tl, t1 + 0.01, { target: [-1.75, Y0 - 0.12, 0.6], distance: 4.6, yaw: -3, pitch: 2, duration: BAR - 0.02, ease: 'power1.inOut' });
+  // bar 2 · the drop: four cuts on the beat, one per roast mark, each its own angle
+  const t2 = cut(bar(2)), beat = BAR / 4;
+  tl.addLabel('scene:burst', t2);
+  const SHOTS = [
+    { target: [BED[0] + 0.25, BED[1] + 0.05, 0.25], distance: 1.05, yaw: 24, pitch: 30, roll: -3 },
+    { target: [BED[0] - 0.2, BED[1] - 0.02, 0.1], distance: 1.25, yaw: -42, pitch: 2, roll: 4 },
+    { target: [BED[0], BED[1] + 0.12, 0.3], distance: 0.95, yaw: 4, pitch: 14, roll: 0 },
+    { target: [BED[0] + 0.1, BED[1] + 0.02, 0.15], distance: 1.35, yaw: 36, pitch: 22, roll: -4 },
+  ];
+  SHOTS.forEach((s, i) => {
+    const at = cut(bar(2) + i * beat);
+    cam.to(tl, at, { ...s, fov: 30, duration: 1e-6 });
+    cam.to(tl, at + 0.005, { distance: s.distance * 0.97, duration: beat - 0.01, ease: 'sine.out' });   // a held frame per cut: the cut is the move
+  });
+  // bar 3 · the reveal: from the glass, a crane out round the whole roaster
+  const t3 = cut(bar(3));
+  tl.addLabel('scene:reveal', t3);
+  cam.to(tl, t3, { target: [0, Y0, 0.6], distance: 3.1, yaw: -16, pitch: 6, roll: 2, fov: 30, duration: 1e-6 });
+  cam.to(tl, t3 + 0.01, { target: [-0.4, 1.9, 0], distance: 12.5, yaw: 34, pitch: 20, roll: 0, duration: 1.6, ease: 'expo.inOut' });
+  // bar 4 · land: the roaster on the right, the name on the left; a slow drift through the hold
+  const t4 = bar(4) - 0.15;
+  tl.addLabel('scene:end', cut(bar(4)));
+  cam.to(tl, t3 + 1.62, { target: [-2.75, 1.85, 0], distance: 12.2, yaw: 24, pitch: 7, duration: 0.95, ease: 'expo.out' });
+  cam.to(tl, t3 + 2.6, { target: [-2.75, 1.85, 0], distance: 11.8, yaw: 20, pitch: 6, duration: D - t3 - 2.6, ease: 'sine.inOut' });
+
+  // ---------- the roast over film time ----------
+  // hook: 0:00 → 2:10 · curve: 2:10 → 4:30 · burst: 4:30, 7:20, 8:40, 10:30 (one mark per cut)
+  tl.fromTo(clock, { m: 0 }, { m: 2.17, duration: t1, ease: 'none', immediateRender: false }, 0)
+    .fromTo(clock, { m: 2.17 }, { m: 4.5, duration: t2 - t1, ease: 'power1.in', immediateRender: false }, t1)
+    .fromTo(clock, { roast: 0.02 }, { roast: 0.1, duration: t1, ease: 'none', immediateRender: false }, 0)
+    .fromTo(clock, { roast: 0.1 }, { roast: 0.2, duration: t2 - t1, ease: 'none', immediateRender: false }, t1)
+    .fromTo(clock, { heat: 0.25 }, { heat: 1, duration: t2, ease: 'power1.in', immediateRender: false }, 0);
+  const MARKS = [[4.5, 0.24], [7.33, 0.45], [8.67, 0.62], [10.5, 0.82]];
+  MARKS.forEach(([m, r], i) => { const at = cut(bar(2) + i * beat); tl.set(clock, { m, roast: r }, at); });
+  tl.set(clock, { crack: 0 }, 0).set(clock, { crack: 1 }, cut(bar(2) + 2 * beat)).set(clock, { crack: 0.35 }, cut(bar(2) + 3 * beat)).set(clock, { crack: 0 }, t3)
+    .set(clock, { m: 10.5, roast: 0.82 }, t3)
+    .set(clock, { ap: 0.0085 }, 0).set(clock, { ap: 0.0042 }, t1).set(clock, { ap: 0.015 }, t2).set(clock, { ap: 0.0026 }, t3);
+
+  // ---------- overlays ----------
+  const rBT = document.getElementById('rBT'), rT = document.getElementById('rT'), cBT = document.getElementById('cBT'), cT = document.getElementById('cT');
+  const mmss = (m) => { const s = Math.round(m * 60); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  // hook readout + tag: in with the first motion, out on the cut
+  tl.fromTo('.scrim', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out', immediateRender: false }, 0.1).set('.scrim', { opacity: 0 }, t1)
+    .fromTo('.readout, .tag', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out', immediateRender: false }, 0.2)
+    .set('.readout, .tag', { opacity: 0 }, t1)
+    .set('.readout, .tag', { opacity: 0, y: 14 }, 0);
+  // curve panel
+  tl.set('.curve, .shade', { opacity: 0 }, 0)
+    .set('.shade', { opacity: 1 }, t1).set('.curve', { opacity: 1 }, t1)
+    .fromTo('.curve .big', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'expo.out', immediateRender: false }, t1)
+    .fromTo('.curve .head, .curve .phases', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out', immediateRender: false }, t1 + 0.08)
+    .set('.curve, .shade', { opacity: 0 }, t2);
+  // stamps: one per cut, slammed in on the beat
+  [0, 1, 2, 3].forEach((i) => {
+    const at = cut(bar(2) + i * beat), dir = i % 2 ? 1 : -1;
+    tl.set('#s' + i, { opacity: 0 }, 0)
+      .fromTo('#s' + i, { opacity: 1, x: 40 * dir, scale: 1.04 }, { opacity: 1, x: 0, scale: 1, duration: 0.32, ease: 'expo.out', immediateRender: false }, at)
+      .fromTo('#s' + i + ' .lab', { opacity: 0 }, { opacity: 1, duration: 0.18, immediateRender: false }, at + 0.06)
+      .set('#s' + i, { opacity: 0 }, at + beat - 0.001);
+  });
+  // end type
+  const tT = cut(bar(4));
+  tl.set('.type', { opacity: 0 }, 0).set('.type', { opacity: 1 }, tT - 0.1)
+    .fromTo('.type .bar', { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: 'expo.inOut', immediateRender: false }, tT - 0.1)
+    .fromTo('.type h1', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', immediateRender: false }, tT + 0.05)
+    .fromTo('.type p', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.12, immediateRender: false }, tT + 0.3);
+
+  // sound marks, on the landing frames
+  OM.sfx('whoosh', 0.02, { gain: 0.5 });
+  OM.sfx('thud', t1, { gain: 0.6 });
+  [0, 1, 2, 3].forEach((i) => OM.sfx(i === 2 ? 'hit' : 'pop', cut(bar(2) + i * beat), { gain: 0.6 }));
+  OM.sfx('whoosh', t3, { gain: 0.55 });
+  OM.sfx('thud', cut(bar(4)), { gain: 0.5 });
+
+  // ---------- the 3D clock ----------
+  const col = new THREE.Color();
+  OM3.ready(document.fonts.load('400 150px "Young Serif"').then(() => document.fonts.load('500 34px "Spline Sans Mono"')).then(() => { lastDisp = ''; }));
+  OM3.film(stage, tl, D, cam, (t) => {
+    // the drum turns, the beans tumble with it
+    drum.rotation.z = t * 1.05;
+    for (let i = 0; i < N; i++) {
+      const b = B[i], [x, y] = beanAt(b, t, clock.crack);
+      e.set(b.rx + t * b.sx, b.ry + t * b.sy, b.rz + t * b.sz); q.setFromEuler(e);
+      m4.compose(v3.set(x, y, b.z), q, s3.setScalar(BEAN * b.size)); beanSets[i % 3].setMatrixAt(Math.floor(i / 3), m4);
+    }
+    beanSets.forEach((m) => { m.instanceMatrix.needsUpdate = true; });
+    roastColor(clock.roast, beanMat.color);
+    beanMat.roughness = 0.82 - clock.roast * 0.25; beanMat.sheen = 0.4 * (1 - clock.roast);
+    // chaff lifts off at first crack and keeps drifting
+    const ch = clock.crack;
+    for (let i = 0; i < NC; i++) {
+      const c = CH[i], a = c.a + t * c.w, rr = c.r * (0.8 + 0.2 * Math.sin(t * 2 + c.ph));
+      const y = -0.15 + ((c.rise * t + c.ph) % 1.2) - 0.3;
+      e.set(t * 3 + c.ph, t * 2.4, c.ph); q.setFromEuler(e);
+      m4.compose(v3.set(Math.cos(a) * rr * 0.9, Math.min(0.85, y + Math.sin(a) * 0.15), c.z), q, s3.setScalar(i < NC * ch ? c.s : 0.0001)); chaff.setMatrixAt(i, m4);
+    }
+    chaff.instanceMatrix.needsUpdate = true;
+    // heat: the ember behind the drum and its light
+    emberDisk.material.opacity = 0.35 + 0.65 * clock.heat; heat.intensity = 1.5 + 7.5 * clock.heat;
+    stage.bokeh.uniforms.aperture.value = clock.ap;
+    // the display on the plinth and the overlays read the same clock
+    const T = Math.round(bt(clock.m));
+    paintDisplay(T, clock.crack > 0.5 ? 'CRACK' : clock.m >= 10.5 ? 'DROP' : 'BT');
+    rBT.textContent = T; rT.textContent = mmss(clock.m);
+    cBT.textContent = T; cT.textContent = mmss(clock.m);
+    const k = Math.min(1, clock.m / 12), p = pathBT.getPointAtLength(LEN * k);
+    pathBT.style.strokeDasharray = LEN; pathBT.style.strokeDashoffset = LEN * (1 - k);
+    headDot.setAttribute('cx', p.x); headDot.setAttribute('cy', p.y); headRing.setAttribute('cx', p.x); headRing.setAttribute('cy', p.y);
+    headRing.setAttribute('r', 14 + 8 * ((t * 2) % 1)); headRing.setAttribute('opacity', 0.6 * (1 - (t * 2) % 1));
+    // a little life in the dial during the hold
+    dial.rotation.z = -0.6 + Math.min(1, Math.max(0, (t - t3) / 1.5)) * 0.9;
+  });
+
+  OM3.region('roaster', roaster, stage, 'The roaster');
+  OM3.region('beans', beans, stage, 'Beans in the drum');
+  tl.to({}, { duration: 0 }, D);
+  window.__timelines['film'] = tl;
+</script>
+</body>
+</html>

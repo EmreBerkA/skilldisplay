@@ -605,7 +605,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "npx skills add alchaincyf/huashu-motion",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "f4f38bfe295a3f768753857be9236cc3277c7dad"
   },
   {
