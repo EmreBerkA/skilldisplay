@@ -627,13 +627,13 @@
     "title": "Superpowers",
     "repo": "obra/superpowers",
     "description": "A full development method for your agent: brainstorm, plan, build test first with subagents, review, finish.",
-    "about": "You describe something to build and Superpowers takes over the process: Claude asks questions until the design is clear, writes a step-by-step plan, then has subagents build it test first, with a review after each step, before helping you merge. A small hook reminds Claude of the method at the start of every session. You end up with a written design, a plan and tested, committed code; pushing and merging still wait for your choice.",
+    "about": "You describe something to build and Superpowers takes over the process: Claude asks questions until the design is clear, writes a step-by-step plan, then builds it test first, task by task (with fresh subagents, or inline when there are none), with a review before it helps you merge. A small hook reminds Claude of the method at the start of every session. You end up with a written design, a plan and tested, committed code; pushing and merging still wait for your choice.",
     "category": "development",
     "tags": [],
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "/plugin install superpowers@claude-plugins-official",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "22f0b463e7a5e579904dd6211a520321035526f7"
   },
   {

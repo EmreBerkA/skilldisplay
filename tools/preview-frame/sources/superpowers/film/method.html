@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tussock · how it was built</title>
+<!--
+  The explainer's opening: four beats of the Superpowers method as this run used it (spec, plan,
+  test first, review), each taken from the run's own files and test output, shortened with "…".
+  Every state is a pure function of time: window.__TUSSOCK__.renderFrame(n) at 30 fps.
+-->
+<style>
+  @font-face { font-family: Saira; src: url(../fonts/saira.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 125%; }
+  @font-face { font-family: Plex Mono; src: url(../fonts/plex-mono-400.woff2) format('woff2'); font-weight: 400; }
+  @font-face { font-family: Plex Mono; src: url(../fonts/plex-mono-500.woff2) format('woff2'); font-weight: 500; }
+  :root { --ground: #131312; --text: #ecebe6; --muted: #8f8c84; --faint: #4a4844; --line: #2b2a27; --acc: #ff5a1f; --red: #ef5a50; --green: #47b881; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); color: var(--text); font-family: Saira, sans-serif; -webkit-font-smoothing: antialiased; }
+  .rail { position: absolute; left: 140px; top: 420px; display: grid; gap: 30px; }
+  .step { display: grid; grid-template-columns: 54px 1fr; align-items: baseline; font-size: 30px; font-weight: 560; color: var(--faint); position: relative; }
+  .step .n { font-family: 'Plex Mono'; font-size: 20px; font-weight: 500; }
+  .step::before { content: ''; position: absolute; left: -34px; top: 8px; width: 4px; height: 26px; background: var(--acc); opacity: var(--on, 0); }
+  .stage { position: absolute; left: 600px; top: 0; width: 1200px; height: 1080px; }
+  .beat { position: absolute; left: 0; top: 540px; width: 1200px; opacity: 0; }
+  .path { font-family: 'Plex Mono'; font-size: 21px; color: var(--muted); }
+  h1 { font-size: 60px; line-height: 1.08; font-weight: 620; letter-spacing: -0.005em; margin-top: 26px; max-width: 1080px; }
+  .para { margin-top: 34px; font-size: 30px; line-height: 1.36; color: #cfcdc6; max-width: 1060px; display: grid; grid-template-columns: 170px 1fr; gap: 0 24px; }
+  .para + .para { margin-top: 22px; }
+  .para b { font-size: 17px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-top: 10px; }
+  .para.hot span { color: var(--text); }
+  .para.hot b { color: var(--acc); }
+  .tasks { margin-top: 34px; display: grid; gap: 4px; }
+  .task { display: grid; grid-template-columns: 50px 130px 1fr 150px; align-items: center; height: 62px; border-bottom: 1px solid var(--line); font-size: 30px; }
+  .box { width: 26px; height: 26px; border: 2px solid #55534e; border-radius: 3px; position: relative; }
+  .box::after { content: ''; position: absolute; left: 7px; top: 1px; width: 7px; height: 15px; border: solid var(--ground); border-width: 0 3px 3px 0; transform: rotate(45deg); opacity: var(--tick, 0); }
+  .task.done .box { background: var(--acc); border-color: var(--acc); --tick: 1; }
+  .task .k { font-family: 'Plex Mono'; font-size: 20px; color: var(--muted); }
+  .task .c { font-family: 'Plex Mono'; font-size: 19px; color: var(--muted); text-align: right; }
+  .task.done .c { color: var(--green); }
+  .term { margin-top: 34px; background: #0e0e0d; border: 1px solid var(--line); padding: 30px 36px; font-family: 'Plex Mono'; font-size: 22.5px; line-height: 1.7; min-height: 330px; position: relative; }
+  .term .cmd { color: var(--text); }
+  .term .cmd::before { content: '$ '; color: #cbb44a; }
+  .term .r { color: var(--red); }
+  .term .g { color: var(--green); }
+  .term .m { color: var(--muted); }
+  .chip { position: absolute; right: 30px; top: 26px; font-family: Saira; font-size: 19px; font-weight: 650; letter-spacing: 0.16em; padding: 6px 14px; border-radius: 3px; }
+  .finding { margin-top: 30px; border-left: 4px solid var(--acc); padding: 6px 0 6px 28px; }
+  .finding .sev { font-size: 17px; letter-spacing: 0.16em; color: var(--acc); font-weight: 650; text-transform: uppercase; }
+  .finding .what { font-size: 40px; font-weight: 600; line-height: 1.16; margin-top: 10px; max-width: 1060px; }
+  .term.small { min-height: 0; padding: 24px 32px; font-size: 21px; }
+</style>
+</head>
+<body>
+  <div class="rail">
+    <div class="step" id="s0"><span class="n">01</span><span>Spec</span></div>
+    <div class="step" id="s1"><span class="n">02</span><span>Plan</span></div>
+    <div class="step" id="s2"><span class="n">03</span><span>Test first</span></div>
+    <div class="step" id="s3"><span class="n">04</span><span>Review</span></div>
+  </div>
+  <div class="stage">
+    <section class="beat" id="b0">
+      <div class="path">docs/superpowers/specs/2026-12-12-tussock-design.md</div>
+      <h1>Tussock: route replay and split analysis for orienteers</h1>
+      <div class="para"><b>Intent</b><span>After a forest race an orienteer wants one answer: where did I lose time, and why?</span></div>
+      <div class="para hot"><b>Anti-goal</b><span>A punch reported where the runner never reached the circle.</span></div>
+    </section>
+    <section class="beat" id="b1">
+      <div class="path">docs/superpowers/plans/2026-12-12-tussock.md</div>
+      <div class="tasks" id="tasks"></div>
+    </section>
+    <section class="beat" id="b2">
+      <div class="path">Task 2 · Punch detection</div>
+      <div class="term" id="t2"></div>
+    </section>
+    <section class="beat" id="b3">
+      <div class="path">Final review · c6dcdd8..b978b66</div>
+      <div class="finding"><div class="sev">Important</div><div class="what">The replay crashes when there is no mistake to show.</div></div>
+      <div class="term small" id="t3"></div>
+    </section>
+  </div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const TASKS = [
+    ['Task 1', 'Formatting and track position', '4 tests'],
+    ['Task 2', 'Punch detection', '4 tests'],
+    ['Task 3', 'Splits and time loss', '4 tests'],
+    ['Task 4', 'Route length and efficiency', '2 tests'],
+    ['Task 5', 'Harrowmoor sample data', '3 tests'],
+    ['Task 6', 'Replay page', '1 test'],
+  ];
+  $('tasks').innerHTML = TASKS.map(([k, n, c]) => `<div class="task"><span class="box"></span><span class="k">${k}</span><span>${n}</span><span class="c">${c}</span></div>`).join('');
+  const taskEls = [...document.querySelectorAll('.task')];
+
+  // test-first, from this run's evidence (paths shortened with …)
+  const RED = `<div class="cmd">node --test test/punches.test.js</div>
+<div class="r">✖ test/punches.test.js</div>
+<div class="m">Error [ERR_MODULE_NOT_FOUND]: Cannot find module</div>
+<div class="m">'…/src/analysis/punches.js'</div>
+<div class="r">ℹ fail 1</div>`;
+  const GREEN = `<div class="cmd">node --test test/punches.test.js</div>
+<div class="g">✔ punches each control in order with interpolated times</div>
+<div class="g">✔ a later control passed early is not punched early</div>
+<div class="g">✔ a skipped control is null and the next is still found</div>
+<div class="g">✔ a sparse track that jumps over the circle still punches</div>
+<div class="m">ℹ pass 4 · ℹ fail 0</div>`;
+  const R3 = `<div class="r">✖ a clean race (no mistakes) still gets a camera plan, on the whole course</div>
+<div class="m">TypeError: Cannot read properties of undefined (reading 'leg')</div>`;
+  const G3 = `<div class="g">✔ a clean race (no mistakes) still gets a camera plan, on the whole course</div>
+<div class="m">fixed in one pass · suite 21/21 green</div>`;
+
+  const BEAT = 1.0, SECONDS = 4.0;
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ease = (u) => 1 - Math.pow(1 - u, 3);
+  let lastT2 = '', lastT3 = '';
+
+  function frameAt(t) {
+    const cur = Math.min(3, Math.floor(t / BEAT));
+    for (let i = 0; i < 4; i++) {
+      // each beat: in over 0.22 s (rise 18 px), out over 0.14 s at its end (the last one stays)
+      const a = i * BEAT, inU = ease(clamp((t - a) / 0.22)), outU = i === 3 ? 0 : clamp((t - (a + BEAT - 0.14)) / 0.14);
+      const el = $('b' + i);
+      el.style.opacity = String(inU * (1 - outU));
+      el.style.transform = `translateY(calc(-50% + ${(1 - inU) * 18 - outU * 10}px))`;
+      const s = $('s' + i);
+      const on = i === cur ? 1 : 0;
+      s.style.setProperty('--on', on);
+      s.style.color = i === cur ? '#ecebe6' : i < cur ? '#8f8c84' : '#4a4844';
+    }
+    // spec: the two paragraphs follow the heading
+    document.querySelectorAll('#b0 .para').forEach((p, k) => { const u = ease(clamp((t - 0.16 - k * 0.14) / 0.22)); p.style.opacity = u; p.style.transform = `translateY(${(1 - u) * 10}px)`; });
+    // plan: tasks tick one after another
+    taskEls.forEach((el, k) => el.classList.toggle('done', t >= BEAT + 0.2 + k * 0.1));
+    // test first: red, then green
+    const g = t >= 2 * BEAT + 0.5;
+    const html2 = (g ? GREEN : RED) + `<span class="chip" style="background:${g ? 'rgba(71,184,129,.16)' : 'rgba(239,90,80,.16)'};color:${g ? '#47b881' : '#ef5a50'}">${g ? 'GREEN' : 'RED'}</span>`;
+    if (html2 !== lastT2) { $('t2').innerHTML = html2; lastT2 = html2; }
+    const html3 = t >= 3 * BEAT + 0.5 ? G3 : R3;
+    if (html3 !== lastT3) { $('t3').innerHTML = html3; lastT3 = html3; }
+  }
+  window.__TUSSOCK__ = { seconds: SECONDS, renderFrame: (n) => frameAt(n / 30), info: { raceAtFilm: [] } };
+  document.fonts.ready.then(() => { frameAt(0); document.body.dataset.ready = '1'; });
+</script>
+</body>
+</html>

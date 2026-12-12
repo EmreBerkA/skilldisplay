@@ -1,0 +1,7 @@
+{
+  "name": "tussock",
+  "private": true,
+  "type": "module",
+  "description": "Route replay and split analysis for orienteers (demo).",
+  "scripts": { "test": "node --test test/*.test.js" }
+}

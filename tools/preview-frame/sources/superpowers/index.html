@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>Tussock · Harrowmoor replay</title>
+<style>
+  @font-face { font-family: Saira; src: url(fonts/saira.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 125%; }
+  :root {
+    --ground: #131312; --chrome: #181817; --line: #2b2a27; --text: #ecebe6; --muted: #8f8c84; --faint: #5d5b56;
+    --you: #ff5a1f; --ref: #2f6fe0; --row: #1d1d1b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); color: var(--text);
+    font-family: Saira, sans-serif; font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
+  .top { position: absolute; left: 0; top: 0; width: 1920px; height: 84px; background: var(--chrome); border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; padding: 0 36px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg { display: block; }
+  .word { font-size: 25px; font-weight: 640; font-stretch: 122%; letter-spacing: 0.01em; }
+  .event { margin-left: 34px; padding-left: 34px; border-left: 1px solid var(--line); font-size: 18px; color: var(--muted); font-stretch: 96%; letter-spacing: 0.01em; }
+  .event b { color: var(--text); font-weight: 560; }
+  .clock { margin-left: auto; display: flex; align-items: baseline; gap: 18px; }
+  .clock .lab { font-size: 13px; letter-spacing: 0.16em; color: var(--muted); font-weight: 560; }
+  .clock .t { font-size: 44px; font-weight: 600; font-stretch: 104%; min-width: 132px; text-align: right; line-height: 1; }
+  .speed { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border: 1px solid #3a3935; border-radius: 3px;
+    font-size: 18px; font-weight: 600; align-self: center; color: var(--text); min-width: 96px; justify-content: center; }
+  .speed svg { display: block; }
+
+  #map { position: absolute; left: 0; top: 85px; width: 1368px; height: 951px; display: block; }
+  .scrub { position: absolute; left: 0; top: 1036px; width: 1368px; height: 44px; background: var(--chrome); border-top: 1px solid var(--line); }
+  #scrub { display: block; }
+
+  .panel { position: absolute; left: 1368px; top: 85px; width: 552px; height: 995px; border-left: 1px solid var(--line); padding: 34px 40px 0 40px; }
+  .kicker { font-size: 13px; letter-spacing: 0.16em; color: var(--muted); font-weight: 560; text-transform: uppercase; }
+  .runners { margin-top: 18px; display: grid; gap: 8px; }
+  .runner { display: grid; grid-template-columns: 26px 1fr auto 92px; align-items: center; height: 40px; }
+  .sw { width: 18px; height: 5px; border-radius: 1px; }
+  .runner .n { font-size: 21px; font-weight: 560; }
+  .runner .tm { font-size: 30px; font-weight: 600; font-stretch: 104%; text-align: right; }
+  .runner .d { font-size: 19px; font-weight: 600; text-align: right; color: var(--you); }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 26px; }
+  th { font-size: 12.5px; letter-spacing: 0.15em; color: var(--muted); font-weight: 560; text-align: right; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th:first-child { padding-left: 12px; }
+  td { height: 47px; font-size: 20px; font-weight: 520; text-align: right; border-bottom: 1px solid #222220; position: relative; }
+  td.leg { color: var(--muted); font-size: 18px; width: 52px; padding-left: 12px; }
+  td.code { color: var(--faint); font-size: 17px; width: 60px; text-align: left; }
+  td.you, td.ref { width: 84px; }
+  td.loss { width: 170px; padding-left: 14px; }
+  .lossv { position: relative; z-index: 1; font-weight: 600; }
+  .bar { position: absolute; right: 74px; top: 50%; height: 6px; margin-top: -3px; background: #34332f; border-radius: 1px; }
+  tr.mistake .lossv { color: var(--you); }
+  tr.mistake .bar { background: var(--you); }
+  tr.now td { background: var(--row); }
+  tr.now td:first-child { box-shadow: inset 3px 0 0 var(--you); }
+  .pend { color: #3b3a36; }
+
+  .summary { position: absolute; left: 40px; right: 40px; bottom: 34px; display: grid; grid-template-columns: 1fr 1.25fr 1.1fr; border-top: 1px solid var(--line); padding-top: 22px; }
+  .stat .v { font-size: 38px; font-weight: 600; font-stretch: 104%; line-height: 1.1; }
+  .stat .l { font-size: 12.5px; letter-spacing: 0.15em; color: var(--muted); font-weight: 560; margin-top: 6px; text-transform: uppercase; }
+  .stat.hot .v { color: var(--you); }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.5" fill="none" stroke="#c6349a" stroke-width="2.6"/><path d="M15 8.2 L21.4 19.3 H8.6 Z" fill="none" stroke="#ecebe6" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <span class="word">Tussock</span>
+    </div>
+    <div class="event"><b>Harrowmoor</b> &nbsp;·&nbsp; Middle, M21 &nbsp;·&nbsp; <span id="km"></span> &nbsp;·&nbsp; 12 controls &nbsp;·&nbsp; 1:10 000</div>
+    <div class="clock">
+      <span class="lab">RACE TIME</span>
+      <span class="t" id="clock">0:00</span>
+      <span class="speed" id="speed"></span>
+    </div>
+  </header>
+
+  <canvas id="map" width="1368" height="951"></canvas>
+  <div class="scrub"><canvas id="scrub" width="1368" height="43"></canvas></div>
+
+  <aside class="panel">
+    <div class="kicker">Splits · vs winner</div>
+    <div class="runners">
+      <div class="runner"><span class="sw" style="background:var(--you)"></span><span class="n">You</span><span class="tm" id="t-you">0:00</span><span class="d" id="d-you"></span></div>
+      <div class="runner"><span class="sw" style="background:var(--ref)"></span><span class="n">Winner</span><span class="tm" id="t-ref">0:00</span><span class="d"></span></div>
+    </div>
+    <table>
+      <thead><tr><th>LEG</th><th style="text-align:left">CTRL</th><th>YOU</th><th>WINNER</th><th>LOSS</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="summary">
+      <div class="stat hot"><div class="v" id="s-mis">0</div><div class="l">Mistakes</div></div>
+      <div class="stat hot"><div class="v" id="s-lost">0:00</div><div class="l">Lost to mistakes</div></div>
+      <div class="stat"><div class="v" id="s-pace">–</div><div class="l">Pace vs winner</div></div>
+    </div>
+  </aside>
+
+  <script type="module" src="src/ui/replay.js"></script>
+</body>
+</html>
