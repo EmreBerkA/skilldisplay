@@ -1,0 +1,26 @@
+{
+  "skill": "Draw.io Skill",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Turn ringlog.sql, our bird observatory's ringing database, into an editable draw.io ER diagram.",
+  "process": {
+    "files": [
+      "erd.json",
+      "erd.styled.json",
+      "laid.drawio",
+      "ringlog.drawio"
+    ],
+    "codeTitle": "ringlog.drawio",
+    "code": [
+      "<mxCell id=\"birds\" value=\"birds\" style=\"shape=table;startSize=34;…",
+      "<mxCell id=\"birds__ring_id\" parent=\"birds\" style=\"shape=tableRow;…",
+      "<mxCell id=\"fk_captures_bird_id\" style=\"edgeStyle=orthogonalEdgeStyle;",
+      "  startArrow=ERmany;endArrow=ERmandOne;exitX=1;exitY=0.5;…\"",
+      "  source=\"captures__bird_id\" target=\"birds__id\">"
+    ],
+    "renderTitle": "Parse, lay out, validate",
+    "command": "$ sqlerd.py ringlog.sql && autolayout.py erd.json && validate.py ringlog.drawio --score",
+    "done": "0 error(s), 0 warning(s) · score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+  },
+  "timing": { "typeCps": 40, "hold": 1.6, "workFor": 2.2 }
+}

@@ -474,7 +474,7 @@
     "requiresApiKey": false,
     "dependencies": ["python"],
     "installCommand": "npx skills add Agents365-ai/drawio-skill -g",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "9cc31843b5b7f18c9308bec0c374555c489b39fc"
   },
   {
