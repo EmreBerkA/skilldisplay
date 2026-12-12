@@ -742,7 +742,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Findings:** none new. One correction: the earlier "about 320 MB" was the clone with git history; the files are 164 MB.
 - **Verdict:** not finished. Nothing harmful found in what was checked; the item stays listed with `reviewedCommit` unchanged, but it has not passed a deep review yet.
 
-**Targeted risk scan (2026-12-12): not finished.**
+**Targeted risk scan (2026-12-12): not finished, completed 2026-12-13.**
 
 - **Done:** same commit `6af36dc7`, fetched fresh. Nothing installed or run. The Python risky surface is fully covered: every import in the 172 `.py` files is numpy, Pillow, the standard library or the repo's own modules. There is no subprocess, socket, urllib/requests/http, pickle/marshal, ctypes, `eval`/`exec`/`compile`, `importlib`, base64, `tempfile`, `shutil` or file deletion. The single `__import__('inkpaint')` (`examples/bawansiqian.py:39`) loads the repo's own module. Every function with a file write or environment read was read whole:
   - the stage/`save()` writers in 22 style modules (e.g. `lib/nocturne.py` `stage`/`save`), which write PNGs only to the output path and stage folder the caller gives;
@@ -754,6 +754,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Left for the next run:** read lines 1–400 of `SKILL.md` in full (194 KB, including the 66 KB frontmatter description). This run did not have room left to read them. After that, read every section that tells the agent to run, install, fetch, download, delete or change anything. The searches found no such section besides the workflow, but they have not been read whole.
 - **Findings so far:** none new. The earlier entries' Python conclusions hold.
 - **Verdict:** not finished. The item stays listed with `reviewedCommit` unchanged.
+
+**Targeted risk scan (2026-12-13): completed**
+
+- **Checked first:** the repo's default branch is still at `6af36dc717b63d6ddafb54d2eaa120cacd99ab4d` (2026-11-08), with 449 files and 172 `.py` files at that commit, the same as the 2026-12-12 block. Only `SKILL.md` was taken from a blobless clone (3,098 lines, 740,752 bytes, sha256 `728c6920…57da1`). Nothing was installed, imported or run, and the clone was deleted afterwards.
+- **Read in full now (the 2026-12-12 "left for the next run" list):**
+  - Lines 1–400 of `SKILL.md` (194,289 bytes), in chunks. Lines 1–3 are the frontmatter. The 66,607-byte description (line 3) was read end to end in about 10 KB pieces. It holds the catalogue of 83 styles, about 1,000 Chinese and English trigger words, and rules for telling similar styles apart. It contains nothing aimed at the agent beyond picking the skill and a style.
+  - Lines 6–12 (intro), 13–100 (style table: library class, example script, render time), 101–189 (shared `core.py` tools and how to choose a style when none is named), 190–205 (workflow, read again), and 206–400 (API reference for the first 17 styles: function names and parameters).
+  - Every section that tells the agent to run, change or deliver anything, each read whole: §1 workflow (190–205), §4 "做成动画" / making animations (2868–3007, 67 KB), §5 "文件" / files (3008–3098). §3, the checklist of common mistakes (1478–2867), lists drawing problems and their fixes; a grep of it for commands, installs, paths and deletes found only drawing terms (for example "删掉" means leaving a drawn object out).
+  - Final grep over the whole file: `pip`, `npm`/`npx`, `brew`/`apt`, `curl`/`wget`, URLs, `rm`, `sudo`, home and absolute paths, `.claude`, settings, upload or send. Nothing was found besides `python3 scene.py out.png` (line 200). No HTML comments and no hidden Unicode format characters (category Cf/Co/Cs: 0).
+- **What the agent is told to do:** copy the closest example into a scene script, run it with `python3`, open the PNG with Read, fix it over 2–4 rounds while keeping `_v1/_v2` copies, and deliver a JPG (quality 92). For animation it adds `--stages DIR` (stage snapshots) or `--gif out.gif` (Storybook). Fonts are found automatically or set with `INKPAINT_FONT*` variables. It is never told to install, download, delete, or change anything outside its own scene files.
+- **Findings (all minor, none security):**
+  1. The trigger list is very broad. Besides painting styles it names everyday diagram and UI words: "流程图 / flowchart", "sequence diagram", "pie chart", "bar chart", "mermaid", "Markdown 笔记", "代码块", "手机壁纸 / phone wallpaper". With the skill installed, ordinary chart or diagram requests may load this 740 KB skill. This adds to the 2026-12-03 note on the 66 KB description.
+  2. §4 (and one row of §3, line 2116) points to the author's private GIF scripts in `claude_drawing/*_work/` and `workspace_projects/*/work/`. It says itself that they are not in the repo, and it never tells the agent to fetch or run them (as already noted in 2026-12-03 note 3).
+  3. Five trigger phrases name Midjourney style codes ("Midjourney sref … look without an image model"). The skill copies those looks in code. This is not a security matter.
+  4. §4 mentions Motion Canvas only as a future idea ("还没做成现成接口", "not built yet"), not as something to install.
+  - No prompt injection and nothing hidden.
+- **Corrections to the earlier entries:** the 2026-12-12 block said the searches found no section that tells the agent to act besides the workflow. In fact §4 (animation: `--stages`, `--gif`) and §5 (font environment variables) also give instructions. Both were read whole and are harmless. The rest of the 2026-12-12 block holds: the one "下载" (download) is macOS on-demand fonts (line 1046), and the one "curl" is a drawing term. The item's `description` and `about` in `data/items.json` are accurate; nothing changed.
+- **Verdict:** passed (targeted). Together with the 2026-12-12 Python coverage, every part where harm could come from has now been read. `reviewedCommit` is unchanged.
 
 ### #40 Frontend Slides: passed (2026-12-03)
 
