@@ -1,0 +1,193 @@
+From f28e847febde62162d2b2f04128b5fba668ad412 Mon Sep 17 00:00:00 2001
+From: demo <demo@example.invalid>
+Date: Sun, 13 Dec 2026 23:03:24 +0000
+Subject: [PATCH 2/8] grill-me, to-spec, to-tickets: rest check
+
+---
+ .scratch/rest-check/grilling.md               | 52 ++++++++++++++++++
+ .../01-dives-numbered-on-the-profile.md       | 13 +++++
+ .../issues/02-rest-shown-before-each-dive.md  | 11 ++++
+ .../issues/03-short-rests-flagged.md          | 12 +++++
+ .scratch/rest-check/spec.md                   | 54 +++++++++++++++++++
+ 5 files changed, 142 insertions(+)
+ create mode 100644 .scratch/rest-check/grilling.md
+ create mode 100644 .scratch/rest-check/issues/01-dives-numbered-on-the-profile.md
+ create mode 100644 .scratch/rest-check/issues/02-rest-shown-before-each-dive.md
+ create mode 100644 .scratch/rest-check/issues/03-short-rests-flagged.md
+ create mode 100644 .scratch/rest-check/spec.md
+
+diff --git a/.scratch/rest-check/grilling.md b/.scratch/rest-check/grilling.md
+new file mode 100644
+index 0000000..31dd513
+--- /dev/null
++++ b/.scratch/rest-check/grilling.md
+@@ -0,0 +1,52 @@
++# /grill-me: "Flag the dives where I didn't rest long enough before going down again."
++
++Transcript of the grilling session in this run, in the `grilling` skill's round format (design tree, the whole
++frontier per round, a recommended answer per question, worded so "yes" accepts it). The answers were given by the
++person playing the user in this run.
++
++Exploration first (facts are the agent's job): `data/session.json` is a 1 Hz depth log, `[seconds, metres]`; the
++surface reads 0.1 to 0.6 m while floating (waves, sensor); `src/session.js` has `maxDepth`, `length`, `clock`;
++`src/chart.js` draws the profile. No GLOSSARY.md or ADRs.
++
++## Round 1
++
++**Q1 - What counts as a dive**: the log never reads exactly 0 at the surface, and there is a short dip to 1.6 m
++before dive 4 (a duck-dive check at the buoy). Should a dive be any stretch deeper than 1.5 m that lasts at least
++10 s, with shorter dips counted as surface time?
++
++→ Yes: deeper than 1.5 m for at least 10 s.
++
++**Q2 - The rest rule**: should a rest be long enough when it is at least twice the length of the dive before it
++(the common 2× rule of thumb)?
++
++→ Yes, 2× the dive before.
++
++**Q3 - Where it shows**: should the warning live on the profile itself, the surface stretch before an under-rested
++dive marked in the warning colour, with the dives numbered?
++
++> Answers: yes · yes · yes, and number the dives so I can talk about "dive 6".
++
++## Round 2
++
++**Q4 - Measuring the rest**: should rest run from the moment the previous dive comes back above 1.5 m to the
++moment the next one goes below it?
++
++→ Yes.
++
++**Q5 - Depth-dependent rules**: some divers rest 3× after deep dives. Keep one 2× rule for now and leave
++depth-dependent rules out of scope?
++
++→ Yes, out of scope.
++
++**Q6 - Partial dives**: if the watch started or stopped mid-dive, the log begins or ends below 1.5 m. Should a
++dive cut off at either end be dropped, and no rest judged next to it?
++
++> Answers: yes · yes · yes.
++
++## Round 3
++
++**Q7 - How short**: should a flagged rest say both numbers, e.g. "rested 2:08 · needed 2:30"?
++
++> Answer: yes.
++
++Frontier empty: every branch visited. Shared understanding confirmed by the user ("yes, that's it").
+diff --git a/.scratch/rest-check/issues/01-dives-numbered-on-the-profile.md b/.scratch/rest-check/issues/01-dives-numbered-on-the-profile.md
+new file mode 100644
+index 0000000..5ede99e
+--- /dev/null
++++ b/.scratch/rest-check/issues/01-dives-numbered-on-the-profile.md
+@@ -0,0 +1,13 @@
++# 01: Dives numbered on the profile
++
++**What to build:** open a session and see every dive numbered on the depth profile, 1 to N. Floating, waves and
++short dips are not dives; a dive cut off by the start or end of the log is ignored.
++
++**Blocked by:** None (can start immediately)
++
++**Status:** ready-for-agent
++
++- [ ] Only stretches deeper than 1.5 m for at least 10 s count as dives
++- [ ] A dip under 10 s (the duck-dive check) is not a dive
++- [ ] A dive still under water at the first or last sample is dropped
++- [ ] The sample session shows dives 1 to 9 on the profile
+diff --git a/.scratch/rest-check/issues/02-rest-shown-before-each-dive.md b/.scratch/rest-check/issues/02-rest-shown-before-each-dive.md
+new file mode 100644
+index 0000000..f785ca5
+--- /dev/null
++++ b/.scratch/rest-check/issues/02-rest-shown-before-each-dive.md
+@@ -0,0 +1,11 @@
++# 02: Rest shown before each dive
++
++**What to build:** each surface stretch between two dives is labelled with the rest it gave the next dive.
++
++**Blocked by:** 01 (Dives numbered on the profile)
++
++**Status:** ready-for-agent
++
++- [ ] Rest runs from the previous dive's surfacing to this dive's start
++- [ ] The first dive has no rest label
++- [ ] The label sits on the surface stretch it measures
+diff --git a/.scratch/rest-check/issues/03-short-rests-flagged.md b/.scratch/rest-check/issues/03-short-rests-flagged.md
+new file mode 100644
+index 0000000..d16af8c
+--- /dev/null
++++ b/.scratch/rest-check/issues/03-short-rests-flagged.md
+@@ -0,0 +1,12 @@
++# 03: Short rests flagged
++
++**What to build:** a rest shorter than twice the dive before it turns the warning colour and reads
++"rested m:ss · needed m:ss"; long-enough rests stay quiet.
++
++**Blocked by:** 02 (Rest shown before each dive)
++
++**Status:** ready-for-agent
++
++- [ ] Needed rest is 2× the previous dive's time
++- [ ] rest < needed is short; rest == needed is not
++- [ ] Short rests are marked on the profile with both numbers
+diff --git a/.scratch/rest-check/spec.md b/.scratch/rest-check/spec.md
+new file mode 100644
+index 0000000..10520e5
+--- /dev/null
++++ b/.scratch/rest-check/spec.md
+@@ -0,0 +1,54 @@
++# Spec: Rest check
++
++Status: ready-for-agent
++
++## Problem Statement
++
++After a line session I look at my depth profile and cannot tell which dives I started before I had rested
++enough. I want to see that at a glance, so I stop pushing the next dive too early.
++
++## Solution
++
++Halocline finds every dive in the session's depth log, numbers it on the profile and labels the rest before
++each dive. A rest shorter than twice the dive before it is marked in the warning colour and says how long I
++rested and how long I needed.
++
++## User Stories
++
++1. As a freediver, I want each dive in my session numbered on the profile, so that I can talk about "dive 6".
++2. As a freediver, I want floating at the surface and waves not to count as dives, so that the count is right.
++3. As a freediver, I want a short duck-dive check at the buoy not to count as a dive, so that it does not split my rest.
++4. As a freediver, I want the rest before each dive shown on the surface stretch, so that I can see my rhythm.
++5. As a freediver, I want a rest shorter than twice the dive before it marked, so that I spot early starts.
++6. As a freediver, I want a marked rest to say what I rested and what I needed, so that I know by how much.
++7. As a freediver, I want the first dive to have no rest judged, so that the warm-up is not flagged.
++8. As a freediver, I want a dive cut off at the start or end of the log ignored, so that a late-started watch does not raise false warnings.
++9. As a freediver, I want rests that are long enough to stay quiet, so that the warnings mean something.
++
++## Implementation Decisions
++
++- A **dive** is a stretch of samples deeper than 1.5 m lasting at least 10 s. Shorter dips are surface time.
++- A dive's **time** runs from the first sample below 1.5 m to the first sample back above it.
++- **Rest** before a dive runs from the previous dive's surfacing to this dive's start.
++- **Needed** rest is twice the previous dive's time. A rest is **short** when rest < needed.
++- A dive that is still below 1.5 m at the first or last sample of the log is dropped.
++- Session module gains one function: `restCheck(samples)` returns, per dive in order:
++  `{ n, start, end, time, rest, needed, short }` (`rest`, `needed` are `null` for the first dive).
++- The chart draws dive numbers and rest labels from that list; it does no analysis of its own.
++
++## Testing Decisions
++
++- One seam, agreed with the user: `restCheck(samples)`. Tests feed small hand-written depth logs and assert on
++  its returned list; expected values are worked out by hand from the log, never recomputed the way the code does.
++- Prior art: `test/session.test.js` (hand-written logs, `node:test`).
++- The chart is checked by eye in the browser, not unit-tested.
++
++## Out of Scope
++
++- Depth-dependent rest rules (e.g. 3× after deep dives).
++- Warnings during a dive, sound or vibration.
++- Editing or splitting dives by hand.
++
++## Further Notes
++
++Thresholds (1.5 m, 10 s, 2×) are constants in one place, not settings.
+-- 
+2.43.0
+

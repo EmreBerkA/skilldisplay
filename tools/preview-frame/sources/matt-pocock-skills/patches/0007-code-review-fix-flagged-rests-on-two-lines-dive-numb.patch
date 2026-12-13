@@ -1,0 +1,142 @@
+From 896496c1b9cfd02e3f177d80845bd9dd298afb7a Mon Sep 17 00:00:00 2001
+From: demo <demo@example.invalid>
+Date: Sun, 13 Dec 2026 23:05:44 +0000
+Subject: [PATCH 7/8] code-review fix: flagged rests on two lines, dive numbers
+ under each dive
+
+---
+ .../01-dives-numbered-on-the-profile.md       | 10 +++---
+ .../issues/02-rest-shown-before-each-dive.md  |  8 ++---
+ .../issues/03-short-rests-flagged.md          |  8 ++---
+ .scratch/rest-check/review.md                 | 33 +++++++++++++++++++
+ src/app.js                                    | 10 ++++--
+ styles.css                                    |  1 +
+ 6 files changed, 54 insertions(+), 16 deletions(-)
+ create mode 100644 .scratch/rest-check/review.md
+
+diff --git a/.scratch/rest-check/issues/01-dives-numbered-on-the-profile.md b/.scratch/rest-check/issues/01-dives-numbered-on-the-profile.md
+index 5ede99e..eac49d1 100644
+--- a/.scratch/rest-check/issues/01-dives-numbered-on-the-profile.md
++++ b/.scratch/rest-check/issues/01-dives-numbered-on-the-profile.md
+@@ -5,9 +5,9 @@ short dips are not dives; a dive cut off by the start or end of the log is ignor
+ 
+ **Blocked by:** None (can start immediately)
+ 
+-**Status:** ready-for-agent
++**Status:** done
+ 
+-- [ ] Only stretches deeper than 1.5 m for at least 10 s count as dives
+-- [ ] A dip under 10 s (the duck-dive check) is not a dive
+-- [ ] A dive still under water at the first or last sample is dropped
+-- [ ] The sample session shows dives 1 to 9 on the profile
++- [x] Only stretches deeper than 1.5 m for at least 10 s count as dives
++- [x] A dip under 10 s (the duck-dive check) is not a dive
++- [x] A dive still under water at the first or last sample is dropped
++- [x] The sample session shows dives 1 to 9 on the profile
+diff --git a/.scratch/rest-check/issues/02-rest-shown-before-each-dive.md b/.scratch/rest-check/issues/02-rest-shown-before-each-dive.md
+index f785ca5..930707b 100644
+--- a/.scratch/rest-check/issues/02-rest-shown-before-each-dive.md
++++ b/.scratch/rest-check/issues/02-rest-shown-before-each-dive.md
+@@ -4,8 +4,8 @@
+ 
+ **Blocked by:** 01 (Dives numbered on the profile)
+ 
+-**Status:** ready-for-agent
++**Status:** done
+ 
+-- [ ] Rest runs from the previous dive's surfacing to this dive's start
+-- [ ] The first dive has no rest label
+-- [ ] The label sits on the surface stretch it measures
++- [x] Rest runs from the previous dive's surfacing to this dive's start
++- [x] The first dive has no rest label
++- [x] The label sits on the surface stretch it measures
+diff --git a/.scratch/rest-check/issues/03-short-rests-flagged.md b/.scratch/rest-check/issues/03-short-rests-flagged.md
+index d16af8c..436545b 100644
+--- a/.scratch/rest-check/issues/03-short-rests-flagged.md
++++ b/.scratch/rest-check/issues/03-short-rests-flagged.md
+@@ -5,8 +5,8 @@
+ 
+ **Blocked by:** 02 (Rest shown before each dive)
+ 
+-**Status:** ready-for-agent
++**Status:** done
+ 
+-- [ ] Needed rest is 2× the previous dive's time
+-- [ ] rest < needed is short; rest == needed is not
+-- [ ] Short rests are marked on the profile with both numbers
++- [x] Needed rest is 2× the previous dive's time
++- [x] rest < needed is short; rest == needed is not
++- [x] Short rests are marked on the profile with both numbers
+diff --git a/.scratch/rest-check/review.md b/.scratch/rest-check/review.md
+new file mode 100644
+index 0000000..ff1c75d
+--- /dev/null
++++ b/.scratch/rest-check/review.md
+@@ -0,0 +1,33 @@
++# /code-review since `main`
++
++Fixed point: `main` (`git diff main...HEAD`, 4 commits: 01, sample session, 02, 03). Spec source:
++`.scratch/rest-check/spec.md` (found under `.scratch/` by feature name). Standards sources: none documented in the
++repo, so the smell baseline alone. Done in this run by following `skills/engineering/code-review/SKILL.md`; the two
++axes were written one after the other in fresh passes, not by parallel sub-agents (this job runs without agents).
++
++## Standards
++
++- `src/session.js`, `restCheck`: **possible Duplicated Code** (judgement call): `prev ?` decides three fields
++  (`rest`, `needed`, `short`) separately. Readable at this size; leave.
++- `src/app.js`: **possible Mysterious Name** (judgement call): the label offsets `-6` and `-16` are bare numbers
++  in drawing code. Minor.
++
++## Spec
++
++- (a) Partial: ticket 03, "Short rests are marked on the profile with both numbers", and user story 6. The label
++  `rested 2:11 · needed 2:32` is wider than the surface stretch it measures and is drawn on the same line as the
++  dive numbers, so it overprints "5" and "6" (and "7", "8"); in the sample session both warnings are unreadable.
++  Checked in the browser on `data/session.json`.
++- (b) Scope creep: none.
++- (c) Looks wrong: none found. Hand checks against the spec: rest == needed is not short (test), the duck-dive
++  check before dive 4 does not split its rest (one sample deeper than 1.5 m), a log starting or ending under water
++  drops that dive (test).
++
++Summary: Standards 2 (both judgement calls; worst: the repeated `prev ?`). Spec 1 (worst: the flagged rests are
++unreadable on the profile).
++
++## Fix
++
++Dive numbers move under each dive's deepest point; a flagged rest gets two lines ("rested", "needed") above its
++stretch. The chart is checked by eye per the spec's testing decisions, so the fix was verified in the browser, and
++the full suite run once at the end: 7 pass.
+diff --git a/src/app.js b/src/app.js
+index de70081..b8fc257 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -14,10 +14,14 @@ export async function mount(url = 'data/session.json') {
+     if (d.rest !== null) {
+       const g = el('g', { class: d.short ? 'rest short' : 'rest' }, view.layer);
+       el('line', { x1: view.x(d.start - d.rest), x2: view.x(d.start), y1: -6, y2: -6 }, g);
+-      el('text', { x: view.x(d.start - d.rest / 2), y: -16 }, g).textContent =
+-        d.short ? `rested ${clock(d.rest)} · needed ${clock(d.needed)}` : clock(d.rest);
++      const mid = view.x(d.start - d.rest / 2);
++      if (d.short) {
++        el('text', { x: mid, y: -40 }, g).textContent = `rested ${clock(d.rest)}`;
++        el('text', { x: mid, y: -18, class: 'needed' }, g).textContent = `needed ${clock(d.needed)}`;
++      } else el('text', { x: mid, y: -18 }, g).textContent = clock(d.rest);
+     }
+-    el('text', { class: 'dive-n', x: view.x((d.start + d.end) / 2), y: -16 }, view.layer).textContent = d.n;
++    const deepest = maxDepth(samples.filter(([t]) => t >= d.start && t <= d.end));
++    el('text', { class: 'dive-n', x: view.x((d.start + d.end) / 2), y: view.y(deepest) + 30 }, view.layer).textContent = d.n;
+   }
+   return { session, view, dives };
+ }
+diff --git a/styles.css b/styles.css
+index 98143f0..ca0e58a 100644
+--- a/styles.css
++++ b/styles.css
+@@ -20,3 +20,4 @@ dd { font: 500 26px 'Plex Mono', monospace; }
+ .rest text { fill: var(--muted); font: 15px 'Plex Mono', monospace; text-anchor: middle; }
+ .rest.short line { stroke: var(--warn); stroke-width: 3; }
+ .rest.short text { fill: var(--warn); }
++.rest.short .needed { fill: var(--ink); }
+-- 
+2.43.0
+

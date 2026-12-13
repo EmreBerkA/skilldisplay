@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a dip shorter than 10 s is not a dive
+ok 1 - a dip shorter than 10 s is not a dive
+  ---
+  duration_ms: 1.34353
+  type: 'test'
+  ...
+# Subtest: a dive cut off by the start or end of the log is dropped
+ok 2 - a dive cut off by the start or end of the log is dropped
+  ---
+  duration_ms: 0.255052
+  type: 'test'
+  ...
+# Subtest: deepest point of the session
+ok 3 - deepest point of the session
+  ---
+  duration_ms: 0.676755
+  type: 'test'
+  ...
+# Subtest: session length in seconds
+ok 4 - session length in seconds
+  ---
+  duration_ms: 0.096499
+  type: 'test'
+  ...
+# Subtest: clock shows minutes and seconds
+ok 5 - clock shows minutes and seconds
+  ---
+  duration_ms: 0.159569
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.486367

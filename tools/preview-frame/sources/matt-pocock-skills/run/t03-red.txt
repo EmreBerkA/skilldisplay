@@ -1,0 +1,122 @@
+TAP version 13
+# Subtest: a dip shorter than 10 s is not a dive
+ok 1 - a dip shorter than 10 s is not a dive
+  ---
+  duration_ms: 1.041312
+  type: 'test'
+  ...
+# Subtest: a dive cut off by the start or end of the log is dropped
+ok 2 - a dive cut off by the start or end of the log is dropped
+  ---
+  duration_ms: 1.089833
+  type: 'test'
+  ...
+# Subtest: rest runs from the last surfacing to the next start; none before the first dive
+ok 3 - rest runs from the last surfacing to the next start; none before the first dive
+  ---
+  duration_ms: 0.214199
+  type: 'test'
+  ...
+# Subtest: a rest shorter than twice the dive before it is short; exactly twice is enough
+not ok 4 - a rest shorter than twice the dive before it is short; exactly twice is enough
+  ---
+  duration_ms: 1.423763
+  type: 'test'
+  location: 'test/rest-check.test.js:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        [
+          1,
+          null,
+    +     undefined,
+    +     undefined
+    -     null,
+    -     false
+        ],
+        [
+          2,
+          23,
+    +     undefined,
+    +     undefined
+    -     24,
+    -     true
+        ],
+        [
+          3,
+          30,
+    +     undefined,
+    +     undefined
+    -     30,
+    -     false
+        ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 1
+      1: ~
+      2: ~
+      3: false
+    1:
+      0: 2
+      1: 23
+      2: 24
+      3: true
+    2:
+      0: 3
+      1: 30
+      2: 30
+      3: false
+  actual:
+    0:
+      0: 1
+      1: ~
+    1:
+      0: 2
+      1: 23
+    2:
+      0: 3
+      1: 30
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://test/rest-check.test.js:28:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: deepest point of the session
+ok 5 - deepest point of the session
+  ---
+  duration_ms: 0.690488
+  type: 'test'
+  ...
+# Subtest: session length in seconds
+ok 6 - session length in seconds
+  ---
+  duration_ms: 0.171787
+  type: 'test'
+  ...
+# Subtest: clock shows minutes and seconds
+ok 7 - clock shows minutes and seconds
+  ---
+  duration_ms: 0.099547
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.169702

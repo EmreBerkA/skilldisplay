@@ -1,0 +1,98 @@
+From 91df26a589dccf03c7abfdd47d22d8614fc40af2 Mon Sep 17 00:00:00 2001
+From: demo <demo@example.invalid>
+Date: Sun, 13 Dec 2026 23:03:54 +0000
+Subject: [PATCH 3/8] 01: dives numbered on the profile
+
+---
+ src/app.js              | 10 +++++++---
+ src/session.js          | 18 ++++++++++++++++++
+ styles.css              |  1 +
+ test/rest-check.test.js | 18 ++++++++++++++++++
+ 4 files changed, 44 insertions(+), 3 deletions(-)
+ create mode 100644 test/rest-check.test.js
+
+diff --git a/src/app.js b/src/app.js
+index 36d9688..033dffe 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -1,5 +1,5 @@
+-import { maxDepth, length, clock } from './session.js';
+-import { drawProfile } from './chart.js';
++import { maxDepth, length, clock, restCheck } from './session.js';
++import { drawProfile, el } from './chart.js';
+ 
+ const $ = (s) => document.querySelector(s);
+ export async function mount(url = 'data/session.json') {
+@@ -9,5 +9,9 @@ export async function mount(url = 'data/session.json') {
+   $('#max').textContent = `${maxDepth(samples).toFixed(1)} m`;
+   $('#len').textContent = clock(length(samples));
+   const view = drawProfile($('#profile'), samples, { width: 1500, height: 560 });
+-  return { session, view };
++  const dives = restCheck(samples);
++  for (const d of dives) {
++    el('text', { class: 'dive-n', x: view.x((d.start + d.end) / 2), y: -16 }, view.layer).textContent = d.n;
++  }
++  return { session, view, dives };
+ }
+diff --git a/src/session.js b/src/session.js
+index 06a6d6d..132b665 100644
+--- a/src/session.js
++++ b/src/session.js
+@@ -2,3 +2,21 @@
+ export const maxDepth = (samples) => samples.reduce((m, [, d]) => Math.max(m, d), 0);
+ export const length = (samples) => (samples.length ? samples.at(-1)[0] - samples[0][0] : 0);
+ export const clock = (secs) => `${Math.floor(secs / 60)}:${String(Math.round(secs % 60)).padStart(2, '0')}`;
++
++// Rest check (spec: .scratch/rest-check/spec.md)
++const DIVE_DEPTH = 1.5; // metres; shallower is surface time
++const MIN_DIVE = 10; // seconds; shorter dips are surface time
++
++export function restCheck(samples) {
++  const dives = [];
++  let start = null;
++  for (const [t, d] of samples) {
++    if (d > DIVE_DEPTH && start === null) start = t;
++    if (d <= DIVE_DEPTH && start !== null) {
++      const cutOff = start === samples[0][0]; // the watch started mid-dive
++      if (!cutOff && t - start >= MIN_DIVE) dives.push({ n: dives.length + 1, start, end: t, time: t - start });
++      start = null;
++    }
++  }
++  return dives; // a dive still open at the last sample never closes, so it is dropped
++}
+diff --git a/styles.css b/styles.css
+index 442d9f9..de32d85 100644
+--- a/styles.css
++++ b/styles.css
+@@ -15,3 +15,4 @@ dd { font: 500 26px 'Plex Mono', monospace; }
+ .water { fill: url(#none) var(--deep); }
+ .trace { fill: none; stroke: var(--water); stroke-width: 2.5; stroke-linejoin: round; }
+ .surface { stroke: var(--ink); stroke-width: 1.5; }
++.dive-n { fill: var(--ink); font: 500 17px 'Plex Mono', monospace; text-anchor: middle; }
+diff --git a/test/rest-check.test.js b/test/rest-check.test.js
+new file mode 100644
+index 0000000..076d6ac
+--- /dev/null
++++ b/test/rest-check.test.js
+@@ -0,0 +1,18 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { restCheck } from '../src/session.js';
++
++// A 1 Hz log from depths: 'f' floats at 0.3 m, a number is a depth in metres.
++const log = (...parts) => parts.flat().map((d, t) => [t, d]);
++const float = (n) => Array(n).fill(0.3);
++const under = (n, d = 8) => Array(n).fill(d);
++
++test('a dip shorter than 10 s is not a dive', () => {
++  const dives = restCheck(log(float(20), under(12), float(30), under(5, 1.6), float(10), under(12), float(5)));
++  assert.deepEqual(dives.map((d) => [d.n, d.start, d.time]), [[1, 20, 12], [2, 77, 12]]);
++});
++
++test('a dive cut off by the start or end of the log is dropped', () => {
++  const dives = restCheck(log(under(15), float(20), under(12), float(30), under(14)));
++  assert.deepEqual(dives.map((d) => [d.n, d.start, d.time]), [[1, 35, 12]]);
++});
+-- 
+2.43.0
+

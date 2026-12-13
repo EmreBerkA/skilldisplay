@@ -1,0 +1,80 @@
+From d584fd85fb57d3fecfa15637efa5c21f7b7ab131 Mon Sep 17 00:00:00 2001
+From: demo <demo@example.invalid>
+Date: Sun, 13 Dec 2026 23:04:40 +0000
+Subject: [PATCH 6/8] 03: short rests flagged
+
+---
+ src/app.js              | 5 +++--
+ src/session.js          | 5 ++++-
+ styles.css              | 2 ++
+ test/rest-check.test.js | 7 +++++++
+ 4 files changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/src/app.js b/src/app.js
+index 7d1ad76..de70081 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -12,9 +12,10 @@ export async function mount(url = 'data/session.json') {
+   const dives = restCheck(samples);
+   for (const d of dives) {
+     if (d.rest !== null) {
+-      const g = el('g', { class: 'rest' }, view.layer);
++      const g = el('g', { class: d.short ? 'rest short' : 'rest' }, view.layer);
+       el('line', { x1: view.x(d.start - d.rest), x2: view.x(d.start), y1: -6, y2: -6 }, g);
+-      el('text', { x: view.x(d.start - d.rest / 2), y: -16 }, g).textContent = clock(d.rest);
++      el('text', { x: view.x(d.start - d.rest / 2), y: -16 }, g).textContent =
++        d.short ? `rested ${clock(d.rest)} · needed ${clock(d.needed)}` : clock(d.rest);
+     }
+     el('text', { class: 'dive-n', x: view.x((d.start + d.end) / 2), y: -16 }, view.layer).textContent = d.n;
+   }
+diff --git a/src/session.js b/src/session.js
+index f073b0f..f5c1e1b 100644
+--- a/src/session.js
++++ b/src/session.js
+@@ -6,6 +6,7 @@ export const clock = (secs) => `${Math.floor(secs / 60)}:${String(Math.round(sec
+ // Rest check (spec: .scratch/rest-check/spec.md)
+ const DIVE_DEPTH = 1.5; // metres; shallower is surface time
+ const MIN_DIVE = 10; // seconds; shorter dips are surface time
++const REST_FACTOR = 2; // rest at least twice the dive before
+ 
+ export function restCheck(samples) {
+   const dives = [];
+@@ -16,7 +17,9 @@ export function restCheck(samples) {
+       const cutOff = start === samples[0][0]; // the watch started mid-dive
+       if (!cutOff && t - start >= MIN_DIVE) {
+         const prev = dives.at(-1);
+-        dives.push({ n: dives.length + 1, start, end: t, time: t - start, rest: prev ? start - prev.end : null });
++        const rest = prev ? start - prev.end : null;
++        const needed = prev ? prev.time * REST_FACTOR : null;
++        dives.push({ n: dives.length + 1, start, end: t, time: t - start, rest, needed, short: prev ? rest < needed : false });
+       }
+       start = null;
+     }
+diff --git a/styles.css b/styles.css
+index e217d17..98143f0 100644
+--- a/styles.css
++++ b/styles.css
+@@ -18,3 +18,5 @@ dd { font: 500 26px 'Plex Mono', monospace; }
+ .dive-n { fill: var(--ink); font: 500 17px 'Plex Mono', monospace; text-anchor: middle; }
+ .rest line { stroke: var(--muted); stroke-width: 1.5; }
+ .rest text { fill: var(--muted); font: 15px 'Plex Mono', monospace; text-anchor: middle; }
++.rest.short line { stroke: var(--warn); stroke-width: 3; }
++.rest.short text { fill: var(--warn); }
+diff --git a/test/rest-check.test.js b/test/rest-check.test.js
+index 048188e..3f3673e 100644
+--- a/test/rest-check.test.js
++++ b/test/rest-check.test.js
+@@ -21,3 +21,10 @@ test('rest runs from the last surfacing to the next start; none before the first
+   const dives = restCheck(log(float(20), under(12), float(30), under(5, 1.6), float(10), under(12), float(5)));
+   assert.deepEqual(dives.map((d) => d.rest), [null, 45]);
+ });
++
++test('a rest shorter than twice the dive before it is short; exactly twice is enough', () => {
++  // dive 1 lasts 12 s, so dive 2 needs 24 s of rest: it gets 23. Dive 2 lasts 15 s: dive 3 gets exactly 30.
++  const dives = restCheck(log(float(10), under(12), float(23), under(15), float(30), under(11), float(4)));
++  assert.deepEqual(dives.map((d) => [d.n, d.rest, d.needed, d.short]),
++    [[1, null, null, false], [2, 23, 24, true], [3, 30, 30, false]]);
++});
+-- 
+2.43.0
+

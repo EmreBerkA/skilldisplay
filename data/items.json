@@ -619,7 +619,7 @@
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "9d775f407fb793553675fbe2c12749c89263825d"
   },
   {

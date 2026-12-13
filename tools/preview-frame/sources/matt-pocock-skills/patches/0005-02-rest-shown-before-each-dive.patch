@@ -1,0 +1,70 @@
+From 73befb2d9913d6955efdea31d048ce838b9d8dc4 Mon Sep 17 00:00:00 2001
+From: demo <demo@example.invalid>
+Date: Sun, 13 Dec 2026 23:04:15 +0000
+Subject: [PATCH 5/8] 02: rest shown before each dive
+
+---
+ src/app.js              | 5 +++++
+ src/session.js          | 5 ++++-
+ styles.css              | 2 ++
+ test/rest-check.test.js | 5 +++++
+ 4 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/src/app.js b/src/app.js
+index 033dffe..7d1ad76 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -11,6 +11,11 @@ export async function mount(url = 'data/session.json') {
+   const view = drawProfile($('#profile'), samples, { width: 1500, height: 560 });
+   const dives = restCheck(samples);
+   for (const d of dives) {
++    if (d.rest !== null) {
++      const g = el('g', { class: 'rest' }, view.layer);
++      el('line', { x1: view.x(d.start - d.rest), x2: view.x(d.start), y1: -6, y2: -6 }, g);
++      el('text', { x: view.x(d.start - d.rest / 2), y: -16 }, g).textContent = clock(d.rest);
++    }
+     el('text', { class: 'dive-n', x: view.x((d.start + d.end) / 2), y: -16 }, view.layer).textContent = d.n;
+   }
+   return { session, view, dives };
+diff --git a/src/session.js b/src/session.js
+index 132b665..f073b0f 100644
+--- a/src/session.js
++++ b/src/session.js
+@@ -14,7 +14,10 @@ export function restCheck(samples) {
+     if (d > DIVE_DEPTH && start === null) start = t;
+     if (d <= DIVE_DEPTH && start !== null) {
+       const cutOff = start === samples[0][0]; // the watch started mid-dive
+-      if (!cutOff && t - start >= MIN_DIVE) dives.push({ n: dives.length + 1, start, end: t, time: t - start });
++      if (!cutOff && t - start >= MIN_DIVE) {
++        const prev = dives.at(-1);
++        dives.push({ n: dives.length + 1, start, end: t, time: t - start, rest: prev ? start - prev.end : null });
++      }
+       start = null;
+     }
+   }
+diff --git a/styles.css b/styles.css
+index de32d85..e217d17 100644
+--- a/styles.css
++++ b/styles.css
+@@ -16,3 +16,5 @@ dd { font: 500 26px 'Plex Mono', monospace; }
+ .trace { fill: none; stroke: var(--water); stroke-width: 2.5; stroke-linejoin: round; }
+ .surface { stroke: var(--ink); stroke-width: 1.5; }
+ .dive-n { fill: var(--ink); font: 500 17px 'Plex Mono', monospace; text-anchor: middle; }
++.rest line { stroke: var(--muted); stroke-width: 1.5; }
++.rest text { fill: var(--muted); font: 15px 'Plex Mono', monospace; text-anchor: middle; }
+diff --git a/test/rest-check.test.js b/test/rest-check.test.js
+index 076d6ac..048188e 100644
+--- a/test/rest-check.test.js
++++ b/test/rest-check.test.js
+@@ -16,3 +16,8 @@ test('a dive cut off by the start or end of the log is dropped', () => {
+   const dives = restCheck(log(under(15), float(20), under(12), float(30), under(14)));
+   assert.deepEqual(dives.map((d) => [d.n, d.start, d.time]), [[1, 35, 12]]);
+ });
++
++test('rest runs from the last surfacing to the next start; none before the first dive', () => {
++  const dives = restCheck(log(float(20), under(12), float(30), under(5, 1.6), float(10), under(12), float(5)));
++  assert.deepEqual(dives.map((d) => d.rest), [null, 45]);
++});
+-- 
+2.43.0
+
