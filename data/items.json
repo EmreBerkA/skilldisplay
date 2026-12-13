@@ -641,13 +641,13 @@
     "title": "Ponytail",
     "repo": "DietrichGebert/ponytail",
     "description": "Keeps Claude to the code a task actually needs: no extra layers, files or features you did not ask for.",
-    "about": "You work as usual and Ponytail sets the rules from the start of each session: write the smallest change that does the job, reuse what is already there, skip speculative extras. Commands at different strictness levels and separate review, audit and tech-debt reports check code against the same rules. You end up with smaller, plainer diffs, plus a local log of how much code each task needed.",
+    "about": "You work as usual and Ponytail sets the rules from the start of each session: write the smallest change that does the job, reuse what is already there, skip speculative extras, and mark any known shortcut in the code. Commands at different strictness levels and separate review, audit and tech-debt reports check code against the same rules. You end up with smaller, plainer diffs, plus a local log per task of its cost, time and how much existing code it reused. Preview: an invented archery app, one request built two ways.",
     "category": "development",
     "tags": [],
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "/plugin marketplace add DietrichGebert/ponytail, then /plugin install ponytail@ponytail",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
   },
   {

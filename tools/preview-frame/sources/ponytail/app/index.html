@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endtally</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="brand"><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle r="1.6" fill="currentColor"/></svg>Endtally</div>
+    <div class="crumbs"><b>Sunday session</b><span>Recurve</span><span>70 m</span><span>122 cm face</span><span>6 Dec 2026</span></div>
+    <div class="nav"><button id="prev" aria-label="Previous end">‹</button><span id="end-no">End</span> <span id="end-of" class="muted"></span><button id="next" aria-label="Next end">›</button></div>
+  </header>
+  <main class="body">
+    <section class="board">
+      <svg id="target" viewBox="-48 -42 96 84" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Target face with this end's arrows"></svg>
+      <div class="scale"><i></i>10 cm</div>
+    </section>
+    <aside class="side">
+      <div class="end">
+        <div class="label">This end</div>
+        <div class="end-row"><div id="end-chips" class="chips"></div><div id="end-total" class="big num"></div></div>
+        <div class="last"><span class="label">Last arrow</span> <span id="last"></span></div>
+      </div>
+      <table class="sheet"><thead><tr><th>End</th><th>Arrows</th><th class="r">End</th><th class="r">Total</th></tr></thead><tbody id="sheet"></tbody></table>
+      <div class="totals">
+        <div><div id="total" class="big num"></div><div class="label">Total</div></div>
+        <div><div id="tens" class="num mid"></div><div class="label">10s + X</div></div>
+        <div><div id="xs" class="num mid"></div><div class="label">X</div></div>
+      </div>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

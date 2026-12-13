@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Endtally: group centre, two diffs</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #141413; }
+  .clip { position: absolute; left: 0; top: 0; overflow: hidden; }
+  .clip > .app { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #clipB { background: #141413; }
+  #seam { position: absolute; top: 0; width: 1px; height: 1080px; background: #2b2926; }
+  #halo { position: absolute; border-radius: 50%; border: 3px solid #ffffff; pointer-events: none; opacity: 0; }
+  #rowmark { position: absolute; width: 4px; background: #f2c12e; opacity: 0; }
+
+  .blk { position: absolute; left: 0; top: 0; }
+  .tag { font: 600 21px/1 'Archivo', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+  .ob .tag { color: #d9775d; }
+  .pt .tag { color: #f2c12e; }
+  .fig { font: 700 168px/0.8 'Archivo', sans-serif; font-stretch: 72%; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ob .fig { color: #d9775d; }
+  .pt .fig { color: #f2c12e; }
+  .fig small { font-size: .42em; font-weight: 600; color: #8f8c85; letter-spacing: 0; margin-left: .18em; }
+  .stats { font: 500 25px/1.35 'Archivo', sans-serif; color: #c9c6bf; white-space: nowrap; }
+  .stats b { font-weight: 650; color: #ecebe8; }
+  .stats i { font-style: normal; color: #5f5c57; margin: 0 .5em; }
+  .note { font: 400 21px/1.3 'Plex Mono', monospace; color: #8f8c85; white-space: nowrap; }
+  .note b { color: #d9775d; font-weight: 500; }
+  #wall { position: absolute; }
+  #walllab { position: absolute; font: 500 18px/1 'Plex Mono', monospace; color: #6f6c66; white-space: nowrap; }
+
+  #code { position: absolute; font: 400 36px/55px 'Plex Mono', monospace; color: #ecebe8; white-space: pre; }
+  #code .ln { position: relative; padding-left: 50px; }
+  #code .ln::before { content: '+'; position: absolute; left: 6px; color: #f2c12e; }
+  #code .cm { color: #8f8c85; }
+  #code .re { color: #f2c12e; }
+  #code .str { color: #b9d18a; }
+  #code .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #f2c12e; opacity: .5; }
+</style>
+</head>
+<body>
+<div id="clipA" class="clip"></div>
+<div id="clipB" class="clip"></div>
+<div id="halo"></div>
+<div id="rowmark"></div>
+<div id="seam"></div>
+
+<div id="ob" class="blk ob">
+  <div class="tag" id="obTag">Over-built</div>
+  <div class="fig" id="obFig">+0</div>
+  <div class="stats" id="obStats"></div>
+  <div class="note" id="obNote">ponytail-review: <b>2 must-fix</b> · Lean: −490 lines possible</div>
+</div>
+<canvas id="wall"></canvas>
+<div id="walllab"></div>
+
+<div id="pt" class="blk pt">
+  <div class="tag" id="ptTag">Ponytail</div>
+  <div class="fig" id="ptFig">+0</div>
+  <div class="stats" id="ptStats"></div>
+</div>
+<div id="code"></div>
+
+<script type="module">
+window.FILM = true;
+const { mount } = await import('../src/app.js');
+
+const FPS = 30, SECONDS = 12;
+const session = await (await fetch('../data/session.json')).json();
+const diffs = await (await fetch('diffs.json')).json();
+const html = await (await fetch('../index.html')).text();
+const appMarkup = new DOMParser().parseFromString(html, 'text/html').querySelector('.app').outerHTML;
+const $ = s => document.querySelector(s);
+const statsOf = d => `<b>${d.stat.files}</b> files<i>·</i><b>${d.created.length}</b> new definitions<i>·</i>reuse <b>${d.reusePct} %</b>`;
+$('#obStats').innerHTML = statsOf(diffs.overbuilt);
+$('#ptStats').innerHTML = statsOf(diffs.ponytail);
+$('#clipA').innerHTML = appMarkup;
+$('#clipB').innerHTML = appMarkup;
+const appA = $('#clipA .app'), appB = $('#clipB .app');
+const viewA = mount(appA, session), viewB = mount(appB, session);
+await document.fonts.ready;
+
+// ---------- helpers
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeInOut = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const set = (el, css) => Object.assign(el.style, css);
+
+// ---------- the end on show: end 7 (index 6), arrows land one by one
+const END = 6;
+const arrows = session.ends[END].arrows;
+const LAND = arrows.map((_, k) => 0.5 + 0.4 * k);
+const meanOf = n => ({ x: arrows.slice(0, n).reduce((s, a) => s + a.x, 0) / n, y: arrows.slice(0, n).reduce((s, a) => s + a.y, 0) / n });
+let shown = -1;
+
+// ---------- the wall of added lines (over-built) and the three short columns (ponytail)
+const wall = $('#wall');
+const W = 1000, H = 440, DPR = 1.5;
+wall.width = W * DPR; wall.height = H * DPR;
+const g = wall.getContext('2d');
+const COL = 47, GAP = 8, STEP = 5.6, BAR = 3.8;
+const obCols = diffs.overbuilt.files.map(f => f.lines);
+const ptCols = diffs.ponytail.files.map(f => f.lines);
+const total = obCols.reduce((s, c) => s + c.length, 0);
+function drawWall(n, ptShown, dim) {
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.clearRect(0, 0, W, H);
+  let k = 0;
+  const col = (lines, x, colour, upto) => {
+    lines.forEach((text, j) => {
+      if (k++ >= upto) return;
+      const indent = Math.min(12, text.length - text.trimStart().length);
+      const len = Math.min(56 - indent, text.trim().length);
+      if (len === 0) return;
+      const comment = /^\s*(\/\/|\/\*|\*)/.test(text);
+      g.globalAlpha = (comment ? 0.45 : 0.9) * dim;
+      g.fillStyle = colour;
+      g.fillRect(x + (indent / 56) * COL, H - 2 - (j + 1) * STEP, Math.max(2, (len / 56) * COL), BAR);
+    });
+  };
+  obCols.forEach((lines, c) => col(lines, c * (COL + GAP), '#d9775d', n));
+  // baseline
+  g.globalAlpha = 0.5; g.fillStyle = '#4a4741';
+  g.fillRect(0, H - 1, obCols.length * (COL + GAP) - GAP, 1);
+  if (ptShown > 0) {
+    const x0 = obCols.length * (COL + GAP) + 26;
+    k = 0;
+    ptCols.forEach((lines, c) => col(lines, x0 + c * (COL + GAP), '#f2c12e', Math.round(ptShown * 99)));
+    g.globalAlpha = 0.5 * ptShown; g.fillStyle = '#4a4741';
+    g.fillRect(x0, H - 1, ptCols.length * (COL + GAP) - GAP, 1);
+  }
+  g.globalAlpha = 1;
+}
+
+// ---------- the ponytail hunk of src/app.js, shown as written (comment shortened with …)
+const hunk = diffs.ponytail.files.find(f => f.file === 'src/app.js').lines
+  .filter(l => !l.startsWith('import') && !l.includes("} else"));
+const base = Math.min(...hunk.map(l => l.length - l.trimStart().length));
+const REUSED = diffs.ponytail.reused;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function paint(line) {
+  let s = line.slice(base);
+  if (s.trim().startsWith('//')) return `<span class="cm">${esc(s.replace(/; use the median.*$/, '; …'))}</span>`;
+  s = esc(s).replace(/(`[^`]*`|'[^']*')/g, '\u0001$1\u0002');
+  s = s.replace(new RegExp(`\\b(${REUSED.join('|')})(?=\\()`, 'g'), '<span class="re">$1</span>');
+  return s.replace(/\u0001([^\u0002]*)\u0002/g, (_, q) => `<span class="str">${q.replace(/<span class="re">([^<]*)<\/span>/g, '$1')}</span>`);
+}
+$('#code').innerHTML = hunk.map(l => `<div class="ln">${paint(l)}</div>`).join('');
+const codeLines = [...document.querySelectorAll('#code .ln')];
+
+// ---------- one frame, a pure function of t
+function frame(t) {
+  // arrows and the app's own redraw
+  const n = LAND.filter(s => t >= s).length;
+  if (n !== shown) { viewA.show(END, n); viewB.show(END, n); shown = n; }
+  const svg = appA.querySelector('#target');
+  const arrowEls = svg.querySelectorAll('.arrows .arrow');
+  if (n > 0) {
+    const a = arrows[n - 1], p = easeOut(prog(t, LAND[n - 1], LAND[n - 1] + 0.18));
+    const s = lerp(1.9, 1, p);
+    arrowEls[n - 1].setAttribute('transform', `translate(${a.x} ${-a.y}) scale(${s})`);
+    arrowEls[n - 1].setAttribute('opacity', clamp(p * 1.6));
+    // the centre ring glides from the last mean to the new one
+    const from = n > 1 ? meanOf(n - 1) : meanOf(1), to = meanOf(n);
+    const q = easeInOut(prog(t, LAND[n - 1] + 0.04, LAND[n - 1] + 0.34));
+    const ring = svg.querySelector('.centre');
+    if (ring) { ring.setAttribute('cx', lerp(from.x, to.x, q)); ring.setAttribute('cy', -lerp(from.y, to.y, q)); ring.setAttribute('opacity', n > 1 ? 1 : q); }
+  }
+
+  // camera: a slow push on the full app, then the crop to the left column
+  const c = easeInOut(prog(t, 4.25, 5.45));
+  const push = lerp(1, 1.025, prog(t, 0, 4.25));
+  const S = lerp(push, 1.16, c);
+  const P = { x: 700, y: 572 }; // target centre in app px
+  const fullT = { x: P.x - P.x * push, y: P.y - P.y * push };
+  const cropT = { x: 410 - 595 * 1.16, y: 410 - 640 * 1.16 };
+  const tx = lerp(fullT.x, cropT.x, c), ty = lerp(fullT.y, cropT.y, c);
+  const clipW = lerp(1920, 800, c), clipH = lerp(1080, 838, c);
+  set($('#clipA'), { width: `${clipW}px`, height: `${clipH}px` });
+  appA.style.transform = `translate(${tx}px, ${ty}px) scale(${S})`;
+  set($('#seam'), { left: `${clipW}px`, opacity: c });
+
+  // readout band under the target: the app's own two panel rows, enlarged
+  const r = easeOut(prog(t, 5.0, 5.7));
+  const RS = 2.25;
+  set($('#clipB'), { top: `${lerp(1080, 876, r)}px`, width: '800px', height: '164px', opacity: r });
+  appB.style.transform = `translate(${60 - 1433 * RS}px, ${12 - 186 * RS}px) scale(${RS})`;
+
+  // over-built: number, stats, the wall of lines
+  const ob = $('#ob');
+  const oIn = easeOut(prog(t, 5.2, 5.8));
+  const sq = easeInOut(prog(t, 8.05, 8.95)); // squeeze into the top strip
+  const figN = Math.round(diffs.overbuilt.stat.ins * easeOut(prog(t, 5.3, 7.1)));
+  $('#obFig').innerHTML = `+${figN}<small>−${diffs.overbuilt.stat.del}</small>`;
+  set(ob, { left: '880px', top: `${lerp(118, 84, sq)}px`, opacity: oIn, transform: `translateX(${(1 - oIn) * 40}px)` });
+  set($('#obTag'), { marginBottom: `${lerp(26, 14, sq)}px` });
+  set($('#obFig'), { fontSize: `${lerp(168, 76, sq)}px` });
+  set($('#obStats'), { marginTop: `${lerp(30, 14, sq)}px`, opacity: easeOut(prog(t, 6.7, 7.2)) });
+  set($('#obNote'), { marginTop: `${lerp(10, 6, sq)}px`, opacity: easeOut(prog(t, 9.9, 10.4)) });
+
+  const lines = Math.round(total * easeInOut(prog(t, 5.4, 7.25)));
+  const ptShown = easeOut(prog(t, 7.45, 7.75));
+  const wallScale = lerp(1, 0.0001, sq);
+  drawWall(lines, ptShown, 1);
+  set(wall, { left: '880px', top: `${lerp(440, 300, sq)}px`, width: `${W}px`, height: `${H}px`, opacity: lerp(oIn, 0, easeOut(prog(t, 8.05, 8.6))), transform: `scaleY(${wallScale})`, transformOrigin: '0 100%' });
+  set($('#walllab'), { left: '880px', top: '894px', opacity: easeOut(prog(t, 7.5, 7.9)) * (1 - easeOut(prog(t, 8.05, 8.4))) });
+  const x0 = obCols.length * (COL + GAP) + 26;
+  $('#walllab').innerHTML = `one bar per added line<span style="position:absolute;left:${x0}px;color:#f2c12e">ponytail</span>`;
+
+  // ponytail: number, stats, then the code itself
+  const pt = $('#pt');
+  const pIn = easeOut(prog(t, 8.55, 9.15));
+  const ptN = Math.round(diffs.ponytail.stat.ins * easeOut(prog(t, 8.65, 9.2)));
+  $('#ptFig').innerHTML = `+${ptN}<small>−${diffs.ponytail.stat.del}</small>`;
+  set(pt, { left: '880px', top: '338px', opacity: pIn, transform: `translateY(${(1 - pIn) * 22}px)` });
+  set($('#ptTag'), { marginBottom: '14px' });
+  set($('#ptFig'), { fontSize: '128px' });
+  set($('#ptStats'), { position: 'absolute', left: '330px', top: '52px', opacity: easeOut(prog(t, 9.0, 9.4)) });
+  set($('#code'), { left: '880px', top: '520px' });
+  codeLines.forEach((el, i) => {
+    const p = easeOut(prog(t, 9.15 + i * 0.1, 9.5 + i * 0.1));
+    set(el, { opacity: p, transform: `translateX(${(1 - p) * 14}px)` });
+  });
+
+  // links: the el('circle' …) line lights the ring, the textContent line lights the readout row
+  const ring = svg.querySelector('.centre');
+  const ringLine = hunk.findIndex(l => l.includes("el('circle'"));
+  const textLine = hunk.findIndex(l => l.includes('textContent'));
+  const h = prog(t, 9.15 + ringLine * 0.1 + 0.1, 9.15 + ringLine * 0.1 + 1.0);
+  if (ring && h > 0 && h < 1) {
+    const b = ring.getBoundingClientRect();
+    const cx = b.left + b.width / 2, cy = b.top + b.height / 2, d = lerp(b.width, b.width * 3.2, easeOut(h));
+    set($('#halo'), { left: `${cx - d / 2}px`, top: `${cy - d / 2}px`, width: `${d}px`, height: `${d}px`, opacity: (1 - h) * 0.9 });
+  } else set($('#halo'), { opacity: 0 });
+  const rowP = easeOut(prog(t, 9.15 + textLine * 0.1 + 0.1, 9.15 + textLine * 0.1 + 0.5));
+  const row = appB.querySelector('#centre');
+  if (row) {
+    const b = row.parentElement.getBoundingClientRect();
+    set($('#rowmark'), { left: '34px', top: `${b.top - 6}px`, height: `${b.height + 12}px`, opacity: rowP * r });
+  }
+}
+
+window.__FILM__ = { seconds: SECONDS, fps: FPS, renderFrame: n => frame(n / FPS) };
+frame(0);
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

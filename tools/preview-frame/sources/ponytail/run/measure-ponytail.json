@@ -1,0 +1,34 @@
+{
+ "branch": "ponytail",
+ "stat": "3 files changed, 13 insertions(+), 2 deletions(-)",
+ "files": 3,
+ "known": [
+  "mount",
+  "show",
+  "mean",
+  "polar",
+  "clockLabel",
+  "fmtCm",
+  "FACE",
+  "scoreArrow",
+  "scoreEnd",
+  "runningTotals",
+  "countLabel",
+  "chip",
+  "renderSheet",
+  "el",
+  "drawFace",
+  "drawArrow",
+  "drawEnd"
+ ],
+ "reused": [
+  "mean",
+  "polar",
+  "el",
+  "fmtCm",
+  "clockLabel"
+ ],
+ "created": [],
+ "removed": [],
+ "reusePct": 100
+}
