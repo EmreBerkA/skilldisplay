@@ -590,7 +590,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "claude plugin marketplace add alexgreensh/anidoodle && claude plugin install anidoodle@alexgreensh-anidoodle",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "4ae27d2c281fcfd01bce87ab13dc5ad4df81a795"
   },
   {

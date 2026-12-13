@@ -1,0 +1,30 @@
+{
+  "skill": "Anidoodle",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "Kites over the dunes as a woodblock print that prints itself, then the wind comes.",
+  "process": {
+    "files": [
+      "BRIEF.md",
+      "src/canvas-core/kites.ts",
+      "…/music/pieces/kiteDay.ts",
+      "out/kites.mp4"
+    ],
+    "codeTitle": "src/canvas-core/kites.ts",
+    "code": [
+      "// KITE DAY ON THE DUNES · ukiyo-e colour woodblock (nishiki-e), 16:9",
+      "{ id: \"key\", color: SUMI, alpha: 0.95, reg: [0, 0], grain: 0.06, …",
+      "bokashi(c, IN.x0, IN.x1, IN.y0, 400, AI, 841, …);",
+      "const ramp = (t: number) => smoothstep(0, 1.6, t);",
+      "soar: \"A5:1.5 B5:.5 D6:1 B5:.5 A5:.5\","
+    ],
+    "renderTitle": "Score, render, checks",
+    "command": "$ node tools/render.mjs kites && node tools/gate.mjs kites",
+    "done": "CHECK PASS (score) · GATE: PASS 15/15 · kites.mp4 1920×1080 12 s"
+  },
+  "timing": {
+    "typeCps": 46,
+    "hold": 1.5,
+    "workFor": 2.0
+  }
+}
