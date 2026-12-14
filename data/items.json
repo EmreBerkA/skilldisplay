@@ -95,7 +95,7 @@
     "requiresApiKey": false,
     "dependencies": ["blender", "python"],
     "installCommand": "claude plugin marketplace add EL4CTEO/blender-skills && claude plugin install blender-agent-skills@blender-agent-skills",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "71f20f214239fa50b39b5a5fce7bc374899c9848"
   },
   {
