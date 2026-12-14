@@ -663,5 +663,20 @@
     "installCommand": "uv tool install graphifyy && graphify install",
     "previewStatus": "none",
     "reviewedCommit": "5d962d2da8a9d8f50d632aaa8686d63dcf2450ff"
+  },
+  {
+    "id": "openshorts",
+    "title": "OpenShorts",
+    "repo": "mutonby/openshorts",
+    "path": "skills/openshorts",
+    "description": "Cuts a long video into vertical 9:16 shorts with captions, keeping the speaker in frame, and can post them.",
+    "about": "You give Claude a link to a long video you own, such as a podcast, webinar or stream. The skill sends it to the OpenShorts service (hosted, or your own self-hosted copy), which finds the strongest moments and cuts them into 15 to 60 second vertical clips with word-by-word captions, reframed to follow the speaker. You get download links, can restyle captions or re-cut a clip, and, after you confirm, post to TikTok, Instagram or YouTube. It needs an OpenShorts account key; the free tier is 20 minutes a month with a watermark.",
+    "category": "video",
+    "tags": ["editing", "captions", "conversion"],
+    "requiresApiKey": true,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/mutonby/openshorts.git && cp -r openshorts/skills/openshorts ~/.claude/skills/",
+    "previewStatus": "needs-api-key",
+    "reviewedCommit": "8779f2e6dd15e7ded49e63a41e964977025a3cd8"
   }
 ]
