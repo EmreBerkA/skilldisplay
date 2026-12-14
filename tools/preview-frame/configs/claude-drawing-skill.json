@@ -1,0 +1,31 @@
+{
+  "skill": "Claude Drawing Skill",
+  "meta": "Claude skill · Image",
+  "color": "#4fae7b",
+  "request": "Paint a stained-glass window for a salt-makers' hall: sea, sun and salt in three lights, daylight behind.",
+  "process": {
+    "files": [
+      "salt_window.py",
+      "stages/01_cartoon.png",
+      "stages/05_lead.png",
+      "salt_window.jpg"
+    ],
+    "codeTitle": "salt_window.py",
+    "code": [
+      "# SOL: the sun over the pans",
+      "L2 = g.lancet(960, 70, BOT, 440, splay=28, sill=44, hood=14)  # SOL",
+      "g.glass(g.circle(sx, sy, sr) * f2, '#f5d44c', streak=0.3, seeds=0.6)",
+      "# SAL: heaps lit gold from the sunset on the left, …",
+      "g.lead(width=6.0, rim=9.0)",
+      "g.daylight(strength=1.0, spill=1.0, halation=1.0)"
+    ],
+    "renderTitle": "Render, look, fix",
+    "command": "$ python3 salt_window.py salt_window.jpg --stages stages",
+    "done": "saved salt_window.jpg 13.2s · 8 stages, 1920×1080"
+  },
+  "timing": {
+    "typeCps": 44,
+    "hold": 1.6,
+    "workFor": 2.3
+  }
+}

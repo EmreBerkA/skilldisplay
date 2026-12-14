@@ -293,7 +293,7 @@
     "requiresApiKey": false,
     "dependencies": ["python"],
     "installCommand": "git clone https://github.com/cloveric/claude-drawing-skill.git ~/.claude/skills/claude-drawing && pip install -r ~/.claude/skills/claude-drawing/requirements.txt",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "6af36dc717b63d6ddafb54d2eaa120cacd99ab4d"
   },
   {
