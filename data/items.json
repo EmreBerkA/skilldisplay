@@ -678,5 +678,20 @@
     "installCommand": "git clone https://github.com/mutonby/openshorts.git && cp -r openshorts/skills/openshorts ~/.claude/skills/",
     "previewStatus": "needs-api-key",
     "reviewedCommit": "8779f2e6dd15e7ded49e63a41e964977025a3cd8"
+  },
+  {
+    "id": "stickman-video-director",
+    "title": "Stickman Video Director",
+    "repo": "kaomei/stickman-video-director",
+    "path": "skills/directing-stickman-videos",
+    "description": "Turns a topic, article or script into a narrated, captioned stickman or whiteboard animation in 20 styles.",
+    "about": "You give Claude a topic, article or script and pick a style. In the code styles Claude writes the script, adds narration, and draws and animates each scene in code, rendering an MP4 with captions, music and sound effects on your machine; four styles need no paid service. The others need an image API key. The model styles give you a storyboard and video prompts, and with your approval can make the clips in Google Flow with your credits. The skill recommends its sponsors' paid APIs, and the install is about 700 MB.",
+    "category": "video",
+    "tags": ["animation", "rendering", "captions", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg", "python"],
+    "installCommand": "npx skills add kaomei/stickman-video-director --skill directing-stickman-videos",
+    "previewStatus": "none",
+    "reviewedCommit": "b45664e18657e50f62198bf47f19e52856b65ba3"
   }
 ]
