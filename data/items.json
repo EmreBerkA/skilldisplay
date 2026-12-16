@@ -708,5 +708,20 @@
     "installCommand": "git clone https://github.com/Agents365-ai/video-podcast-maker.git ~/skills-src/video-podcast-maker && git -C ~/skills-src/video-podcast-maker checkout 577e462fbd3a && ln -s ~/skills-src/video-podcast-maker/skills/video-podcast-maker-lite ~/.claude/skills/video-podcast-maker-lite",
     "previewStatus": "needs-api-key",
     "reviewedCommit": "577e462fbd3a7e0b2139cad5b8ae1f744585bb74"
+  },
+  {
+    "id": "claude-video-vision",
+    "title": "Claude Video Vision",
+    "repo": "jordanrendric/claude-video-vision",
+    "path": "skills/video-perception",
+    "description": "Lets Claude watch a video file or YouTube link: it pulls frames and a timed transcript, then answers about it.",
+    "about": "You point Claude at a video file or a YouTube link and ask a question, or ask for a summary. A local helper first maps the video with ffmpeg (scene cuts, silences, motion), then pulls frames where something happens and a timed transcript, so Claude looks at the actual frames. You get answers and summaries tied to timestamps. Frames stay on your machine. Transcription runs offline with free Whisper, or sends the audio to Gemini or OpenAI with your own key if you choose that. The helper runs the newest npm release at each start.",
+    "category": "video",
+    "tags": ["conversion", "captions"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg"],
+    "installCommand": "/plugin marketplace add jordanrendric/claude-video-vision, then /plugin install claude-video-vision@claude-video-vision",
+    "previewStatus": "none",
+    "reviewedCommit": "4a4f99016f249a24018cd19b66531ebbcd58024b"
   }
 ]
