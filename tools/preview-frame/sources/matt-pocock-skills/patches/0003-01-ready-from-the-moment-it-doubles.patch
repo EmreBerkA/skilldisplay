@@ -1,0 +1,282 @@
+From b421f9d11b8e0707e376d6335bef3a21a9d7f0b9 Mon Sep 17 00:00:00 2001
+From: demo <demo@example.invalid>
+Date: Wed, 16 Dec 2026 02:04:33 +0000
+Subject: [PATCH 3/7] 01: ready from the moment it doubles
+
+---
+ run/t01-green.txt  | 16 ++++++++++++++++
+ run/t01-red.txt    | 31 +++++++++++++++++++++++++++++++
+ run/t01b-green.txt | 40 ++++++++++++++++++++++++++++++++++++++++
+ run/t01b-red.txt   | 42 ++++++++++++++++++++++++++++++++++++++++++
+ src/app.js         | 13 +++++++++----
+ src/chart.js       | 11 +++++++++++
+ src/log.js         | 13 +++++++++++++
+ styles.css         |  2 ++
+ test/ready.test.js | 19 +++++++++++++++++++
+ 9 files changed, 183 insertions(+), 4 deletions(-)
+ create mode 100644 run/t01-green.txt
+ create mode 100644 run/t01-red.txt
+ create mode 100644 run/t01b-green.txt
+ create mode 100644 run/t01b-red.txt
+ create mode 100644 test/ready.test.js
+
+diff --git a/run/t01-green.txt b/run/t01-green.txt
+new file mode 100644
+index 0000000..e45a935
+--- /dev/null
++++ b/run/t01-green.txt
+@@ -0,0 +1,16 @@
++TAP version 13
++# Subtest: ready from the first of two readings at twice the fed height
++ok 1 - ready from the first of two readings at twice the fed height
++  ---
++  duration_ms: 0.604003
++  type: 'test'
++  ...
++1..1
++# tests 1
++# suites 0
++# pass 1
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 49.134057
+diff --git a/run/t01-red.txt b/run/t01-red.txt
+new file mode 100644
+index 0000000..e25f771
+--- /dev/null
++++ b/run/t01-red.txt
+@@ -0,0 +1,31 @@
++TAP version 13
++# file:///tmp/proofline/test/ready.test.js:3
++# import { readyWindows } from '../src/log.js';
++#          ^^^^^^^^^^^^
++# SyntaxError: The requested module '../src/log.js' does not provide an export named 'readyWindows'
++#     at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
++#     at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
++#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
++#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
++# Node.js v22.23.5
++# Subtest: test/ready.test.js
++not ok 1 - test/ready.test.js
++  ---
++  duration_ms: 37.278056
++  type: 'test'
++  location: '/tmp/proofline/test/ready.test.js:1:1'
++  failureType: 'testCodeFailure'
++  exitCode: 1
++  signal: ~
++  error: 'test failed'
++  code: 'ERR_TEST_FAILURE'
++  ...
++1..1
++# tests 1
++# suites 0
++# pass 0
++# fail 1
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 43.118251
+diff --git a/run/t01b-green.txt b/run/t01b-green.txt
+new file mode 100644
+index 0000000..fcbf465
+--- /dev/null
++++ b/run/t01b-green.txt
+@@ -0,0 +1,40 @@
++TAP version 13
++# Subtest: a feeding runs until the next one
++ok 1 - a feeding runs until the next one
++  ---
++  duration_ms: 1.03726
++  type: 'test'
++  ...
++# Subtest: peak is the highest sample
++ok 2 - peak is the highest sample
++  ---
++  duration_ms: 0.149655
++  type: 'test'
++  ...
++# Subtest: clock shows hh:mm
++ok 3 - clock shows hh:mm
++  ---
++  duration_ms: 0.27134
++  type: 'test'
++  ...
++# Subtest: ready from the first of two readings at twice the fed height
++ok 4 - ready from the first of two readings at twice the fed height
++  ---
++  duration_ms: 0.611095
++  type: 'test'
++  ...
++# Subtest: one wobbly reading over twice the fed height does not start it
++ok 5 - one wobbly reading over twice the fed height does not start it
++  ---
++  duration_ms: 0.113182
++  type: 'test'
++  ...
++1..5
++# tests 5
++# suites 0
++# pass 5
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 52.533705
+diff --git a/run/t01b-red.txt b/run/t01b-red.txt
+new file mode 100644
+index 0000000..09b3728
+--- /dev/null
++++ b/run/t01b-red.txt
+@@ -0,0 +1,42 @@
++TAP version 13
++# Subtest: ready from the first of two readings at twice the fed height
++ok 1 - ready from the first of two readings at twice the fed height
++  ---
++  duration_ms: 0.584624
++  type: 'test'
++  ...
++# Subtest: one wobbly reading over twice the fed height does not start it
++not ok 2 - one wobbly reading over twice the fed height does not start it
++  ---
++  duration_ms: 0.66411
++  type: 'test'
++  location: '/tmp/proofline/test/ready.test.js:16:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    Expected values to be strictly equal:
++    
++    600 !== 1200
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected: 1200
++  actual: 600
++  operator: 'strictEqual'
++  stack: |-
++    TestContext.<anonymous> (file:///tmp/proofline/test/ready.test.js:18:10)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
++  ...
++1..2
++# tests 2
++# suites 0
++# pass 1
++# fail 1
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 44.694177
+diff --git a/src/app.js b/src/app.js
+index e2c81f7..69d5537 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -1,15 +1,20 @@
+-import { drawJar } from './chart.js';
+-import { feedings, peak, clock } from './log.js';
++import { drawJar, drawReady } from './chart.js';
++import { feedings, peak, clock, readyWindows } from './log.js';
+ 
+ const log = await (await fetch('data/log.json')).json();
+ document.querySelector('#jar').textContent = log.jar;
+ const svg = document.querySelector('svg');
+-drawJar(svg, log, { x: 40, y: 30, w: 1040, h: 420 });
++const box = { x: 40, y: 30, w: 1040, h: 420 };
++const windows = readyWindows(log);
++const sc = drawJar(svg, log, box);
++drawReady(svg, log, sc, box, windows);
+ 
+ const list = document.querySelector('#feedings');
+ for (const f of feedings(log)) {
+   const p = peak(f.samples);
++  const w = windows[f.n - 1];
+   const li = document.createElement('li');
+-  li.innerHTML = `<b>Feeding ${f.n}</b> fed ${clock(f.fedAt)} · peak ${clock(p.t)}, ${p.mm} mm`;
++  li.innerHTML = `<b>Feeding ${f.n}</b> fed ${clock(f.fedAt)} · peak ${clock(p.t)}, ${p.mm} mm`
++    + (w.from != null ? ` · <span class="ok">Ready from ${clock(w.from)}</span>` : '');
+   list.appendChild(li);
+ }
+diff --git a/src/chart.js b/src/chart.js
+index 2a24b4c..2375b1d 100644
+--- a/src/chart.js
++++ b/src/chart.js
+@@ -43,3 +43,14 @@ export function drawJar(svg, log, box) {
+   }
+   return sc;
+ }
++
++/** Shade each feeding's ready window. */
++export function drawReady(svg, log, sc, box, windows) {
++  const g = el('g', { class: 'ready' }, svg);
++  feedings(log).forEach((f, i) => {
++    const w = windows[i];
++    if (w.from == null) return;
++    const end = f.samples.at(-1)[0];
++    el('rect', { class: 'band', x: sc.x(w.from), y: box.y, width: sc.x(end) - sc.x(w.from), height: box.h }, g);
++  });
++}
+diff --git a/src/log.js b/src/log.js
+index 0e21204..3580cb4 100644
+--- a/src/log.js
++++ b/src/log.js
+@@ -18,3 +18,16 @@ export function peak(samples) {
+ 
+ export const clock = t => new Date(t * 1000).toISOString().slice(11, 16);
+ export const hours = s => `${Math.floor(s / 3600)}:${String(Math.round((s % 3600) / 60)).padStart(2, '0')}`;
++
++/** The ready window of each feeding (spec: .scratch/ready-window/spec.md). */
++export function readyWindows(log) {
++  return feedings(log).map(f => {
++    const fed = f.samples[0][1];
++    const s = f.samples;
++    let from = null;
++    for (let i = 0; i + 1 < s.length; i++) {
++      if (s[i][1] >= 2 * fed && s[i + 1][1] >= 2 * fed) { from = s[i][0]; break; }
++    }
++    return { n: f.n, from };
++  });
++}
+diff --git a/styles.css b/styles.css
+index 80df2a3..4a13769 100644
+--- a/styles.css
++++ b/styles.css
+@@ -13,3 +13,5 @@ svg { width: 100%; height: auto; }
+ .peak { fill: var(--ink); }
+ #feedings { color: var(--muted); }
+ #feedings b { color: var(--ink); font-weight: 600; }
++.band { fill: var(--rise); opacity: .16; }
++.ok { color: var(--rise); }
+diff --git a/test/ready.test.js b/test/ready.test.js
+new file mode 100644
+index 0000000..4aad117
+--- /dev/null
++++ b/test/ready.test.js
+@@ -0,0 +1,19 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readyWindows } from '../src/log.js';
++
++// One feeding at t=0, fed height 50 mm, a reading every 300 s.
++const jar = (...mm) => ({
++  events: [{ t: 0, type: 'fed' }],
++  samples: mm.map((h, i) => [i * 300, h, 24]),
++});
++
++test('ready from the first of two readings at twice the fed height', () => {
++  const [w] = readyWindows(jar(50, 70, 90, 100, 104, 110));
++  assert.equal(w.from, 900);
++});
++
++test('one wobbly reading over twice the fed height does not start it', () => {
++  const [w] = readyWindows(jar(50, 70, 100.4, 99.6, 102, 106));
++  assert.equal(w.from, 1200);
++});
+-- 
+2.43.0
+

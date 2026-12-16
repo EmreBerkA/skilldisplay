@@ -2,30 +2,30 @@
   "skill": "Matt Pocock Skills",
   "meta": "Claude skill · Development",
   "color": "#cbb44a",
-  "request": "Flag the dives where I didn't rest long enough before going down again.",
+  "request": "Tell me when my starter is ready to bake with.",
   "process": {
     "files": [
-      "rest-check/grilling.md",
-      "rest-check/spec.md",
-      "rest-check/issues/01…03",
-      "test/rest-check.test.js",
-      "rest-check/review.md"
+      ".scratch/…/grilling.md",
+      ".scratch/…/spec.md",
+      ".scratch/…/issues/01…03",
+      "test/ready.test.js",
+      ".scratch/…/review.md"
     ],
-    "codeTitle": "src/session.js  (files under .scratch/)",
+    "codeTitle": "src/log.js  (after /code-review)",
     "code": [
-      "// Rest check (spec: .scratch/rest-check/spec.md)",
-      "const REST_FACTOR = 2; // rest at least twice the dive before",
-      "const rest = prev ? start - prev.end : null;",
-      "const needed = prev ? prev.time * REST_FACTOR : null;",
-      "dives.push({ n: …, rest, needed, short: prev ? rest < needed : false });"
+      "const DOUBLED = 2;   // ready once it has doubled since it was fed",
+      "const FALLEN = 0.9;  // over once it has fallen 10 % below its highest …",
+      "const from = firstOfTwo(s, ([, mm]) => mm >= DOUBLED * fed);",
+      "  : firstOfTwo(s, ([t, mm], i) => t > from && mm <= FALLEN * top[i]);",
+      "// the highest level held for two readings in a row, so one wobble …"
     ],
     "renderTitle": "Check",
     "command": "$ node --test",
-    "done": "# tests 7 · pass 7 · fail 0"
+    "done": "# tests 10 · pass 10 · fail 0"
   },
   "timing": {
-    "typeCps": 48,
+    "typeCps": 34,
     "hold": 1.6,
-    "workFor": 2.0
+    "workFor": 2.2
   }
 }

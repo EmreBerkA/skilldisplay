@@ -1,22 +1,11 @@
 <!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
-<title>Halocline</title>
+<title>Proofline</title>
 <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<header>
-  <h1>Halocline</h1>
-  <p id="site"></p>
-  <dl>
-    <div><dt>Deepest</dt><dd id="max"></dd></div>
-    <div><dt>Session</dt><dd id="len"></dd></div>
-  </dl>
-</header>
+<header><h1>Proofline</h1><span id="jar"></span></header>
 <main>
-  <svg id="profile" role="img" aria-label="Depth over time"></svg>
+  <svg viewBox="0 0 1160 490" role="img" aria-label="Starter height over time"></svg>
+  <ol id="feedings"></ol>
 </main>
-<script type="module">import { mount } from './src/app.js'; mount();</script>
-</body>
-</html>
+<script type="module" src="src/app.js"></script>

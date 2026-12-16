@@ -1,0 +1,260 @@
+From 6b1804b470aaa4ebad3c0f65019be6ac58c0fa9c Mon Sep 17 00:00:00 2001
+From: demo <demo@example.invalid>
+Date: Wed, 16 Dec 2026 02:04:03 +0000
+Subject: [PATCH 2/7] grill-me, to-spec, to-tickets: ready window
+
+---
+ .scratch/ready-window/grilling.md             | 81 +++++++++++++++++++
+ .../issues/01-ready-from-doubling.md          | 13 +++
+ .../issues/02-ready-ends-past-peak.md         | 12 +++
+ .../issues/03-not-ready-and-still-ready.md    | 12 +++
+ .scratch/ready-window/spec.md                 | 59 ++++++++++++++
+ run/session.md                                | 23 ++++++
+ 6 files changed, 200 insertions(+)
+ create mode 100644 .scratch/ready-window/grilling.md
+ create mode 100644 .scratch/ready-window/issues/01-ready-from-doubling.md
+ create mode 100644 .scratch/ready-window/issues/02-ready-ends-past-peak.md
+ create mode 100644 .scratch/ready-window/issues/03-not-ready-and-still-ready.md
+ create mode 100644 .scratch/ready-window/spec.md
+
+diff --git a/.scratch/ready-window/grilling.md b/.scratch/ready-window/grilling.md
+new file mode 100644
+index 0000000..f1a67bd
+--- /dev/null
++++ b/.scratch/ready-window/grilling.md
+@@ -0,0 +1,81 @@
++# /grill-me: "Tell me when my starter is ready to bake with."
++
++Facts looked up first (no questions to the user): the log has the starter's height in mm every 5 min, the room
++temperature, and a `fed` event per feeding. Three feedings in the sample: heights right after feeding 48.2, 50.7 and
++50.1 mm; peaks 116, 111.4 and 91.4 mm. The sensor wobbles by about ±0.5 mm between readings.
++
++## Round 1
++
++❓ **Q1 - What does "ready" mean?** (a) it has risen to twice the height it had right after feeding, (b) it is at
++its peak, (c) a fixed time after feeding.
++
++➡️ (a) Ready once it has **doubled**: height ≥ 2 × the fed height.
++
++User: yes.
++
++---
++
++❓ **Q2 - How should it tell you?** A notification needs a server and push; the app is a page you open. Show it on
++the chart as a band per feeding, plus a line "Ready 09:40–13:10" in the feeding list.
++
++➡️ In the app only, band + line. Notifications out of scope.
++
++User: yes.
++
++---
++
++❓ **Q3 - What is the "fed height"?** The reading at or right after the Fed tap.
++
++➡️ The first reading at or after the `fed` event.
++
++User: yes.
++
++## Round 2
++
++❓ **Q4 - When does "ready" end?** (a) at the peak, (b) when it sinks back below 2×, (c) once it has fallen 10 %
++below its highest point.
++
++➡️ (c): still fine to bake with just past the peak, not once it collapses.
++
++User: yes, 10 % is right for rye.
++
++---
++
++❓ **Q5 - Sensor wobble.** One reading over 2× by noise should not start it. Require **two readings in a row**
++(10 min) at or above 2×?
++
++➡️ Yes: two in a row; the window starts at the first of the two.
++
++User: yes.
++
++---
++
++❓ **Q6 - What if it never doubles?** Feeding 3 in the sample tops out at 1.8×. Show "Not ready · peaked at 1.8×"
++so you know to feed again or move it somewhere warmer?
++
++➡️ Yes, with the peak ratio to one decimal.
++
++User: yes.
++
++## Round 3
++
++❓ **Q7 - Wobble at the end too.** Use the same two-in-a-row rule for the 10 % drop, so one low reading does not end
++the window early?
++
++➡️ Yes; the window ends at the first of the two readings.
++
++User: yes.
++
++---
++
++❓ **Q8 - Still ready when the log ends** (the jar is rising right now)? Show "Ready since 09:40" with no end.
++
++➡️ Yes.
++
++User: yes.
++
++## Shared understanding
++
++Frontier empty. Ready = two readings in a row at ≥ 2 × the fed height, until two readings in a row 10 % below the
++highest point so far; never doubled → "Not ready · peaked at 1.8×"; still open at the end → "Ready since …". Shown
++as a band on the chart and a line per feeding. User confirmed.
+diff --git a/.scratch/ready-window/issues/01-ready-from-doubling.md b/.scratch/ready-window/issues/01-ready-from-doubling.md
+new file mode 100644
+index 0000000..3755cac
+--- /dev/null
++++ b/.scratch/ready-window/issues/01-ready-from-doubling.md
+@@ -0,0 +1,13 @@
++# 01: Ready from the moment it doubles
++
++**What to build:** after a feeding, the app shows when the starter became ready: the first of two readings in a row
++at twice its fed height. The chart shades from that moment to the end of the feeding; the feeding list says
++"Ready from 09:40".
++
++**Blocked by:** None (can start immediately).
++
++**Status:** ready-for-agent
++
++- [ ] `readyWindows(log)` gives `from` for each feeding that doubled
++- [ ] one reading over 2× followed by one under does not start the window
++- [ ] the band and the "Ready from" line show in the app
+diff --git a/.scratch/ready-window/issues/02-ready-ends-past-peak.md b/.scratch/ready-window/issues/02-ready-ends-past-peak.md
+new file mode 100644
+index 0000000..d3d3459
+--- /dev/null
++++ b/.scratch/ready-window/issues/02-ready-ends-past-peak.md
+@@ -0,0 +1,12 @@
++# 02: Ready ends once it falls 10 % below its peak
++
++**What to build:** the ready window closes at the first of two readings in a row at or below 90 % of the highest
++height so far. The band stops there; the line reads "Ready 09:40–13:10".
++
++**Blocked by:** 01 (Ready from the moment it doubles).
++
++**Status:** ready-for-agent
++
++- [ ] `readyWindows(log)` gives `until` for a feeding that fell back
++- [ ] one low reading does not end the window
++- [ ] the band and the line show the end time
+diff --git a/.scratch/ready-window/issues/03-not-ready-and-still-ready.md b/.scratch/ready-window/issues/03-not-ready-and-still-ready.md
+new file mode 100644
+index 0000000..68702c2
+--- /dev/null
++++ b/.scratch/ready-window/issues/03-not-ready-and-still-ready.md
+@@ -0,0 +1,12 @@
++# 03: Not ready, and still ready
++
++**What to build:** a feeding that never doubled reads "Not ready · peaked at 1.8×" and has no band; a window that is
++still open when the feeding (or the log) ends reads "Ready since 09:40".
++
++**Blocked by:** 02 (Ready ends once it falls 10 % below its peak).
++
++**Status:** ready-for-agent
++
++- [ ] `readyWindows(log)` gives `from: null` and the peak ratio for a feeding that never doubled
++- [ ] an open window gives `until: null`
++- [ ] both lines show in the app
+diff --git a/.scratch/ready-window/spec.md b/.scratch/ready-window/spec.md
+new file mode 100644
+index 0000000..7f0f26c
+--- /dev/null
++++ b/.scratch/ready-window/spec.md
+@@ -0,0 +1,59 @@
++# Spec: Ready to bake
++
++**Status:** ready-for-agent
++
++## Problem Statement
++
++I feed my starter and then guess when it is ready to bake with. I check the jar, eyeball the rubber band, and
++either bake too early (it has not doubled, the bread comes out dense) or too late (it has already collapsed). The app
++draws the rise but does not tell me when the starter was or is ready.
++
++## Solution
++
++For every feeding the app shows the **ready window**: from the moment the starter has doubled since it was fed, until
++it has fallen 10 % below its highest point. It is a band on the chart and a line in the feeding list. A feeding that
++never doubled says so, with how high it got. A window still open at the end of the log says "Ready since …".
++
++## User Stories
++
++1. As a baker, I want to see when my starter doubled after a feeding, so that I know when I could start a dough.
++2. As a baker, I want to see when it stopped being ready, so that I do not bake with a collapsed starter.
++3. As a baker, I want the ready window drawn on the rise curve, so that I see it in context with the rise.
++4. As a baker, I want a line per feeding with the window's clock times, so that I can read it at a glance.
++5. As a baker, I want a feeding that never doubled marked "Not ready" with its peak ratio, so that I know to feed
++   again or warm the jar.
++6. As a baker, I want a window that is still open to say "Ready since …", so that I can start a dough right now.
++7. As a baker, I want one wobbly reading not to start the window, so that I do not start a dough too early.
++8. As a baker, I want one low reading not to end the window, so that I am not told too early that it is over.
++9. As a baker, I want "doubled" measured from the height right after feeding, so that a different amount in the
++   jar each time still gives the right answer.
++
++## Implementation Decisions
++
++- One new pure function in the log module: `readyWindows(log)` returns one entry per feeding, in order:
++  `{ n, from, until, peakRatio }`. `from` and `until` are unix seconds or `null`; `peakRatio` is the highest
++  height over the fed height.
++- Fed height: the first reading at or after the `fed` event.
++- Start: the first of two readings in a row at ≥ 2 × the fed height.
++- End: the first of two readings in a row at or below 90 % of the highest height so far (the highest so far
++  includes the readings before the start). Not found before the next feeding or the end of the log → `until: null`.
++- Never doubled → `from: null`, `until: null`.
++- The chart draws a band from `from` to `until` (or to the feeding's last reading); the feeding list shows
++  "Ready 09:40–13:10", "Ready since 09:40" or "Not ready · peaked at 1.8×".
++
++## Testing Decisions
++
++- Agreed seam (confirmed with the user): `readyWindows(log)` only. No tests for the chart drawing; it is checked in
++  the browser.
++- Good tests use small hand-written logs with known answers and only look at what `readyWindows` returns.
++- Prior art: `test/log.test.js` (hand-written logs for `feedings` and `peak`).
++
++## Out of Scope
++
++- Notifications or alarms.
++- Adjusting the rule for temperature or flour type; the 2× and 10 % are fixed.
++- Predicting when the window will start.
++
++## Further Notes
++
++The sample log's third feeding peaks at 1.8× and is the "Not ready" case.
+diff --git a/run/session.md b/run/session.md
+index 5620f05..b7c7e5d 100644
+--- a/run/session.md
++++ b/run/session.md
+@@ -14,3 +14,26 @@ C. Domain docs: single-context, written without asking.
+ Neither CLAUDE.md nor AGENTS.md exists → asked which to create → user: CLAUDE.md.
+ Draft shown, accepted. Wrote CLAUDE.md (Agent skills block) and docs/agents/{issue-tracker,triage-labels,domain}.md
+ from the skill's seed templates.
++
++## /grill-me → grilling
++
++Request: "Tell me when my starter is ready to bake with."
++Facts looked up directly (this job runs without sub-agents; the skill asks for a sub-agent for fact finding).
++3 rounds, 8 questions, each with a recommended answer; the user accepted all 8 (Q4 with "10 % is right for rye").
++→ .scratch/ready-window/grilling.md
++
++## /to-spec
++
++Seam proposed: one new function at the highest point, `readyWindows(log)` (catches every rule from the grilling;
++misses the drawing, which is checked in the browser) → user: yes.
++Spec from the template: problem, solution, 9 user stories, implementation and testing decisions, out of scope;
++Status ready-for-agent. → .scratch/ready-window/spec.md
++
++## /to-tickets
++
++Proposed (title · blocked by · what it delivers):
++1. Ready from the moment it doubles · none · start of the window, band, "Ready from …"
++2. Ready ends once it falls 10 % below its peak · 1 · the end, "Ready 09:40–13:10"
++3. Not ready, and still ready · 2 · "Not ready · peaked at 1.8×" and "Ready since …"
++Asked granularity / edges / merge-split → user: approved as is.
++Published as local files (one per ticket): .scratch/ready-window/issues/01…03. No GitHub issues.
+-- 
+2.43.0
+

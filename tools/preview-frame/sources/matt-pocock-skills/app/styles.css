@@ -1,17 +1,15 @@
-@font-face { font-family: 'Schibsted Grotesk'; src: url(fonts/schibsted-grotesk.woff2) format('woff2'); font-weight: 400 900; }
-@font-face { font-family: 'Plex Mono'; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
-:root { --ground: #141413; --ink: #ecebe8; --muted: #9d9a93; --line: #2a2926; --water: #1d6f86; --deep: #0d2f3a; --warn: #ff6a3d; }
-* { box-sizing: border-box; margin: 0; }
-body { background: var(--ground); color: var(--ink); font: 18px/1.4 'Schibsted Grotesk', sans-serif; padding: 40px 56px; }
-header { display: flex; align-items: baseline; gap: 32px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
-h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; }
-#site { color: var(--muted); flex: 1; }
-dl { display: flex; gap: 36px; }
-dt { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
-dd { font: 500 26px 'Plex Mono', monospace; }
-#profile { width: 100%; margin-top: 32px; overflow: visible; }
-.grid line { stroke: var(--line); stroke-width: 1; }
-.grid text { fill: var(--muted); font: 15px 'Plex Mono', monospace; }
-.water { fill: url(#none) var(--deep); }
-.trace { fill: none; stroke: var(--water); stroke-width: 2.5; stroke-linejoin: round; }
-.surface { stroke: var(--ink); stroke-width: 1.5; }
+:root { --ground: #161513; --ink: #ecebe8; --muted: #8f8a80; --rise: #d9a55b; --grid: #2a2824; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.4 system-ui, sans-serif; }
+header { display: flex; gap: 16px; align-items: baseline; padding: 20px 40px; }
+h1 { margin: 0; font-size: 20px; }
+#jar { color: var(--muted); }
+main { padding: 0 40px; }
+svg { width: 100%; height: auto; }
+.grid { stroke: var(--grid); }
+.axis, .fedlabel { fill: var(--muted); font: 12px ui-monospace, monospace; }
+.fill { fill: var(--rise); opacity: .14; }
+.line { fill: none; stroke: var(--rise); stroke-width: 2; }
+.fed { stroke: var(--muted); stroke-dasharray: 3 4; }
+.peak { fill: var(--ink); }
+#feedings { color: var(--muted); }
+#feedings b { color: var(--ink); font-weight: 600; }
