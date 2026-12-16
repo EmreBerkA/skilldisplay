@@ -99,6 +99,12 @@ node tools/preview-frame/record.mjs tools/preview-frame/configs/kami.json --resu
   --crf 18 --master /tmp/kami-explainer.mkv --out public/previews/kami-explainer.webm
 ```
 
+## Preview v2 (2026-12-16): code scene fix
+
+The explainer's "Kami at work" scene had the first file name, `one-pager/kelda-one-pager.html + content.json` (45 characters, about 536 px in 19 px Plex Mono), running past the 380 px files column into the code column at x = 510 (layout px, 1280x720). The frame's layout is shared, so the fix is in `configs/kami.json`: the first entry is now `one-pager/kelda-one-pager.html` and the last `content.json + *.pdf + *.png` (every document folder holds its `content.json`, PDF and page images). Widest file line now ends at x = 445, 65 px clear of the code. Nothing else changed: copy of the code lines, timing, colours, type, the result film.
+
+Rebuilt from this source as described above (same pins, same font stand-in; deliver results identical), then only the explainer was re-recorded (`--crf 18`, two-pass VP9). The card `kami.webm` and poster `kami.jpg` show the result film only and were left as they were. Check: every text box in part 2 measured at every frame for overlap and clipping (none), and the request scene is bit-identical to v1.
+
 ## npm packages
 
 | Package | Version | Used for |

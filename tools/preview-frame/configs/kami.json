@@ -5,11 +5,11 @@
   "request": "Kelda Mill's autumn cloth launch, from my notes and cloth renders: a one-pager, a letter to tailors, a deck and social cards.",
   "process": {
     "files": [
-      "one-pager/kelda-one-pager.html + content.json",
+      "one-pager/kelda-one-pager.html",
       "letter/kelda-letter.html",
       "slides/kelda-open-day.html",
       "cards/kelda-cards.html",
-      "*.pdf + page images"
+      "content.json + *.pdf + *.png"
     ],
     "codeTitle": "one-pager/kelda-one-pager.html",
     "code": [
