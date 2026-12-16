@@ -2,7 +2,7 @@
   "skill": "Ponytail",
   "meta": "Claude skill · Development",
   "color": "#cbb44a",
-  "request": "Show each end's group centre on the target and how far off it is.",
+  "request": "Mark each end's group centre on the target and say how far off centre it is.",
   "process": {
     "files": [
       "~/.claude/.ponytail-active  (full)",

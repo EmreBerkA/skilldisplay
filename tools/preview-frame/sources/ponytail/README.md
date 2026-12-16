@@ -56,10 +56,10 @@ All in a scratch folder, with `HOME`, `CLAUDE_CONFIG_DIR` and `XDG_CONFIG_HOME` 
 - `app/`: the Endtally app before the request (`index.html`, `styles.css`, `src/` end view, scoring, scoresheet;
   `test/`; `tools/make-session.js`, the seeded session generator, run with seed 5 → `data/session.json`).
 - `patches/`: the two branches as `git format-patch` output against `app/`.
-- `app/film/`: `card.html` (the result film; every frame a pure function of time, it mounts the real app twice with
-  the Ponytail branch applied and draws the diff figures from `diffs.json`), `render.mjs` (one PNG per frame with the
-  machine's Playwright Chromium), `extract.mjs` (writes `diffs.json` from both branches and the measure files),
-  `measure.mjs` (step 2).
+- `app/film/`: `card.html` (the result film, v2 order: effect, how, evidence; every frame a pure function of time;
+  it mounts the real app twice with the Ponytail branch applied and draws the diff figures from `diffs.json`),
+  `render.mjs` (one PNG per frame with the machine's Playwright Chromium), `extract.mjs` (writes `diffs.json` from both
+  branches and the measure files), `measure.mjs` (step 2).
 - `run/`: the review, the debt ledger and the band measurements from this run.
 
 ## Images
@@ -74,6 +74,26 @@ and NOAA have been refused by this sandbox on earlier runs).
 Archivo (variable, with width axis) `@fontsource-variable/archivo@5.3.0` and IBM Plex Mono
 `@fontsource/ibm-plex-mono@5.3.0`, both OFL, installed with `--ignore-scripts` and copied to `app/fonts/`
 (git-ignored).
+
+## Film structure (v2, 2026-12-16)
+
+Emre's feedback (2026-12-14): the minimal result came at the end; for Development skills the film must open on the
+skill's effect and say plainly what it does, then show how, then the evidence. `card.html` (12.0 s) now runs:
+
+1. **Effect, 0–4.0 s.** Headline "Ponytail keeps the code to what the task needs." with the request beside it
+   ("One request, built two ways"). Over-built `+503 −2` (lines added in 14 files, 18 new definitions) next to Ponytail
+   `+13 −2` (3 files, 0 new definitions), counted up within 1.7 s over the line wall (one bar per real added line, both
+   on the same scale), and "Same result in the app from both: group centre 10.9 cm at 8 o'clock" (read from the app).
+2. **How, 4.0–8.0 s.** The Ponytail block moves to the top left (reuse 100 %), the real hunk of `src/app.js` at 48 px,
+   then three notes lit in step with the code: the 5 reused helpers highlighted, no new function, file or setting, the
+   `shortcut:` comment marking the known limit.
+3. **Evidence, 8.0–12.0 s.** The app: end 7's six arrows land and the new centre ring follows them, the readout row
+   marked; beside it, checked in this run: the readout value, the 6 existing tests passing (`node --test`), 1 shortcut
+   with its trigger (`/ponytail-debt`), "Over-built: 2 must-fix, 490 lines to cut" (`/ponytail-review`). Fades to the
+   ground so the loop restarts on the effect.
+
+The explainer opens on part 1 of the film (frames 0–119, 4.0 s), crossfades (0.3 s) into the shared frame (request,
+"Ponytail at work", result) whose result clip is the film from 4.4 s (frames 132–359).
 
 ## Rebuild
 
@@ -96,8 +116,18 @@ ffmpeg -framerate 30 -i frames/f%04d.png -an \
   -vf "scale=1280:720:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p" \
   -c:v libvpx-vp9 -crf 18 -b:v 0 -row-mt 1 -deadline good -cpu-used 1 \
   -color_primaries bt709 -color_trc iec61966-2-1 -colorspace bt709 -color_range tv ponytail.webm
-ffmpeg -i frames/f0359.png -vf scale=1280:720:flags=lanczos -q:v 4 ponytail.jpg
-# explainer, from the repo root
-node tools/preview-frame/record.mjs tools/preview-frame/configs/ponytail.json --result /tmp/pt/app/result.mp4 \
-  --size 1920x1080 --crf 12 --out public/previews/ponytail-explainer.webm
+ffmpeg -i frames/f0105.png -vf scale=1280:720:flags=lanczos -q:v 4 ponytail.jpg   # 3.5 s, the effect
+# explainer: opener = film frames 0-119; result clip = film from frame 132
+ffmpeg -framerate 30 -i frames/f%04d.png -frames:v 120 -c:v libx264rgb -qp 0 -preset veryfast opener.mkv
+ffmpeg -framerate 30 -start_number 132 -i frames/f%04d.png -frames:v 228 \
+  -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -crf 10 -preset slow \
+  -color_primaries bt709 -color_trc iec61966-2-1 -colorspace bt709 result_tail.mp4
+# from the repo root: the frame with the tail as its result, kept as a lossless master
+node tools/preview-frame/record.mjs tools/preview-frame/configs/ponytail.json --result /tmp/pt/app/result_tail.mp4 \
+  --size 1920x1080 --crf 20 --master /tmp/frame_master.mkv --out /tmp/frame_only.webm
+ffmpeg -i /tmp/pt/app/opener.mkv -i /tmp/frame_master.mkv -filter_complex \
+  "[0:v]format=gbrp,settb=1/30,setpts=N[a];[1:v]format=gbrp,settb=1/30,setpts=N[b];[a][b]xfade=transition=fade:duration=0.3:offset=3.7,format=gbrp" \
+  -c:v libx264rgb -qp 0 -preset veryfast -r 30 /tmp/expl_master.mkv
+node tools/preview-frame/record.mjs --reencode /tmp/expl_master.mkv --size 1920x1080 --crf 12 \
+  --out public/previews/ponytail-explainer.webm   # two-pass VP9
 ```
