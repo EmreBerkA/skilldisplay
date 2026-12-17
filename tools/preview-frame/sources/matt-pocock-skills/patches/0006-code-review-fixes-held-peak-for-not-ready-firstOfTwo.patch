@@ -1,0 +1,437 @@
+From f51739a8a70aa62ec2d10545dd732fd978492476 Mon Sep 17 00:00:00 2001
+From: demo <demo@example.invalid>
+Date: Wed, 16 Dec 2026 02:06:04 +0000
+Subject: [PATCH 6/7] code-review fixes: held peak for not-ready, firstOfTwo,
+ named rules
+
+---
+ .scratch/ready-window/review.md | 47 +++++++++++++++++++
+ run/final.txt                   | 32 +++++++------
+ run/review-green.txt            | 70 ++++++++++++++++++++++++++++
+ run/review-red.txt              | 81 +++++++++++++++++++++++++++++++++
+ run/session.md                  | 19 ++++++++
+ src/app.js                      |  2 +-
+ src/log.js                      | 36 +++++++++------
+ test/ready.test.js              |  7 ++-
+ 8 files changed, 264 insertions(+), 30 deletions(-)
+ create mode 100644 .scratch/ready-window/review.md
+ create mode 100644 run/review-green.txt
+ create mode 100644 run/review-red.txt
+
+diff --git a/.scratch/ready-window/review.md b/.scratch/ready-window/review.md
+new file mode 100644
+index 0000000..287f81d
+--- /dev/null
++++ b/.scratch/ready-window/review.md
+@@ -0,0 +1,47 @@
++# /code-review since `main`
++
++Fixed point: `main` (6b1804b). Diff: `git diff main...HEAD`. Commits:
++
++- b421f9d 01: ready from the moment it doubles
++- 88e8037 02: ready ends once it falls 10 % below its peak
++- f26c1b3 03: not ready, and still ready
++
++Spec source: `.scratch/ready-window/spec.md` and the three tickets (no issue references in the commits; found under
++`.scratch/` by feature name). Standards sources: none documented (no CODING_STANDARDS.md or CONTRIBUTING.md;
++CLAUDE.md only configures the skills), so the smell baseline alone.
++
++This job has no sub-agents: the two axes were written one after the other, Standards first, each from the diff
++alone. Not merged or reranked.
++
++## Standards
++
++Judgement calls only (baseline smells; no documented standard to break):
++
++1. **Possible Duplicated Code** (`src/log.js`, `readyWindows`): the "two readings in a row" loop appears twice,
++   once for the start and once for the end, with only the test changed. → extract one helper that finds the first of
++   two readings meeting a test; call it from both.
++2. **Possible Mysterious Name** (`src/log.js`): `2 * fed` and `0.9 * top` are the spec's two rules but have no name;
++   a reader has to know the spec to read them. → name them (`DOUBLED = 2`, `FALLEN = 0.9`).
++
++## Spec
++
++(a) Missing or partial: none.
++(b) Not asked for: none.
++(c) Looks implemented but wrong: **user story 5** ("a feeding that never doubled marked 'Not ready' with its peak
++ratio"). `peakRatio` comes from the single highest reading, while "ready" needs two readings in a row (spec: "Start:
++the first of two readings in a row at ≥ 2 × the fed height"). A feeding whose one wobbly reading crosses 2× is
++correctly not ready, but the app says **"Not ready · peaked at 2.0×"**. Reproduced: a jar fed at 50 mm reading
++80, 99, 101, 99, 90 gives `{ from: null, peakRatio: 2.02 }` → "Not ready · peaked at 2.0×". The same happens for
++a true peak of 1.95× or more, which rounds to 2.0.
++
++Summary: Standards 2 findings (both judgement calls; worst: the duplicated two-in-a-row loop). Spec 1 finding
++(worst: "Not ready · peaked at 2.0×" contradicts itself).
++
++## Fixed (user: fix all three)
++
++- Spec (c): the peak ratio now uses the same two-in-a-row rule (the highest level held for two readings) and the app
++  rounds it down, so a not-ready feeding always reads below 2.0×. Test first: RED, then GREEN.
++- Standards 1 and 2: `firstOfTwo(samples, test)` helper, `DOUBLED` and `FALLEN` named. Tests stay green.
++- Ticket 03's own test expected the single highest reading (91 of 50 → 1.82); with the held peak it is 88 → 1.76,
++  so that literal was changed with the fix. 10 tests pass. The sample session's feeding 3 now reads "Not ready ·
++  peaked at 1.8×" (held 1.82×).
+diff --git a/run/final.txt b/run/final.txt
+index 99837ee..f40831d 100644
+--- a/run/final.txt
++++ b/run/final.txt
+@@ -2,63 +2,69 @@ TAP version 13
+ # Subtest: a feeding runs until the next one
+ ok 1 - a feeding runs until the next one
+   ---
+-  duration_ms: 0.94355
++  duration_ms: 0.896112
+   type: 'test'
+   ...
+ # Subtest: peak is the highest sample
+ ok 2 - peak is the highest sample
+   ---
+-  duration_ms: 0.211377
++  duration_ms: 0.15896
+   type: 'test'
+   ...
+ # Subtest: clock shows hh:mm
+ ok 3 - clock shows hh:mm
+   ---
+-  duration_ms: 0.21166
++  duration_ms: 0.207512
+   type: 'test'
+   ...
+ # Subtest: ready from the first of two readings at twice the fed height
+ ok 4 - ready from the first of two readings at twice the fed height
+   ---
+-  duration_ms: 0.719435
++  duration_ms: 0.69034
+   type: 'test'
+   ...
+ # Subtest: one wobbly reading over twice the fed height does not start it
+ ok 5 - one wobbly reading over twice the fed height does not start it
+   ---
+-  duration_ms: 0.195931
++  duration_ms: 0.152715
+   type: 'test'
+   ...
+ # Subtest: ready ends at the first of two readings 10 % below the highest so far
+ ok 6 - ready ends at the first of two readings 10 % below the highest so far
+   ---
+-  duration_ms: 0.133747
++  duration_ms: 0.98549
+   type: 'test'
+   ...
+ # Subtest: one low reading does not end it
+ ok 7 - one low reading does not end it
+   ---
+-  duration_ms: 0.844415
++  duration_ms: 0.173998
+   type: 'test'
+   ...
+ # Subtest: a feeding that never doubles is not ready and keeps its peak ratio
+ ok 8 - a feeding that never doubles is not ready and keeps its peak ratio
+   ---
+-  duration_ms: 0.597406
++  duration_ms: 0.526458
+   type: 'test'
+   ...
+ # Subtest: a window still open at the end of the log has no end
+ ok 9 - a window still open at the end of the log has no end
+   ---
+-  duration_ms: 0.266581
++  duration_ms: 0.095789
+   type: 'test'
+   ...
+-1..9
+-# tests 9
++# Subtest: one wobbly reading over 2x does not count as the peak of a feeding that never doubled
++ok 10 - one wobbly reading over 2x does not count as the peak of a feeding that never doubled
++  ---
++  duration_ms: 0.12849
++  type: 'test'
++  ...
++1..10
++# tests 10
+ # suites 0
+-# pass 9
++# pass 10
+ # fail 0
+ # cancelled 0
+ # skipped 0
+ # todo 0
+-# duration_ms 63.969828
++# duration_ms 56.089197
+diff --git a/run/review-green.txt b/run/review-green.txt
+new file mode 100644
+index 0000000..f40831d
+--- /dev/null
++++ b/run/review-green.txt
+@@ -0,0 +1,70 @@
++TAP version 13
++# Subtest: a feeding runs until the next one
++ok 1 - a feeding runs until the next one
++  ---
++  duration_ms: 0.896112
++  type: 'test'
++  ...
++# Subtest: peak is the highest sample
++ok 2 - peak is the highest sample
++  ---
++  duration_ms: 0.15896
++  type: 'test'
++  ...
++# Subtest: clock shows hh:mm
++ok 3 - clock shows hh:mm
++  ---
++  duration_ms: 0.207512
++  type: 'test'
++  ...
++# Subtest: ready from the first of two readings at twice the fed height
++ok 4 - ready from the first of two readings at twice the fed height
++  ---
++  duration_ms: 0.69034
++  type: 'test'
++  ...
++# Subtest: one wobbly reading over twice the fed height does not start it
++ok 5 - one wobbly reading over twice the fed height does not start it
++  ---
++  duration_ms: 0.152715
++  type: 'test'
++  ...
++# Subtest: ready ends at the first of two readings 10 % below the highest so far
++ok 6 - ready ends at the first of two readings 10 % below the highest so far
++  ---
++  duration_ms: 0.98549
++  type: 'test'
++  ...
++# Subtest: one low reading does not end it
++ok 7 - one low reading does not end it
++  ---
++  duration_ms: 0.173998
++  type: 'test'
++  ...
++# Subtest: a feeding that never doubles is not ready and keeps its peak ratio
++ok 8 - a feeding that never doubles is not ready and keeps its peak ratio
++  ---
++  duration_ms: 0.526458
++  type: 'test'
++  ...
++# Subtest: a window still open at the end of the log has no end
++ok 9 - a window still open at the end of the log has no end
++  ---
++  duration_ms: 0.095789
++  type: 'test'
++  ...
++# Subtest: one wobbly reading over 2x does not count as the peak of a feeding that never doubled
++ok 10 - one wobbly reading over 2x does not count as the peak of a feeding that never doubled
++  ---
++  duration_ms: 0.12849
++  type: 'test'
++  ...
++1..10
++# tests 10
++# suites 0
++# pass 10
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 56.089197
+diff --git a/run/review-red.txt b/run/review-red.txt
+new file mode 100644
+index 0000000..8445ab0
+--- /dev/null
++++ b/run/review-red.txt
+@@ -0,0 +1,81 @@
++TAP version 13
++# Subtest: ready from the first of two readings at twice the fed height
++ok 1 - ready from the first of two readings at twice the fed height
++  ---
++  duration_ms: 0.70234
++  type: 'test'
++  ...
++# Subtest: one wobbly reading over twice the fed height does not start it
++ok 2 - one wobbly reading over twice the fed height does not start it
++  ---
++  duration_ms: 0.144568
++  type: 'test'
++  ...
++# Subtest: ready ends at the first of two readings 10 % below the highest so far
++ok 3 - ready ends at the first of two readings 10 % below the highest so far
++  ---
++  duration_ms: 0.12514
++  type: 'test'
++  ...
++# Subtest: one low reading does not end it
++ok 4 - one low reading does not end it
++  ---
++  duration_ms: 0.987255
++  type: 'test'
++  ...
++# Subtest: a feeding that never doubles is not ready and keeps its peak ratio
++ok 5 - a feeding that never doubles is not ready and keeps its peak ratio
++  ---
++  duration_ms: 0.633515
++  type: 'test'
++  ...
++# Subtest: a window still open at the end of the log has no end
++ok 6 - a window still open at the end of the log has no end
++  ---
++  duration_ms: 0.096085
++  type: 'test'
++  ...
++# Subtest: one wobbly reading over 2x does not count as the peak of a feeding that never doubled
++not ok 7 - one wobbly reading over 2x does not count as the peak of a feeding that never doubled
++  ---
++  duration_ms: 0.855721
++  type: 'test'
++  location: '/tmp/proofline/test/ready.test.js:41:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    Expected values to be strictly deep-equal:
++    + actual - expected
++    
++      [
++        null,
++    +   2.02
++    -   1.98
++      ]
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected:
++    0: ~
++    1: 1.98
++  actual:
++    0: ~
++    1: 2.02
++  operator: 'deepStrictEqual'
++  stack: |-
++    TestContext.<anonymous> (file:///tmp/proofline/test/ready.test.js:43:10)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++1..7
++# tests 7
++# suites 0
++# pass 6
++# fail 1
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 50.696916
+diff --git a/run/session.md b/run/session.md
+index b7c7e5d..6e94cb4 100644
+--- a/run/session.md
++++ b/run/session.md
+@@ -37,3 +37,22 @@ Proposed (title · blocked by · what it delivers):
+ 3. Not ready, and still ready · 2 · "Not ready · peaked at 1.8×" and "Ready since …"
+ Asked granularity / edges / merge-split → user: approved as is.
+ Published as local files (one per ticket): .scratch/ready-window/issues/01…03. No GitHub issues.
++
++## /implement → tdd (branch ready-window)
++
++Seam: `readyWindows(log)` only, as agreed in /to-spec. One test, then the minimal code, per slice:
++- 01 (t01-red, t01-green): RED `readyWindows` not exported → GREEN with a single-reading check. Second slice, the
++  wobble (t01b): RED (expected 1200, actual 600) → GREEN with two readings in a row. Band + "Ready from …" in the app.
++- 02 (t02-red, t02-green): RED (`until` undefined). The test's hand-worked literal was wrong (2100; the spec says
++  "at or below 90 %", so 108 of a 120 peak already counts: 1800), corrected before GREEN. GREEN. The one-low-reading
++  test (t02b) passed at once: the two-in-a-row check was already there; kept as a guard. "Ready 09:40–12:35".
++- 03 (t03-red, t03-green): RED (`peakRatio` undefined) → GREEN; the open window test passed with it.
++  "Not ready · peaked at 1.8×", "Ready since …". 9 tests pass.
++
++## /code-review since main
++
++Standards (smell baseline, no documented standards): 2 judgement calls (duplicated two-in-a-row loop, unnamed 2 and
++0.9). Spec: 1 finding, user story 5: a not-ready feeding could read "Not ready · peaked at 2.0×" (reproduced:
++50 → 80, 99, 101, 99, 90 gave peakRatio 2.02). Axes written one after the other (no sub-agents).
++User: fix all three. Review fix test first (review-red → review-green), helper + names; ticket 03's literal 1.82 →
++1.76 with the new held peak. 10 tests pass. → .scratch/ready-window/review.md
+diff --git a/src/app.js b/src/app.js
+index 1d09904..605b927 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -10,7 +10,7 @@ const sc = drawJar(svg, log, box);
+ drawReady(svg, log, sc, box, windows);
+ 
+ function readyLine(w) {
+-  if (w.from == null) return `<span class="no">Not ready · peaked at ${w.peakRatio.toFixed(1)}×</span>`;
++  if (w.from == null) return `<span class="no">Not ready · peaked at ${(Math.floor(w.peakRatio * 10) / 10).toFixed(1)}×</span>`;
+   if (w.until == null) return `<span class="ok">Ready since ${clock(w.from)}</span>`;
+   return `<span class="ok">Ready ${clock(w.from)}–${clock(w.until)}</span>`;
+ }
+diff --git a/src/log.js b/src/log.js
+index b36a887..17f0d76 100644
+--- a/src/log.js
++++ b/src/log.js
+@@ -19,24 +19,30 @@ export function peak(samples) {
+ export const clock = t => new Date(t * 1000).toISOString().slice(11, 16);
+ export const hours = s => `${Math.floor(s / 3600)}:${String(Math.round((s % 3600) / 60)).padStart(2, '0')}`;
+ 
++const DOUBLED = 2;   // ready once it has doubled since it was fed
++const FALLEN = 0.9;  // over once it has fallen 10 % below its highest point so far
++
++/** Time of the first of two readings in a row that both pass `test`, or null. */
++function firstOfTwo(samples, test) {
++  for (let i = 0; i + 1 < samples.length; i++) {
++    if (test(samples[i], i) && test(samples[i + 1], i + 1)) return samples[i][0];
++  }
++  return null;
++}
++
+ /** The ready window of each feeding (spec: .scratch/ready-window/spec.md). */
+ export function readyWindows(log) {
+   return feedings(log).map(f => {
+-    const fed = f.samples[0][1];
+     const s = f.samples;
+-    let from = null;
+-    for (let i = 0; i + 1 < s.length; i++) {
+-      if (s[i][1] >= 2 * fed && s[i + 1][1] >= 2 * fed) { from = s[i][0]; break; }
+-    }
+-    let until = null;
+-    if (from != null) {
+-      let top = 0;
+-      for (let i = 0; i + 1 < s.length; i++) {
+-        top = Math.max(top, s[i][1]);
+-        if (s[i][0] > from && s[i][1] <= 0.9 * top && s[i + 1][1] <= 0.9 * top) { until = s[i][0]; break; }
+-      }
+-    }
+-    const peakRatio = Math.round(peak(s).mm / fed * 100) / 100;
+-    return { n: f.n, from, until, peakRatio };
++    const fed = s[0][1];
++    const from = firstOfTwo(s, ([, mm]) => mm >= DOUBLED * fed);
++    const top = [];
++    s.forEach(([, mm], i) => top.push(Math.max(mm, top[i - 1] ?? 0)));
++    const until = from == null ? null
++      : firstOfTwo(s, ([t, mm], i) => t > from && mm <= FALLEN * top[i]);
++    // the highest level held for two readings in a row, so one wobble is not a peak
++    let held = 0;
++    for (let i = 0; i + 1 < s.length; i++) held = Math.max(held, Math.min(s[i][1], s[i + 1][1]));
++    return { n: f.n, from, until, peakRatio: Math.round(held / fed * 100) / 100 };
+   });
+ }
+diff --git a/test/ready.test.js b/test/ready.test.js
+index b2095e9..9070815 100644
+--- a/test/ready.test.js
++++ b/test/ready.test.js
+@@ -30,10 +30,15 @@ test('one low reading does not end it', () => {
+ 
+ test('a feeding that never doubles is not ready and keeps its peak ratio', () => {
+   const [w] = readyWindows(jar(50, 70, 85, 91, 88, 80));
+-  assert.deepEqual([w.from, w.until, w.peakRatio], [null, null, 1.82]);
++  assert.deepEqual([w.from, w.until, w.peakRatio], [null, null, 1.76]);
+ });
+ 
+ test('a window still open at the end of the log has no end', () => {
+   const [w] = readyWindows(jar(50, 80, 100, 110, 120, 118));
+   assert.deepEqual([w.from, w.until], [600, null]);
+ });
++
++test('one wobbly reading over 2x does not count as the peak of a feeding that never doubled', () => {
++  const [w] = readyWindows(jar(50, 80, 99, 101, 99, 90));
++  assert.deepEqual([w.from, w.peakRatio], [null, 1.98]);
++});
+-- 
+2.43.0
+

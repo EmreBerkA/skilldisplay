@@ -1,0 +1,190 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- The result film: ringlog.sql on the left is read table by table while the
+     finished ringlog.drawio (drawn by render.js) assembles on its sheet; then the
+     sheet fills the frame and a camera walks the diagram. Every state is a pure
+     function of time: window.seek(t). film.mjs fills the three placeholders. -->
+<style>
+/*FONTS*/
+html,body{margin:0;background:#141413;overflow:hidden}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#141413}
+#code{position:absolute;left:64px;top:0;width:440px;height:720px;overflow:hidden;
+  font:400 11.5px/17px 'JetBrains Mono';color:#d9d4ca;white-space:pre}
+#code .file{position:absolute;left:0;top:58px;font-size:11px;color:#8d877d;letter-spacing:.4px}
+#code .file b{color:#e6e1d7;font-weight:700}
+#view{position:absolute;left:0;right:0;top:96px;bottom:0;overflow:hidden}
+#lines{position:absolute;left:0;top:0;right:0}
+#lines .ln{height:17px;padding-left:14px;position:relative}
+#lines .kw{color:#9d9a93}
+#lines .tn{color:#f1ece2;font-weight:700}
+#lines .ty{color:#8d877d}
+#lines .rf{color:#d77b52}
+#lines .cm{color:#6b665e}
+#bar{position:absolute;left:0;width:2px;background:#d36a3d}
+#codefade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#14141300,#141413)}
+#codefadeTop{position:absolute;left:0;right:0;top:0;height:28px;background:linear-gradient(#141413,#14141300)}
+#sheet{position:absolute;overflow:hidden;background:#f2ede2;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+#sheet svg{position:absolute;left:0;top:0}
+#dip{position:absolute;inset:0;background:#141413;pointer-events:none}
+</style></head>
+<body><div id="stage">
+  <div id="code"><div class="file"><b>ringlog.sql</b>&nbsp;&nbsp;·&nbsp;&nbsp;11 tables</div><div id="view"><div id="lines"></div><div id="bar"></div><div id="codefadeTop"></div><div id="codefade"></div></div></div>
+  <div id="sheet"><svg id="svg" xmlns="http://www.w3.org/2000/svg"><g id="cam"></g></svg></div>
+  <div id="dip"></div>
+</div>
+<script type="module">
+/*RENDER_JS*/
+const XML = /*DRAWIO*/;
+const SQL = /*SQL*/;
+
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeIO = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeIOq = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+
+// ---- diagram ---------------------------------------------------------------
+const m = loadModel(XML);
+const B = bounds(m);
+const r = renderSVG(m);
+const cam = document.getElementById('cam');
+cam.innerHTML = `<rect x="${B.x - 400}" y="${B.y - 400}" width="${B.w + 800}" height="${B.h + 800}" fill="${m.background}"/>` +
+  r.edges.join('') + r.tables.join('') + r.texts.join('') + r.groups.join('');
+const tableOrder = [...SQL.matchAll(/CREATE TABLE (\w+)/g)].map((x) => x[1]);
+const tables = new Map(tableOrder.map((id) => [id, cam.querySelector(`g.table[data-cell="${id}"]`)]));
+const edges = [...cam.querySelectorAll('g.edge')];
+// edges in the order their FK table appears
+edges.sort((a, b) => tableOrder.indexOf(a.dataset.cell.split('_').slice(1, -2).join('_')) - tableOrder.indexOf(b.dataset.cell.split('_').slice(1, -2).join('_')));
+for (const e of edges) { const p = e.querySelector('.line'); const L = +e.dataset.len; p.style.strokeDasharray = `${L} ${L}`; }
+const texts = [...cam.querySelectorAll('g.text')];
+const legend = [...cam.querySelectorAll('g.group')];   // legend swatches (plain cells)
+
+// ---- source ----------------------------------------------------------------
+const linesEl = document.getElementById('lines');
+const srcLines = SQL.split('\n').filter((l, i, a) => !(l === '' && a[i - 1] === ''));
+const blockStart = [];
+srcLines.forEach((l, i) => {
+  const d = document.createElement('div');
+  d.className = 'ln';
+  let h = l.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  if (/^\s*--/.test(l)) h = `<span class="cm">${h}</span>`;
+  else {
+    h = h.replace(/^CREATE TABLE (\w+)/, '<span class="kw">CREATE TABLE</span> <span class="tn">$1</span>')
+      .replace(/\b(INTEGER|VARCHAR\(\d+\)|NUMERIC\([\d,]+\)|SMALLINT|TIMESTAMP|DATE|CHAR\(\d\)|BOOLEAN)/g, '<span class="ty">$1</span>')
+      .replace(/\b(PRIMARY KEY|NOT NULL|UNIQUE)\b/g, '<span class="kw">$1</span>')
+      .replace(/REFERENCES (\w+)\(id\)/, '<span class="rf">REFERENCES $1(id)</span>');
+  }
+  d.innerHTML = h || ' ';
+  if (/^CREATE TABLE/.test(l)) blockStart.push(i);
+  linesEl.appendChild(d);
+});
+const lineEls = [...linesEl.children];
+const LH = 17;
+const blockEnd = blockStart.map((s, i) => { let e = s; while (e < srcLines.length - 1 && !/^\);/.test(srcLines[e])) e++; return e; });
+
+// ---- timeline --------------------------------------------------------------
+const T0 = 0.35, STEP = 0.215;                 // table i is read at T0 + i*STEP
+const XA = 2.75, XB = 3.75;                    // sheet grows to full frame
+const EDGE0 = 2.75, ESTEP = 0.075, EDUR = 0.5;
+const DUR = 10.5;
+
+function sheetRect(t) {
+  const k = easeIO(seg(t, XA, XB));
+  const aw = 700, ah = aw * (B.h + 120) / (B.w + 120);
+  const a = { x: 536, y: (720 - ah) / 2 + 6, w: aw, h: ah };
+  const f = { x: 0, y: 0, w: 1280, h: 720 };
+  return { x: lerp(a.x, f.x, k), y: lerp(a.y, f.y, k), w: lerp(a.w, f.w, k), h: lerp(a.h, f.h, k), k };
+}
+function fit(w, h, pad) {
+  const z = Math.min((w - 2 * pad) / B.w, (h - 2 * pad) / B.h);
+  return { cx: B.x + B.w / 2, cy: B.y + B.h / 2, z };
+}
+// camera keys in diagram units, after the sheet is full (zoom in CSS px per unit)
+const FULL = fit(1280, 720, 34);
+const KEYS = [
+  [3.75, FULL],
+  [4.4, FULL],
+  [5.75, { cx: 430, cy: 410, z: 1.22 }],         // the rust tables: biometrics, captures, birds, recoveries
+  [6.05, { cx: 438, cy: 408, z: 1.232 }],         // a held beat that still drifts
+  [7.7, { cx: 1080, cy: 262, z: 1.40 }],        // birds -> species, rings -> ring_series
+  [7.95, { cx: 1088, cy: 262, z: 1.41 }],
+  [9.25, FULL],
+];
+function camAt(t, sheet) {
+  if (t <= KEYS[0][0]) return fit(sheet.w, sheet.h, lerp(30, 34, sheet.k));
+  for (let i = 0; i < KEYS.length - 1; i++) {
+    const [ta, a] = KEYS[i], [tb, b] = KEYS[i + 1];
+    if (t <= tb) {
+      const k = easeIO(seg(t, ta, tb));
+      // zoom in log space; centre follows the screen-space path so the move feels even
+      const z = Math.exp(lerp(Math.log(a.z), Math.log(b.z), k));
+      return { cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k), z };
+    }
+  }
+  return KEYS[KEYS.length - 1][1];
+}
+
+window.seek = (t) => {
+  // sheet + camera
+  const s = sheetRect(t);
+  const sheet = document.getElementById('sheet');
+  Object.assign(sheet.style, { left: s.x + 'px', top: s.y + 'px', width: s.w + 'px', height: s.h + 'px' });
+  const svg = document.getElementById('svg');
+  svg.setAttribute('width', s.w); svg.setAttribute('height', s.h);
+  const c = camAt(t, s);
+  cam.setAttribute('transform', `translate(${(s.w / 2).toFixed(3)} ${(s.h / 2).toFixed(3)}) scale(${c.z.toFixed(5)}) translate(${(-c.cx).toFixed(3)} ${(-c.cy).toFixed(3)})`);
+
+  // tables appear as their CREATE TABLE is read
+  tableOrder.forEach((id, i) => {
+    const g = tables.get(id);
+    const k = easeOut(seg(t, T0 + i * STEP, T0 + i * STEP + 0.34));
+    g.setAttribute('opacity', k.toFixed(3));
+    g.setAttribute('transform', `translate(0 ${((1 - k) * 14).toFixed(2)})`);
+    [...g.querySelectorAll('.row')].forEach((row, j) => {
+      row.setAttribute('opacity', easeOut(seg(t, T0 + i * STEP + 0.08 + j * 0.025, T0 + i * STEP + 0.3 + j * 0.025)).toFixed(3));
+    });
+  });
+  // FK edges draw once every table is in
+  edges.forEach((e, i) => {
+    const k = easeIOq(seg(t, EDGE0 + i * ESTEP, EDGE0 + i * ESTEP + EDUR));
+    const L = +e.dataset.len;
+    e.querySelector('.line').style.strokeDashoffset = (L * (1 - k)).toFixed(2);
+    e.querySelector('.ends').setAttribute('opacity', seg(k, 0.85, 1).toFixed(3));
+    e.setAttribute('opacity', k > 0 ? 1 : 0);
+  });
+  const tk = easeOut(seg(t, 0.2, 0.6));
+  texts.forEach((g) => g.setAttribute('opacity', tk.toFixed(3)));
+  legend.forEach((g) => g.setAttribute('opacity', tk.toFixed(3)));
+
+  // source panel: scroll to the block being read, highlight it, then leave
+  const fi = (t - T0) / STEP;
+  const cur = Math.max(0, Math.min(tableOrder.length - 1, Math.floor(fi)));
+  const pos = Math.max(0, Math.min(tableOrder.length - 1, fi - 0.35));
+  const i0 = Math.floor(pos), fr = easeIO(pos - i0);
+  const topLine = lerp(blockStart[i0], blockStart[Math.min(i0 + 1, blockStart.length - 1)], fr) - 6;
+  linesEl.style.transform = `translateY(${(-Math.max(0, topLine) * LH).toFixed(2)}px)`;
+  lineEls.forEach((el, li) => {
+    let b = blockStart.findIndex((s0, bi) => li >= s0 && li <= blockEnd[bi]);
+    let o = 0.32;
+    if (b >= 0 && b < cur) o = 0.55;
+    if (b === cur && t >= T0 - 0.1) o = 1;
+    if (b < 0 && li < blockStart[0]) o = 0.55;
+    el.style.opacity = o;
+  });
+  const bar = document.getElementById('bar');
+  bar.style.top = ((blockStart[cur] - Math.max(0, topLine)) * LH) + 'px';
+  bar.style.height = ((blockEnd[cur] - blockStart[cur] + 1) * LH) + 'px';
+  bar.style.opacity = t < T0 + tableOrder.length * STEP + 0.1 ? 1 : 0;
+  const ck = easeIO(seg(t, XA - 0.1, XA + 0.7));
+  const code = document.getElementById('code');
+  code.style.opacity = (1 - ck).toFixed(3);
+  code.style.transform = `translateX(${(-60 * ck).toFixed(2)}px)`;
+
+  // fade in from the ground, dip back at the end so the card loops
+  document.getElementById('dip').style.opacity = (1 - Math.min(seg(t, 0, 0.3), seg(t, DUR, DUR - 0.5))).toFixed(3);
+};
+window.DUR = DUR;
+window.seek(0);
+window.ready = true;
+</script></body></html>

@@ -1,0 +1,27 @@
+{
+  "skill": "Huashu Motion",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "A launch film for Tamber One, our coffee roaster: green beans to first crack on the beat, then the reveal.",
+  "process": {
+    "files": [
+      "tamber/index.html",
+      "tamber/treatment.md",
+      "tamber/materials.md",
+      "tamber/assets/music.beats.json",
+      "tamber/assets/sound.wav"
+    ],
+    "codeTitle": "tamber/index.html",
+    "code": [
+      "const cam = OM.space(stage.camera, { fov: 30 });",
+      "// bar 2 · the drop: four cuts on the beat, one per roast mark",
+      "tl.addLabel('scene:burst', t2);",
+      "cam.to(tl, t3 + 0.01, { target: [-0.4, 1.9, 0], distance: 12.5, …",
+      "OM.sfx(i === 2 ? 'hit' : 'pop', cut(bar(2) + i * beat), …);"
+    ],
+    "renderTitle": "Check, sound, render",
+    "command": "$ om sound tamber && om render tamber",
+    "done": "cuts 4 of 4 on the beat · out/tamber-v2.mp4 1920×1080 10.4 s"
+  },
+  "timing": { "typeCps": 40, "hold": 1.6, "workFor": 2.4 }
+}

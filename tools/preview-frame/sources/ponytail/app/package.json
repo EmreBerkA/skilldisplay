@@ -1,0 +1,7 @@
+{
+  "name": "endtally",
+  "private": true,
+  "type": "module",
+  "description": "Endtally: archery scoring for one session, end by end.",
+  "scripts": { "test": "node --test" }
+}

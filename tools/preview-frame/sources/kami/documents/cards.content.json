@@ -1,0 +1,63 @@
+{
+  "type": "social-cards",
+  "lang": "en",
+  "brief": {
+    "audience": "Followers of the mill on X",
+    "job": "Announce the Fell range and the closing date",
+    "template": "social-cards-en",
+    "formats": [
+      "png"
+    ],
+    "page_target": 4,
+    "narrative": "Cover, the cloths, one close-up, scarcity",
+    "required_facts": [
+      "1,200 metres",
+      "30 October"
+    ],
+    "required_assets": [
+      "images/bunch-stack.png",
+      "images/swatch-rigg-wide.png"
+    ],
+    "acceptance_checks": [
+      "four cards",
+      "cover carries the bunch render"
+    ],
+    "preserve": [],
+    "explicit_deviations": [],
+    "target": {
+      "surface": "x"
+    }
+  },
+  "content": {
+    "title": "Four tweeds, woven for one season",
+    "cards": [
+      {
+        "image": "../images/bunch-stack.png"
+      },
+      {
+        "heading": "The four cloths",
+        "items": [
+          "Scaur, a herringbone in peat and oat. 300 metres on the loom.",
+          "Gill, a barleycorn in moss and bark. 280 metres, the quietest of the four.",
+          "Tarn, a houndstooth in slate and bone. 340 metres, the longest run.",
+          "Rigg, a bracken twill with a loch-blue line. 280 metres."
+        ]
+      },
+      {
+        "heading": "Rigg, up close",
+        "paragraphs": [
+          "Bracken ground, a loch-blue overcheck every 24 threads. 380 g per metre."
+        ],
+        "image": "../images/swatch-rigg-wide.png"
+      },
+      {
+        "heading": "1,200 metres, then the looms stop",
+        "paragraphs": [
+          "We wove 1,200 metres this summer on six looms turned by the river, from fleece shorn and spun in the valley.",
+          "There is no second run. Orders close on 30 October; whatever is left goes back on the shelf as blankets.",
+          "Tailors on our trade list get the sample bunch on 6 September, and the mill is open to everyone on 12 September."
+        ]
+      }
+    ]
+  }
+}

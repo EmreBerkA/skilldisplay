@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kelda Mill, one brief</title>
+<style>
+  html, body { margin: 0; background: #161514; overflow: hidden; }
+  #view { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #161514; }
+  /* the desk: warm graphite under one soft lamp, top left */
+  #desk { position: absolute; left: -1200px; top: -800px; width: 4320px; height: 2680px;
+    background:
+      radial-gradient(ellipse 1500px 1100px at 1700px 1000px, rgba(255,236,205,0.075), rgba(255,236,205,0) 70%),
+      #1a1918; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .sheet { position: absolute; transform-origin: 50% 50%; background: #f5f4ed; }
+  .sheet img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* light falls across each sheet from the lamp; the far corner sits a touch lower */
+  .sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(135deg, rgba(255,248,235,0.015) 0%, rgba(0,0,0,0) 40%, rgba(40,25,10,0.12) 100%); }
+  .paper { box-shadow: 0 1px 2px rgba(0,0,0,0.45), 0 6px 14px rgba(0,0,0,0.30), 18px 30px 60px rgba(0,0,0,0.45); }
+  .card  { box-shadow: 0 1px 2px rgba(0,0,0,0.55), 0 4px 10px rgba(0,0,0,0.35), 10px 18px 36px rgba(0,0,0,0.45); background: #3a2a20; }
+  .deck  { box-shadow: 0 1px 2px rgba(0,0,0,0.45), 0 6px 14px rgba(0,0,0,0.30), 18px 28px 56px rgba(0,0,0,0.45); }
+  .deck img { opacity: 0; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 1300px 900px at 42% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%); }
+  #grain { position: absolute; inset: -64px; pointer-events: none; opacity: 0.025; mix-blend-mode: overlay; }
+  #credit { position: absolute; right: 64px; bottom: 40px; text-align: right; max-width: 760px; font: 400 17px/1.4 "IBM Plex Sans", sans-serif;
+    color: #9d9a93; letter-spacing: 0.2px; opacity: 0; }
+</style>
+</head><body>
+<div id="view">
+  <div id="desk"></div>
+  <div id="stage">
+    <div class="sheet paper" id="onepager"><img src="pages/onepager-1.png"></div>
+    <div class="sheet paper" id="letter"><img src="pages/letter-1.png"></div>
+    <div class="sheet deck" id="deck"><img id="s1" src="pages/slide-1.png"><img id="s2" src="pages/slide-2.png"></div>
+    <div class="sheet card" id="c1"><img src="pages/card-01.png"></div>
+    <div class="sheet card" id="c2"><img src="pages/card-02.png"></div>
+    <div class="sheet card" id="c3"><img src="pages/card-03.png"></div>
+    <div class="sheet card" id="c4"><img src="pages/card-04.png"></div>
+  </div>
+  <div id="vignette"></div>
+  <canvas id="grain" width="1048" height="608"></canvas>
+  <div id="credit">Cloth images: procedural renders made for this preview, no photos.<br>Kelda Mill is invented. Credits in the source README.</div>
+</div>
+<script>
+// Every state is a pure function of time t (seconds), so each frame is exact and repeatable.
+const DUR = 11.3;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const easeOutQuint = k => 1 - Math.pow(1 - k, 5);
+const easeInOut = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+
+// final resting places on the desk (stage px) and rotation (deg)
+const A4 = 1.4142, SL = 1016 / 1800, CD = 1660 / 1242;
+const REST = {
+  letter:   { x: 470, y: 585, w: 600, r: -3.6 },
+  onepager: { x: 108, y: 110, w: 612, r: -1.6 },
+  deck:     { x: 1006, y: 118, w: 806, r: 0.9 },
+  c1: { x: 1010, y: 650, w: 184, r: -2.4 },
+  c2: { x: 1216, y: 642, w: 184, r: 1.3 },
+  c3: { x: 1422, y: 652, w: 184, r: -0.9 },
+  c4: { x: 1628, y: 640, w: 184, r: 2.1 },
+};
+const ASPECT = { letter: A4, onepager: A4, deck: SL, c1: CD, c2: CD, c3: CD, c4: CD };
+// entrances: when, from where (offset px, extra rotation)
+const IN = {
+  onepager: { a: -0.35, b: 1.05, dx: -40, dy: 180, dr: -3.0, ease: easeOutQuint },
+  letter:   { a: 2.2, b: 3.3, dx: 260, dy: 360, dr: -4.0, ease: easeOutQuint },
+  deck:     { a: 4.55, b: 5.55, dx: 40, dy: -200, dr: 2.5, ease: easeOutQuint },
+  c1: { a: 7.45, b: 8.15, dx: 60, dy: 260, dr: 7, ease: easeOutQuint },
+  c2: { a: 7.70, b: 8.40, dx: 60, dy: 260, dr: 7, ease: easeOutQuint },
+  c3: { a: 7.95, b: 8.65, dx: 60, dy: 260, dr: 7, ease: easeOutQuint },
+  c4: { a: 8.20, b: 8.90, dx: 60, dy: 260, dr: 7, ease: easeOutQuint },
+};
+// the camera: focus point (stage px) and zoom, eased between keys
+const CAM = [
+  // quick moves, then still holds: the eye reads on the holds (and a still camera keeps the 1080p encode small)
+  [0.0, 432, 372, 1.76],
+  [1.95, 432, 372, 1.76],
+  [2.75, 700, 760, 1.52],
+  [3.75, 700, 760, 1.52],
+  [4.75, 1408, 352, 1.68],
+  [7.15, 1408, 352, 1.68],
+  [7.85, 1412, 742, 1.62],
+  [9.55, 1412, 742, 1.62],
+  [9.55, 962, 542, 1.0],   // a cut, not a zoom: the whole spread lands at once
+  [11.3, 962, 542, 1.0],
+]
+function camAt(t) {
+  if (t <= CAM[0][0]) return CAM[0].slice(1);
+  for (let i = 0; i < CAM.length - 1; i++) {
+    const [t0, x0, y0, s0] = CAM[i], [t1, x1, y1, s1] = CAM[i + 1];
+    if (t1 === t0) continue;
+    if (t <= t1) {
+      const k = easeInOut((t - t0) / (t1 - t0));
+      // zoom in log space so pull-backs feel even
+      return [lerp(x0, x1, k), lerp(y0, y1, k), Math.exp(lerp(Math.log(s0), Math.log(s1), k))];
+    }
+  }
+  return CAM[CAM.length - 1].slice(1);
+}
+
+const el = id => document.getElementById(id);
+// grain: a seeded noise tile, held still (moving grain costs the 1080p encode its budget)
+const g = el("grain"), gc = g.getContext("2d"), gi = gc.createImageData(g.width, g.height);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let p = 0; p < gi.data.length; p += 4) { const v = 128 + (rnd() - 0.5) * 255; gi.data[p] = gi.data[p + 1] = gi.data[p + 2] = v; gi.data[p + 3] = 255; }
+gc.putImageData(gi, 0, 0);
+g.style.width = "2096px"; g.style.height = "1216px";
+
+window.__frame = function (t) {
+  for (const id in REST) {
+    const R = REST[id], I = IN[id], e = el(id);
+    const k = I.ease(prog(t, I.a, I.b));
+    const w = R.w, h = w * ASPECT[id];
+    e.style.width = w + "px"; e.style.height = h + "px";
+    e.style.left = R.x + "px"; e.style.top = R.y + "px";
+    const dx = (1 - k) * I.dx, dy = (1 - k) * I.dy, dr = (1 - k) * I.dr;
+    e.style.transform = `translate(${dx}px, ${dy}px) rotate(${R.r + dr}deg)`;
+    e.style.opacity = clamp(prog(t, I.a, I.a + 0.35 * (I.b - I.a)));
+  }
+  // the deck advances from its cover to the cloths, like a clicker
+  const adv = easeInOut(prog(t, 6.05, 6.30));
+  el("s1").style.opacity = 1 - adv * 0; el("s2").style.opacity = adv;
+  el("s1").style.opacity = 1;
+  const [cx, cy, s] = camAt(t);
+  const st = `translate(${960 - cx * s}px, ${540 - cy * s}px) scale(${s})`;
+  el("stage").style.transform = st;
+  // the desk moves with the camera, a little slower (it is further away from nothing; keeps light steady)
+  el("desk").style.transform = `translate(${(960 - cx * s) * 0.92}px, ${(540 - cy * s) * 0.92}px) scale(${1 + (s - 1) * 0.5})`;
+  const f = Math.round(t * 30);
+  if (location.search.includes("credits")) el("credit").style.opacity = easeInOut(prog(t, 9.9, 10.3));
+};
+window.__dur = DUR;
+window.__frame(0);
+</script>
+</body></html>

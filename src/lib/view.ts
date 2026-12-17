@@ -45,7 +45,7 @@ export function toGalleryItem(item: Item): GalleryItem {
   const pushedAt = meta?.pushedAt ?? null;
 
   const category = categories.get(item.category)!;
-  const files = previewFiles(item.id);
+  const files = previewFiles(item);
   const deps = item.dependencies.map((d) => depLabels.get(d) ?? d);
   const requirements = [
     ...(item.requiresApiKey ? [] : ['no-api-key']),
@@ -98,7 +98,7 @@ export function toDetail(item: Item): DetailData {
     { label: 'Last updated', value: meta ? formatDate(meta.pushedAt) : 'Unknown' },
   ];
 
-  const explainer = previewFiles(item.id).explainer;
+  const explainer = previewFiles(item).explainer;
 
   return {
     ...card,

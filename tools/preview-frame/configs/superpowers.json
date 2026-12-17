@@ -1,0 +1,31 @@
+{
+  "skill": "Superpowers",
+  "meta": "Claude skill · Development",
+  "color": "#cbb44a",
+  "request": "Build Tussock: replay two runners' GPS on the map and show where I lost time.",
+  "process": {
+    "files": [
+      "…/2026-12-12-tussock-design.md",
+      "…/plans/2026-12-12-tussock.md",
+      "test/punches.test.js",
+      "src/analysis/punches.js",
+      "src/ui/replay.js"
+    ],
+    "codeTitle": "src/analysis/punches.js · src/analysis/splits.js",
+    "code": [
+      "export function detectPunches(track, course, { radius = 10 } = {}) {",
+      "const u = enterCircle(a, b, target, radius, i === seg ? uFrom : 0);",
+      "const t = track[i][0] + u * (track[i + 1][0] - track[i][0]);",
+      "punches.push(null); // mispunch: keep searching … from the last good punch",
+      "const mistake = med != null && loss >= MISTAKE_MIN_S && …;"
+    ],
+    "renderTitle": "Execute plan",
+    "command": "$ task-done …/2026-12-12-tussock.md 2 93205ce -- node --test test/punches.test.js",
+    "done": "ledger: Task 2: complete (commits 93205ce..9e13b75, tests: node --test …)"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.7,
+    "workFor": 2.2
+  }
+}

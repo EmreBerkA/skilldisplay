@@ -1,0 +1,31 @@
+{
+  "skill": "Ponytail",
+  "meta": "Claude skill · Development",
+  "color": "#cbb44a",
+  "request": "Mark each end's group centre on the target and say how far off centre it is.",
+  "process": {
+    "files": [
+      "~/.claude/.ponytail-active  (full)",
+      "src/app.js",
+      "index.html",
+      "styles.css"
+    ],
+    "codeTitle": "SessionStart hook · then src/app.js",
+    "code": [
+      "PONYTAIL MODE ACTIVE — level: full",
+      "src/: FACE, scoreArrow, scoreEnd, mount, mean, polar, clockLabel, …",
+      "// shortcut: one flier drags a mean; use the median if fliers mislead.",
+      "const c = { x: mean(xs), y: mean(ys) };",
+      "el('circle', { class: 'centre', … }, layer);",
+      "$('#centre').textContent = …"
+    ],
+    "renderTitle": "Check",
+    "command": "$ node --test && /ponytail-debt",
+    "done": "# pass 6 · 1 markers, 0 with no trigger."
+  },
+  "timing": {
+    "typeCps": 44,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "type": "slides",
+  "lang": "en",
+  "brief": {
+    "audience": "Tailors and local buyers at the mill's open day, live, on a screen in the weaving shed",
+    "job": "Show the four cloths and make the closing date stick",
+    "template": "slides-weasy-en",
+    "formats": [
+      "html",
+      "pdf"
+    ],
+    "page_target": 5,
+    "narrative": "The cloths, the run, the bunch, how to order",
+    "required_facts": [
+      "1,200 metres",
+      "6 September",
+      "30 October",
+      "20 November",
+      "£64 per metre",
+      "3 m"
+    ],
+    "required_assets": [
+      "images/swatch-*.png",
+      "images/bunch.png"
+    ],
+    "acceptance_checks": [
+      "five slides",
+      "titles tell the story on their own"
+    ],
+    "preserve": [],
+    "explicit_deviations": []
+  },
+  "content": {
+    "title": "The Fell range",
+    "subtitle": "Four tweeds woven on the River Kelda for autumn 2027",
+    "audience": "Tailors and local buyers at the mill's open day, watching live on a screen in the weaving shed",
+    "slides": [
+      {
+        "layout": "cover",
+        "title": "The Fell range"
+      },
+      {
+        "layout": "content",
+        "eyebrow": "01 · The cloths",
+        "title": "Each cloth takes its colours from the fells above the mill",
+        "items": [
+          "Herringbone, peat and oat",
+          "Barleycorn, moss and bark",
+          "Houndstooth, slate and bone",
+          "Overcheck, bracken and loch"
+        ]
+      },
+      {
+        "layout": "content",
+        "eyebrow": "02 · The run",
+        "title": "We wove 1,200 metres, with no second run",
+        "items": [
+          "300 m",
+          "280 m",
+          "340 m"
+        ],
+        "cap": "All four at 380 g per metre and 150 cm wide, from local fleece spun in the valley."
+      },
+      {
+        "layout": "content",
+        "eyebrow": "03 · The bunch",
+        "title": "Sample bunches post to the trade on 6 September"
+      },
+      {
+        "layout": "close",
+        "eyebrow": "04 · Ordering",
+        "title": "Order by 30 October; cloth ships from 20 November",
+        "items": [
+          "Minimum cut",
+          "£64 per metre",
+          "cloth@kelda-mill.example"
+        ]
+      }
+    ]
+  }
+}

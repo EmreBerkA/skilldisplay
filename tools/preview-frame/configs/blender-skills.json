@@ -1,0 +1,32 @@
+{
+  "skill": "Blender Skills",
+  "meta": "Claude skill · 3D",
+  "color": "#3f9fcc",
+  "request": "Build a game-ready fire lookout for Cinder Ridge, our wildfire game, and show it on its ridge in a storm.",
+  "process": {
+    "files": [
+      "blend/04_mat.blend",
+      "logs/05_qa.json",
+      "export/SM_Lookout.glb",
+      "blend/final2.blend",
+      "render/film/plate_B.exr"
+    ],
+    "codeTitle": "qa_check.py · make_lods.py · export_asset.py",
+    "code": [
+      "# qa_check.py --profile game, first pass",
+      "\"pass\":false … \"z-fighting: SM_Lookout (640 overlapping coplanar …)\"",
+      "\"floating/detached part in SM_Lookout (56 verts at [-0.45, …])\" …",
+      "# three fix passes later",
+      "\"pass\":true,\"errors\":[] · \"tris\":18856 · budget \"pc\" \"pass\":true",
+      "LOD0 18856 · LOD1 9428 · LOD2 4714 → SM_Lookout.glb \"kb\":1941.7"
+    ],
+    "renderTitle": "Weather, then Cycles on CPU",
+    "command": "$ run_in_blender.py precipitation.py -- --type rain --density 8 --loop-frames 60",
+    "done": "\"count\":85300, … \"loop_frames\":60, … \"note\":\"rain reads only when backlit …\""
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.7,
+    "workFor": 2.4
+  }
+}

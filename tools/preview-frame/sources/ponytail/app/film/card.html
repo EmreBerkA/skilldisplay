@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Endtally: group centre, two diffs</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #141413; }
+  .layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .abs { position: absolute; }
+
+  /* shared type */
+  .tag { font: 600 26px/1 'Archivo', sans-serif; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  .fig { font: 700 210px/0.8 'Archivo', sans-serif; font-stretch: 72%; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fig small { font-size: .36em; font-weight: 600; color: #8f8c85; letter-spacing: 0; margin-left: .16em; }
+  .stats { font: 500 32px/1.3 'Archivo', sans-serif; color: #b9b6af; white-space: nowrap; }
+  .stats b { font-weight: 650; color: #ecebe8; }
+  .stats i { font-style: normal; color: #5f5c57; margin: 0 .45em; }
+  .red { color: #e0826a; }
+  .gold { color: #f2c12e; }
+
+  /* scene A: the effect */
+  #head { left: 120px; top: 92px; font: 650 84px/1.02 'Archivo', sans-serif; font-stretch: 86%; letter-spacing: -.018em; color: #ecebe8; white-space: nowrap; }
+  #head em { font-style: normal; color: #f2c12e; }
+  #req { left: 1080px; top: 108px; width: 700px; font: 500 30px/1.3 'Archivo', sans-serif; color: #8f8c85; }
+  #req b { display: block; font-weight: 500; color: #c9c6bf; margin-top: 8px; }
+  #divider { left: 1000px; top: 340px; width: 1px; height: 600px; background: #2e2c29; }
+  #wall { left: 120px; top: 640px; }
+  #same { left: 120px; top: 986px; font: 500 32px/1 'Archivo', sans-serif; color: #8f8c85; white-space: nowrap; }
+  #same b { color: #ecebe8; font-weight: 600; }
+
+  /* scene B: how */
+  #code { left: 120px; top: 360px; font: 400 48px/68px 'Plex Mono', monospace; color: #ecebe8; white-space: pre; }
+  #code .ln { position: relative; padding-left: 52px; }
+  #code .ln::before { content: '+'; position: absolute; left: 4px; color: #f2c12e; opacity: .8; }
+  #code .cm { color: #8f8c85; border-radius: 4px; }
+  #code .re { color: #ecebe8; border-radius: 4px; }
+  #code .str { color: #b9d18a; }
+  .note { width: 440px; font: 600 42px/1.1 'Archivo', sans-serif; font-stretch: 90%; color: #ecebe8; }
+  .note span { display: block; font: 400 24px/1.3 'Plex Mono', monospace; color: #8f8c85; margin-top: 12px; }
+  .note::before { content: ''; position: absolute; left: -36px; top: 10px; width: 14px; height: 14px; background: #f2c12e; }
+
+  /* scene C: evidence */
+  .clip { position: absolute; left: 0; top: 0; overflow: hidden; }
+  .clip > .app { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #clipB { background: #141413; }
+  #seam { position: absolute; top: 0; left: 800px; width: 1px; height: 1080px; background: #2b2926; }
+  #rowmark { position: absolute; width: 4px; background: #f2c12e; }
+  .check { left: 900px; width: 900px; }
+  .check .k { font: 600 46px/1.1 'Archivo', sans-serif; font-stretch: 88%; color: #ecebe8; white-space: nowrap; }
+  .check .c { font: 400 26px/1 'Plex Mono', monospace; color: #8f8c85; margin-top: 14px; white-space: nowrap; }
+  .check .c b { color: #f2c12e; font-weight: 500; }
+  #ctag { left: 900px; top: 150px; }
+</style>
+</head>
+<body>
+
+<!-- scene C sits underneath -->
+<div id="C" class="layer">
+  <div id="clipA" class="clip"></div>
+  <div id="clipB" class="clip"></div>
+  <div id="rowmark"></div>
+  <div id="seam"></div>
+  <div id="ctag" class="abs tag gold">Checked in this run</div>
+  <div class="abs check" id="ck0"><div class="k">The app now marks the group centre</div><div class="c">end 7: <b id="ckVal"></b></div></div>
+  <div class="abs check" id="ck1"><div class="k" id="ck1k"></div><div class="c">node --test</div></div>
+  <div class="abs check" id="ck2"><div class="k">1 shortcut marked, with its trigger</div><div class="c">/ponytail-debt</div></div>
+  <div class="abs check" id="ck3"><div class="k">Over-built: <span class="red">2 must-fix</span>, 490 lines to cut</div><div class="c">/ponytail-review of the over-built change</div></div>
+</div>
+
+<!-- scene A: the effect -->
+<div id="A" class="layer">
+  <div id="head" class="abs">Ponytail keeps the code<br>to <em>what the task needs.</em></div>
+  <div id="req" class="abs">One request, built two ways:<b>“Mark each end's group centre on the target and say how far off centre it is.”</b></div>
+  <div id="ob" class="abs">
+    <div class="tag red">Over-built</div>
+    <div class="fig red" id="obFig" style="margin-top:30px">+0</div>
+    <div class="stats" id="obStats" style="margin-top:34px"></div>
+  </div>
+  <div id="divider" class="abs"></div>
+  <canvas id="wall" class="abs"></canvas>
+  <div id="same" class="abs"></div>
+</div>
+
+<!-- scene B: how (the Ponytail block travels from A into B) -->
+<div id="B" class="layer">
+  <div id="code" class="abs"></div>
+  <div class="abs note" id="n0">Reuses 5 helpers the app already had<span>highlighted in the code</span></div>
+  <div class="abs note" id="n1">Adds no new function, file or setting<span>0 new definitions</span></div>
+  <div class="abs note" id="n2">Marks its known limit instead of building for it<span>// shortcut: …</span></div>
+</div>
+<div id="pt" class="abs">
+  <div class="tag gold" id="ptTag">Ponytail</div>
+  <div class="fig gold" id="ptFig" style="margin-top:30px">+0</div>
+  <div class="stats" id="ptStats" style="margin-top:34px"></div>
+</div>
+
+<script type="module">
+window.FILM = true;
+const { mount } = await import('../src/app.js');
+
+const FPS = 30, SECONDS = 12;
+const session = await (await fetch('../data/session.json')).json();
+const diffs = await (await fetch('diffs.json')).json();
+const html = await (await fetch('../index.html')).text();
+const appMarkup = new DOMParser().parseFromString(html, 'text/html').querySelector('.app').outerHTML;
+const $ = s => document.querySelector(s);
+const OB = diffs.overbuilt, PT = diffs.ponytail;
+const stats = d => `lines added in <b>${d.stat.files}</b> files<i>·</i><b>${d.created.length}</b> new definitions`;
+$('#obStats').innerHTML = stats(OB);
+$('#ptStats').innerHTML = stats(PT);
+$('#ck1k').textContent = `All ${PT.tests} existing tests pass`;
+$('#clipA').innerHTML = appMarkup;
+$('#clipB').innerHTML = appMarkup;
+const appA = $('#clipA .app'), appB = $('#clipB .app');
+const viewA = mount(appA, session), viewB = mount(appB, session);
+await document.fonts.ready;
+
+// ---------- helpers
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const easeInOut = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const set = (el, css) => Object.assign(el.style, css);
+const fadeIn = (t, a, d = 0.5) => easeOut(prog(t, a, a + d));
+
+// ---------- the end on show: end 7 (index 6); its real readout, from the app itself
+const END = 6;
+const arrows = session.ends[END].arrows;
+viewB.show(END, arrows.length);
+const RESULT = appB.querySelector('#centre').textContent;
+$('#same').innerHTML = `Same result in the app from both: group centre <b>${RESULT}</b>`;
+$('#ckVal').textContent = RESULT;
+const LAND = arrows.map((_, k) => 8.35 + 0.26 * k);
+const meanOf = n => ({ x: arrows.slice(0, n).reduce((s, a) => s + a.x, 0) / n, y: arrows.slice(0, n).reduce((s, a) => s + a.y, 0) / n });
+let shown = -1;
+
+// ---------- the wall: one bar per added line, both changes on the same scale
+const wall = $('#wall');
+const W = 1680, H = 300, DPR = 1.5;
+wall.width = W * DPR; wall.height = H * DPR;
+set(wall, { width: `${W}px`, height: `${H}px` });
+const g = wall.getContext('2d');
+const COL = 52, GAP = 7, STEP = 3.9, BAR = 2.7, PTX = 960;
+const obCols = OB.files.map(f => f.lines), ptCols = PT.files.map(f => f.lines);
+const total = obCols.reduce((s, c) => s + c.length, 0);
+function drawWall(n, ptP) {
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.clearRect(0, 0, W, H);
+  let k = 0;
+  const col = (lines, x, colour, upto) => lines.forEach((text, j) => {
+    if (k++ >= upto) return;
+    const indent = Math.min(12, text.length - text.trimStart().length);
+    const len = Math.min(56 - indent, text.trim().length);
+    if (len === 0) return;
+    g.globalAlpha = /^\s*(\/\/|\/\*|\*)/.test(text) ? 0.45 : 0.92;
+    g.fillStyle = colour;
+    g.fillRect(x + (indent / 56) * COL, H - 3 - (j + 1) * STEP, Math.max(2, (len / 56) * COL), BAR);
+  });
+  obCols.forEach((lines, c) => col(lines, c * (COL + GAP), '#e0826a', n));
+  k = 0;
+  ptCols.forEach((lines, c) => col(lines, PTX + c * (COL + GAP), '#f2c12e', Math.round(ptP * 99)));
+  g.globalAlpha = 0.6; g.fillStyle = '#4a4741';
+  g.fillRect(0, H - 1, obCols.length * (COL + GAP) - GAP, 1);
+  g.fillRect(PTX, H - 1, ptCols.length * (COL + GAP) - GAP, 1);
+  g.globalAlpha = 1;
+}
+
+// ---------- the Ponytail hunk of src/app.js, as written (comment shortened with …)
+const hunk = PT.files.find(f => f.file === 'src/app.js').lines
+  .filter(l => !l.startsWith('import') && !l.includes('} else'));
+const base = Math.min(...hunk.map(l => l.length - l.trimStart().length));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function paint(line) {
+  let s = line.slice(base);
+  if (s.trim().startsWith('//')) return `<span class="cm">${esc(s.replace(/; use the median.*$/, '; …'))}</span>`;
+  s = esc(s).replace(/(`[^`]*`|'[^']*')/g, '\u0001$1\u0002');
+  s = s.replace(new RegExp(`\\b(${PT.reused.join('|')})(?=\\()`, 'g'), '<span class="re">$1</span>');
+  return s.replace(/\u0001([^\u0002]*)\u0002/g, (_, q) => `<span class="str">${q.replace(/<span class="re">([^<]*)<\/span>/g, '$1')}</span>`);
+}
+$('#code').innerHTML = hunk.map(l => `<div class="ln">${paint(l)}</div>`).join('');
+const codeLines = [...document.querySelectorAll('#code .ln')];
+const reEls = [...document.querySelectorAll('#code .re'), ...[...document.querySelectorAll('#code .str')].filter(e => /fmtCm|clockLabel/.test(e.textContent))];
+const cmEl = $('#code .cm');
+// fmtCm and clockLabel sit inside the template string: wrap them so they light up too
+document.querySelectorAll('#code .str').forEach(e => {
+  e.innerHTML = e.innerHTML.replace(/\b(fmtCm|clockLabel)(?=\()/g, '<span class="re2">$1</span>');
+});
+const re2 = [...document.querySelectorAll('#code .re2')];
+
+// note positions next to the code lines they describe
+const lineTop = i => 360 + i * 68;
+const iMean = hunk.findIndex(l => l.includes('mean('));
+set($('#n2'), { left: '1420px', top: `${lineTop(0) - 4}px` });
+set($('#n0'), { left: '1420px', top: `${lineTop(iMean) - 40}px` });
+set($('#n1'), { left: '1420px', top: `${lineTop(hunk.length - 2) - 20}px` });
+
+// ---------- one frame, a pure function of t
+function frame(t) {
+  const fadeLoop = easeOut(prog(t, 0, 0.35)) * (1 - easeInOut(prog(t, 11.55, 12)));
+  document.body.style.opacity = fadeLoop;
+
+  // ===== A: the effect (0 – 4.1 s)
+  const aOut = easeInOut(prog(t, 3.95, 4.45));
+  const A = $('#A');
+  set(A, { opacity: 1 - aOut, transform: `translateX(${-50 * aOut}px)` });
+  set($('#req'), { opacity: fadeIn(t, 0.5, 0.6) });
+  set($('#head'), { opacity: fadeIn(t, 0.1, 0.6), transform: `translateY(${(1 - fadeIn(t, 0.1, 0.6)) * 16}px)` });
+  const colIn = fadeIn(t, 0.25, 0.55);
+  set($('#ob'), { left: '120px', top: '340px', opacity: colIn });
+  $('#obFig').innerHTML = `+${Math.round(OB.stat.ins * easeOut(prog(t, 0.3, 1.7)))}<small>−${OB.stat.del}</small>`;
+  set($('#divider'), { opacity: colIn });
+  drawWall(Math.round(total * easeInOut(prog(t, 0.35, 1.8))), easeOut(prog(t, 0.55, 0.9)));
+  set(wall, { opacity: colIn });
+  set($('#same'), { opacity: fadeIn(t, 1.9, 0.5) });
+
+  // the Ponytail block: in column 2 for A, then it travels to the top left for B, then leaves for C
+  const mv = easeInOut(prog(t, 4.0, 4.75));
+  const ptOut = easeInOut(prog(t, 7.7, 8.0));
+  const pt = $('#pt');
+  set(pt, { left: `${lerp(1080, 120, mv)}px`, top: `${lerp(340, 92, mv)}px`, opacity: colIn * (1 - ptOut) });
+  $('#ptFig').innerHTML = `+${Math.round(PT.stat.ins * easeOut(prog(t, 0.35, 0.8)))}<small>−${PT.stat.del}</small>`;
+  set($('#ptFig'), { fontSize: `${lerp(210, 150, mv)}px`, marginTop: `${lerp(30, 22, mv)}px` });
+  const late = t >= 4.2;
+  const stOp = late ? fadeIn(t, 4.7, 0.35) : 1 - easeOut(prog(t, 3.95, 4.15));
+  set($('#ptStats'), late ? { position: 'absolute', marginTop: '0px', left: '380px', top: '100px', opacity: stOp }
+                          : { position: 'static', marginTop: '34px', opacity: stOp });
+  $('#ptStats').innerHTML = late ? `<b>${PT.stat.files}</b> files<i>·</i><b>${PT.created.length}</b> new definitions<i>·</i>reuse <b>${PT.reusePct} %</b>` : stats(PT);
+
+  // ===== B: how (4.1 – 8.0 s)
+  set($('#B'), { opacity: 1 - ptOut });
+  codeLines.forEach((el, i) => {
+    const p = easeOut(prog(t, 4.55 + i * 0.09, 4.95 + i * 0.09));
+    set(el, { opacity: p, transform: `translateX(${(1 - p) * 16}px)` });
+  });
+  const h0 = easeOut(prog(t, 5.55, 5.9)), h1 = easeOut(prog(t, 6.3, 6.65)), h2 = easeOut(prog(t, 7.0, 7.35));
+  [...reEls.filter(e => e.classList.contains('re')), ...re2].forEach(e => set(e, {
+    color: h0 > 0 ? '#141413' : '', background: `rgba(242,193,46,${h0})`, boxShadow: `0 0 0 3px rgba(242,193,46,${h0})` }));
+  set(cmEl, { color: h2 > 0.5 ? '#141413' : '#8f8c85', background: `rgba(242,193,46,${0.88 * h2})`, boxShadow: `0 0 0 3px rgba(242,193,46,${h2})` });
+  [['#n0', h0, 5.55], ['#n1', h1, 6.3], ['#n2', h2, 7.0]].forEach(([s, p]) =>
+    set($(s), { opacity: p, transform: `translateX(${(1 - p) * 18}px)` }));
+
+  // ===== C: evidence (8.0 – 12 s)
+  const cIn = easeInOut(prog(t, 7.98, 8.35));
+  set($('#C'), { opacity: cIn });
+  const n = LAND.filter(s => t >= s).length;
+  if (n !== shown) { viewA.show(END, n); viewB.show(END, n); shown = n; }
+  const svg = appA.querySelector('#target');
+  if (n > 0) {
+    const a = arrows[n - 1], p = easeOut(prog(t, LAND[n - 1], LAND[n - 1] + 0.16));
+    const arrowEls = svg.querySelectorAll('.arrows .arrow');
+    arrowEls[n - 1].setAttribute('transform', `translate(${a.x} ${-a.y}) scale(${lerp(1.9, 1, p)})`);
+    arrowEls[n - 1].setAttribute('opacity', clamp(p * 1.6));
+    const from = n > 1 ? meanOf(n - 1) : meanOf(1), to = meanOf(n);
+    const q = easeInOut(prog(t, LAND[n - 1] + 0.03, LAND[n - 1] + 0.24));
+    const ring = svg.querySelector('.centre');
+    if (ring) { ring.setAttribute('cx', lerp(from.x, to.x, q)); ring.setAttribute('cy', -lerp(from.y, to.y, q)); ring.setAttribute('opacity', n > 1 ? 1 : q); }
+  }
+  const S = lerp(1.13, 1.16, easeOut(prog(t, 7.95, 11.5)));
+  set($('#clipA'), { width: '800px', height: '838px' });
+  appA.style.transform = `translate(${410 - 595 * S}px, ${410 - 640 * S}px) scale(${S})`;
+  const RS = 2.25;
+  set($('#clipB'), { top: '876px', width: '800px', height: '164px' });
+  appB.style.transform = `translate(${60 - 1433 * RS}px, ${12 - 186 * RS}px) scale(${RS})`;
+  const row = appB.querySelector('#centre');
+  const rb = row.parentElement.getBoundingClientRect();
+  const rowP = fadeIn(t, LAND[5] + 0.2, 0.4);
+  set($('#rowmark'), { left: '34px', top: `${rb.top - 6}px`, height: `${rb.height + 12}px`, opacity: rowP });
+  set($('#ctag'), { opacity: fadeIn(t, 8.3, 0.4) });
+  ['#ck0', '#ck1', '#ck2', '#ck3'].forEach((s, i) => {
+    const p = fadeIn(t, 8.55 + i * 0.42, 0.45);
+    set($(s), { top: `${236 + i * 176}px`, opacity: p, transform: `translateY(${(1 - p) * 14}px)` });
+  });
+}
+
+window.__FILM__ = { seconds: SECONDS, fps: FPS, renderFrame: n => frame(n / FPS) };
+frame(0);
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
