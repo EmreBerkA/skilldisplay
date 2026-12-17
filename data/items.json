@@ -605,7 +605,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "npx skills add alchaincyf/huashu-motion",
-    "previewStatus": "done",
+    "previewStatus": "none",
     "reviewedCommit": "f4f38bfe295a3f768753857be9236cc3277c7dad"
   },
   {
@@ -619,7 +619,7 @@
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
-    "previewStatus": "done",
+    "previewStatus": "none",
     "reviewedCommit": "9d775f407fb793553675fbe2c12749c89263825d"
   },
   {

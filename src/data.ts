@@ -107,11 +107,19 @@ export const metadata = loadMetadata();
 /**
  * Preview files that exist in public/previews/ for an item, as paths relative
  * to the site root. Missing files are left out so the UI can fall back.
+ * Only items with previewStatus "done" show a preview, so a preview that is
+ * not approved yet can stay in the repo without appearing on the site.
  * `video` is the result only (cards); `explainer` is the longer
  * request -> process -> result film (detail page).
  * Runs at build time (process.cwd() is the project root).
  */
-export function previewFiles(id: string): { poster?: string; video?: string; explainer?: string } {
+export function previewFiles(item: Pick<Item, 'id' | 'previewStatus'>): {
+  poster?: string;
+  video?: string;
+  explainer?: string;
+} {
+  if (item.previewStatus !== 'done') return {};
+  const id = item.id;
   const dir = join(process.cwd(), 'public', 'previews');
   const file = (name: string) => (existsSync(join(dir, name)) ? `previews/${name}` : undefined);
   return {
