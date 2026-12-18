@@ -1,0 +1,614 @@
+From 7def2a2c31168da2e949715e40e4174f28cbfdd8 Mon Sep 17 00:00:00 2001
+From: Demo <demo@example.invalid>
+Date: Fri, 18 Dec 2026 02:06:39 +0000
+Subject: [PATCH 6/7] code-review: empty name list, exact ties; rounding in
+ roundToBill
+
+---
+ .scratch/fair-split/review.md | 37 ++++++++++++++
+ run/final-print.txt           |  5 ++
+ run/review-full.txt           | 74 ++++++++++++++++++++++++++++
+ run/review-green-1.txt        | 52 ++++++++++++++++++++
+ run/review-green-2.txt        | 58 ++++++++++++++++++++++
+ run/review-red-1.txt          | 82 +++++++++++++++++++++++++++++++
+ run/review-red-2.txt          | 91 +++++++++++++++++++++++++++++++++++
+ run/review-repro-after.txt    |  1 +
+ run/session.md                | 30 ++++++++++++
+ src/split.js                  | 45 ++++++++---------
+ test/split.test.js            | 25 ++++++++++
+ 11 files changed, 478 insertions(+), 22 deletions(-)
+ create mode 100644 .scratch/fair-split/review.md
+ create mode 100644 run/final-print.txt
+ create mode 100644 run/review-full.txt
+ create mode 100644 run/review-green-1.txt
+ create mode 100644 run/review-green-2.txt
+ create mode 100644 run/review-red-1.txt
+ create mode 100644 run/review-red-2.txt
+ create mode 100644 run/review-repro-after.txt
+
+diff --git a/.scratch/fair-split/review.md b/.scratch/fair-split/review.md
+new file mode 100644
+index 0000000..5cf3cb3
+--- /dev/null
++++ b/.scratch/fair-split/review.md
+@@ -0,0 +1,37 @@
++# /code-review since a5676c8 (the spec commit)
++
++Diff: `git diff a5676c8...HEAD`. Commits: f570dd7 01, b060546 02, 35700b9 03.
++Spec: `.scratch/fair-split/spec.md` and its three tickets. Standards: no documented standards in the repo
++(CLAUDE.md holds only the Agent skills block), so the smell baseline only.
++
++The skill runs the two axes as parallel sub-agents; this job allows none, so they were written one after the
++other, each from the diff alone, and are reported separately as the skill asks.
++
++## Standards
++
++1. Possible **Divergent Change** (judgement call), `src/split.js`: `split` checks names, apportions lines and
++   rounds to the bill in one body; the rounding is a separate job. → extract it.
++2. Possible **Mysterious Name** (judgement call), `src/split.js`: `cents` holds a fraction of a cent until it is
++   floored in place, and the exact values live on in a parallel `exact` array. → keep exact and whole cents apart.
++
++## Spec
++
++1. **Wrong (story 4, story 7):** "As the person entering the bill, I want a line with no names to count as shared
++   by everyone". A line written `"who": []` has no names, but the code only treats a *missing* list as everyone:
++   the line is charged to nobody. Reproduced on Saturday's receipt with `"who": []` on the tiramisù: the shares add
++   up to **€168.03, not €176.96** (€8.93 lost), because the leftover loop hands out at most one cent per diner.
++2. **Wrong (implementation decision "Exact arithmetic until the end", story 8, grilling Q8):** shares are floats,
++   so remainders that should tie differ in the last bits. Reproduced: bread €1.00 shared by Ada, Bo and Cleo, steak
++   €30.00 for Cleo; all three remainders are exactly ⅓, so the spare cent belongs to Ada (first in order), but the
++   floats rank Cleo's highest (0.33333333333303 vs 0.33333333333336): **Cleo pays €30.34**, Ada €0.33.
++3. No scope creep found.
++
++**Summary:** Standards 2 (both judgement calls; worst: rounding mixed into `split`). Spec 2 (worst: an empty name
++list loses €8.93 of the bill).
++
++## Fixes (approved by the user: fix all four, the spec findings test first)
++
++- Spec 1: RED test (empty list on a small receipt, expected everyone to share it) → GREEN.
++- Spec 2: RED test (the bread and steak receipt) → GREEN with whole-number arithmetic: every share is kept as an
++  exact numerator over one common denominator, so remainders compare exactly.
++- Standards 1 and 2: rounding moved into `roundToBill`, exact shares kept apart from whole cents. 10 tests pass.
+diff --git a/run/final-print.txt b/run/final-print.txt
+new file mode 100644
+index 0000000..23f977e
+--- /dev/null
++++ b/run/final-print.txt
+@@ -0,0 +1,5 @@
++Ada     €42.52  Burrata, Pizza bianca, Pici cacio e pepe, Etna rosso, bottle, Sparkling water
++Bo      €43.07  Burrata, Pizza bianca, Gnocchi, Etna rosso, bottle, Sparkling water
++Cleo    €51.47  Burrata, Pizza bianca, Risotto al limone, Etna rosso, bottle, Sparkling water, Tiramisù
++Dev     €39.90  Pizza bianca, Tagliata, Sparkling water, Tiramisù
++Total  €176.96
+diff --git a/run/review-full.txt b/run/review-full.txt
+new file mode 100644
+index 0000000..7f6dfc6
+--- /dev/null
++++ b/run/review-full.txt
+@@ -0,0 +1,74 @@
++
++> test
++> node --test
++
++TAP version 13
++# Subtest: the receipt adds up as printed
++ok 1 - the receipt adds up as printed
++  ---
++  duration_ms: 0.604543
++  type: 'test'
++  ...
++# Subtest: money prints in euros
++ok 2 - money prints in euros
++  ---
++  duration_ms: 0.091136
++  type: 'test'
++  ...
++# Subtest: a diner pays nothing for a line they are not listed on
++ok 3 - a diner pays nothing for a line they are not listed on
++  ---
++  duration_ms: 2.177006
++  type: 'test'
++  ...
++# Subtest: a line with no names is shared by every diner
++ok 4 - a line with no names is shared by every diner
++  ---
++  duration_ms: 0.179463
++  type: 'test'
++  ...
++# Subtest: the service charge is split in proportion to what each person had
++ok 5 - the service charge is split in proportion to what each person had
++  ---
++  duration_ms: 0.131465
++  type: 'test'
++  ...
++# Subtest: each share comes with the lines behind it, in the diners' order
++ok 6 - each share comes with the lines behind it, in the diners' order
++  ---
++  duration_ms: 0.144129
++  type: 'test'
++  ...
++# Subtest: Saturday's shares are whole cents that add up to the bill
++ok 7 - Saturday's shares are whole cents that add up to the bill
++  ---
++  duration_ms: 0.380074
++  type: 'test'
++  ...
++# Subtest: a name that is not a diner stops the split and names the line
++ok 8 - a name that is not a diner stops the split and names the line
++  ---
++  duration_ms: 0.35663
++  type: 'test'
++  ...
++# Subtest: a line with an empty list of names is shared by every diner
++ok 9 - a line with an empty list of names is shared by every diner
++  ---
++  duration_ms: 0.137845
++  type: 'test'
++  ...
++# Subtest: a tie for the spare cent goes to the first diner in order
++ok 10 - a tie for the spare cent goes to the first diner in order
++  ---
++  duration_ms: 0.075732
++  type: 'test'
++  ...
++1..10
++# tests 10
++# suites 0
++# pass 10
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 88.852238
+diff --git a/run/review-green-1.txt b/run/review-green-1.txt
+new file mode 100644
+index 0000000..188fd91
+--- /dev/null
++++ b/run/review-green-1.txt
+@@ -0,0 +1,52 @@
++TAP version 13
++# Subtest: a diner pays nothing for a line they are not listed on
++ok 1 - a diner pays nothing for a line they are not listed on
++  ---
++  duration_ms: 3.923491
++  type: 'test'
++  ...
++# Subtest: a line with no names is shared by every diner
++ok 2 - a line with no names is shared by every diner
++  ---
++  duration_ms: 0.246772
++  type: 'test'
++  ...
++# Subtest: the service charge is split in proportion to what each person had
++ok 3 - the service charge is split in proportion to what each person had
++  ---
++  duration_ms: 0.14107
++  type: 'test'
++  ...
++# Subtest: each share comes with the lines behind it, in the diners' order
++ok 4 - each share comes with the lines behind it, in the diners' order
++  ---
++  duration_ms: 0.174428
++  type: 'test'
++  ...
++# Subtest: Saturday's shares are whole cents that add up to the bill
++ok 5 - Saturday's shares are whole cents that add up to the bill
++  ---
++  duration_ms: 0.461085
++  type: 'test'
++  ...
++# Subtest: a name that is not a diner stops the split and names the line
++ok 6 - a name that is not a diner stops the split and names the line
++  ---
++  duration_ms: 0.311808
++  type: 'test'
++  ...
++# Subtest: a line with an empty list of names is shared by every diner
++ok 7 - a line with an empty list of names is shared by every diner
++  ---
++  duration_ms: 0.120903
++  type: 'test'
++  ...
++1..7
++# tests 7
++# suites 0
++# pass 7
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 68.190561
+diff --git a/run/review-green-2.txt b/run/review-green-2.txt
+new file mode 100644
+index 0000000..7733187
+--- /dev/null
++++ b/run/review-green-2.txt
+@@ -0,0 +1,58 @@
++TAP version 13
++# Subtest: a diner pays nothing for a line they are not listed on
++ok 1 - a diner pays nothing for a line they are not listed on
++  ---
++  duration_ms: 2.638319
++  type: 'test'
++  ...
++# Subtest: a line with no names is shared by every diner
++ok 2 - a line with no names is shared by every diner
++  ---
++  duration_ms: 0.178039
++  type: 'test'
++  ...
++# Subtest: the service charge is split in proportion to what each person had
++ok 3 - the service charge is split in proportion to what each person had
++  ---
++  duration_ms: 0.15062
++  type: 'test'
++  ...
++# Subtest: each share comes with the lines behind it, in the diners' order
++ok 4 - each share comes with the lines behind it, in the diners' order
++  ---
++  duration_ms: 0.172356
++  type: 'test'
++  ...
++# Subtest: Saturday's shares are whole cents that add up to the bill
++ok 5 - Saturday's shares are whole cents that add up to the bill
++  ---
++  duration_ms: 0.519227
++  type: 'test'
++  ...
++# Subtest: a name that is not a diner stops the split and names the line
++ok 6 - a name that is not a diner stops the split and names the line
++  ---
++  duration_ms: 0.390694
++  type: 'test'
++  ...
++# Subtest: a line with an empty list of names is shared by every diner
++ok 7 - a line with an empty list of names is shared by every diner
++  ---
++  duration_ms: 0.154947
++  type: 'test'
++  ...
++# Subtest: a tie for the spare cent goes to the first diner in order
++ok 8 - a tie for the spare cent goes to the first diner in order
++  ---
++  duration_ms: 0.143761
++  type: 'test'
++  ...
++1..8
++# tests 8
++# suites 0
++# pass 8
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 61.880568
+diff --git a/run/review-red-1.txt b/run/review-red-1.txt
+new file mode 100644
+index 0000000..52ea1a3
+--- /dev/null
++++ b/run/review-red-1.txt
+@@ -0,0 +1,82 @@
++TAP version 13
++# Subtest: a diner pays nothing for a line they are not listed on
++ok 1 - a diner pays nothing for a line they are not listed on
++  ---
++  duration_ms: 1.100775
++  type: 'test'
++  ...
++# Subtest: a line with no names is shared by every diner
++ok 2 - a line with no names is shared by every diner
++  ---
++  duration_ms: 0.202971
++  type: 'test'
++  ...
++# Subtest: the service charge is split in proportion to what each person had
++ok 3 - the service charge is split in proportion to what each person had
++  ---
++  duration_ms: 0.099247
++  type: 'test'
++  ...
++# Subtest: each share comes with the lines behind it, in the diners' order
++ok 4 - each share comes with the lines behind it, in the diners' order
++  ---
++  duration_ms: 0.164245
++  type: 'test'
++  ...
++# Subtest: Saturday's shares are whole cents that add up to the bill
++ok 5 - Saturday's shares are whole cents that add up to the bill
++  ---
++  duration_ms: 0.448469
++  type: 'test'
++  ...
++# Subtest: a name that is not a diner stops the split and names the line
++ok 6 - a name that is not a diner stops the split and names the line
++  ---
++  duration_ms: 0.321307
++  type: 'test'
++  ...
++# Subtest: a line with an empty list of names is shared by every diner
++not ok 7 - a line with an empty list of names is shared by every diner
++  ---
++  duration_ms: 0.858926
++  type: 'test'
++  location: '/tmp/claude-0/-home-user-skilldisplay/852f6253-f211-5850-b64d-aa73adffa4d7/scratchpad/demo/test/split.test.js:76:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    Expected values to be strictly deep-equal:
++    + actual - expected
++    
++      {
++    +   Ada: 1501,
++    +   Bo: 1
++    -   Ada: 1900,
++    -   Bo: 400
++      }
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected:
++    Ada: 1900
++    Bo: 400
++  actual:
++    Ada: 1501
++    Bo: 1
++  operator: 'deepStrictEqual'
++  stack: |-
++    TestContext.<anonymous> (file:///tmp/claude-0/-home-user-skilldisplay/852f6253-f211-5850-b64d-aa73adffa4d7/scratchpad/demo/test/split.test.js:85:10)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++1..7
++# tests 7
++# suites 0
++# pass 6
++# fail 1
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 55.307164
+diff --git a/run/review-red-2.txt b/run/review-red-2.txt
+new file mode 100644
+index 0000000..86f0f0b
+--- /dev/null
++++ b/run/review-red-2.txt
+@@ -0,0 +1,91 @@
++TAP version 13
++# Subtest: a diner pays nothing for a line they are not listed on
++ok 1 - a diner pays nothing for a line they are not listed on
++  ---
++  duration_ms: 2.045644
++  type: 'test'
++  ...
++# Subtest: a line with no names is shared by every diner
++ok 2 - a line with no names is shared by every diner
++  ---
++  duration_ms: 0.16964
++  type: 'test'
++  ...
++# Subtest: the service charge is split in proportion to what each person had
++ok 3 - the service charge is split in proportion to what each person had
++  ---
++  duration_ms: 0.091905
++  type: 'test'
++  ...
++# Subtest: each share comes with the lines behind it, in the diners' order
++ok 4 - each share comes with the lines behind it, in the diners' order
++  ---
++  duration_ms: 0.131363
++  type: 'test'
++  ...
++# Subtest: Saturday's shares are whole cents that add up to the bill
++ok 5 - Saturday's shares are whole cents that add up to the bill
++  ---
++  duration_ms: 0.400259
++  type: 'test'
++  ...
++# Subtest: a name that is not a diner stops the split and names the line
++ok 6 - a name that is not a diner stops the split and names the line
++  ---
++  duration_ms: 0.29
++  type: 'test'
++  ...
++# Subtest: a line with an empty list of names is shared by every diner
++ok 7 - a line with an empty list of names is shared by every diner
++  ---
++  duration_ms: 0.116893
++  type: 'test'
++  ...
++# Subtest: a tie for the spare cent goes to the first diner in order
++not ok 8 - a tie for the spare cent goes to the first diner in order
++  ---
++  duration_ms: 0.814622
++  type: 'test'
++  location: '/tmp/claude-0/-home-user-skilldisplay/852f6253-f211-5850-b64d-aa73adffa4d7/scratchpad/demo/test/split.test.js:88:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    Expected values to be strictly deep-equal:
++    + actual - expected
++    
++      {
++    +   Ada: 33,
++    -   Ada: 34,
++        Bo: 33,
++    +   Cleo: 3034
++    -   Cleo: 3033
++      }
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected:
++    Ada: 34
++    Bo: 33
++    Cleo: 3033
++  actual:
++    Ada: 33
++    Bo: 33
++    Cleo: 3034
++  operator: 'deepStrictEqual'
++  stack: |-
++    TestContext.<anonymous> (file:///tmp/claude-0/-home-user-skilldisplay/852f6253-f211-5850-b64d-aa73adffa4d7/scratchpad/demo/test/split.test.js:98:10)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++1..8
++# tests 8
++# suites 0
++# pass 7
++# fail 1
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 57.431348
+diff --git a/run/review-repro-after.txt b/run/review-repro-after.txt
+new file mode 100644
+index 0000000..b6e48de
+--- /dev/null
++++ b/run/review-repro-after.txt
+@@ -0,0 +1 @@
++Ada,4476 Bo,4531 Cleo,4923 Dev,3766 17696
+diff --git a/run/session.md b/run/session.md
+index d5f1ef4..097590d 100644
+--- a/run/session.md
++++ b/run/session.md
+@@ -36,3 +36,33 @@ Breakdown shown as a numbered list (title, blocked by, what it delivers):
+ 2. Cents add up to the bill (blocked by 1)
+ 3. Unknown names stop the split (blocked by 1)
+ User: granularity right, edges right, no merges. Published as local files under `.scratch/fair-split/issues/`.
++
++## /implement → tdd
++
++Seam: `split(receipt)` only (agreed in /to-spec). One test, then the minimal code, per cycle; every RED and GREEN
++output is kept in `run/`.
++
++- 01, cycle 1: RED (module missing) → GREEN, lines split among the names listed.
++- 01, cycle 2: RED (`who` undefined on a line with no names) → GREEN, no list = everyone.
++- 01, cycle 3: RED → first GREEN try failed: `cents * 1.1` gave Dev 3300.0000000000005; written as
++  `cents + cents * % / 100` → GREEN.
++- 01, cycle 4: RED → GREEN, each share lists its lines. `data/dinner.json` got the `who` lists the user gave.
++  Print: Ada €42.51, Bo €43.07, Cleo €51.47, Dev €39.90 (fractions of a cent still inside).
++- 02: RED (Ada 4251.333…) → GREEN, round down and hand out the leftover cent by largest remainder:
++  Ada 4252, Bo 4307, Cleo 5147, Dev 3990 = 17696.
++- 03: RED (missing expected exception) → GREEN, `Tiramisù: "Dave" is not one of the diners`.
++- Full suite: 8 tests pass. Committed per ticket to `main` of this throwaway repo.
++
++## /code-review since a5676c8
++
++See `.scratch/fair-split/review.md`. Standards: 2 judgement calls. Spec: 2 findings, both reproduced:
++an empty `who` list dropped the tiramisù, so the shares added up to €168.03 instead of €176.96; and float
++remainders gave a tied spare cent to Cleo instead of Ada. User: fix all, spec findings test first.
++Both RED, both GREEN (exact whole-number arithmetic over one denominator); rounding moved to `roundToBill`.
++10 tests pass. Saturday with `"who": []` on the tiramisù now adds up to 17696.
++
++## Without the skills (for comparison, branch `without`)
++
++Before the chain ran, the same request was given in the same starting repo with no skill folders read and no
++questions asked; the agent built straight from the request. It guessed "fair" = equal shares:
++`splitBill` → Ada, Bo, Cleo and Dev €44.24 each; no new test (2 tests, both from before).
+diff --git a/src/split.js b/src/split.js
+index 4a80fd2..9303bd1 100644
+--- a/src/split.js
++++ b/src/split.js
+@@ -1,36 +1,37 @@
+ // Split a receipt: each diner pays for the lines they shared.
+ import { total } from "./receipt.js";
+ 
++const gcd = (a, b) => (b ? gcd(b, a % b) : a);
++
+ export function split(receipt) {
+   for (const line of receipt.lines) {
+     const stranger = (line.who ?? []).find((name) => !receipt.diners.includes(name));
+     if (stranger) throw new Error(`${line.item}: "${stranger}" is not one of the diners`);
+   }
++  const sharedBy = (line) => (line.who?.length ? line.who : receipt.diners);
+ 
++  // Exact shares as whole numbers over one common denominator: a line split k ways
++  // is cents * (per / k), and the service charge scales everything by (100 + %) / 100.
++  const per = receipt.lines.reduce((l, line) => (l * sharedBy(line).length) / gcd(l, sharedBy(line).length), 1);
++  const denominator = per * 100;
+   const shares = receipt.diners.map((name) => {
+-    let cents = 0;
+-    const lines = [];
+-    for (const line of receipt.lines) {
+-      const who = line.who ?? receipt.diners;
+-      if (who.includes(name)) {
+-        cents += line.cents / who.length;
+-        lines.push(line.item);
+-      }
+-    }
+-    return { name, cents: cents + (cents * receipt.servicePercent) / 100, lines };
++    const lines = receipt.lines.filter((line) => sharedBy(line).includes(name));
++    const parts = lines.reduce((sum, line) => sum + line.cents * (per / sharedBy(line).length), 0);
++    return { name, exact: parts * (100 + receipt.servicePercent), lines: lines.map((line) => line.item) };
+   });
+ 
+-  // Whole cents that add up to the bill: round down, then hand out the leftover
+-  // cents by largest remainder (sort is stable, so ties keep the diners' order).
+-  const exact = shares.map((s) => s.cents);
+-  shares.forEach((s) => (s.cents = Math.floor(s.cents)));
+-  let left = total(receipt) - shares.reduce((sum, s) => sum + s.cents, 0);
+-  const byRemainder = shares
+-    .map((s, i) => ({ s, rest: exact[i] - s.cents }))
++  const cents = roundToBill(shares.map((s) => s.exact), denominator, total(receipt));
++  return shares.map((s, i) => ({ name: s.name, cents: cents[i], lines: s.lines }));
++}
++
++// Whole cents that add up to the bill: round every exact share down, then give the
++// leftover cents to the largest remainders; ties keep the diners' order (stable sort).
++function roundToBill(exact, denominator, bill) {
++  const cents = exact.map((n) => Math.floor(n / denominator));
++  let left = bill - cents.reduce((sum, c) => sum + c, 0);
++  const order = exact
++    .map((n, i) => ({ i, rest: n % denominator }))
+     .sort((a, b) => b.rest - a.rest);
+-  for (const { s } of byRemainder) {
+-    if (left-- <= 0) break;
+-    s.cents += 1;
+-  }
+-  return shares;
++  for (let k = 0; left > 0; k = (k + 1) % order.length, left--) cents[order[k].i] += 1;
++  return cents;
+ }
+diff --git a/test/split.test.js b/test/split.test.js
+index e998b4a..cc56f7b 100644
+--- a/test/split.test.js
++++ b/test/split.test.js
+@@ -72,3 +72,28 @@ test("a name that is not a diner stops the split and names the line", () => {
+   };
+   assert.throws(() => split(receipt), { message: 'Tiramisù: "Dave" is not one of the diners' });
+ });
++
++test("a line with an empty list of names is shared by every diner", () => {
++  const receipt = {
++    diners: ["Ada", "Bo"],
++    lines: [
++      { item: "Tiramisù", cents: 800, who: [] },
++      { item: "Pici", cents: 1500, who: ["Ada"] },
++    ],
++    servicePercent: 0,
++  };
++  assert.deepEqual(shares(receipt), { Ada: 1900, Bo: 400 });
++});
++
++test("a tie for the spare cent goes to the first diner in order", () => {
++  const receipt = {
++    diners: ["Ada", "Bo", "Cleo"],
++    lines: [
++      { item: "Bread", cents: 100 },
++      { item: "Steak", cents: 3000, who: ["Cleo"] },
++    ],
++    servicePercent: 0,
++  };
++  // Ada 33⅓, Bo 33⅓, Cleo 3033⅓: one cent left, three equal remainders, so Ada gets it.
++  assert.deepEqual(shares(receipt), { Ada: 34, Bo: 33, Cleo: 3033 });
++});
+-- 
+2.43.0
+

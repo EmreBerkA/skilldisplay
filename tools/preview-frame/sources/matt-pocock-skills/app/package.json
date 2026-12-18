@@ -1,6 +1,6 @@
 {
-  "name": "proofline",
+  "name": "halves",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test", "data": "node tools/make-log.js 11 > data/log.json" }
+  "scripts": { "test": "node --test" }
 }

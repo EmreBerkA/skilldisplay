@@ -613,13 +613,13 @@
     "title": "Matt Pocock Skills",
     "repo": "mattpocock/skills",
     "description": "A working engineer's toolkit of skills: grill a plan, write specs and tickets, test first, review and fix bugs.",
-    "about": "You call a skill by name when you need it, such as having a rough idea questioned until it is clear, turning it into a spec and GitHub issues, building it test first, or reviewing a change. Each of the 27 skills walks Claude through one step of careful software work the way an experienced engineer would. You end up with clearer plans, smaller tested changes and issues or commits that Claude makes only when you start that skill.",
+    "about": "You call a skill by name when you need it: have a rough idea questioned until it is clear, turn it into a spec and small tickets (GitHub issues or local files), build it test first, or review a change against the spec. Each of the 27 skills walks Claude through one step of careful software work the way an experienced engineer would. Instead of an agent that guesses what you meant, you end up with the feature you asked for, its tests, and a review that catches bugs before you do.",
     "category": "development",
     "tags": [],
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "9d775f407fb793553675fbe2c12749c89263825d"
   },
   {

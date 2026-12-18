@@ -1,0 +1,219 @@
+From b0605465916f90ae97bf2fe2cc20513daad1f41c Mon Sep 17 00:00:00 2001
+From: Demo <demo@example.invalid>
+Date: Fri, 18 Dec 2026 02:04:59 +0000
+Subject: [PATCH 4/7] 02: cents add up to the bill
+
+---
+ .../issues/02-cents-add-up-to-the-bill.md     |  8 +-
+ run/02-green-1.txt                            | 40 ++++++++++
+ run/02-red-1.txt                              | 77 +++++++++++++++++++
+ src/split.js                                  | 17 +++-
+ test/split.test.js                            |  8 ++
+ 5 files changed, 145 insertions(+), 5 deletions(-)
+ create mode 100644 run/02-green-1.txt
+ create mode 100644 run/02-red-1.txt
+
+diff --git a/.scratch/fair-split/issues/02-cents-add-up-to-the-bill.md b/.scratch/fair-split/issues/02-cents-add-up-to-the-bill.md
+index 2238b8a..a45f5ba 100644
+--- a/.scratch/fair-split/issues/02-cents-add-up-to-the-bill.md
++++ b/.scratch/fair-split/issues/02-cents-add-up-to-the-bill.md
+@@ -5,8 +5,8 @@ to the largest rounding remainders, ties in the diners' order.
+ 
+ **Blocked by:** 01 Each person pays for what they had
+ 
+-**Status:** ready-for-agent
++**Status:** done
+ 
+-- [ ] Shares are whole cents
+-- [ ] Shares sum to the receipt total (€176.96 for Saturday)
+-- [ ] A hand-checked tie gives the cent to the first diner in order
++- [x] Shares are whole cents
++- [x] Shares sum to the receipt total (€176.96 for Saturday)
++- [x] A hand-checked tie gives the cent to the first diner in order
+diff --git a/run/02-green-1.txt b/run/02-green-1.txt
+new file mode 100644
+index 0000000..c68d309
+--- /dev/null
++++ b/run/02-green-1.txt
+@@ -0,0 +1,40 @@
++TAP version 13
++# Subtest: a diner pays nothing for a line they are not listed on
++ok 1 - a diner pays nothing for a line they are not listed on
++  ---
++  duration_ms: 1.426807
++  type: 'test'
++  ...
++# Subtest: a line with no names is shared by every diner
++ok 2 - a line with no names is shared by every diner
++  ---
++  duration_ms: 1.050527
++  type: 'test'
++  ...
++# Subtest: the service charge is split in proportion to what each person had
++ok 3 - the service charge is split in proportion to what each person had
++  ---
++  duration_ms: 0.203961
++  type: 'test'
++  ...
++# Subtest: each share comes with the lines behind it, in the diners' order
++ok 4 - each share comes with the lines behind it, in the diners' order
++  ---
++  duration_ms: 0.24956
++  type: 'test'
++  ...
++# Subtest: Saturday's shares are whole cents that add up to the bill
++ok 5 - Saturday's shares are whole cents that add up to the bill
++  ---
++  duration_ms: 0.493634
++  type: 'test'
++  ...
++1..5
++# tests 5
++# suites 0
++# pass 5
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 57.490626
+diff --git a/run/02-red-1.txt b/run/02-red-1.txt
+new file mode 100644
+index 0000000..8333960
+--- /dev/null
++++ b/run/02-red-1.txt
+@@ -0,0 +1,77 @@
++TAP version 13
++# Subtest: a diner pays nothing for a line they are not listed on
++ok 1 - a diner pays nothing for a line they are not listed on
++  ---
++  duration_ms: 2.241389
++  type: 'test'
++  ...
++# Subtest: a line with no names is shared by every diner
++ok 2 - a line with no names is shared by every diner
++  ---
++  duration_ms: 0.294983
++  type: 'test'
++  ...
++# Subtest: the service charge is split in proportion to what each person had
++ok 3 - the service charge is split in proportion to what each person had
++  ---
++  duration_ms: 1.151615
++  type: 'test'
++  ...
++# Subtest: each share comes with the lines behind it, in the diners' order
++ok 4 - each share comes with the lines behind it, in the diners' order
++  ---
++  duration_ms: 0.302639
++  type: 'test'
++  ...
++# Subtest: Saturday's shares are whole cents that add up to the bill
++not ok 5 - Saturday's shares are whole cents that add up to the bill
++  ---
++  duration_ms: 1.770481
++  type: 'test'
++  location: '/tmp/claude-0/-home-user-skilldisplay/852f6253-f211-5850-b64d-aa73adffa4d7/scratchpad/demo/test/split.test.js:60:1'
++  failureType: 'testCodeFailure'
++  error: |-
++    Expected values to be strictly deep-equal:
++    + actual - expected
++    
++      {
++    +   Ada: 4251.333333333334,
++    +   Bo: 4307.333333333334,
++    +   Cleo: 5147.333333333334,
++    -   Ada: 4252,
++    -   Bo: 4307,
++    -   Cleo: 5147,
++        Dev: 3990
++      }
++    
++  code: 'ERR_ASSERTION'
++  name: 'AssertionError'
++  expected:
++    Ada: 4252
++    Bo: 4307
++    Cleo: 5147
++    Dev: 3990
++  actual:
++    Ada: 4251.333333333334
++    Bo: 4307.333333333334
++    Cleo: 5147.333333333334
++    Dev: 3990
++  operator: 'deepStrictEqual'
++  stack: |-
++    TestContext.<anonymous> (file:///tmp/claude-0/-home-user-skilldisplay/852f6253-f211-5850-b64d-aa73adffa4d7/scratchpad/demo/test/split.test.js:64:10)
++    Test.runInAsyncScope (node:async_hooks:214:14)
++    Test.run (node:internal/test_runner/test:1047:25)
++    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
++    Test.postRun (node:internal/test_runner/test:1173:19)
++    Test.run (node:internal/test_runner/test:1101:12)
++    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
++  ...
++1..5
++# tests 5
++# suites 0
++# pass 4
++# fail 1
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 71.827353
+diff --git a/src/split.js b/src/split.js
+index 5af1911..146382b 100644
+--- a/src/split.js
++++ b/src/split.js
+@@ -1,7 +1,8 @@
+ // Split a receipt: each diner pays for the lines they shared.
++import { total } from "./receipt.js";
+ 
+ export function split(receipt) {
+-  return receipt.diners.map((name) => {
++  const shares = receipt.diners.map((name) => {
+     let cents = 0;
+     const lines = [];
+     for (const line of receipt.lines) {
+@@ -13,4 +14,18 @@ export function split(receipt) {
+     }
+     return { name, cents: cents + (cents * receipt.servicePercent) / 100, lines };
+   });
++
++  // Whole cents that add up to the bill: round down, then hand out the leftover
++  // cents by largest remainder (sort is stable, so ties keep the diners' order).
++  const exact = shares.map((s) => s.cents);
++  shares.forEach((s) => (s.cents = Math.floor(s.cents)));
++  let left = total(receipt) - shares.reduce((sum, s) => sum + s.cents, 0);
++  const byRemainder = shares
++    .map((s, i) => ({ s, rest: exact[i] - s.cents }))
++    .sort((a, b) => b.rest - a.rest);
++  for (const { s } of byRemainder) {
++    if (left-- <= 0) break;
++    s.cents += 1;
++  }
++  return shares;
+ }
+diff --git a/test/split.test.js b/test/split.test.js
+index a4e5e67..40d4aba 100644
+--- a/test/split.test.js
++++ b/test/split.test.js
+@@ -1,5 +1,6 @@
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
+ import { split } from "../src/split.js";
+ 
+ const shares = (receipt) => Object.fromEntries(split(receipt).map((s) => [s.name, s.cents]));
+@@ -55,3 +56,10 @@ test("each share comes with the lines behind it, in the diners' order", () => {
+     [["Bo", ["Burrata", "Gnocchi"]], ["Ada", ["Burrata"]]],
+   );
+ });
++
++test("Saturday's shares are whole cents that add up to the bill", () => {
++  const dinner = JSON.parse(readFileSync(new URL("../data/dinner.json", import.meta.url)));
++  // Worked by hand: Ada 4251.33…, Bo 4307.33…, Cleo 5147.33…, Dev 3990 cents. Rounded down that is
++  // 17695, one cent short of 17696; the three remainders tie at one third, so Ada (first) gets it.
++  assert.deepEqual(shares(dinner), { Ada: 4252, Bo: 4307, Cleo: 5147, Dev: 3990 });
++});
+-- 
+2.43.0
+
