@@ -737,5 +737,19 @@
     "installCommand": "git clone https://github.com/kurbaitaev/ghost-editor.git ~/.claude/skills/ghost-editor && git -C ~/.claude/skills/ghost-editor checkout 3f0fd7dd32f7",
     "previewStatus": "none",
     "reviewedCommit": "3f0fd7dd32f78b1d75542fbc7d3ff9e673b5c130"
+  },
+  {
+    "id": "heygen-skills",
+    "title": "HeyGen Skills",
+    "repo": "heygen-com/skills",
+    "description": "HeyGen's official skills: build an AI presenter with a face and voice, make videos with it, and dub videos.",
+    "about": "You ask Claude for an avatar and a video, such as a 30-second team update. Claude designs a presenter from a description (or your photo, for a digital twin), lets you approve the look and pick a voice, writes a script for your approval, and HeyGen's video agent renders it with scenes and motion graphics. You get the MP4 and a HeyGen edit link. A third skill dubs existing videos into 175+ languages with lip-sync. All rendering happens at HeyGen, so your script, photos and videos go there, and you need a HeyGen account with credits.",
+    "category": "video",
+    "tags": ["generation", "captions"],
+    "requiresApiKey": true,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/heygen-com/skills.git ~/skills-src/heygen-skills && git -C ~/skills-src/heygen-skills checkout cbb4f89c91d2 && for s in heygen-avatar heygen-video heygen-translate; do ln -s ~/skills-src/heygen-skills/$s ~/.claude/skills/$s; done && claude mcp add --transport http heygen https://mcp.heygen.com/mcp/v1/",
+    "previewStatus": "needs-api-key",
+    "reviewedCommit": "cbb4f89c91d2adb054706d7a0702557ba864a0f5"
   }
 ]
