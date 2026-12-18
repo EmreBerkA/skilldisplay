@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "duration": "00:13",
+    "duration_seconds": 13,
+    "resolution": "1920x1080",
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "original_fps": 30,
+    "file_size": "2.7MB",
+    "has_audio": false
+  },
+  "analysis": {
+    "scenes": [],
+    "black_intervals": [],
+    "silence_intervals": [],
+    "freeze_intervals": [
+      {
+        "start": "00:00:01",
+        "end": "00:00:05",
+        "duration": 3.5
+      },
+      {
+        "start": "00:00:08",
+        "end": "00:00:08",
+        "duration": 0
+      }
+    ],
+    "frame_stats": [],
+    "content_profile": "high visual complexity, low motion (detailed static shots)"
+  }
+}

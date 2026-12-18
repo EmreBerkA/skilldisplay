@@ -1,0 +1,72 @@
+## Video Metadata
+{
+  "duration": "00:13",
+  "duration_seconds": 13,
+  "resolution": "1920x1080",
+  "width": 1920,
+  "height": 1080,
+  "codec": "h264",
+  "original_fps": 30,
+  "file_size": "2.7MB",
+  "has_audio": false
+}
+
+## Audio Analysis
+{
+  "backend": "none",
+  "transcription": [],
+  "audio_tags": [],
+  "full_analysis": null
+}
+----
+### Frame at 00:00:00
+----
+### Frame at 00:00:00
+----
+### Frame at 00:00:01
+----
+### Frame at 00:00:01
+----
+### Frame at 00:00:02
+----
+### Frame at 00:00:02
+----
+### Frame at 00:00:03
+----
+### Frame at 00:00:03
+----
+### Frame at 00:00:04
+----
+### Frame at 00:00:04
+----
+### Frame at 00:00:05
+----
+### Frame at 00:00:05
+----
+### Frame at 00:00:06
+----
+### Frame at 00:00:06
+----
+### Frame at 00:00:07
+----
+### Frame at 00:00:07
+----
+### Frame at 00:00:08
+----
+### Frame at 00:00:08
+----
+### Frame at 00:00:09
+----
+### Frame at 00:00:09
+----
+### Frame at 00:00:10
+----
+### Frame at 00:00:10
+----
+### Frame at 00:00:11
+----
+### Frame at 00:00:11
+----
+### Frame at 00:00:12
+----
+### Frame at 00:00:12

@@ -721,7 +721,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "/plugin marketplace add jordanrendric/claude-video-vision, then /plugin install claude-video-vision@claude-video-vision",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "4a4f99016f249a24018cd19b66531ebbcd58024b"
   },
   {
