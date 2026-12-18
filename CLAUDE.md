@@ -41,7 +41,7 @@ Owner: Emre. He reviews every change and makes commits himself.
 - Reply in Turkish. Keep answers short; he is careful with token use.
 - Security comes first in every task, not only in dedicated audits. The site links people to third-party code that runs with their agent's permissions. See `SECURITY.md` and the safety rules in `docs/preview-protocol.md`.
 - Discuss visual and design decisions with him before building. Bulk, repetitive work (reviews, previews) goes to cloud scheduled runs, not the interactive session.
-- Never choose cloud-run start times yourself: use the time he gives, or ask. His usage limit decides it.
+- Never choose cloud-run start times yourself: use the times he sends with the night tasks each evening; do not ask. His usage limit decides it.
 - Run at most two cloud jobs at the same time. Every job prompt forbids subagents, carries the git identity line above, and pushes only to `nightly`. Six parallel jobs once hit his limit and lost uncommitted work.
 - Morning check ("baksana"): fetch `nightly` and summarize what each job did. Emre looks at the previews, then opens and merges the `nightly` → `main` PR himself.
 
@@ -59,18 +59,21 @@ Owner: Emre. He reviews every change and makes commits himself.
 - A preview must show what the skill DOES to someone who never heard of it: a real, exciting request, shown with film-title or broadcast art direction. Avoid generic AI-UI tells: SaaS screens, pill buttons, glow shadows, gradient blobs, slogans.
 - Cards play the result only. The detail page plays the explainer (request → process → result).
 - The quality bar is the HyperFrames ("The Long Hour") and Algorithmic Art ("Nightbloom") previews.
-- Images: the run decides between a real open-licensed photo and a self-made image (illustration, 3D, procedural). Never use AI-generated photos, and never credit a made image as a real photo. The cloud sandbox blocks Wikimedia, Openverse and NASA (403), so runs currently make their own images.
+- Edit first: plan the cut (storyboard), then get what the cut needs. Where it needs real footage or images, take them from the asset sites the cloud environment can reach; use Blender for 3D. Make your own images only where no suitable real asset exists. Every video as high quality and detailed as possible.
+- Images and footage: only open licences that allow reuse (public domain, CC0, CC BY, CC BY-SA), credited as the protocol says. Never use AI-generated photos, real brands or recognisable people, and never credit a made image as a real photo. Wikimedia, Openverse, NASA and NOAA have returned 403, so each run tests which sites answer.
+- Blender only from download.blender.org: pinned version, SHA-256 checked, background mode.
 - A redo commit is named `Preview vN: <title>`.
 
-## Status (2026-12-13)
+## Status (2026-12-18)
 
-- 45 items: 30 with previews, 10 with `previewStatus: "none"`, 5 `needs-api-key`.
-- The night of 12–13 Dec ran six jobs to `nightly`, not reviewed yet:
-  - Previews: Draw.io, Anidoodle, Ponytail.
-  - Scans: Claude Drawing (finish), Graphify, Blender.
-- Still to do:
-  - Matt Pocock Skills preview.
-  - Previews for Claude Drawing, Graphify and Blender, once their scans pass.
+- 52 items: 40 with previews, 4 with `previewStatus: "none"`, 8 `needs-api-key`. All approved work is merged to `main` (PR #23).
+- Two previews are hidden (`previewStatus` set back to `"none"`, files kept): Huashu Motion (Emre did not like it; security concern pending) and the old Matt Pocock versions (v3 approved and live).
+- Next previews: Ghost Editor (#61, built for Apple-silicon Macs, check it runs on Linux) and MapStage (#63).
+- Waiting for Emre's decision: Graphify (concern), Huashu Motion (concern), REA Video (#55, concern, not listed).
+- API-key skills are handled by Emre separately: Dream Loop, Video Use, Banana Claude, AI Image Generator, Agent Sprite Forge, OpenShorts, Video Podcast Maker, HeyGen Skills.
+- Next free Review log number: #64. Next longlist candidate: #17 Take One.
 - Deferred until Emre decides: seven huge collections (Meng To, Scientific Agent Skills, Trail of Bits, Claude Code Game Studios, gstack, Marketing Skills, Compound Engineering). The discovery longlist is in `docs/longlist.md`.
-- Recurring discover-and-preview slots are disabled. Use one-time cloud jobs at times Emre gives.
+- Recurring discover-and-preview slots are disabled. Emre sends the night tasks and times each evening; do not ask for times.
+- `VIDEO-DURUMU.md` (Turkish) tracks which previews wait for his feedback.
+- Dependabot `css-what` alert: waits for an upstream `svgo` release; no action.
 - Idea he has not decided on: a monthly diff check of listed repos since `reviewedCommit`.
