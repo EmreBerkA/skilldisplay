@@ -1,0 +1,212 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Larkspur run 7</title>
+<style>html,body{margin:0;background:#141413}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="sim.js"></script>
+<script>
+// The invented test video: a workbench chain-reaction machine, filmed from a fixed camera.
+const L = window.LARK, c = document.getElementById('c'), g = c.getContext('2d');
+const { BENCH, R, DH, DW, doms, RAILS } = L;
+
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+// ---------- static plate (drawn once) ----------
+const plate = document.createElement('canvas'); plate.width = 1920; plate.height = 1080;
+(function drawPlate() {
+  const p = plate.getContext('2d');
+  // wall: warm plaster lit by a lamp above-left
+  p.fillStyle = '#17140f'; p.fillRect(0, 0, 1920, 1080);
+  let gr = p.createRadialGradient(620, 120, 40, 700, 300, 1250);
+  gr.addColorStop(0, '#5a4630'); gr.addColorStop(0.35, '#3a2d20'); gr.addColorStop(0.75, '#1f1914'); gr.addColorStop(1, '#14110d');
+  p.fillStyle = gr; p.fillRect(0, 0, 1920, BENCH);
+  // plaster mottling
+  const r = rng(7);
+  for (let k = 0; k < 2600; k++) {
+    const x = r() * 1920, y = r() * BENCH, s = 2 + r() * 10;
+    p.fillStyle = `rgba(${r() < 0.5 ? '255,235,205' : '0,0,0'},${0.012 + r() * 0.02})`;
+    p.beginPath(); p.arc(x, y, s, 0, 6.283); p.fill();
+  }
+  // pegboard strip on the wall (right), out of focus
+  p.save(); p.filter = 'blur(1.6px)';
+  p.fillStyle = 'rgba(120,92,62,0.22)'; p.fillRect(1080, 120, 760, 330);
+  p.fillStyle = 'rgba(0,0,0,0.38)';
+  for (let yy = 150; yy < 440; yy += 34) for (let xx = 1105; xx < 1830; xx += 34) { p.beginPath(); p.arc(xx, yy, 4.2, 0, 6.283); p.fill(); }
+  // a couple of hanging tools as silhouettes
+  p.fillStyle = 'rgba(20,16,12,0.55)';
+  p.fillRect(1260, 168, 10, 150); p.fillRect(1238, 300, 54, 22);
+  p.beginPath(); p.arc(1500, 250, 46, 0, 6.283); p.lineWidth = 9; p.strokeStyle = 'rgba(20,16,12,0.5)'; p.stroke();
+  p.fillRect(1690, 168, 8, 190);
+  p.restore();
+
+  // bench top surface (seen slightly from above)
+  gr = p.createLinearGradient(0, BENCH - 70, 0, BENCH + 8);
+  gr.addColorStop(0, '#3b2a1c'); gr.addColorStop(1, '#6d4b2f');
+  p.fillStyle = gr; p.fillRect(0, BENCH - 70, 1920, 78);
+  // lamp pool on the bench
+  gr = p.createRadialGradient(760, BENCH - 20, 10, 760, BENCH - 20, 900);
+  gr.addColorStop(0, 'rgba(255,214,160,0.22)'); gr.addColorStop(1, 'rgba(255,214,160,0)');
+  p.fillStyle = gr; p.fillRect(0, BENCH - 70, 1920, 78);
+  // wood grain on top
+  p.strokeStyle = 'rgba(30,18,10,0.35)'; p.lineWidth = 1;
+  for (let k = 0; k < 26; k++) { const y = BENCH - 66 + k * 2.9 + r() * 2; p.beginPath(); p.moveTo(0, y); for (let x = 0; x <= 1920; x += 60) p.lineTo(x, y + Math.sin(x * 0.004 + k) * 1.4); p.stroke(); }
+  // front edge highlight
+  p.fillStyle = 'rgba(255,220,170,0.28)'; p.fillRect(0, BENCH + 6, 1920, 2);
+  // bench front face
+  gr = p.createLinearGradient(0, BENCH + 8, 0, 1080);
+  gr.addColorStop(0, '#4a3221'); gr.addColorStop(0.25, '#2c1e14'); gr.addColorStop(1, '#120d09');
+  p.fillStyle = gr; p.fillRect(0, BENCH + 8, 1920, 1080 - BENCH - 8);
+  p.strokeStyle = 'rgba(0,0,0,0.25)';
+  for (let k = 0; k < 40; k++) { const y = BENCH + 14 + k * 7 + r() * 3; p.beginPath(); p.moveTo(0, y); for (let x = 0; x <= 1920; x += 80) p.lineTo(x, y + Math.sin(x * 0.003 + k * 1.7) * 2.5); p.stroke(); }
+  // chalk marks on the bench front: run number and spacing ticks (as a maker would)
+  p.save(); p.globalAlpha = 0.5; p.strokeStyle = '#d9d2c3'; p.lineWidth = 2.2; p.lineCap = 'round';
+  // tally of runs: |||| || (7)
+  for (let k = 0; k < 7; k++) { const x = 120 + k * 16 + (k >= 5 ? 14 : 0); p.beginPath(); p.moveTo(x, BENCH + 60); p.lineTo(x + 3, BENCH + 104); p.stroke(); }
+  p.beginPath(); p.moveTo(112, BENCH + 96); p.lineTo(196, BENCH + 66); p.stroke();
+  p.restore();
+
+  // ---- ramp tower: two plywood uprights, rails, bends ----
+  const ply = (x, y, w, h) => {
+    const gg = p.createLinearGradient(x, 0, x + w, 0);
+    gg.addColorStop(0, '#b88f5c'); gg.addColorStop(0.5, '#d3ab76'); gg.addColorStop(1, '#a07848');
+    p.fillStyle = gg; p.fillRect(x, y, w, h);
+    p.fillStyle = 'rgba(0,0,0,0.18)'; p.fillRect(x + w - 3, y, 3, h);
+    // ply layers on the top edge
+    p.fillStyle = 'rgba(70,45,20,0.6)'; for (let k = 0; k < 3; k++) p.fillRect(x, y + 2 + k * 3, w, 1);
+  };
+  // shadows of uprights on the wall (light from upper-left)
+  p.fillStyle = 'rgba(0,0,0,0.28)';
+  p.beginPath(); p.moveTo(140, 232); p.lineTo(170, 232); p.lineTo(214, BENCH - 40); p.lineTo(184, BENCH - 40); p.fill();
+  p.beginPath(); p.moveTo(654, 300); p.lineTo(684, 300); p.lineTo(728, BENCH - 40); p.lineTo(698, BENCH - 40); p.fill();
+  ply(126, 222, 26, BENCH - 222 + 4);
+  ply(640, 290, 26, BENCH - 290 + 4);
+  // base block
+  p.fillStyle = '#7a5330'; p.fillRect(110, BENCH - 22, 572, 24);
+  p.fillStyle = 'rgba(255,220,170,0.25)'; p.fillRect(110, BENCH - 22, 572, 2);
+
+  // rails: brass, drawn under the marble path, offset below the marble centre
+  const railLine = (pts, off, w, col) => {
+    p.beginPath();
+    pts.forEach((q, i) => i ? p.lineTo(q[0], q[1] + off) : p.moveTo(q[0], q[1] + off));
+    p.lineWidth = w; p.strokeStyle = col; p.lineJoin = 'round'; p.lineCap = 'round'; p.stroke();
+  };
+  const railPts = RAILS.slice(0, RAILS.length - 2).concat([[605, BENCH - R]]);
+  // wall shadow of the rails
+  p.save(); p.translate(16, 22); p.filter = 'blur(5px)'; railLine(railPts, R + 2, 9, 'rgba(0,0,0,0.35)'); p.restore();
+  railLine(railPts, R + 3, 8, '#5d421c');
+  railLine(railPts, R + 1, 5, '#c79a45');
+  railLine(railPts, R - 0.5, 1.6, 'rgba(255,236,190,0.75)');
+  // back guide rail (thin, behind the marble, higher)
+
+  // brackets
+  p.fillStyle = '#3a2a16';
+  [[200, 274], [590, 336], [590, 436], [200, 500], [200, 600], [590, 664]].forEach(([x, y]) => { p.fillRect(x - 3, y + 8, 7, 18); });
+  // start platform with gate frame
+  p.fillStyle = '#8b6136'; p.fillRect(176, 270, 60, 16);
+})();
+
+// grain field (precomputed tiles, chosen by frame)
+const grainTiles = [];
+for (let k = 0; k < 6; k++) {
+  const t = document.createElement('canvas'); t.width = 480; t.height = 270;
+  const tg = t.getContext('2d'), im = tg.createImageData(480, 270), r = rng(100 + k);
+  for (let i = 0; i < im.data.length; i += 4) { const v = (r() - 0.5) * 30; im.data[i] = im.data[i + 1] = im.data[i + 2] = 128 + v; im.data[i + 3] = 255; }
+  tg.putImageData(im, 0, 0); grainTiles.push(t);
+}
+
+function domino(i, a, pipsSeed) {
+  const d = doms[i];
+  g.save();
+  g.translate(d.xr, BENCH); g.rotate(a);
+  // body (ivory, slight bevel)
+  const gr = g.createLinearGradient(-DW, 0, 0, 0);
+  gr.addColorStop(0, '#f3ecdc'); gr.addColorStop(0.75, '#e2d8c2'); gr.addColorStop(1, '#b9ad94');
+  g.fillStyle = gr;
+  g.beginPath(); g.roundRect(-DW, -DH, DW, DH, 3); g.fill();
+  // centre line + pips on the face we see (the domino is edge-on: thin black ends)
+  g.fillStyle = '#2a2420'; g.fillRect(-DW, -DH / 2 - 1, DW, 2);
+  const r = rng(pipsSeed);
+  for (const half of [0, 1]) {
+    const n = 1 + Math.floor(r() * 3);
+    for (let k = 0; k < n; k++) { g.beginPath(); g.arc(-DW / 2, -DH + 16 + half * DH / 2 + k * (DH / 2 - 32) / Math.max(1, n - 1) * (n > 1 ? 1 : 0) + (n === 1 ? (DH / 2 - 32) / 2 : 0), 3.2, 0, 6.283); g.fill(); }
+  }
+  g.restore();
+}
+
+function dominoShadow(i, a) {
+  const d = doms[i];
+  // contact shadow stretched to the right, shrinking as the domino tips
+  const len = 40 + DH * 0.25 * Math.cos(a) + DH * Math.sin(a) * 0.9;
+  const gr = g.createLinearGradient(d.x, 0, d.x + len, 0);
+  gr.addColorStop(0, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr;
+  g.beginPath(); g.ellipse(d.x + len / 2, BENCH + 1, len / 2 + 6, 5, 0, 0, 6.283); g.fill();
+}
+
+function lever() {
+  // the next stage (never reached in this run): a see-saw striker, a bell on a post, a flag
+  const px = 1720, py = BENCH - 46;
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.ellipse(1790, BENCH + 1, 140, 6, 0, 0, 6.283); g.fill();
+  // fulcrum block
+  g.fillStyle = '#7a5330'; g.beginPath(); g.moveTo(px - 18, BENCH); g.lineTo(px + 18, BENCH); g.lineTo(px, py); g.fill();
+  // arm (resting on its left end)
+  g.save(); g.translate(px, py); g.rotate(-0.16);
+  g.fillStyle = '#c4a06c'; g.fillRect(-70, -6, 160, 10);
+  g.fillStyle = 'rgba(255,230,190,0.35)'; g.fillRect(-70, -6, 160, 2);
+  // hammer at the right end
+  g.fillStyle = '#5b5550'; g.fillRect(84, -26, 6, 24); g.fillStyle = '#8b8580'; g.beginPath(); g.arc(87, -30, 9, 0, 6.283); g.fill();
+  g.restore();
+  // bell post
+  g.fillStyle = '#6e4a2b'; g.fillRect(1846, BENCH - 210, 12, 210);
+  g.fillStyle = '#3a2a16'; g.fillRect(1800, BENCH - 214, 60, 8);
+  // bell
+  const bx = 1812, by = BENCH - 206;
+  const bg = g.createRadialGradient(bx - 10, by + 14, 3, bx, by + 22, 40);
+  bg.addColorStop(0, '#ffe3a0'); bg.addColorStop(0.4, '#d29c3c'); bg.addColorStop(1, '#6b4413');
+  g.fillStyle = bg;
+  g.beginPath(); g.moveTo(bx - 8, by); g.quadraticCurveTo(bx - 26, by + 6, bx - 30, by + 44); g.lineTo(bx + 30, by + 44); g.quadraticCurveTo(bx + 26, by + 6, bx + 8, by); g.fill();
+  g.fillStyle = '#4a3010'; g.fillRect(bx - 32, by + 42, 64, 4);
+  // flag, lowered
+  g.fillStyle = '#9a8f80'; g.fillRect(1878, BENCH - 120, 3, 120);
+  g.fillStyle = '#c8452a'; g.beginPath(); g.moveTo(1881, BENCH - 40); g.lineTo(1912, BENCH - 30); g.lineTo(1881, BENCH - 20); g.fill();
+}
+
+window.renderFrame = function (t, frameIndex) {
+  const st = L.state(t);
+  g.drawImage(plate, 0, 0);
+  // gate: a small brass flap at the top of rail 1 that swings up
+  g.save(); g.translate(240, 286); g.rotate(-st.gate * 1.25);
+  g.fillStyle = '#9c7533'; g.fillRect(-3, -40, 6, 40); g.restore();
+
+  // marble shadow + marble
+  const [mx, my] = st.marble;
+  const onBench = my >= BENCH - R - 1;
+  g.fillStyle = 'rgba(0,0,0,0.42)';
+  if (onBench) { g.beginPath(); g.ellipse(mx + 10, BENCH + 1, 24, 5, 0, 0, 6.283); g.fill(); }
+  else { g.save(); g.filter = 'blur(4px)'; g.beginPath(); g.arc(mx + 18, my + 24, R, 0, 6.283); g.fill(); g.restore(); }
+  const mg = g.createRadialGradient(mx - 5, my - 6, 1, mx, my, R + 1);
+  mg.addColorStop(0, '#ffffff'); mg.addColorStop(0.18, '#d8dde0'); mg.addColorStop(0.6, '#6f777c'); mg.addColorStop(1, '#23272a');
+  g.fillStyle = mg; g.beginPath(); g.arc(mx, my, R, 0, 6.283); g.fill();
+  // reflection of the warm lamp, rotating band (shows rolling)
+  g.save(); g.beginPath(); g.arc(mx, my, R, 0, 6.283); g.clip();
+  g.strokeStyle = 'rgba(255,200,140,0.35)'; g.lineWidth = 2;
+  g.beginPath(); g.ellipse(mx, my, R * 0.9, R * Math.abs(Math.cos(st.roll)) * 0.9 + 0.5, 0.6, 0, 6.283); g.stroke();
+  g.restore();
+
+  // dominoes
+  for (let i = 0; i < L.N; i++) dominoShadow(i, st.th[i]);
+  for (let i = L.N - 1; i >= 0; i--) domino(i, st.th[i], 31 + i * 7);
+  lever();
+
+  // lens: vignette + slight warm grade
+  const vg = g.createRadialGradient(960, 520, 420, 960, 540, 1180);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)');
+  g.fillStyle = vg; g.fillRect(0, 0, 1920, 1080);
+  // grain
+  g.save(); g.globalAlpha = 0.07; g.globalCompositeOperation = 'overlay';
+  const tile = grainTiles[(frameIndex || 0) % grainTiles.length];
+  g.drawImage(tile, 0, 0, 1920, 1080); g.restore();
+};
+window.renderFrame(0, 0);
+</script>
+</body></html>

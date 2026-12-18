@@ -1,0 +1,1 @@
+{ "name": "cvv-film", "private": true, "dependencies": { "@fontsource/big-shoulders-display": "5.3.1", "@fontsource/ibm-plex-sans": "5.3.1", "@fontsource/ibm-plex-mono": "5.3.1" } }

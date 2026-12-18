@@ -1,0 +1,58 @@
+From f31b36f6e7ee76d87666931b6d667410c314598d Mon Sep 17 00:00:00 2001
+From: Demo <demo@example.invalid>
+Date: Fri, 18 Dec 2026 02:03:00 +0000
+Subject: [PATCH 1/7] setup-matt-pocock-skills: local Markdown tracker
+
+---
+ CLAUDE.md      | 15 +++++++++++++++
+ run/session.md | 16 ++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 CLAUDE.md
+ create mode 100644 run/session.md
+
+diff --git a/CLAUDE.md b/CLAUDE.md
+new file mode 100644
+index 0000000..a7a8406
+--- /dev/null
++++ b/CLAUDE.md
+@@ -0,0 +1,15 @@
++# Halves
++
++## Agent skills
++
++### Issue tracker
++
++Issues and specs live as local Markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
++
++### Triage labels
++
++The five default triage labels, unchanged. See `docs/agents/triage-labels.md`.
++
++### Domain docs
++
++Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+diff --git a/run/session.md b/run/session.md
+new file mode 100644
+index 0000000..d398c09
+--- /dev/null
++++ b/run/session.md
+@@ -0,0 +1,16 @@
++# Session log: "Split our dinner bill fairly."
++
++Run on 2026-12-18 in this throwaway repo, with the skill folders of mattpocock/skills at
++9d775f407fb793553675fbe2c12749c89263825d, read from a clone and followed by hand. The person playing the
++user (the one who paid at Osteria Lume) gave the request, answered every question and approved each step.
++
++## /setup-matt-pocock-skills
++
++Explore: no `git remote`; no CLAUDE.md or AGENTS.md; no GLOSSARY.md, docs/adr, docs/agents or .scratch;
++the `triage` skill is in the same collection, so Section B runs; no monorepo signals.
++
++- A, issue tracker: no remote, recommended **local Markdown** → user: yes.
++- B, triage labels: keep the defaults? (recommended yes) → user: yes.
++- C, domain docs: single-context, written without asking.
++- Neither CLAUDE.md nor AGENTS.md exists → asked which to create → user: CLAUDE.md.
++Drafts shown, accepted unchanged; files written from the skill's seed templates.
+-- 
+2.43.0
+

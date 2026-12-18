@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Video Vision: run 7</title>
+<style>
+@font-face{font-family:"BSD";font-weight:700;src:url(../node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-700-normal.woff2)}
+@font-face{font-family:"BSD";font-weight:800;src:url(../node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2)}
+@font-face{font-family:"Plex";font-weight:400;src:url(../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:"Plex";font-weight:500;src:url(../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2)}
+@font-face{font-family:"PlexMono";font-weight:400;src:url(../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:"PlexMono";font-weight:500;src:url(../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2)}
+:root{--ground:#151413;--ink:#ecebe8;--mute:#9d9a93;--dim:#5f5c56;--acc:#ec8a4c;--line:#3a3733}
+html,body{margin:0;background:var(--ground);overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:
+  radial-gradient(1400px 900px at 30% 20%, #1d1b18 0%, #151413 60%, #121110 100%);color:var(--ink);font-family:Plex}
+.abs{position:absolute}
+/* act A */
+#a1,#a2{left:150px;font-family:BSD;font-weight:800;text-transform:uppercase;letter-spacing:.5px;line-height:.92}
+#a1{top:330px;font-size:118px;color:#77736b}
+#a1 .strike{position:absolute;left:-8px;top:54%;height:8px;background:var(--acc);width:0}
+#a2{top:470px;font-size:150px;color:var(--ink)}
+#a2 em{font-style:normal;color:var(--acc)}
+#a3{left:154px;top:650px;font-family:PlexMono;font-size:30px;color:var(--mute);letter-spacing:.2px}
+/* act B */
+#panel{left:150px;top:118px;width:1152px;height:648px;background:#000;overflow:hidden}
+#panel img{width:100%;height:100%;display:block}
+#pbar{left:150px;top:772px;width:1152px;height:3px;background:#2b2926}
+#pfill{left:0;top:0;height:3px;background:var(--acc);width:0}
+#fname{left:150px;top:70px;font-family:PlexMono;font-size:24px;color:var(--mute)}
+#fname b{color:var(--ink);font-weight:500}
+#log{left:1360px;top:118px;width:440px;font-family:PlexMono;font-size:23px;line-height:1.5;color:var(--mute)}
+#log div{margin-bottom:26px}
+#log .k{color:var(--ink)}
+#log .r{color:var(--acc)}
+/* filmstrip */
+#strip{left:150px;top:842px;width:1650px;height:120px}
+.th{position:absolute;top:0;width:60px;height:34px;transform-origin:0 0;outline:1px solid rgba(255,255,255,.06)}
+#ticks{left:150px;top:884px;width:1650px;height:40px;font-family:PlexMono;font-size:19px;color:var(--dim)}
+#ticks span{position:absolute;top:8px;transform:translateX(-2px)}
+#ph{top:830px;width:2px;height:58px;background:var(--ink)}
+#mk .m{position:absolute;top:-20px;width:2px;height:62px;background:var(--acc)}
+#mk .ml{position:absolute;top:-50px;font-family:BSD;font-weight:800;font-size:30px;color:var(--acc);transform:translateX(-50%)}
+#still{position:absolute;top:-4px;height:42px;border:2px solid rgba(236,138,76,.0);background:rgba(236,138,76,.0)}
+#stilltx{position:absolute;top:52px;font-family:PlexMono;font-size:19px;color:var(--acc);white-space:nowrap}
+/* act C */
+#zoom{left:150px;top:118px;width:960px;height:540px;overflow:hidden;background:#000}
+#zoom img{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#gap{position:absolute;border:3px solid var(--acc);border-top:none;height:26px}
+#gapl{position:absolute;font-family:PlexMono;font-size:22px;color:var(--acc);white-space:nowrap}
+#ztag{left:150px;top:70px;font-family:PlexMono;font-size:24px;color:var(--mute)}
+#zoom2{left:150px;top:676px;width:300px;height:169px;overflow:hidden;opacity:0}
+#zoom2 img{width:100%;height:100%}
+#ans{left:1180px;top:110px;width:640px}
+#ans h1{margin:0;font-family:BSD;font-weight:800;text-transform:uppercase;font-size:104px;line-height:.9;letter-spacing:.3px}
+#ans h1 em{font-style:normal;color:var(--acc)}
+#ans .row{display:flex;gap:22px;margin-top:24px;font-size:28px;line-height:1.32;color:#d9d6cf}
+#ans .row .ts{flex:0 0 86px;font-family:BSD;font-weight:800;font-size:38px;color:var(--acc);line-height:1.05}
+#ans .row.first{margin-top:40px}
+#stage>.abs:not(#fade){margin-top:34px}
+#fade{left:0;top:0;width:1920px;height:1080px;background:var(--ground);opacity:0;pointer-events:none}
+</style></head><body>
+<div id="stage">
+  <div id="a1" class="abs">Claude can't watch a video.<span class="strike"></span></div>
+  <div id="a2" class="abs">With Video Vision, <em>it can.</em></div>
+  <div id="a3" class="abs">It pulls frames out with ffmpeg, looks at them, and answers with timestamps.</div>
+
+  <div id="fname" class="abs"><b>larkspur_run07.mp4</b> &nbsp;·&nbsp; 0:13 &nbsp;·&nbsp; 1920×1080 &nbsp;·&nbsp; no audio</div>
+  <div id="panel" class="abs"><img id="vid" src="assets/video/v001.jpg"></div>
+  <div id="pbar" class="abs"><div id="pfill" class="abs"></div></div>
+  <div id="log" class="abs">
+    <div id="l1"><span class="k">video_analyze</span> freeze, motion<br><span class="r">→ still from 00:00:08</span></div>
+    <div id="l2"><span class="k">video_watch</span> fps auto<br><span class="r">→ 26 frames, 2 per second</span></div>
+    <div id="l3"><span class="k">video_detail</span> 00:00:07–00:00:09<br>10 fps <span class="r">→ 6 frames viewed</span></div>
+  </div>
+
+  <div id="zoom" class="abs"><img id="zimg" src="assets/detail/video_detail-7-img004.jpg"><div id="gap"></div><div id="gapl">short of domino 10</div></div>
+  <div id="ztag" class="abs"><b style="color:#ecebe8;font-weight:500">frame 00:00:08</b> &nbsp;·&nbsp; from video_detail</div>
+
+  <div id="ans" class="abs">
+    <h1 id="h1">The chain stops at <em>0:08.</em></h1>
+    <div class="row first" id="r1"><div class="ts">0:01</div><div>The marble is released and runs all three ramps cleanly.</div></div>
+    <div class="row" id="r2"><div class="ts">0:05</div><div>It hits domino 1. Dominoes 1 to 9 fall.</div></div>
+    <div class="row" id="r3"><div class="ts">0:08</div><div>Domino 9 lands flat, short of domino 10. That gap is far wider than the rest.</div></div>
+    <div class="row" id="r4"><div class="ts">0:13</div><div>After that nothing moves. The last five dominoes and the bell never fire.</div></div>
+  </div>
+
+  <div id="strip" class="abs"></div>
+  <div id="ticks" class="abs"></div>
+  <div id="ph" class="abs"></div>
+  <div id="mk" class="abs" style="left:150px;top:842px;width:1650px"><div id="still"></div><div id="stilltx">no motion</div></div>
+  <div id="fade" class="abs"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const out = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const VID = 13, NF = 26;
+// filmstrip geometry: the strip maps video time 0..13 s onto 1650 px
+const SW = 1650, pxs = SW / VID;
+const strip = $('strip'), thumbs = [];
+for (let k = 0; k < NF; k++) {
+  const im = document.createElement('img'); im.className = 'th';
+  im.src = `assets/watch/video_watch-0-img${String(k).padStart(3, '0')}.jpg`;
+  im.style.left = (k * 0.5 * pxs + 1) + 'px';
+  strip.appendChild(im); thumbs.push(im);
+}
+for (let s = 0; s <= 13; s += 1) { const sp = document.createElement('span'); sp.textContent = '0:' + String(s).padStart(2, '0'); sp.style.left = (s * pxs) + 'px'; if ((s % 2 === 0 && s < 12) || s === 13) $('ticks').appendChild(sp); }
+// markers in act C
+const MK = [[1, 'r1'], [5, 'r2'], [8, 'r3']];
+const mkEls = MK.map(([s]) => { const m = document.createElement('div'); m.className = 'm'; m.style.left = (s * pxs) + 'px'; $('mk').appendChild(m);
+  const l = document.createElement('div'); l.className = 'ml'; l.textContent = '0:0' + s; l.style.left = (s * pxs) + 'px'; $('mk').appendChild(l); return [m, l]; });
+
+// act timing (film seconds)
+const T = { aEnd: 3.35, bIn: 3.4, play0: 3.7, play1: 7.0, cIn: 7.1, end: 12.0 };
+const panelR = { x: 150, y: 118, w: 1152, h: 648 };
+const PANEL_T = 842; // strip top
+// zoom crop on the 1920 detail frame: the gap between domino 9 and 10
+const CROP = { x: 760, y: 560, s: 1.6 }; // scale 1.6 → shows 600x337 source px
+
+let lastVid = -1;
+let A1W = 0;
+function a1w() { if (!A1W) { const r = document.createRange(); r.selectNodeContents($('a1').firstChild); A1W = r.getBoundingClientRect().width; } return A1W; }
+function setVid(n) { if (n === lastVid) return null; lastVid = n; const img = $('vid'); img.src = `assets/video/v${String(n + 1).padStart(3, '0')}.jpg`; return img.decode().catch(() => {}); }
+
+window.renderFrame = async function (t) {
+  // ---- act A: the claim ----
+  const aOut = 1 - seg(t, T.aEnd - 0.35, T.aEnd);
+  $('a1').style.opacity = out(seg(t, 0.15, 0.6)) * aOut;
+  $('a1').style.transform = `translateY(${(1 - out(seg(t, 0.15, 0.7))) * 26}px)`;
+  $('a1').querySelector('.strike').style.width = (ease(seg(t, 1.1, 1.45)) * (a1w() + 16)) + 'px';
+  $('a2').style.opacity = out(seg(t, 1.45, 1.9)) * aOut;
+  $('a2').style.transform = `translateY(${(1 - out(seg(t, 1.45, 2.05))) * 30}px)`;
+  $('a3').style.opacity = out(seg(t, 2.0, 2.4)) * aOut;
+
+  // ---- act B: the video plays, frames come out ----
+  const bOp = out(seg(t, T.bIn, T.bIn + 0.4));
+  const cSwap = ease(seg(t, T.cIn, T.cIn + 0.55));
+  const vt = clamp((t - T.play0) / (T.play1 - T.play0)) * VID; // video time
+  const fi = Math.min(389, Math.floor(vt * 30));
+  $('panel').style.opacity = bOp * (1 - cSwap);
+  $('panel').style.transform = `translateY(${(1 - bOp) * 18}px)`;
+  $('fname').style.opacity = bOp * (1 - cSwap);
+  $('pbar').style.opacity = bOp * (1 - cSwap);
+  $('pfill').style.width = (vt / VID * 1152) + 'px';
+  ['l1', 'l2', 'l3'].forEach((id, i) => { const a = [T.play0 + 0.1, T.play0 + 0.9, T.play1 - 0.6][i];
+    $(id).style.opacity = out(seg(t, a, a + 0.35)) * (1 - cSwap); $(id).style.transform = `translateX(${(1 - out(seg(t, a, a + 0.45))) * 16}px)`; });
+  // thumbs fly from the panel to their slot as the playhead passes their timestamp
+  for (let k = 0; k < NF; k++) {
+    const ts = k * 0.5, el = thumbs[k];
+    const tAt = T.play0 + (ts / VID) * (T.play1 - T.play0);
+    const p = ease(seg(t, tAt, tAt + 0.5));
+    const slotX = 150 + k * 0.5 * pxs + 1, slotY = PANEL_T;
+    const sc = 4.2; // a snapshot drops out of the panel at the playhead and settles into its slot
+    const x0 = clamp(slotX - 96, 150, 1302 - 252), y0 = 560;
+    const x = x0 + (slotX - x0) * p, y = y0 + (slotY - y0) * p;
+    const s = sc + (1 - sc) * p;
+    el.style.transform = `translate(${x - slotX}px, ${y - slotY}px) scale(${s})`;
+    el.style.opacity = t < tAt ? 0 : clamp(p / 0.12);
+    el.style.outline = p > 0 && p < 1 ? `2px solid rgba(236,236,232,${0.7 * (1 - p)})` : '';
+    el.style.zIndex = 10 + k;
+    // in act C, frames after 0:08 dim: the "still" stretch
+    el.style.filter = `brightness(${1 - 0.45 * ease(seg(t, T.cIn + 2.6, T.cIn + 3.2)) * (ts >= 8.5 ? 1 : 0)})`;
+  }
+  $('ticks').style.opacity = bOp * (1 - ease(seg(t, T.cIn + 0.8, T.cIn + 1.2)));
+  $('ph').style.left = (150 + vt * pxs) + 'px';
+  $('ph').style.opacity = bOp * (1 - seg(t, T.play1 + 0.1, T.play1 + 0.4));
+  const wait = setVid(fi);
+
+  // ---- act C: the answer ----
+  const zIn = out(seg(t, T.cIn + 0.15, T.cIn + 0.75));
+  $('zoom').style.opacity = zIn; $('ztag').style.opacity = zIn;
+  // slow push from the full frame into the gap
+  const push = ease(seg(t, T.cIn + 0.2, T.cIn + 2.4));
+  const sFull = 960 / 1920, sc = sFull * Math.pow(CROP.s / sFull, push);
+  const ox = -CROP.x * CROP.s * push, oy = -CROP.y * CROP.s * push + 0 * (1 - push);
+  // keep the domino gap (src 1334..1370, y≈760..790) in view while zooming
+  // zoom about a moving focus: from the frame centre to the gap, so the subject never leaves the window
+  const fx = 960 + (1352 - 960) * push, fy = 540 + (740 - 540) * push;
+  const sx = 480, sy = 270 + (540 * 0.58 - 270) * push;
+  const txF = sx - fx * sc, tyF = sy - fy * sc;
+  $('zimg').style.transform = `translate(${txF}px, ${tyF}px) scale(${sc})`;
+  const gA = out(seg(t, T.cIn + 2.3, T.cIn + 2.7));
+  // gap bracket in source px: domino 9 end ≈ 1334, domino 10 left face 1370, bench 790
+  $('gap').style.left = (txF + 1336 * sc) + 'px'; $('gap').style.width = (32 * sc) + 'px';
+  $('gap').style.top = (tyF + 800 * sc) + 'px'; $('gap').style.height = (14 * sc) + 'px'; $('gap').style.opacity = gA;
+  $('gapl').style.left = (txF + 1300 * sc) + 'px'; $('gapl').style.top = (tyF + 832 * sc) + 'px'; $('gapl').style.opacity = gA;
+
+  $('h1').style.opacity = out(seg(t, T.cIn + 0.35, T.cIn + 0.8));
+  $('h1').style.transform = `translateY(${(1 - out(seg(t, T.cIn + 0.35, T.cIn + 0.9))) * 22}px)`;
+  ['r1', 'r2', 'r3', 'r4'].forEach((id, i) => { const a = T.cIn + 1.0 + i * 0.55;
+    $(id).style.opacity = out(seg(t, a, a + 0.4)); $(id).style.transform = `translateY(${(1 - out(seg(t, a, a + 0.5))) * 14}px)`; });
+  mkEls.forEach(([m, l], i) => { const a = T.cIn + 1.0 + i * 0.55; const o = out(seg(t, a, a + 0.4)); m.style.opacity = o; l.style.opacity = o; });
+  const st = ease(seg(t, T.cIn + 2.65, T.cIn + 3.2));
+  $('still').style.left = (8.2 * pxs) + 'px'; $('still').style.width = ((VID - 8.2) * pxs * st) + 'px';
+  $('still').style.borderColor = `rgba(236,138,76,${0.85 * st})`; $('still').style.background = `rgba(236,138,76,${0.08 * st})`;
+  $('stilltx').style.left = (8.2 * pxs + 6) + 'px'; $('stilltx').style.opacity = st;
+  $('mk').style.opacity = 1;
+
+  // loop dip
+  $('fade').style.opacity = seg(t, T.end - 0.35, T.end);
+  if (wait) await wait;
+  await Promise.all(thumbs.map(i => i.complete ? null : i.decode().catch(() => {})));
+};
+window.FILM_LENGTH = T.end;
+</script>
+</body></html>

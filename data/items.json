@@ -613,13 +613,13 @@
     "title": "Matt Pocock Skills",
     "repo": "mattpocock/skills",
     "description": "A working engineer's toolkit of skills: grill a plan, write specs and tickets, test first, review and fix bugs.",
-    "about": "You call a skill by name when you need it, such as having a rough idea questioned until it is clear, turning it into a spec and GitHub issues, building it test first, or reviewing a change. Each of the 27 skills walks Claude through one step of careful software work the way an experienced engineer would. You end up with clearer plans, smaller tested changes and issues or commits that Claude makes only when you start that skill.",
+    "about": "You call a skill by name when you need it: have a rough idea questioned until it is clear, turn it into a spec and small tickets (GitHub issues or local files), build it test first, or review a change against the spec. Each of the 27 skills walks Claude through one step of careful software work the way an experienced engineer would. Instead of an agent that guesses what you meant, you end up with the feature you asked for, its tests, and a review that catches bugs before you do.",
     "category": "development",
     "tags": [],
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "claude plugin install mattpocock-skills@claude-plugins-official",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "9d775f407fb793553675fbe2c12749c89263825d"
   },
   {
@@ -691,7 +691,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg", "python"],
     "installCommand": "npx skills add kaomei/stickman-video-director --skill directing-stickman-videos",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "b45664e18657e50f62198bf47f19e52856b65ba3"
   },
   {
@@ -721,7 +721,50 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "/plugin marketplace add jordanrendric/claude-video-vision, then /plugin install claude-video-vision@claude-video-vision",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "4a4f99016f249a24018cd19b66531ebbcd58024b"
+  },
+  {
+    "id": "ghost-editor",
+    "title": "Ghost Editor",
+    "repo": "kurbaitaev/ghost-editor",
+    "description": "Turns a raw talking-head phone take into a finished vertical reel: best takes, captions, scenes and sound, in 21 styles.",
+    "about": "You hand Claude a raw phone recording and name a style. It transcribes every take, picks the best version of each sentence, trims the pauses and tracks your face so captions and cards never cover it, then plans motion scenes, sound effects and optional B-roll on the spoken words. You approve a contact sheet and a small preview before the final 1080x1920 render. Built and tested on Apple-silicon Macs. A free Gemini key is optional; it checks B-roll and sends those frames to Google. It can also post the reel through Zernio, only after your yes.",
+    "category": "video",
+    "tags": ["editing", "captions", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg", "python"],
+    "installCommand": "git clone https://github.com/kurbaitaev/ghost-editor.git ~/.claude/skills/ghost-editor && git -C ~/.claude/skills/ghost-editor checkout 3f0fd7dd32f7",
+    "previewStatus": "none",
+    "reviewedCommit": "3f0fd7dd32f78b1d75542fbc7d3ff9e673b5c130"
+  },
+  {
+    "id": "heygen-skills",
+    "title": "HeyGen Skills",
+    "repo": "heygen-com/skills",
+    "description": "HeyGen's official skills: build an AI presenter with a face and voice, make videos with it, and dub videos.",
+    "about": "You ask Claude for an avatar and a video, such as a 30-second team update. Claude designs a presenter from a description (or your photo, for a digital twin), lets you approve the look and pick a voice, writes a script for your approval, and HeyGen's video agent renders it with scenes and motion graphics. You get the MP4 and a HeyGen edit link. A third skill dubs existing videos into 175+ languages with lip-sync. All rendering happens at HeyGen, so your script, photos and videos go there, and you need a HeyGen account with credits.",
+    "category": "video",
+    "tags": ["generation", "captions"],
+    "requiresApiKey": true,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/heygen-com/skills.git ~/skills-src/heygen-skills && git -C ~/skills-src/heygen-skills checkout cbb4f89c91d2 && for s in heygen-avatar heygen-video heygen-translate; do ln -s ~/skills-src/heygen-skills/$s ~/.claude/skills/$s; done && claude mcp add --transport http heygen https://mcp.heygen.com/mcp/v1/",
+    "previewStatus": "needs-api-key",
+    "reviewedCommit": "cbb4f89c91d2adb054706d7a0702557ba864a0f5"
+  },
+  {
+    "id": "mapstage",
+    "title": "MapStage",
+    "repo": "hopechen067/MapStage",
+    "path": "mapstage",
+    "description": "Animated route maps for history videos: marching lines, place names and camera moves on an old-paper style map.",
+    "about": "You ask Claude for a map scene, such as an army marching from one city to another over 16 seconds. It writes a small story file (places, routes, which names light up when, camera framing) and plays it on a MapLibre map with real terrain and antique paper, ink or night styles. You approve a 960x540 preview before it renders the 1080p MP4 frame by frame with a headless browser and ffmpeg. Map tiles come free from public servers. The docs are in Chinese, and the defaults follow Chinese video platform map rules.",
+    "category": "video",
+    "tags": ["animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg"],
+    "installCommand": "git clone https://github.com/hopechen067/MapStage.git ~/skills-src/mapstage && git -C ~/skills-src/mapstage checkout de55c81d1aa3 && cp -R ~/skills-src/mapstage/mapstage ~/.claude/skills/mapstage",
+    "previewStatus": "none",
+    "reviewedCommit": "de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a"
   }
 ]

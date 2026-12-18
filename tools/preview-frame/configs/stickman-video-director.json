@@ -1,0 +1,31 @@
+{
+  "skill": "Stickman Video Director",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Turn my script into a stickman video: a lighthouse keeper's three rules, retro TV style.",
+  "process": {
+    "files": [
+      "script.json",
+      "src/timeline.json",
+      "src/film.py",
+      "film.mp4"
+    ],
+    "codeTitle": "src/film.py",
+    "code": [
+      "# S4: gallery camera, a ship flashes from the north; …",
+      "E = importlib…(\"b3\", …/scripts/b3_crt_engine.py)",
+      "reach = seg(lt, 2.0, 2.7, \"inout\") * (1 - seg(lt, 3.6, 4.2, \"inout\"))",
+      "keeper(d, kx, ky, s=0.92, f=1, hand=hand)",
+      "E.draw_cam_hud(d, fx, fy, fw, fh, \"CAM 02 / GALLERY NORTH\", …)"
+    ],
+    "renderTitle": "Render",
+    "command": "$ python3 film.py --skill …/directing-stickman-videos --out film.mp4",
+    "counter": { "template": "frame {n}/780", "from": 0, "to": 720 },
+    "done": "Rendered film.mp4 780 frames, 1920x1080"
+  },
+  "timing": {
+    "typeCps": 44,
+    "hold": 1.6,
+    "workFor": 2.0
+  }
+}

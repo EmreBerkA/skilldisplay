@@ -1,0 +1,17 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "leadSec": 0.35,
+  "tailSec": 0.9,
+  "lines": [
+    {"shot": 1, "text": "You are the new keeper of Orrin Skerry Light."},
+    {"shot": 2, "text": "Rule one: the lamp turns every ten seconds."},
+    {"shot": 3, "text": "Never let it stop."},
+    {"shot": 4, "text": "Rule two: if a ship signals from the north,"},
+    {"shot": 4, "text": "do not answer."},
+    {"shot": 5, "text": "There is no sea to the north."},
+    {"shot": 6, "text": "Rule three: there are one hundred and fourteen steps down.", "caption": "Rule three: there are 114 steps down."},
+    {"shot": 7, "text": "If you count one hundred and fifteen,", "caption": "If you count 115,"},
+    {"shot": 7, "text": "stay where you are."}
+  ]
+}

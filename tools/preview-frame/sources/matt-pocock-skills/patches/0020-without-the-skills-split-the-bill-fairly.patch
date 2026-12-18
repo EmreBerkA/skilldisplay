@@ -1,0 +1,43 @@
+From 9495e0e8252118bf9300deff62ae6351513008cb Mon Sep 17 00:00:00 2001
+From: Demo <demo@example.invalid>
+Date: Fri, 18 Dec 2026 02:02:25 +0000
+Subject: [PATCH] Split the bill fairly
+
+---
+ split.js     | 9 +++++++++
+ src/split.js | 7 +++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 split.js
+ create mode 100644 src/split.js
+
+diff --git a/split.js b/split.js
+new file mode 100644
+index 0000000..4add004
+--- /dev/null
++++ b/split.js
+@@ -0,0 +1,9 @@
++import { readFileSync } from "node:fs";
++import { splitBill } from "./src/split.js";
++import { euro, total } from "./src/receipt.js";
++
++const dinner = JSON.parse(readFileSync("data/dinner.json"));
++for (const [name, cents] of Object.entries(splitBill(dinner))) {
++  console.log(`${name.padEnd(6)} ${euro(cents)}`);
++}
++console.log(`Total  ${euro(total(dinner))}`);
+diff --git a/src/split.js b/src/split.js
+new file mode 100644
+index 0000000..c61e3a9
+--- /dev/null
++++ b/src/split.js
+@@ -0,0 +1,7 @@
++import { total } from "./receipt.js";
++
++// Split the bill fairly: everyone pays the same share of the total.
++export function splitBill(receipt) {
++  const share = Math.round(total(receipt) / receipt.diners.length);
++  return Object.fromEntries(receipt.diners.map((name) => [name, share]));
++}
+-- 
+2.43.0
+

@@ -1,200 +1,201 @@
-From 58760867833e223f62a2ae16e341667ffb8ab936 Mon Sep 17 00:00:00 2001
-From: demo <demo@example.invalid>
-Date: Wed, 16 Dec 2026 02:17:13 +0000
-Subject: [PATCH 7/7] film: the preview's film page (card.html, render.mjs)
+From 57436d0bb240cef515443561b55e57f1f6c80284 Mon Sep 17 00:00:00 2001
+From: Demo <demo@example.invalid>
+Date: Fri, 18 Dec 2026 02:18:48 +0000
+Subject: [PATCH] film: the preview's film page (card.html, render.mjs)
 
 ---
- film/card.html  | 326 ++++++++++++++++++++++++++++++++++++++++++++++++
- film/render.mjs |  45 +++++++
- 2 files changed, 371 insertions(+)
+ .gitignore            |   3 +
+ film/card.html        | 344 ++++++++++++++++++++++++++++++++++++++++++
+ film/render.mjs       |  45 ++++++
+ film/without/split.js |   7 +
+ 4 files changed, 399 insertions(+)
+ create mode 100644 .gitignore
  create mode 100644 film/card.html
  create mode 100644 film/render.mjs
+ create mode 100644 film/without/split.js
 
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..9bdee93
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,3 @@
++node_modules/
++fonts/
++frames*/
 diff --git a/film/card.html b/film/card.html
 new file mode 100644
-index 0000000..fde2857
+index 0000000..6e9dbc1
 --- /dev/null
 +++ b/film/card.html
-@@ -0,0 +1,326 @@
+@@ -0,0 +1,344 @@
 +<!doctype html>
 +<html lang="en">
 +<meta charset="utf-8">
-+<title>Proofline · preview film</title>
++<title>Halves · preview film</title>
 +<style>
-+  @font-face { font-family: 'Fraunces'; src: url('../fonts/fraunces.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
-+  @font-face { font-family: 'Fraunces'; src: url('../fonts/fraunces-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
++  @font-face { font-family: 'Instrument'; src: url('../fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; }
++  @font-face { font-family: 'Instrument'; src: url('../fonts/instrument-serif-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; }
 +  @font-face { font-family: 'Plex Mono'; src: url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; }
 +  @font-face { font-family: 'Plex Mono'; src: url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
 +  :root {
-+    --ground: #141413; --ink: #ecebe8; --muted: #9d9a93; --dim: #5d5a54; --line: #2b2925;
-+    --gold: #cbb44a; --rise: #d9a55b; --warn: #e07a5c; --pass: #a3c27e;
++    --ground: #141413; --ink: #ecebe8; --muted: #9d9a93; --dim: #5d5a54; --line: #2e2c28;
++    --gold: #cbb44a; --warn: #e8775a; --pass: #a9c97f;
 +  }
 +  * { box-sizing: border-box; }
 +  html, body { margin: 0; background: var(--ground); }
-+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground);
-+    color: var(--ink); font-family: 'Fraunces', serif; font-optical-sizing: auto; font-variation-settings: 'WONK' 0, 'SOFT' 0; }
++  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: var(--ink);
++    background: radial-gradient(1400px 900px at 30% 20%, #1b1a18 0%, var(--ground) 70%); font-family: 'Instrument', serif; }
 +  .abs { position: absolute; }
 +  .mono { font-family: 'Plex Mono', monospace; }
-+  .label { font-family: 'Plex Mono', monospace; font-size: 30px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
++  .label { font-family: 'Plex Mono', monospace; font-weight: 500; font-size: 32px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
 +  .scene { position: absolute; inset: 0; }
++  #grain { position: absolute; inset: 0; pointer-events: none; opacity: .022; mix-blend-mode: screen; }
 +
-+  /* scene 1: the effect */
-+  #headline { left: 120px; top: 88px; width: 1700px; font-size: 100px; line-height: 1.04; font-weight: 560; letter-spacing: -0.012em; }
-+  #headline em { font-style: normal; color: var(--rise); }
-+  #ask { left: 120px; top: 410px; width: 780px; }
-+  #askText { margin-top: 26px; font-size: 76px; line-height: 1.12; font-style: italic; font-weight: 380; color: var(--ink); }
-+  #vague { position: relative; display: inline-block; }
-+  #vagueLine { position: absolute; left: 0; bottom: -2px; height: 6px; background: var(--warn); transform-origin: left; }
-+  #askNote { margin-top: 34px; font-size: 50px; color: var(--warn); }
-+  #askNote b { font-weight: 500; }
-+  #arrow { left: 920px; top: 560px; width: 150px; height: 4px; background: var(--muted); transform-origin: left; }
-+  #arrowHead { left: 1052px; top: 547px; width: 0; height: 0; border-left: 26px solid var(--muted); border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
-+  #get { left: 1120px; top: 410px; width: 700px; }
-+  #rule { margin-top: 26px; font-size: 70px; line-height: 1.12; font-weight: 460; }
-+  #rule .k { color: var(--rise); }
-+  #outs { position: absolute; left: 120px; top: 880px; width: 1680px; display: flex; justify-content: space-between; border-top: 2px solid var(--line); padding-top: 34px; }
-+  .out { white-space: nowrap; font-family: 'Plex Mono', monospace; font-size: 46px; line-height: 1.2; color: var(--ink); display: flex; gap: 16px; align-items: baseline; }
-+  .out .tick { color: var(--pass); }
-+  .out .m { color: var(--muted); font-size: 34px; }
++  /* A: the effect */
++  #aKick { left: 130px; top: 150px; }
++  #aHead { left: 122px; top: 220px; width: 1700px; font-size: 168px; line-height: .98; letter-spacing: -0.012em; }
++  #aHead .w { display: inline-block; }
++  #aHead em { font-style: italic; color: var(--gold); }
++  #aGet { left: 130px; top: 664px; width: 1680px; font-family: 'Plex Mono', monospace; font-size: 54px; line-height: 1.35; font-weight: 500; }
++  #aGet .k { color: var(--muted); font-weight: 400; }
++  #aRule { left: 130px; top: 900px; height: 2px; width: 1660px; background: var(--line); transform-origin: left; }
++  #aChain { left: 130px; top: 932px; font-family: 'Plex Mono', monospace; font-size: 38px; color: var(--muted); white-space: nowrap; }
++  #aChain b { color: var(--ink); font-weight: 500; }
 +
-+  /* scene 2: the chain */
-+  #chain { left: 120px; top: 92px; width: 1680px; height: 90px; }
-+  .step { position: absolute; top: 0; font-family: 'Plex Mono', monospace; font-size: 40px; font-weight: 500; white-space: nowrap; }
-+  #track { position: absolute; left: 0; top: 74px; width: 1680px; height: 3px; background: var(--line); }
-+  #marker { position: absolute; top: 72px; height: 7px; background: var(--gold); }
-+  .panel { position: absolute; left: 120px; top: 250px; width: 1680px; }
-+  .kicker { font-family: 'Plex Mono', monospace; font-size: 36px; color: var(--muted); }
-+  .big { font-size: 84px; line-height: 1.06; font-weight: 520; letter-spacing: -0.01em; }
-+  .qa { margin-top: 56px; display: grid; grid-template-columns: 130px 1fr; row-gap: 14px; }
-+  .qa .q { font-size: 76px; font-weight: 440; }
-+  .qa .a { font-size: 76px; font-weight: 440; color: var(--rise); }
-+  .qa .n { font-family: 'Plex Mono', monospace; font-size: 40px; color: var(--muted); padding-top: 22px; }
-+  .doc { margin-top: 56px; border-left: 4px solid var(--gold); padding: 6px 0 6px 40px; }
-+  .doc .h { font-family: 'Plex Mono', monospace; font-size: 36px; color: var(--muted); margin-top: 40px; }
-+  .doc .h:first-child { margin-top: 0; }
-+  .doc .t { font-size: 64px; line-height: 1.18; font-weight: 400; }
-+  .doc .t code { font-family: 'Plex Mono', monospace; font-size: 58px; color: var(--rise); }
-+  .ticket { display: grid; grid-template-columns: 130px 1fr auto; align-items: baseline; padding: 40px 0; border-top: 2px solid var(--line); }
++  /* B: same request, two results */
++  #bKick { left: 130px; top: 84px; }
++  #bReq { left: 126px; top: 120px; font-size: 108px; font-style: italic; line-height: 1.05; white-space: nowrap; }
++  .col { position: absolute; top: 290px; width: 790px; }
++  #colL { left: 130px; } #colR { left: 1000px; }
++  .slip { position: relative; margin-top: 26px; padding: 26px 44px 40px; background: #ece6d6; color: #24211d;
++    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 16px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 32px 16px repeat-x; }
++  .slipw { filter: drop-shadow(16px 24px 22px rgba(0,0,0,.5)); }
++  .slip .hd { display: flex; justify-content: space-between; font-family: 'Plex Mono', monospace; font-size: 28px; letter-spacing: .08em; color: #6e685d; text-transform: uppercase; padding-bottom: 10px; }
++  #colL .slip { transform: rotate(-0.8deg); } #colR .slip { transform: rotate(0.6deg); }
++  .col .label { font-size: 34px; }
++  #colL .label { color: var(--warn); } #colR .label { color: var(--pass); }
++  .col .how { margin-top: 14px; font-family: 'Plex Mono', monospace; font-size: 38px; color: var(--muted); white-space: nowrap; }
++  .rows { margin-top: 34px; }
++  .rows { margin-top: 0; }
++  .row { display: flex; justify-content: space-between; align-items: baseline; height: 92px; border-top: 2px dashed #c9c1ae; }
++  .row .n { font-size: 80px; line-height: 1; padding-top: 6px; }
++  .row .v { font-family: 'Plex Mono', monospace; font-size: 62px; font-weight: 500; }
++  .row.bad .v, .row.bad .n { color: #b5401f; }
++  .row.good .v, .row.good .n { color: #3f6e1f; }
++  #devNoteR { color: #3f6e1f; }
++  .note { font-family: 'Plex Mono', monospace; font-size: 33px; color: #b5401f; white-space: nowrap; margin-top: -8px; height: 44px; }
++  .foot { border-top: 3px solid #24211d; padding-top: 16px; font-family: 'Plex Mono', monospace; font-size: 44px; font-weight: 500; white-space: nowrap; }
++  #colL .foot { color: #b5401f; } #colR .foot { color: #3f6e1f; }
++
++  /* C: how, the chain */
++  #cKick { left: 130px; top: 84px; }
++  #chain { left: 130px; top: 136px; width: 1660px; height: 100px; }
++  .step { position: absolute; top: 0; font-family: 'Plex Mono', monospace; font-size: 46px; font-weight: 500; white-space: nowrap; }
++  #track { position: absolute; left: 0; top: 84px; width: 1660px; height: 3px; background: var(--line); }
++  #marker { position: absolute; top: 81px; height: 9px; background: var(--gold); }
++  .panel { position: absolute; left: 130px; top: 330px; width: 1660px; }
++  .kicker { font-family: 'Plex Mono', monospace; font-size: 40px; color: var(--muted); white-space: nowrap; }
++  .big { font-size: 112px; line-height: 1.02; letter-spacing: -0.01em; }
++  .big em { font-style: italic; color: var(--gold); }
++  .ans { margin-top: 40px; font-family: 'Plex Mono', monospace; font-size: 56px; font-weight: 500; color: var(--gold); white-space: nowrap; }
++  .ans .k { color: var(--muted); font-weight: 400; }
++  .ticket { display: grid; grid-template-columns: 120px 1fr auto; align-items: baseline; padding: 26px 0; border-top: 2px solid var(--line); }
 +  .ticket:last-child { border-bottom: 2px solid var(--line); }
-+  .ticket .num { font-family: 'Plex Mono', monospace; font-size: 54px; color: var(--gold); }
-+  .ticket .tt { font-size: 72px; font-weight: 460; }
-+  .ticket .bl { font-family: 'Plex Mono', monospace; font-size: 38px; color: var(--muted); }
-+  .tests { margin-top: 60px; }
-+  .test { display: grid; grid-template-columns: 100px 190px 1fr; align-items: baseline; font-family: 'Plex Mono', monospace; font-size: 50px; line-height: 2.0; }
++  .ticket .num { font-family: 'Plex Mono', monospace; font-size: 54px; color: var(--gold); font-weight: 500; }
++  .ticket .tt { font-size: 84px; line-height: 1; }
++  .ticket .bl { font-family: 'Plex Mono', monospace; font-size: 36px; color: var(--muted); white-space: nowrap; }
++  .test { display: grid; grid-template-columns: 210px 1fr; align-items: baseline; font-family: 'Plex Mono', monospace; font-size: 50px; line-height: 1.75; white-space: nowrap; }
 +  .test .st { font-weight: 500; }
-+  .test .tk { color: var(--muted); }
-+  #passCount { position: absolute; right: 0; top: 560px; text-align: right; display: flex; align-items: baseline; gap: 24px; }
-+  #passCount .num { font-size: 170px; font-weight: 600; line-height: 1; color: var(--pass); }
-+  #passCount .m { font-family: 'Plex Mono', monospace; font-size: 44px; color: var(--muted); }
-+  .bug { margin-top: 70px; font-family: 'Plex Mono', monospace; font-size: 68px; }
-+  .bug .row { display: flex; gap: 40px; align-items: baseline; line-height: 1.7; }
-+  .bug .tag { font-size: 40px; width: 190px; color: var(--muted); }
-+  .bug .was { color: var(--warn); position: relative; }
-+  .bug .strike { position: absolute; left: -6px; right: -6px; top: 52%; height: 5px; background: var(--warn); transform-origin: left; }
-+  .bug .now { color: var(--rise); }
-+  .why { margin-top: 70px; font-size: 60px; line-height: 1.15; color: var(--ink); font-weight: 380; }
-+
-+  /* scene 3: the app */
-+  #appLabel { left: 120px; top: 92px; }
-+  #appTitle { left: 120px; top: 140px; font-size: 64px; font-weight: 560; }
-+  #appTitle span { font-family: 'Plex Mono', monospace; font-size: 30px; color: var(--muted); font-weight: 400; margin-left: 24px; }
-+  #jarSvg { left: 0; top: 0; }
-+  .grid { stroke: #2a2824; stroke-width: 2; }
-+  .axis, .fedlabel { fill: var(--muted); font: 26px 'Plex Mono', monospace; }
-+  .fill { fill: var(--rise); opacity: .12; }
-+  .line { fill: none; stroke: var(--rise); stroke-width: 4; }
-+  .fed { stroke: var(--dim); stroke-width: 2; stroke-dasharray: 6 8; }
-+  .peak { fill: var(--ink); }
-+  .band { fill: var(--rise); opacity: .22; }
-+  .readout { position: absolute; top: 0; font-size: 54px; line-height: 1.15; font-weight: 460; }
-+  .readout .f { font-family: 'Plex Mono', monospace; font-size: 32px; color: var(--muted); display: block; margin-bottom: 8px; font-weight: 400; }
-+  .readout.ok { color: var(--rise); }
-+  .readout.no { color: var(--warn); }
++  #passCount { position: absolute; right: 0; top: 380px; text-align: right; }
++  #passCount .num { font-size: 230px; line-height: .9; color: var(--pass); }
++  #passCount .m { font-family: 'Plex Mono', monospace; font-size: 46px; color: var(--pass); font-weight: 500; }
++  .bugline { margin-top: 50px; display: flex; align-items: baseline; gap: 60px; font-family: 'Plex Mono', monospace; white-space: nowrap; }
++  .bugline .was { font-size: 104px; font-weight: 500; color: var(--warn); position: relative; }
++  .bugline .strike { position: absolute; left: -8px; right: -8px; top: 52%; height: 7px; background: var(--warn); transform-origin: left; }
++  .bugline .arr { font-size: 70px; color: var(--muted); }
++  .bugline .now { font-size: 104px; font-weight: 500; color: var(--pass); }
++  .bugline .m { font-size: 42px; color: var(--pass); }
 +  #fade { position: absolute; inset: 0; background: var(--ground); pointer-events: none; }
 +</style>
 +<div id="stage">
-+  <!-- scene 1 -->
-+  <div class="scene" id="s1">
-+    <div class="abs" id="headline"><span id="h1">Turns a vague request into a <em>clear spec</em>,</span><br><span id="h2"><em>small tickets</em> and <em>tested code</em>.</span></div>
-+    <div class="abs" id="ask">
-+      <div class="label">You ask</div>
-+      <div id="askText">“Tell me when my starter is <span id="vague">ready<span id="vagueLine" style="width:100%"></span></span> to bake with.”</div>
-+      <div id="askNote" class="mono"><b>ready</b> = ?</div>
++  <!-- A: what it does, what you get -->
++  <div class="scene" id="sA">
++    <div class="abs label" id="aKick">Skills for your coding agent</div>
++    <div class="abs" id="aHead"><span class="w">Your</span> <span class="w">agent</span> <span class="w">asks</span> <span class="w">first,</span><br><span class="w">then</span> <span class="w">builds</span> <span class="w">it</span> <em class="w">test</em> <em class="w">first.</em></div>
++    <div class="abs" id="aGet"><span class="k">You get</span> the feature you meant,<br>with passing tests and a reviewed fix.</div>
++    <div class="abs" id="aRule"></div>
++    <div class="abs" id="aChain"><b>/grill-me</b> → <b>/to-spec</b> → <b>/to-tickets</b> → <b>/tdd</b> → <b>/code-review</b></div>
++  </div>
++
++  <!-- B: same request, without vs with -->
++  <div class="scene" id="sB">
++    <div class="abs label" id="bKick">Same request</div>
++    <div class="abs" id="bReq">“Split our dinner bill fairly.”</div>
++    <div class="col" id="colL">
++      <div class="label">Without the skills</div>
++      <div class="how">guesses: everyone pays the same</div>
++      <div class="slipw"><div class="slip"><div class="hd"><span>Osteria Lume</span><span>split</span></div>
++        <div class="rows" id="rowsL"></div>
++        <div class="note" id="devNote">Dev had no wine, still pays for it</div>
++        <div class="foot" id="footL">0 tests written</div></div></div>
 +    </div>
-+    <div class="abs" id="arrow"></div><div class="abs" id="arrowHead"></div>
-+    <div class="abs" id="get">
-+      <div class="label">You get</div>
-+      <div id="rule"><span class="k">ready</span> = doubled since feeding, until it falls 10&nbsp;% below its peak</div>
-+    </div>
-+    <div class="abs" id="outs">
-+        <div class="out" id="o1"><span class="tick">✓</span><span>a spec</span><span class="m">9 user stories</span></div>
-+        <div class="out" id="o2"><span class="tick">✓</span><span>3 tickets</span><span class="m">one per slice</span></div>
-+        <div class="out" id="o3"><span class="tick">✓</span><span>10 tests pass</span></div>
++    <div class="col" id="colR">
++      <div class="label">With the skills</div>
++      <div class="how">asks 9 questions first</div>
++      <div class="slipw"><div class="slip"><div class="hd"><span>Osteria Lume</span><span>split</span></div>
++        <div class="rows" id="rowsR"></div>
++        <div class="note" id="devNoteR">Dev pays only for what he had</div>
++        <div class="foot" id="footR">10 tests pass</div></div></div>
 +    </div>
 +  </div>
 +
-+  <!-- scene 2 -->
-+  <div class="scene" id="s2">
++  <!-- C: how the chain got there -->
++  <div class="scene" id="sC">
++    <div class="abs label" id="cKick">How: five skills, called by name</div>
 +    <div class="abs" id="chain"><div id="track"></div><div id="marker"></div></div>
-+    <div class="panel" id="p0">
-+      <div class="kicker">asks before it builds · 8 questions in 3 rounds</div>
-+      <div class="qa">
-+        <div class="n">Q1</div><div class="q">What does “ready” mean?</div>
-+        <div></div><div class="a">→ Doubled since it was fed.</div>
-+        <div class="n" style="margin-top:28px">Q4</div><div class="q" style="margin-top:28px">When is it over?</div>
-+        <div></div><div class="a">→ 10&nbsp;% below its highest point.</div>
-+      </div>
-+    </div>
++
 +    <div class="panel" id="p1">
-+      <div class="kicker">writes it down · .scratch/ready-window/spec.md</div>
-+      <div class="doc">
-+        <div class="h">## Problem Statement</div>
-+        <div class="t">I bake too early (it has not doubled) or too late (it has collapsed).</div>
-+        <div class="h">## User Stories · 9</div>
-+        <div class="t">As a baker, I want one wobbly reading not to start the window …</div>
-+        <div class="h">## Testing Decisions</div>
-+        <div class="t">One agreed seam: <code>readyWindows(log)</code></div>
-+      </div>
++      <div class="kicker">Q1 of 9, asked before any code</div>
++      <div class="big" style="margin-top:22px">What does <em>“fair”</em> mean? Same for<br>everyone, or pay for what you had?</div>
++      <div class="ans"><span class="k">You:</span> pay for what you had.</div>
 +    </div>
++
 +    <div class="panel" id="p2">
-+      <div class="kicker">splits it into small tickets · issues/01…03.md</div>
-+      <div style="margin-top:40px">
-+        <div class="ticket" id="tk0"><div class="num">01</div><div class="tt">Ready from the moment it doubles</div><div class="bl"></div></div>
-+        <div class="ticket" id="tk1"><div class="num">02</div><div class="tt">Ready ends 10&nbsp;% below its peak</div><div class="bl">blocked by 01</div></div>
-+        <div class="ticket" id="tk2"><div class="num">03</div><div class="tt">Not ready, and still ready</div><div class="bl">blocked by 02</div></div>
++      <div class="kicker">spec.md: 11 user stories · 3 tickets</div>
++      <div style="margin-top:34px" id="tickets">
++        <div class="ticket"><span class="num">01</span><span class="tt">Each person pays for what they had</span><span class="bl"></span></div>
++        <div class="ticket"><span class="num">02</span><span class="tt">Cents add up to the bill</span><span class="bl">after 01</span></div>
++        <div class="ticket"><span class="num">03</span><span class="tt">Unknown names stop the split</span><span class="bl">after 01</span></div>
 +      </div>
 +    </div>
++
 +    <div class="panel" id="p3">
-+      <div class="kicker">builds each one test first · node --test</div>
-+      <div class="tests" id="tests"></div>
-+      <div id="passCount"><div class="num" id="passNum">3</div><div class="m">tests pass</div></div>
++      <div class="kicker">each test written first, seen failing, then passing</div>
++      <div style="margin-top:34px" id="tests"></div>
++      <div id="passCount"><div class="num" id="pcNum">0</div><div class="m">tests pass</div></div>
 +    </div>
++
 +    <div class="panel" id="p4">
-+      <div class="kicker">reviews it against the spec · review.md</div>
-+      <div class="bug">
-+        <div class="row"><span class="tag">found</span><span class="was">Not ready · peaked at 2.0×<span class="strike" id="strike"></span></span></div>
-+        <div class="row" id="nowRow"><span class="tag">fixed</span><span class="now">Not ready · peaked at 1.9×</span></div>
-+      </div>
-+      <div class="why" id="why">One wobbly reading was counted as the peak.<br>Fixed test first: 10 tests pass.</div>
++      <div class="kicker">review against the spec found a real bug</div>
++      <div class="big" style="margin-top:22px">A line with no names was charged<br>to nobody. The shares added up to</div>
++      <div class="bugline"><span class="was">€168.03<span class="strike"></span></span><span class="arr">→</span><span class="now" id="fixed">€176.96</span></div>
++      <div class="ans" id="fixedM" style="color:var(--pass);margin-top:30px">= the bill again. Fixed, test first.</div>
 +    </div>
 +  </div>
 +
-+  <!-- scene 3 -->
-+  <div class="scene" id="s3">
-+    <div class="abs label" id="appLabel">The result, in the app</div>
-+    <div class="abs" id="appTitle">Proofline<span>Jar A · rye starter</span></div>
-+    <svg class="abs" id="jarSvg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
-+    <div id="readouts"></div>
-+  </div>
++  <canvas id="grain" width="480" height="270"></canvas>
 +  <div id="fade"></div>
 +</div>
-+<script type="module">
-+import { drawJar, drawReady, el } from '../src/chart.js';
-+import { readyWindows, feedings, clock } from '../src/log.js';
 +
-+const log = await (await fetch('../data/log.json')).json();
-+const W = readyWindows(log);
-+const F = feedings(log);
++<script type="module">
++import { split } from '../src/split.js';
++import { euro, total } from '../src/receipt.js';
++import { splitBill } from './without/split.js';
++
++const dinner = await (await fetch('../data/dinner.json')).json();
++const fair = split(dinner);                 // the chain's result
++const equal = splitBill(dinner);            // the run without the skills
 +const $ = s => document.querySelector(s);
 +
 +// ---- time helpers
@@ -206,140 +207,170 @@ index 0000000..fde2857
 +  node.style.opacity = p;
 +  node.style.transform = `translate(${(1 - p) * dx}px, ${(1 - p) * dy}px)`;
 +}
-+// fade in at a (dur d), fade out at b (dur e)
 +const life = (t, a, d, b, e) => out3(seg(t, a, a + d)) * (1 - inout(seg(t, b, b + e)));
 +
 +// ---- timeline (seconds)
-+const STEP = 1.15;
-+const T = { s1End: 3.8, s2: 3.8, steps: [3.9, 5.05, 6.2, 7.35, 8.5], s2End: 9.8, s3: 9.7, end: 12.0 };
++const T = {
++  aEnd: 2.6,
++  b: 2.6, bL: 3.1, bR: 4.2, bEnd: 6.5,
++  c: 6.5, p: [6.6, 7.75, 8.95, 10.05], cEnd: 11.75,
++  end: 12.0,
++};
++const FPS = 30, FRAMES = Math.round(T.end * FPS);
 +
-+// ---- chain
++// ---- B rows
++const rowsL = $('#rowsL'), rowsR = $('#rowsR');
++const mk = (parent, name, cents, cls) => {
++  const r = document.createElement('div'); r.className = 'row ' + (cls || '');
++  r.innerHTML = `<span class="n">${name}</span><span class="v">${euro(cents)}</span>`;
++  parent.appendChild(r); return r;
++};
++const rowL = dinner.diners.map(n => mk(rowsL, n, equal[n], n === 'Dev' ? 'bad' : ''));
++const rowR = fair.map(s => mk(rowsR, s.name, s.cents, s.name === 'Dev' ? 'good' : ''));
++const sum = fair.reduce((a, s) => a + s.cents, 0);
++if (sum !== total(dinner)) throw new Error('shares do not add up');
++
++// ---- C chain rail
 +const names = ['/grill-me', '/to-spec', '/to-tickets', '/tdd', '/code-review'];
 +const chain = $('#chain');
 +const stepEls = names.map(n => { const d = document.createElement('div'); d.className = 'step'; d.textContent = n; chain.appendChild(d); return d; });
 +await document.fonts.ready;
-+// spread evenly: equal gaps between the names across 1680 px
 +const widths = stepEls.map(e => e.getBoundingClientRect().width);
-+const gap = (1680 - widths.reduce((a, b) => a + b, 0)) / (names.length - 1);
++const gap = (1660 - widths.reduce((a, b) => a + b, 0)) / (names.length - 1);
 +let x = 0; const xs = widths.map(w => { const v = x; x += w + gap; return v; });
 +stepEls.forEach((e, i) => e.style.left = xs[i] + 'px');
++// panel i lights these steps
++const lights = [[0], [1, 2], [3], [4]];
 +
-+// ---- tests (real names from run/, shortened; RED → GREEN in the order they ran)
++const note = $('#devNote');
++
++// tests (real names from test/split.test.js, shortened), in the order they ran
 +const tests = [
-+  ['01', 'ready from the first of two readings at 2×'],
-+  ['01', 'one wobbly reading does not start it'],
-+  ['02', 'ready ends 10 % below the highest so far'],
-+  ['03', 'a feeding that never doubles is not ready'],
++  'pays nothing for a line not listed on',
++  'no names: shared by every diner',
++  'service split in proportion',
++  'cents add up to the bill',
++  'unknown name stops the split',
 +];
-+const testEls = tests.map(([tk, name]) => {
++const testEls = tests.map(name => {
 +  const r = document.createElement('div'); r.className = 'test';
-+  r.innerHTML = `<span class="tk">${tk}</span><span class="st"></span><span>${name}</span>`;
++  r.innerHTML = `<span class="st"></span><span>${name}</span>`;
 +  $('#tests').appendChild(r); return r;
 +});
 +
-+// ---- scene 3: the app's own chart at film size
-+const box = { x: 120, y: 290, w: 1560, h: 470 };
-+const svg = $('#jarSvg');
-+const sc = drawJar(svg, log, box);
-+const bandsG = el('g', {}, svg);
-+svg.insertBefore(bandsG, svg.firstChild);
-+drawReady(bandsG, log, sc, box, W);
-+const bands = [...bandsG.querySelectorAll('.band')];
-+const paths = [...svg.querySelectorAll('.line')];
-+const pathLen = paths.map(p => p.getTotalLength());
-+const fills = [...svg.querySelectorAll('.fill')];
-+const readouts = F.map((f, i) => {
-+  const w = W[i];
-+  const d = document.createElement('div');
-+  const ok = w.from != null;
-+  d.className = 'readout ' + (ok ? 'ok' : 'no');
-+  const ratio = (Math.floor(w.peakRatio * 10) / 10).toFixed(1);
-+  d.innerHTML = `<span class="f">Feeding ${f.n} · fed ${clock(f.fedAt)}</span>` +
-+    (ok ? (w.until == null ? `Ready since ${clock(w.from)}` : `Ready ${clock(w.from)}–${clock(w.until)}`) : `Not ready<br>peaked at ${ratio}×`);
-+  const fx = sc.x(f.fedAt);
-+  d.style.left = (fx + 10) + 'px';
-+  d.style.top = (box.y + box.h + 70) + 'px';
-+  $('#readouts').appendChild(d);
-+  return d;
-+});
-+
-+window.FILM = { fps: 30, frames: 360 };
-+window.renderFrame = n => {
-+  const t = n / 30;
-+
-+  // scene 1
-+  $('#s1').style.opacity = 1 - inout(seg(t, T.s1End - 0.3, T.s1End));
-+  show($('#h1'), out3(seg(t, 0.0, 0.45)), 30);
-+  show($('#h2'), out3(seg(t, 0.12, 0.6)), 30);
-+  show($('#ask'), out3(seg(t, 0.5, 0.95)), 24);
-+  $('#vagueLine').style.transform = `scaleX(${inout(seg(t, 0.95, 1.3))})`;
-+  show($('#askNote'), out3(seg(t, 1.15, 1.45)), 14);
-+  $('#arrow').style.transform = `scaleX(${inout(seg(t, 1.45, 1.8))})`;
-+  $('#arrowHead').style.opacity = seg(t, 1.7, 1.85);
-+  show($('#get'), out3(seg(t, 1.7, 2.15)), 0, -30);
-+  $('#outs').style.borderTopColor = `rgba(43,41,37,${out3(seg(t, 2.0, 2.3))})`;
-+  ['#o1', '#o2', '#o3'].forEach((s, i) => show($(s), out3(seg(t, 2.15 + i * 0.16, 2.45 + i * 0.16)), 16));
-+
-+  // scene 2
-+  const s2 = out3(seg(t, T.s2, T.s2 + 0.35)) * (1 - inout(seg(t, T.s2End - 0.3, T.s2End)));
-+  $('#s2').style.opacity = s2;
-+  const k = clamp(Math.floor((t - T.steps[0]) / STEP), 0, 4);
-+  const into = seg(t, T.steps[k], T.steps[k] + 0.35);
-+  stepEls.forEach((e, i) => {
-+    e.style.color = i === k ? 'var(--gold)' : i < k ? 'var(--ink)' : 'var(--dim)';
-+    show(e, out3(seg(t, T.s2 + i * 0.05, T.s2 + 0.3 + i * 0.05)), 12);
-+  });
-+  // marker slides between names
-+  const prev = Math.max(0, k - 1);
-+  const m = k === 0 ? 1 : inout(into);
-+  const mx = xs[prev] + (xs[k] - xs[prev]) * m, mw = widths[prev] + (widths[k] - widths[prev]) * m;
-+  $('#marker').style.left = mx + 'px';
-+  $('#marker').style.width = mw * out3(seg(t, T.s2 + 0.1, T.s2 + 0.45)) + 'px';
-+  for (let i = 0; i < 5; i++) {
-+    const a = T.steps[i], b = i < 4 ? T.steps[i + 1] - 0.2 : T.s2End;
-+    show($('#p' + i), life(t, a, 0.32, b, 0.2), 0, 40);
++// ---- grain (seeded, subtle)
++const g = $('#grain'), gx = g.getContext('2d');
++const img = gx.createImageData(480, 270);
++function grain(n) {
++  let s = (n * 2654435761) >>> 0;
++  for (let i = 0; i < img.data.length; i += 4) {
++    s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
++    const v = s & 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
 +  }
-+  // grill: answers land after the questions
-+  const qa = $('#p0').querySelectorAll('.qa > div');
-+  qa.forEach((d, i) => d.style.opacity = out3(seg(t, T.steps[0] + 0.1 + Math.floor(i / 2) * 0.22, T.steps[0] + 0.35 + Math.floor(i / 2) * 0.22)));
-+  // tickets drop in one by one
-+  [0, 1, 2].forEach(i => show($('#tk' + i), out3(seg(t, T.steps[2] + 0.1 + i * 0.16, T.steps[2] + 0.4 + i * 0.16)), 18));
-+  // tdd: each test appears RED, then turns GREEN
-+  testEls.forEach((r, i) => {
-+    const a = T.steps[3] + 0.12 + i * 0.2;
-+    r.style.opacity = out3(seg(t, a, a + 0.15));
-+    const green = t >= a + 0.22;
-+    const st = r.querySelector('.st');
-+    st.textContent = green ? 'PASS' : 'FAIL';
-+    st.style.color = green ? 'var(--pass)' : 'var(--warn)';
-+  });
-+  const greens = testEls.filter((_, i) => t >= T.steps[3] + 0.12 + i * 0.2 + 0.22).length;
-+  // 3 tests were there before; ticket 01's two, 02's two (one guard), 03's two (one open-window) → 9
-+  const passBy = [3, 4, 5, 7, 9];
-+  $('#passNum').textContent = passBy[greens];
-+  // review: strike the bad label, then the fix
-+  $('#strike').style.transform = `scaleX(${inout(seg(t, T.steps[4] + 0.2, T.steps[4] + 0.42))})`;
-+  show($('#nowRow'), out3(seg(t, T.steps[4] + 0.38, T.steps[4] + 0.62)), 16);
-+  show($('#why'), out3(seg(t, T.steps[4] + 0.5, T.steps[4] + 0.75)), 12);
++  gx.putImageData(img, 0, 0);
++}
++g.style.width = '1920px'; g.style.height = '1080px';
 +
-+  // scene 3
-+  const s3 = out3(seg(t, T.s3, T.s3 + 0.35));
-+  $('#s3').style.opacity = s3;
-+  show($('#appLabel'), s3, 0); show($('#appTitle'), s3, 12);
-+  const draw = inout(seg(t, T.s3, T.s3 + 0.75));
-+  paths.forEach((p, i) => { p.style.strokeDasharray = pathLen[i]; p.style.strokeDashoffset = pathLen[i] * (1 - draw); });
-+  fills.forEach(f => f.style.opacity = 0.12 * draw);
-+  svg.querySelectorAll('.fedlabel,.fed,.axis,.grid').forEach(n => n.style.opacity = s3);
-+  svg.querySelectorAll('.peak').forEach(n => n.style.opacity = out3(seg(t, T.s3 + 0.65, T.s3 + 0.85)));
-+  bands.forEach((b, i) => {
-+    const p = inout(seg(t, T.s3 + 0.6 + i * 0.15, T.s3 + 0.95 + i * 0.15));
-+    b.style.transformBox = 'fill-box'; b.style.transformOrigin = 'left';
-+    b.style.transform = `scaleX(${p})`;
++// ---- render
++function render(t) {
++  // A
++  $('#sA').style.display = t < T.aEnd + 0.05 ? 'block' : 'none';
++  const aOut = inout(seg(t, T.aEnd - 0.3, T.aEnd));
++  show($('#aKick'), out3(seg(t, 0.05, 0.4)) * (1 - aOut), 12);
++  document.querySelectorAll('#aHead .w').forEach((w, i) => {
++    const a = 0.12 + i * 0.07 + (i >= 4 ? 0.12 : 0);
++    show(w, out3(seg(t, a, a + 0.42)) * (1 - aOut), 34);
 +  });
-+  readouts.forEach((r, i) => show(r, out3(seg(t, T.s3 + 0.7 + i * 0.15, T.s3 + 1.0 + i * 0.15)), 14));
-+  $('#fade').style.opacity = inout(seg(t, T.end - 0.3, T.end - 0.03));
-+};
-+window.renderFrame(0);
++  show($('#aGet'), out3(seg(t, 1.0, 1.4)) * (1 - aOut), 20);
++  $('#aRule').style.transform = `scaleX(${out3(seg(t, 1.25, 1.75))})`;
++  $('#aRule').style.opacity = 1 - aOut;
++  show($('#aChain'), out3(seg(t, 1.4, 1.8)) * (1 - aOut), 14);
++
++  // B
++  $('#sB').style.display = t > T.b - 0.05 && t < T.bEnd + 0.05 ? 'block' : 'none';
++  const bOut = inout(seg(t, T.bEnd - 0.3, T.bEnd));
++  show($('#bKick'), out3(seg(t, T.b, T.b + 0.3)) * (1 - bOut), 10);
++  show($('#bReq'), out3(seg(t, T.b + 0.05, T.b + 0.45)) * (1 - bOut), 26);
++  const colIn = (col, a, rot) => {
++    show(col.querySelector('.label'), out3(seg(t, a, a + 0.3)) * (1 - bOut), 12);
++    show(col.querySelector('.how'), out3(seg(t, a + 0.08, a + 0.4)) * (1 - bOut), 12);
++    const k = out3(seg(t, a + 0.1, a + 0.55));
++    const slip = col.querySelector('.slip');
++    slip.style.opacity = k * (1 - bOut);
++    slip.style.transform = `translateY(${(1 - k) * 60}px) rotate(${rot}deg)`;
++  };
++  colIn($('#colL'), T.bL, -0.8); colIn($('#colR'), T.bR, 0.6);
++  rowL.forEach((r, i) => show(r, out3(seg(t, T.bL + 0.3 + i * 0.08, T.bL + 0.6 + i * 0.08)), 10));
++  rowR.forEach((r, i) => show(r, out3(seg(t, T.bR + 0.3 + i * 0.08, T.bR + 0.6 + i * 0.08)), 10));
++  show(note, out3(seg(t, T.bL + 0.75, T.bL + 1.0)), 6);
++  show($('#footL'), out3(seg(t, T.bL + 0.85, T.bL + 1.1)), 6);
++  show($('#footR'), out3(seg(t, T.bR + 0.85, T.bR + 1.1)), 6);
++  show($('#devNoteR'), out3(seg(t, T.bR + 0.75, T.bR + 1.0)), 6);
++
++  // C
++  $('#sC').style.display = t > T.c - 0.05 && t < T.cEnd + 0.05 ? 'block' : 'none';
++  const cOut = inout(seg(t, T.cEnd - 0.01, T.cEnd));
++  show($('#cKick'), out3(seg(t, T.c, T.c + 0.3)), 10);
++  const P = T.p, ends = [P[1], P[2], P[3], T.cEnd + 1];
++  let cur = 0; for (let i = 0; i < P.length; i++) if (t >= P[i] - 0.12) cur = i;
++  stepEls.forEach((e, i) => {
++    const on = lights[cur].includes(i) && t >= P[0] - 0.1;
++    const done = Math.max(...lights[cur]) > i || (cur === 3 && i < 4);
++    e.style.color = on ? 'var(--gold)' : done ? 'var(--ink)' : 'var(--dim)';
++    show(e, out3(seg(t, T.c + 0.04 * i, T.c + 0.04 * i + 0.3)), 10);
++  });
++  // marker under the lit steps, sliding with an ease between panels
++  const span = i => { const L = lights[i]; const a = xs[L[0]], b = xs[L[L.length - 1]] + widths[L[L.length - 1]]; return [a, b]; };
++  let [ma, mb] = span(cur);
++  if (cur > 0) {
++    const k = inout(seg(t, P[cur] - 0.12, P[cur] + 0.18));
++    const [pa, pb] = span(cur - 1);
++    ma = pa + (ma - pa) * k; mb = pb + (mb - pb) * k;
++  }
++  const m = $('#marker'); m.style.left = ma + 'px'; m.style.width = (mb - ma) + 'px';
++  m.style.opacity = out3(seg(t, P[0] - 0.1, P[0] + 0.2));
++  $('#track').style.opacity = out3(seg(t, T.c, T.c + 0.3));
++
++  const panels = ['#p1', '#p2', '#p3', '#p4'].map(s => $(s));
++  panels.forEach((p, i) => {
++    const a = P[i], b = ends[i] - 0.2;
++    const k = life(t, a, 0.32, b, 0.2);
++    p.style.display = k > 0.001 ? 'block' : 'none';
++    show(p, k, 0, 0);
++    // children stagger in
++    [...p.children].forEach((c, j) => { if (c.id !== 'passCount') show(c, out3(seg(t, a + j * 0.09, a + j * 0.09 + 0.34)), 22); });
++  });
++  // p1 answer arrives late
++  show($('#p1 .ans'), out3(seg(t, P[0] + 0.55, P[0] + 0.85)), 14);
++  // p2 tickets stagger
++  document.querySelectorAll('#tickets .ticket').forEach((r, i) => show(r, out3(seg(t, P[1] + 0.12 + i * 0.12, P[1] + 0.44 + i * 0.12)), 16));
++  // p3 tests: FAIL then PASS, one after another
++  testEls.forEach((r, i) => {
++    const a = P[2] + 0.08 + i * 0.13;
++    show(r, out3(seg(t, a, a + 0.22)), 10);
++    const st = r.querySelector('.st');
++    const pass = t > a + 0.2;
++    st.textContent = pass ? 'PASS' : 'FAIL';
++    st.style.color = pass ? 'var(--pass)' : 'var(--warn)';
++  });
++  const pc = Math.round(10 * out3(seg(t, P[2] + 0.1, P[2] + 0.85)));
++  $('#pcNum').textContent = pc;
++  show($('#passCount'), out3(seg(t, P[2] + 0.05, P[2] + 0.35)), 0, 30);
++  // p4: the struck total, then the fix
++  $('#p4 .strike').style.transform = `scaleX(${out3(seg(t, P[3] + 0.45, P[3] + 0.65))})`;
++  show($('#p4 .arr'), out3(seg(t, P[3] + 0.55, P[3] + 0.75)), 0, -14);
++  show($('#fixed'), out3(seg(t, P[3] + 0.62, P[3] + 0.9)), 0, -20);
++  show($('#fixedM'), out3(seg(t, P[3] + 0.8, P[3] + 1.05)), 12);
++
++  // end: dip to ground for the loop
++  $('#fade').style.opacity = inout(seg(t, T.cEnd, T.end));
++  grain(Math.floor(t * FPS / 3));
++}
++
++window.FILM = { frames: FRAMES, fps: FPS, T };
++window.renderFrame = n => render(n / FPS);
++window.renderAt = t => render(t);
++render(0);
 +window.READY = true;
 +</script>
 diff --git a/film/render.mjs b/film/render.mjs
@@ -393,6 +424,19 @@ index 0000000..c335e09
 +await browser.close();
 +srv.close();
 +console.log(`${list.length} frames → ${out}`);
+diff --git a/film/without/split.js b/film/without/split.js
+new file mode 100644
+index 0000000..f07bb00
+--- /dev/null
++++ b/film/without/split.js
+@@ -0,0 +1,7 @@
++import { total } from "../../src/receipt.js";
++
++// Split the bill fairly: everyone pays the same share of the total.
++export function splitBill(receipt) {
++  const share = Math.round(total(receipt) / receipt.diners.length);
++  return Object.fromEntries(receipt.diners.map((name) => [name, share]));
++}
 -- 
 2.43.0
 

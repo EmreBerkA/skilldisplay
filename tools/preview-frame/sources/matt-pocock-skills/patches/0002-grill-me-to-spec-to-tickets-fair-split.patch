@@ -1,0 +1,252 @@
+From a5676c8f84c2462f361e7f446139caae3dc6bf9d Mon Sep 17 00:00:00 2001
+From: Demo <demo@example.invalid>
+Date: Fri, 18 Dec 2026 02:03:43 +0000
+Subject: [PATCH 2/7] grill-me, to-spec, to-tickets: fair split
+
+---
+ .scratch/fair-split/grilling.md               | 76 +++++++++++++++++++
+ .../01-each-person-pays-for-what-they-had.md  | 15 ++++
+ .../issues/02-cents-add-up-to-the-bill.md     | 12 +++
+ .../issues/03-unknown-names-stop-the-split.md | 10 +++
+ .scratch/fair-split/spec.md                   | 57 ++++++++++++++
+ run/session.md                                | 22 ++++++
+ 6 files changed, 192 insertions(+)
+ create mode 100644 .scratch/fair-split/grilling.md
+ create mode 100644 .scratch/fair-split/issues/01-each-person-pays-for-what-they-had.md
+ create mode 100644 .scratch/fair-split/issues/02-cents-add-up-to-the-bill.md
+ create mode 100644 .scratch/fair-split/issues/03-unknown-names-stop-the-split.md
+ create mode 100644 .scratch/fair-split/spec.md
+
+diff --git a/.scratch/fair-split/grilling.md b/.scratch/fair-split/grilling.md
+new file mode 100644
+index 0000000..9fa90a5
+--- /dev/null
++++ b/.scratch/fair-split/grilling.md
+@@ -0,0 +1,76 @@
++# /grill-me: "Split our dinner bill fairly."
++
++Facts looked up first (directly, not by a sub-agent; this run allows none): `data/dinner.json` has 4 diners
++(Ada, Bo, Cleo, Dev), 9 lines in whole cents, no names on any line, and a 12 % service charge.
++`src/receipt.js` already gives subtotal €158.00, service €18.96, total €176.96.
++
++## Round 1
++
++❓ **Q1** - **What does "fair" mean?** Everyone pays the same (€44.24 each), or each person pays for what they had?
++
++➡️ Each person pays for what they had.
++
++---
++
++❓ **Q2** - **Who had what?** The receipt has no names on it. Should each line list the people who shared it,
++with a line that lists nobody counted as shared by everyone (water, bread)?
++
++➡️ Yes: each line gets a list of names; no list means everyone.
++
++---
++
++❓ **Q3** - **The 12 % service charge.** Split it in proportion to what each person had, rather than equally?
++
++➡️ Yes, in proportion.
++
++---
++
++❓ **Q4** - **Paying each other back.** Show only what each person owes for the meal, and leave "who pays whom"
++out of scope?
++
++➡️ Yes, out of scope.
++
++**Answers:** Q1 yes · Q2 yes · Q3 yes · Q4 yes. The user then gave who had what: Burrata → Ada, Bo, Cleo;
++Pizza bianca → everyone; Tagliata → Dev; Risotto → Cleo; Pici → Ada; Gnocchi → Bo;
++Etna rosso → Ada, Bo, Cleo ("Dev was driving"); Sparkling water → everyone; Tiramisù → Cleo, Dev.
++
++## Round 2
++
++❓ **Q5** - **Cents.** Shares come out in fractions of a cent (Ada €42.5133…). Should everyone's share be whole
++cents that add up to exactly the bill total, €176.96, with any leftover cent going to the share that lost the most
++in rounding?
++
++➡️ Yes, exactly the total; leftover cents by largest remainder.
++
++---
++
++❓ **Q6** - **Uneven sharing.** Two people share a line but one had more (three glasses against one). Keep every
++line split evenly among the people listed, and leave uneven portions out of scope?
++
++➡️ Yes, always even.
++
++---
++
++❓ **Q7** - **Typos.** A line lists a name that is not one of the diners ("Cloe", "Dave"). Refuse the whole bill
++and name the line, rather than silently dropping or adding a person?
++
++➡️ Yes, refuse and name the line.
++
++**Answers:** Q5 yes · Q6 yes · Q7 yes.
++
++## Round 3
++
++❓ **Q8** - **Ties.** Two shares lose exactly the same fraction of a cent in rounding and only one cent is left.
++Give it to the first of them in the diners' order, so the result never changes between runs?
++
++➡️ Yes, diners' order.
++
++---
++
++❓ **Q9** - **What you see.** For each person: their name, their share, and the lines behind it?
++
++➡️ Yes.
++
++**Answers:** Q8 yes · Q9 yes.
++
++Frontier empty. Shared understanding confirmed by the user before anything was built.
+diff --git a/.scratch/fair-split/issues/01-each-person-pays-for-what-they-had.md b/.scratch/fair-split/issues/01-each-person-pays-for-what-they-had.md
+new file mode 100644
+index 0000000..4392103
+--- /dev/null
++++ b/.scratch/fair-split/issues/01-each-person-pays-for-what-they-had.md
+@@ -0,0 +1,15 @@
++# 01: Each person pays for what they had
++
++**What to build:** split Saturday's receipt so each diner pays for the lines they shared (split evenly among the
++names listed; no names means everyone) plus their part of the service charge in proportion, and print each
++person's share and lines.
++
++**Blocked by:** None (can start immediately)
++
++**Status:** ready-for-agent
++
++- [ ] Lines in `data/dinner.json` list who shared them
++- [ ] A diner pays nothing for a line they are not listed on
++- [ ] A line with no names is shared by every diner
++- [ ] Service charge is split in proportion to each person's lines
++- [ ] Each share comes with the lines behind it, in the diners' order
+diff --git a/.scratch/fair-split/issues/02-cents-add-up-to-the-bill.md b/.scratch/fair-split/issues/02-cents-add-up-to-the-bill.md
+new file mode 100644
+index 0000000..2238b8a
+--- /dev/null
++++ b/.scratch/fair-split/issues/02-cents-add-up-to-the-bill.md
+@@ -0,0 +1,12 @@
++# 02: Cents add up to the bill
++
++**What to build:** every share is whole cents and the shares add up to exactly the bill total; leftover cents go
++to the largest rounding remainders, ties in the diners' order.
++
++**Blocked by:** 01 Each person pays for what they had
++
++**Status:** ready-for-agent
++
++- [ ] Shares are whole cents
++- [ ] Shares sum to the receipt total (€176.96 for Saturday)
++- [ ] A hand-checked tie gives the cent to the first diner in order
+diff --git a/.scratch/fair-split/issues/03-unknown-names-stop-the-split.md b/.scratch/fair-split/issues/03-unknown-names-stop-the-split.md
+new file mode 100644
+index 0000000..4d889a3
+--- /dev/null
++++ b/.scratch/fair-split/issues/03-unknown-names-stop-the-split.md
+@@ -0,0 +1,10 @@
++# 03: Unknown names stop the split
++
++**What to build:** a line naming someone who is not a diner stops the split with an error that names the line.
++
++**Blocked by:** 01 Each person pays for what they had
++
++**Status:** ready-for-agent
++
++- [ ] An unknown name throws, and the message names the line and the name
++- [ ] Nothing is returned for that receipt
+diff --git a/.scratch/fair-split/spec.md b/.scratch/fair-split/spec.md
+new file mode 100644
+index 0000000..6fb16cc
+--- /dev/null
++++ b/.scratch/fair-split/spec.md
+@@ -0,0 +1,57 @@
++Status: ready-for-agent
++
++## Problem Statement
++
++After a group dinner one person pays the whole bill and everyone else pays them back. Splitting the total
++equally is quick but unfair: at Saturday's dinner Dev did not drink, yet an equal split charges him a quarter of
++a €38 bottle of wine. Working out each person's real share by hand, with a service charge and cents that have to
++add up, is fiddly and easy to get wrong.
++
++## Solution
++
++Each line of the receipt lists the people who shared it (no list means everyone). Halves splits every line evenly
++among them, adds each person's part of the service charge in proportion to what they had, and gives each person
++one share in whole cents. The shares always add up to exactly the bill total. A name that is not one of the diners
++stops the split and names the line.
++
++## User Stories
++
++1. As the person who paid, I want each friend's share of the bill, so that I know what to ask each of them for.
++2. As a diner, I want to pay only for the lines I shared, so that I do not pay for food or drink I did not have.
++3. As a diner who shared a dish, I want its price split evenly among the people who shared it, so that sharing is simple.
++4. As the person entering the bill, I want a line with no names to count as shared by everyone, so that I do not type every name for water or bread.
++5. As a diner, I want the service charge split in proportion to what I had, so that a small eater does not pay for a large eater's service.
++6. As the person who paid, I want every share in whole cents, so that I can ask for exact amounts.
++7. As the person who paid, I want the shares to add up to exactly the bill total, so that I am never a cent short or over.
++8. As a diner, I want any leftover cent to go to the share that lost the most in rounding, so that rounding stays as fair as possible.
++9. As the person who paid, I want the same receipt to always give the same shares, so that a re-run never changes what I asked for.
++10. As the person entering the bill, I want a misspelled or unknown name to stop the split and name the line, so that a typo never moves money to the wrong person.
++11. As a diner, I want to see the lines behind my share, so that I can check it.
++
++## Implementation Decisions
++
++- The receipt format gains a `who` list per line (diner names). A missing `who` means every diner.
++- One new module splits a receipt. Its single public interface takes the receipt and returns, in the diners'
++  order, one entry per diner: name, share in whole cents, and the lines they shared.
++- Exact arithmetic until the end: a person's part of a line and of the service charge is kept as an exact
++  fraction, and only the final shares are rounded (largest remainder, ties in diners' order) so they sum to
++  the receipt's existing total.
++- The existing receipt module (subtotal, service, total, euro) is reused, not changed.
++- A small print script shows each person's share and lines.
++
++## Testing Decisions
++
++- One seam, agreed with the user: the split function, given a receipt, returns the shares. Tests only check what
++  it returns (or the error it throws), never how it computes.
++- Expected values come from Saturday's receipt worked by hand, and from small receipts with hand-checked cents.
++- Prior art: `test/receipt.test.js` (node:test, the sample receipt from `data/dinner.json`).
++
++## Out of Scope
++
++- Who pays whom back, and settling up.
++- Uneven portions within a line.
++- Several bills, currencies or tips added on top of the printed service charge.
++
++## Further Notes
++
++Equal split for Saturday: €44.24 each. With this split Dev's share should come out lower and Cleo's higher.
+diff --git a/run/session.md b/run/session.md
+index d398c09..d5f1ef4 100644
+--- a/run/session.md
++++ b/run/session.md
+@@ -14,3 +14,25 @@ the `triage` skill is in the same collection, so Section B runs; no monorepo sig
+ - C, domain docs: single-context, written without asking.
+ - Neither CLAUDE.md nor AGENTS.md exists → asked which to create → user: CLAUDE.md.
+ Drafts shown, accepted unchanged; files written from the skill's seed templates.
++
++## /grill-me → grilling
++
++3 rounds, 9 questions, each with a recommended answer; every answer was "yes". See
++`.scratch/fair-split/grilling.md`. Before the questions the request had no rule: "fair" could mean equal shares.
++After: each person pays for the lines they shared (even split among the names listed, no names = everyone), the
++service charge in proportion, whole cents adding up to exactly €176.96 (largest remainder, ties in diners' order),
++unknown names refused with the line named; paying each other back and uneven portions out of scope.
++
++## /to-spec
++
++Seam proposed and checked with the user: one, the split function (receipt in → shares out). User: yes.
++`.scratch/fair-split/spec.md` written from the template: problem, solution, 11 user stories, implementation and
++testing decisions, out of scope. Status ready-for-agent.
++
++## /to-tickets
++
++Breakdown shown as a numbered list (title, blocked by, what it delivers):
++1. Each person pays for what they had (no blockers)
++2. Cents add up to the bill (blocked by 1)
++3. Unknown names stop the split (blocked by 1)
++User: granularity right, edges right, no merges. Published as local files under `.scratch/fair-split/issues/`.
+-- 
+2.43.0
+

@@ -1,0 +1,32 @@
+{
+  "skill": "Claude Video Vision",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Watch run 7 of my domino machine. Where does it stop, and why?",
+  "process": {
+    "files": [
+      "$TMPDIR/cvv-…/frame_0001.jpg",
+      "…/cvv-…/frame_0002.jpg",
+      "…/cvv-…/frame_0026.jpg",
+      "…/cvv-detail-…/frame_0001.jpg",
+      "…/cvv-detail-…/frame_0020.jpg"
+    ],
+    "codeTitle": "claude-video-vision MCP server · tool results",
+    "code": [
+      "// video_info",
+      "\"duration\": \"00:13\", \"original_fps\": 30, \"has_audio\": false",
+      "// video_analyze { freeze: true, motion: true }",
+      "\"freeze_intervals\": [ … { \"start\": \"00:00:08\", … } ]",
+      "// video_watch { fps: \"auto\", skip_audio: true }",
+      "### Frame at 00:00:00 … ### Frame at 00:00:12"
+    ],
+    "renderTitle": "MCP over stdio",
+    "command": "$ node mcp-call.mjs out/mcp video_watch '{\"fps\":\"auto\",\"skip_audio\":true}'",
+    "done": "video_watch: 27 text parts, 26 images, 640 ms, isError=false"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}
