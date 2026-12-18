@@ -691,7 +691,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg", "python"],
     "installCommand": "npx skills add kaomei/stickman-video-director --skill directing-stickman-videos",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "b45664e18657e50f62198bf47f19e52856b65ba3"
   },
   {

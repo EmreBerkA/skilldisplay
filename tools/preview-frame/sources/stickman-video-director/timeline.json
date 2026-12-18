@@ -1,0 +1,26 @@
+{
+  "title": "Orrin Skerry Light",
+  "case_label": "ORRIN SKERRY LIGHT / KEEPER'S RULES",
+  "style": "B3 Retro TV (Code Engine)",
+  "duration": 26.0,
+  "shots": [
+    {"id": "arrival",    "start": 0.0,  "end": 3.8},
+    {"id": "rule-one",   "start": 3.8,  "end": 7.6},
+    {"id": "never-stop", "start": 7.6,  "end": 10.0},
+    {"id": "ship",       "start": 10.0, "end": 14.6},
+    {"id": "chart",      "start": 14.6, "end": 17.6},
+    {"id": "steps",      "start": 17.6, "end": 21.2},
+    {"id": "115",        "start": 21.2, "end": 26.0}
+  ],
+  "captions": [
+    {"start": 0.35, "end": 3.7,  "text": "You are the new keeper of Orrin Skerry Light."},
+    {"start": 3.95, "end": 7.5,  "text": "Rule one: the lamp turns every ten seconds."},
+    {"start": 7.75, "end": 9.9,  "text": "Never let it stop."},
+    {"start": 10.15, "end": 12.45, "text": "Rule two: if a ship signals from the north,"},
+    {"start": 12.55, "end": 14.5, "text": "do not answer."},
+    {"start": 14.75, "end": 17.5, "text": "There is no sea to the north."},
+    {"start": 17.75, "end": 21.1, "text": "Rule three: there are 114 steps down."},
+    {"start": 21.3, "end": 23.4, "text": "If you count 115,"},
+    {"start": 23.55, "end": 25.5, "text": "stay where you are."}
+  ]
+}
