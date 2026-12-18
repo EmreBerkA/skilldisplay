@@ -1,18 +1,14 @@
 # Video durumu
 
-Son güncelleme: 17 Aralık 2026. `nightly` dalındaki `data/items.json` ve `docs/candidates.md` dosyalarına göre hazırlandı. `nightly` henüz `main` dalına merge edilmedi.
+Son güncelleme: 18 Aralık 2026. `nightly` dalındaki `data/items.json` ve `docs/candidates.md` dosyalarına göre hazırlandı. 18 Aralık gecesinin işleri `nightly` dalında, henüz `main` dalına merge edilmedi.
 
 ## 1. Video hazır, senin geri bildirimini bekliyor
 
-16 Aralık gecesi yeniden yapılan videolar:
-
 Şu an yok.
-
-**Yeniden yapılacak:** Matt Pocock Skills v3 (BACKLOG #22). v2 için "fena değil" dedin, ama izledikten sonra skill'lerin ne yaptığını anlayamadın.
 
 ## 2. Onaylandı (merge bekliyor)
 
-Anidoodle, Claude Drawing Skill, Superpowers, Draw.io Skill, Blender Skills, Kami v2, Ponytail v2.
+Stickman Video Director, Claude Video Vision, Matt Pocock Skills v3 (18 Aralık).
 
 ## 3. Karar sende
 
@@ -26,8 +22,8 @@ Anidoodle, Claude Drawing Skill, Superpowers, Draw.io Skill, Blender Skills, Kam
 
 | Skill | Not |
 |---|---|
-| Stickman Video Director (#57) | Gece job'ı videosunu yapabilir |
-| Claude Video Vision (#60) | Gece job'ı videosunu yapabilir |
+| Ghost Editor (#61) | Gece job'ı videosunu yapabilir. Apple Silicon Mac için yapılmış; job'ın Linux ortamında çalışıp çalışmadığına bakılmalı. |
+| MapStage (#63) | Gece job'ı videosunu yapabilir. Harita karolarını anahtarsız açık sunuculardan çekiyor. |
 
 ## 5. API anahtarı isteyenler (ayrı yol)
 
@@ -40,6 +36,7 @@ Bu skill'lerin videosunu gece çalışan job'lar yapmıyor, sen ayrıca ele alı
 - Agent Sprite Forge
 - OpenShorts (#56)
 - Video Podcast Maker (#59)
+- HeyGen Skills (#62)
 
 ## 6. Ne güvenlik kontrolü ne video var
 
@@ -47,4 +44,4 @@ Bu skill'lerin videosunu gece çalışan job'lar yapmıyor, sen ayrıca ele alı
 
 **Senin kararını bekleyen 7 büyük koleksiyon:** Meng To, Scientific Agent Skills, Trail of Bits, Claude Code Game Studios, gstack, Marketing Skills, Compound Engineering.
 
-**Diğerleri:** longlist'te kalan adaylar (`docs/longlist.md`). Lisansı NOASSERTION olan #8, #9 ve #11 atlandı.
+**Diğerleri:** longlist'te kalan adaylar (`docs/longlist.md`). Sıradaki inceleme #17 Take One. Lisansı NOASSERTION olan #8, #9 ve #11 atlandı.

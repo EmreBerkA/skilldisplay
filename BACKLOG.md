@@ -65,7 +65,8 @@ Rule for Development skills: the preview explains what the skill does; visuals c
   - Done (2026-12-16 night job): effect moved to the start. Emre approved: "much better and clearer" (2026-12-17).
 - [x] 21. Matt Pocock Skills: Emre did not like it. Redo it under the Development rule above: lead with what the skills do for the developer, not with visuals. Commit `Preview v2: Matt Pocock Skills`.
   - Done (2026-12-16 night job). Emre (2026-12-17): "not bad", but after watching it he still could not tell what the skills do. See task 22.
-- [ ] 22. Matt Pocock Skills v3: the test is that someone who never heard of these skills can say exactly what they do after watching. v2 failed that test because the gain was unclear: what the developer ends up with that they would not have without the skills. v3 must state that gain plainly and show it (without vs with). Commit `Preview v3: Matt Pocock Skills`.
+- [x] 22. Matt Pocock Skills v3: the test is that someone who never heard of these skills can say exactly what they do after watching. v2 failed that test because the gain was unclear: what the developer ends up with that they would not have without the skills. v3 must state that gain plainly and show it (without vs with). Commit `Preview v3: Matt Pocock Skills`.
+  - Done (2026-12-18 night job): bill-splitting demo, without vs with, both real runs. Emre approved (2026-12-18).
 
 Rule for helper and tool skills (no visual output): the viewer must see what is gained. Visual skills show their gain in the result itself; helper skills need it stated and shown.
 
