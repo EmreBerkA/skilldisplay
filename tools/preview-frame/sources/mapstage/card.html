@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MapStage card</title>
+<!-- Card for the gallery: the skill's own rendered map frames, plus one plain-words statement over the
+     opening wide shot (0-2.5 s). Laid out in 1280x720 CSS px, recorded at deviceScaleFactor 1.5. -->
+<style>
+  @font-face { font-family: "Plex"; font-weight: 600; src: url("FONTS/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Plex"; font-weight: 400; src: url("FONTS/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #141413; }
+  #f { position: absolute; inset: 0; width: 1280px; height: 720px; }
+  #wash { position: absolute; left: 0; top: 0; width: 1280px; height: 300px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 92%); mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 92%);
+    background: linear-gradient(180deg, rgba(240,230,207,.82) 0%, rgba(240,230,207,.55) 60%, rgba(240,230,207,0) 100%); }
+  #st { position: absolute; left: 72px; top: 58px; color: #2b2118; font-family: "Plex", sans-serif; }
+  #rule { width: 64px; height: 3px; background: #8f1d16; transform-origin: 0 50%; }
+  .mask { overflow: hidden; }
+  #l1 { font-weight: 600; font-size: 48px; line-height: 1.12; letter-spacing: -.01em; margin-top: 18px; }
+  #l2 { font-weight: 400; font-size: 25px; line-height: 1.3; color: #4a3a2a; margin-top: 12px; }
+  #credit { position: absolute; left: 72px; bottom: 26px; font-family: "Plex", sans-serif; font-weight: 400; font-size: 12px;
+    color: #4a3a2a; text-shadow: 0 0 3px #efe6d2, 0 0 6px #efe6d2; opacity: 0; }
+  #l1 span, #l2 span { display: inline-block; }
+</style>
+</head>
+<body>
+  <img id="f" alt="">
+  <div id="wash"></div>
+  <div id="st">
+    <div id="rule"></div>
+    <div class="mask"><div id="l1"><span>Animated route maps for history videos</span></div></div>
+    <div class="mask"><div id="l2"><span>Describe the journey. Get the finished map shot.</span></div></div>
+  </div>
+  <div id="credit">Terrain: AWS Terrain Tiles (Mapzen: SRTM, ETOPO1 and others) · rendered with MapStage</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const lin = (t, a, b) => clamp((t - a) / (b - a));
+  const eo = (x) => 1 - Math.pow(1 - x, 3);
+  const ei = (x) => x * x * x;
+  // statement in 0.15-1.0, holds, leaves 2.2-2.6 just before the march's first caption (2.6 s)
+  // mode "card": the statement; mode "explainer": no statement (the frame has its own request), a credit line at the end
+  window.setT = async (t, src, mode) => {
+    const img = $("f");
+    if (img.getAttribute("src") !== src) { img.src = src; await img.decode(); }
+    const out = mode === "explainer" ? 1 : ei(lin(t, 2.15, 2.6));
+    $("credit").style.opacity = mode === "explainer" ? eo(lin(t, 9.9, 10.4)) : 0;
+    $("rule").style.transform = `scaleX(${eo(lin(t, .1, .6))})`;
+    $("l1").querySelector("span").style.transform = `translateY(${(1 - eo(lin(t, .2, .85))) * 110}%)`;
+    $("l2").querySelector("span").style.transform = `translateY(${(1 - eo(lin(t, .45, 1.05))) * 110}%)`;
+    $("st").style.opacity = 1 - out;
+    $("st").style.transform = `translateY(${-out * 10}px)`;
+    $("wash").style.opacity = (1 - out) * eo(lin(t, 0, .5));
+  };
+</script>
+</body>
+</html>

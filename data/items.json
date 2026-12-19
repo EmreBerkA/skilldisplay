@@ -764,7 +764,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "git clone https://github.com/hopechen067/MapStage.git ~/skills-src/mapstage && git -C ~/skills-src/mapstage checkout de55c81d1aa3 && cp -R ~/skills-src/mapstage/mapstage ~/.claude/skills/mapstage",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a"
   },
   {

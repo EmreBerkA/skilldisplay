@@ -1,0 +1,275 @@
+{
+ "version": 1,
+ "id": "hannibal-218bc",
+ "duration": 12,
+ "fps": 30,
+ "preset": "../studio/presets/antique-default.json",
+ "look": {
+  "basemap": "paper",
+  "skin": "parchment",
+  "terrain": 1.4
+ },
+ "sites": [
+  {
+   "id": "carthago-nova",
+   "name": "Carthago Nova",
+   "lngLat": [
+    -0.986,
+    37.6
+   ],
+   "tier": "capital",
+   "confidence": "A",
+   "source": "modern Cartagena"
+  },
+  {
+   "id": "saguntum",
+   "name": "Saguntum",
+   "lngLat": [
+    -0.277,
+    39.679
+   ],
+   "tier": "medium",
+   "confidence": "A",
+   "source": "modern Sagunto"
+  },
+  {
+   "id": "ebro",
+   "name": "Ebro",
+   "lngLat": [
+    0.52,
+    40.8
+   ],
+   "tier": "pass",
+   "confidence": "B",
+   "label": {
+    "side": "right"
+   },
+   "source": "lower Ebro, crossing point approximate"
+  },
+  {
+   "id": "emporion",
+   "name": "Emporion",
+   "lngLat": [
+    3.115,
+    42.134
+   ],
+   "tier": "small",
+   "confidence": "A",
+   "source": "Empúries"
+  },
+  {
+   "id": "pyrenees",
+   "name": "Pyrenees",
+   "lngLat": [
+    2.862,
+    42.463
+   ],
+   "tier": "pass",
+   "confidence": "B",
+   "label": {
+    "side": "left"
+   },
+   "source": "coastal pass"
+  },
+  {
+   "id": "rhone",
+   "name": "Rhône",
+   "lngLat": [
+    4.7,
+    43.95
+   ],
+   "tier": "pass",
+   "confidence": "B",
+   "label": {
+    "side": "left"
+   },
+   "source": "river, crossing point debated"
+  },
+  {
+   "id": "massalia",
+   "name": "Massalia",
+   "lngLat": [
+    5.37,
+    43.3
+   ],
+   "tier": "medium",
+   "confidence": "A",
+   "source": "modern Marseille"
+  },
+  {
+   "id": "alps",
+   "name": "Alps",
+   "lngLat": [
+    6.95,
+    44.85
+   ],
+   "tier": "pass",
+   "confidence": "B",
+   "label": {
+    "side": "left"
+   },
+   "source": "range; the exact pass is debated"
+  },
+  {
+   "id": "trebia",
+   "name": "Trebia",
+   "lngLat": [
+    9.6,
+    45.02
+   ],
+   "tier": "large",
+   "confidence": "A",
+   "source": "battle near Placentia"
+  }
+ ],
+ "routes": [
+  {
+   "id": "march",
+   "side": "red",
+   "role": "primary",
+   "via": [
+    "carthago-nova",
+    "saguntum",
+    "ebro",
+    "emporion",
+    "pyrenees",
+    "rhone",
+    "alps",
+    "trebia"
+   ],
+   "curve": "none",
+   "draw": [
+    1.6,
+    9.6
+   ],
+   "hold": 12.0,
+   "ghost": true,
+   "label": {
+    "text": "Hannibal",
+    "mode": "visible"
+   },
+   "confidence": "A"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0.0,
+   "active": [
+    "carthago-nova"
+   ]
+  },
+  {
+   "t": 3.05,
+   "active": [
+    "saguntum"
+   ]
+  },
+  {
+   "t": 3.9,
+   "active": [
+    "ebro"
+   ]
+  },
+  {
+   "t": 5.5,
+   "active": [
+    "emporion",
+    "pyrenees"
+   ]
+  },
+  {
+   "t": 7.1,
+   "active": [
+    "rhone",
+    "massalia"
+   ]
+  },
+  {
+   "t": 8.3,
+   "active": [
+    "alps"
+   ]
+  },
+  {
+   "t": 9.6,
+   "active": [
+    "trebia"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "t": 0.0,
+   "fit": [
+    "carthago-nova",
+    "trebia",
+    "massalia"
+   ],
+   "pitch": 34
+  },
+  {
+   "t": 5.4,
+   "fit": [
+    "ebro",
+    "pyrenees",
+    "rhone"
+   ],
+   "move": 2.4,
+   "pitch": 46
+  },
+  {
+   "t": 8.6,
+   "fit": [
+    "rhone",
+    "alps",
+    "trebia"
+   ],
+   "move": 2.6,
+   "pitch": 60,
+   "bearing": 18,
+   "push": 0.06,
+   "tilt": 3
+  },
+  {
+   "t": 11.4,
+   "fit": [
+    "carthago-nova",
+    "trebia",
+    "massalia"
+   ],
+   "move": 1.8,
+   "pitch": 34
+  }
+ ],
+ "cards": [
+  {
+   "t0": 2.6,
+   "t1": 5.2,
+   "kind": "name",
+   "text": "Hannibal's march",
+   "sub": "Carthago Nova to the Po valley, 218 BC"
+  },
+  {
+   "t0": 6.6,
+   "t1": 8.4,
+   "kind": "place",
+   "text": "Rhône",
+   "sub": "37 elephants ferried across on rafts",
+   "source": "Polybius 3.42-46"
+  },
+  {
+   "t0": 8.6,
+   "t1": 10.4,
+   "kind": "pair",
+   "text": "15 days",
+   "sub": "to cross the Alps",
+   "source": "Polybius 3.56"
+  },
+  {
+   "t0": 10.3,
+   "t1": 12.0,
+   "kind": "stamp",
+   "text": "Trebia"
+  }
+ ]
+}
