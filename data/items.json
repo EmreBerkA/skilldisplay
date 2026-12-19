@@ -729,13 +729,13 @@
     "title": "Ghost Editor",
     "repo": "kurbaitaev/ghost-editor",
     "description": "Turns a raw talking-head phone take into a finished vertical reel: best takes, captions, scenes and sound, in 21 styles.",
-    "about": "You hand Claude a raw phone recording and name a style. It transcribes every take, picks the best version of each sentence, trims the pauses and tracks your face so captions and cards never cover it, then plans motion scenes, sound effects and optional B-roll on the spoken words. You approve a contact sheet and a small preview before the final 1080x1920 render. Built and tested on Apple-silicon Macs. A free Gemini key is optional; it checks B-roll and sends those frames to Google. It can also post the reel through Zernio, only after your yes.",
+    "about": "You hand Claude a raw phone recording and name a style. It transcribes every take, keeps the best version of each sentence, trims the pauses and tracks your face so captions never cover it, then plans captions, scenes, sound and optional B-roll on the spoken words. You approve a preview before the 1080x1920 render. Built on Apple-silicon Macs; the core cut also ran on Linux. A free Gemini key is optional; it sends B-roll frames to Google. Posting via Zernio needs your yes. Footage: Tears of Steel, Blender Foundation, CC BY 3.0.",
     "category": "video",
     "tags": ["editing", "captions", "rendering"],
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg", "python"],
     "installCommand": "git clone https://github.com/kurbaitaev/ghost-editor.git ~/.claude/skills/ghost-editor && git -C ~/.claude/skills/ghost-editor checkout 3f0fd7dd32f7",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "3f0fd7dd32f78b1d75542fbc7d3ff9e673b5c130"
   },
   {

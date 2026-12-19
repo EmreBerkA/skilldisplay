@@ -1,0 +1,32 @@
+{
+  "skill": "Ghost Editor",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Here's my raw take. Cut it into a vertical reel, Caption News style.",
+  "process": {
+    "files": [
+      "assets/talk.mp4",
+      "build/words.whisper.json",
+      "build/face.json",
+      "cut.json",
+      "tools/build.py"
+    ],
+    "codeTitle": "tools/build.py",
+    "code": [
+      "# takes kept: There | she is | Now | … (false start dropped)",
+      "N = News(P, dur=8.40, title=\"The note before the take\", lang=\"en\")",
+      "N.cap(0.13, 1.90, [[(\"There\", 0.13)], [(\"{she} is.\", 0.20, 1.5)]], …)",
+      "N.sting(1.93, 3.62, [(\"NOW.\", 1.97), (\"YOU LOVE\", 2.55), …])",
+      "N.cap(5.90, 8.40, [[(\"Remind her\", 5.93)], [(\"what {love} is.\", …)]])",
+      "N.build()"
+    ],
+    "renderTitle": "Render",
+    "command": "$ scripts/hf.sh render reel -o build/reel.mp4 -q delivery",
+    "done": "24.8 MB · 8.4s video · rendered in 38.2s"
+  },
+  "timing": {
+    "typeCps": 44,
+    "hold": 1.6,
+    "workFor": 2.0
+  }
+}
