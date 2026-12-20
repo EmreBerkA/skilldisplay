@@ -60,7 +60,7 @@ Owner: Emre. He reviews every change and makes commits himself.
 - Cards play the result only. The detail page plays the explainer (request → process → result).
 - The quality bar is the HyperFrames ("The Long Hour") and Algorithmic Art ("Nightbloom") previews.
 - Edit first: plan the cut (storyboard), then get what the cut needs. Where it needs real footage or images, take them from the asset sites the cloud environment can reach; use Blender for 3D. Make your own images only where no suitable real asset exists. Every video as high quality and detailed as possible.
-- Images and footage: only open licences that allow reuse (public domain, CC0, CC BY, CC BY-SA), credited as the protocol says. Never use AI-generated photos, real brands or recognisable people, and never credit a made image as a real photo. Wikimedia, Openverse, NASA and NOAA have returned 403, so each run tests which sites answer.
+- Images and footage: only open licences that allow reuse (public domain, CC0, CC BY, CC BY-SA), credited as the protocol says. Never use AI-generated photos, real brands or recognisable people, and never credit a made image as a real photo. Assets come only from the allowed hosts and follow the download safety rules in `docs/preview-protocol.md` ("Asset sources and download safety"): Poly Haven and ambientCG (CC0), and footage of people only from `docs/samples/`.
 - Blender only from download.blender.org: pinned version, SHA-256 checked, background mode.
 - A redo commit is named `Preview vN: <title>`.
 
