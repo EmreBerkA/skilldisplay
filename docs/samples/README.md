@@ -52,7 +52,7 @@ ffmpeg -ss 176.0 -i $SRC -t 5.5 $enc -crf 23 docs/samples/tos-04.mp4
 - Shot: film time 3:58.750 – 4:12.500 (13.75 s), one continuous shot (scene cuts at 3:58.667 and 4:13.417). Lines (official subtitles): "Be tender to her. Be honest! Eh- be tender. Remind her what love is." A false start and a repeat, then a pause: a real raw take.
 - Crop: x 1378–2342 of the 3840-wide frame (964×1714), scaled to 1080×1920 (lanczos). The other actor's shoulder shows at the left edge.
 - File: 1080×1920, 24 fps, H.264 CRF 25, AAC 160 kb/s, 6.7 MB, SHA-256 `94bd8e304885d17deae0952e5dd6277dbac5e2b66f87f40fac05123d598a66c2`.
-- License: picture and dialogue CC BY 3.0, credit as above. The mix has a quiet score under this shot; the score is CC BY-ND 3.0 (`copyright.txt`, "(C) Joram Letwory - www.tearsofsteel.org"). Emre decided on 2026-12-20 to use the shot as it is. Previews must not add or reuse the film's music anywhere else, and must credit the score too: "Music: Joram Letwory, tearsofsteel.org, CC BY-ND 3.0".
+- License: picture and dialogue CC BY 3.0, credit as above. The mix has a quiet score under this shot; the score is CC BY-ND 3.0 (`copyright.txt`, "(C) Joram Letwory - www.tearsofsteel.org"). Emre decided on 2026-12-20: the sound is used only while making a preview (transcription, finding takes and pauses); the published preview videos are **silent** (no audio track), so neither the dialogue nor the score is published. Never add other music.
 
 ```sh
 ffmpeg -ss 238.75 -i tearsofsteel_4k.mov -t 13.75 \
