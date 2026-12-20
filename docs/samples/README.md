@@ -43,3 +43,21 @@ ffmpeg -ss 176.0 -i $SRC -t 5.5 $enc -crf 23 docs/samples/tos-04.mp4
 - Credit the film in every preview that uses them: a small end line in the video ("Footage: Tears of Steel, (c) Blender Foundation, CC BY 3.0") and in the item's `about` ("Footage: Tears of Steel, Blender Foundation, CC BY 3.0.").
 - Captions, if a brief needs them, should be real lines from the film (its official subtitles: `https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt`), not invented dialogue.
 - Used by: `ffmpeg-skill` (2026-12-02).
+
+## Vertical talking clip with sound (2026-12-20)
+
+`tos-05-vertical.mp4`: one man (Barley) talking in close-up, cut to 9:16 so it can stand in for a raw phone take. For skills that edit talking-head footage (Ghost Editor). Unlike the four clips above, it **keeps the film's sound**.
+
+- Source: `tearsofsteel_4k.mov` (3840×1714, 24 fps, H.264, AAC stereo 44.1 kHz) from `https://download.blender.org/demo/movies/ToS/tearsofsteel_4k.mov.zip` (zip 6,737,593,114 bytes, SHA-256 `9c0b8df301d254e83d0046c530a71438bbfc42d2b7000366edde1596616bad05`; stored, one file, no paths). Downloaded 2026-12-20.
+- Shot: film time 3:58.750 – 4:12.500 (13.75 s), one continuous shot (scene cuts at 3:58.667 and 4:13.417). Lines (official subtitles): "Be tender to her. Be honest! Eh- be tender. Remind her what love is." A false start and a repeat, then a pause: a real raw take.
+- Crop: x 1378–2342 of the 3840-wide frame (964×1714), scaled to 1080×1920 (lanczos). The other actor's shoulder shows at the left edge.
+- File: 1080×1920, 24 fps, H.264 CRF 25, AAC 160 kb/s, 6.7 MB, SHA-256 `94bd8e304885d17deae0952e5dd6277dbac5e2b66f87f40fac05123d598a66c2`.
+- License: picture and dialogue CC BY 3.0, credit as above. The mix has a quiet score under this shot; the score is CC BY-ND 3.0 (`copyright.txt`, "(C) Joram Letwory - www.tearsofsteel.org"). Emre decided on 2026-12-20 to use the shot as it is. Previews must not add or reuse the film's music anywhere else, and must credit the score too: "Music: Joram Letwory, tearsofsteel.org, CC BY-ND 3.0".
+
+```sh
+ffmpeg -ss 238.75 -i tearsofsteel_4k.mov -t 13.75 \
+  -vf "crop=964:1714:1378:0,scale=1080:1920:flags=lanczos" \
+  -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p \
+  -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+  -c:a aac -b:a 160k -movflags +faststart docs/samples/tos-05-vertical.mp4
+```
