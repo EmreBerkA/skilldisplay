@@ -24,6 +24,7 @@ Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" e
 |---|---|
 | Music Skill (#65) | Anahtarsız; enstrümantal müzik yazıp çalıyor ve mix'liyor. |
 | Shuohao Short-drama Skills (#67) | Anahtarsız (karakter görseli adımı hariç); romanı kısa dizi ön hazırlığına çeviriyor. Dokümanlar Çince. |
+| Drama Skills (#68) | Anahtarsız (yalnızca üretim adımı ücretli); romandan senaryo, storyboard ve video prompt'ları, yerel panel. Dokümanlar Çince. |
 
 ## 5. API anahtarı isteyenler (ayrı yol)
 
@@ -42,8 +43,8 @@ Bu skill'lerin videosunu gece çalışan job'lar yapmıyor, sen ayrıca ele alı
 
 **Reddedildi:** Chengfeng Videocut (#58). Claude Code için kurulum yolu yok (bir Codex plugin'i). Ayrıca açılışta, incelenmemiş bir runtime yükleyicisini sormadan indirip çalıştırıyor ve kalıcı bir arka plan servisi kuruyor.
 
-**Senin kararınla listelenmedi:** OpenMotion (#66, 21 Aralık). Ajanın ne yapacağını incelenen kod değil şirketin sunucusu belirliyor; kurulum metni bazı adımları kullanıcıya söylememesini istiyor; OpenDesign hesabı istiyor.
+**Senin kararınla listelenmedi:** OpenMotion (#66, 21 Aralık). Ajanın ne yapacağını incelenen kod değil şirketin sunucusu belirliyor; kurulum metni bazı adımları kullanıcıya söylememesini istiyor; OpenDesign hesabı istiyor. Vox Director (#70, 21 Aralık): ünlü yüzü ve markayı engelleyen model filtrelerini aşmayı özellik olarak anlatıyor, gerçek kişinin yüzünü ve sesini izin kuralı olmadan kopyalıyor. OpenStoryline (#69, 21 Aralık): 3 aydır güncellenmemiş, aslında bir web uygulaması, LLM ve VLM anahtarı istiyor.
 
 **Senin kararını bekleyen 7 büyük koleksiyon:** Meng To, Scientific Agent Skills, Trail of Bits, Claude Code Game Studios, gstack, Marketing Skills, Compound Engineering.
 
-**Diğerleri:** longlist'te kalan adaylar (`docs/longlist.md`). Sıradaki inceleme #21 Drama Skills. Lisansı NOASSERTION olan #8, #9 ve #11 atlandı.
+**Diğerleri:** longlist'te kalan adaylar (`docs/longlist.md`). Sıradaki inceleme #24 Story to Hand-drawn Video. Lisansı NOASSERTION olan #8, #9 ve #11 atlandı.

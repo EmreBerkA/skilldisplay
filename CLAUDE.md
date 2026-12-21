@@ -66,12 +66,12 @@ Owner: Emre. He reviews every change and makes commits himself.
 
 ## Status (2026-12-21)
 
-- 55 items: 43 with previews, 4 with `previewStatus: "none"`, 8 `needs-api-key`. The 19–21 Dec work (Ghost Editor v2, Take One v2, MapStage v3, Music Skill, Shuohao Short-drama Skills) is on `nightly`, approved, waiting for merge.
+- 56 items: 43 with previews, 5 with `previewStatus: "none"`, 8 `needs-api-key`. The 19–21 Dec work (Ghost Editor v2, Take One v2, MapStage v3, Music Skill, Shuohao Short-drama Skills, Drama Skills) is on `nightly`, approved, waiting for merge.
 - Two previews are hidden (`previewStatus` set back to `"none"`, files kept): Huashu Motion (Emre did not like it; security concern pending) and the old Matt Pocock versions (v3 approved and live).
 - Next previews: Music Skill (#65) and Shuohao Short-drama Skills (#67). Follow "Calm and simple" in `docs/preview-protocol.md`.
-- Waiting for Emre's decision: Graphify (concern), Huashu Motion (concern), REA Video (#55, concern, not listed). Not listed by his decision: OpenMotion (#66).
+- Waiting for Emre's decision: Graphify (concern), Huashu Motion (concern), REA Video (#55, concern, not listed). Not listed by his decision: OpenMotion (#66), Vox Director (#70), OpenStoryline (#69, also failed the activity gate).
 - API-key skills are handled by Emre separately: Dream Loop, Video Use, Banana Claude, AI Image Generator, Agent Sprite Forge, OpenShorts, Video Podcast Maker, HeyGen Skills.
-- Next free Review log number: #68. Next longlist candidate: #21 Drama Skills.
+- Next free Review log number: #71. Next longlist candidate: #24 Story to Hand-drawn Video.
 - Deferred until Emre decides: seven huge collections (Meng To, Scientific Agent Skills, Trail of Bits, Claude Code Game Studios, gstack, Marketing Skills, Compound Engineering). The discovery longlist is in `docs/longlist.md`.
 - Recurring discover-and-preview slots are disabled. Emre sends the night tasks and times each evening; do not ask for times.
 - `VIDEO-DURUMU.md` (Turkish) tracks which previews wait for his feedback.
