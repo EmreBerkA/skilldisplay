@@ -1,57 +1,14 @@
 {
- "source": "/tmp/claude-0/ge/work/raw.mp4",
- "denoised": "/tmp/claude-0/ge/work/talk.wav",
+ "source": "/tmp/claude-0/ge2/reel/assets/talk.mp4",
+ "denoised": "/tmp/claude-0/ge2/work/talk.wav",
  "segments": [
-  [
-   3.08,
-   3.8,
-   "There"
-  ],
-  [
-   4.03,
-   5.12,
-   "she is."
-  ],
-  [
-   5.56,
-   6.16,
-   "Now."
-  ],
-  [
-   7.32,
-   8.44,
-   "You love her."
-  ],
-  [
-   9.38,
-   10.55,
-   "She is your passion!"
-  ],
-  [
-   11.62,
-   12.72,
-   "Be tender to her."
-  ],
-  [
-   17.47,
-   18.5,
-   "Remind her"
-  ],
-  [
-   18.9,
-   19.85,
-   "what love is."
-  ]
+  [0.88, 1.80, "Be tender to her."],
+  [2.68, 3.30, "Be honest!"],
+  [6.70, 7.72, "Remind her"],
+  [8.20, 9.75, "what love is."]
  ],
- "eyes": [
-  0.5,
-  0.33
- ],
- "tight": 1.18,
- "framings": [
-  "wide",
-  "tight",
-  "alt"
- ],
+ "eyes": [0.5, 0.2],
+ "tight": 1.0,
+ "framings": ["wide"],
  "grade": ""
 }

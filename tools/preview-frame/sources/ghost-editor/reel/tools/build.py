@@ -1,32 +1,35 @@
-"""Reel R01, Caption News: "The note before the take" (a director's note, 8.4 s).
+"""Reel R01, Kinetic doc (format A, a talking head): "Make up after a fight", a relationship tip (4.6 s).
 
-Raw take: 21 s, Tears of Steel 3:48-4:09 (CC BY 3.0), reframed 9:16 around the speaker.
-Takes (original seconds -> edit): There 3.08-3.80 | she is 4.03-5.12 | Now 5.56-6.16 | You love her 7.32-8.44 (his own
-cutaway) | She is your passion 9.38-10.55 | Be tender to her 11.62-12.72 | [dropped: "Be honest! Eh- be tender." 13.4-16.3,
-a false start and a repeat of the line before] | Remind her 17.47-18.50 | what love is 18.90-19.85. Plate: alt.mp4
-(wide/tight switching at every take change hides the jump cuts) + a held last frame.
+Raw take: docs/samples/tos-05-vertical.mp4 (Tears of Steel 3:58.75-4:12.50, CC BY 3.0), 13.75 s as shot.
+Takes (raw seconds -> edit): Be tender to her 0.87-1.80 -> 0.00 | Be honest! 2.67-3.30 -> 0.93 |
+[dropped: "Eh-" 3.34-3.62 false start, pause, "be tender." 4.97-5.35 a repeat, pause] | Remind her 6.70-7.73 -> 1.57 |
+[pause 0.5 s trimmed] | what love is. 8.20-9.07 + a held look to 9.75 -> 2.60. One plate (the take is already a close-up:
+no tight crop without upscaling). The first jump cut is hidden under the turn page; the second (he barely moves in the
+trimmed 0.5 s) is a hard cut on the phrase start, the style's own grammar.
 
-Plan (every line -> face or card -> chunks on word onsets -> keyword):
-  S1 hook   0.13  "There {she} is."            hook on frame 4, block on "she"
-  S2 sting  2.45  title YOU / LOVE / HER. slammed on the words, chip NOTES FROM SET -> bug ON SET / THE NOTE
-  S6 cap    3.67  "She is your {passion}!"
-  S6 cap    4.82  "Be {tender} / to her."
-  S7 verdict 5.93 "Remind her" / "what {love} is."   bigger (100 px), last words in the block, soft boom
-No source, list or number is named: captions only (the style's thin case), the speaker's face 100 %.
+World list (every line -> face or page -> the word each element lands on):
+  face  0.00  "be TENDER to her."      hook: the plate pushes in (house), TENDER is the big word
+  page  0.93  "be / HONEST!"           the turn line on a grey page, the cursor block before each word, HONEST in red
+  face  1.57  "remind her"             small words only
+  face  2.60  "what LOVE is."          hard cut on the phrase start, LOVE in red = the payoff, no SFX, held
 """
 import sys
-sys.path.insert(0, "/tmp/claude-0/ge/skill/recipes/caption-news")
-from captionnews import News
+sys.path.insert(0, "/tmp/claude-0/ge2/skill/recipes/kinetic-doc")
+from kdoc import *  # noqa: E402,F403
 
-N = News("/tmp/claude-0/ge/reel", dur=8.40, title="The note before the take", lang="en",
-         plates={"a": "assets/plate.mp4"})
-N.plates([(0, "a")])
-N.cap(0.13, 1.90, [[("There", 0.13)], [("{she} is.", 0.20, 1.5)]], hook=True)
-N.sting(1.93, 3.62, [("NOW.", 1.97), ("YOU LOVE", 2.55), ("{HER.}", 3.02)], chip=("NOTES FROM SET", 3.18),
-        bug=("ON SET", "THE NOTE"))
-N.cap(3.62, 4.78, [[("She is your", 3.67)], [("{passion}!", 4.12, 1.2)]])
-N.cap(4.78, 5.90, [[("Be {tender}", 4.82)], [("to her.", 5.32)]])
-N.cap(5.90, 8.40, [[("Remind her", 5.93)], [("what {love} is.", 6.98)]], size=100)
-N.sfx("impact-2", 0.13, 0.5)
-N.sfx("cinematic-deep-boom", 7.13, 0.35)
-N.build()
+P = sys.argv[1] if len(sys.argv) > 1 else "."
+K = KineticDoc(P, fmt="A", music=None, tail=0.45)
+t = K.t
+
+# the turn line on its own page: exactly over take 2, so both its cuts are covered
+K.page("turn", 0.9333, 1.5667, "grey", [
+    [("be", "be honest", "s", 96)],
+    [("honest!", "honest", "red", 250)]], tag="page-grey-turn-red")
+
+# the jump between "remind her" and "what love is"
+# (a punch-in here would push the chin into the caption band: the hard cut on the phrase start stays, the style's own grammar)
+
+# the payoff: nothing but the face and the words
+K.quiet(t("what") - 0.1)
+K.mark("outro-red-word-face")
+K.build(BIG={"tender#1", "love", "is"}, RED={"love"})   # "love is": two short big words share the block

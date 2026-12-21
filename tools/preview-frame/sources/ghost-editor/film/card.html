@@ -2,58 +2,68 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ghost Editor preview: The note before the take</title>
+<title>Ghost Editor preview v2: one raw phone take, one finished reel</title>
 <style>
-@font-face { font-family: "BSD"; src: url("node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
-@font-face { font-family: "BSD"; src: url("node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Fr"; src: url("node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Fr"; src: url("node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
 @font-face { font-family: "Mono"; src: url("node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
 @font-face { font-family: "Mono"; src: url("node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
-:root { --ground: #141413; --text: #ecebe8; --muted: #9d9a93; --accent: #e07b45; --cut: #b8483a; --line: #3a3835; }
+:root { --ground: #141413; --text: #ecebe8; --muted: #9d9a93; --dim: #6f6c66; --accent: #e07b45; --cut: #d63a2f; --line: #34322f; }
 html, body { margin: 0; background: var(--ground); }
 #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--ground); color: var(--text); }
 .abs { position: absolute; }
-.mono { font-family: "Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
-#title { left: 72px; top: 0; transform-origin: 0 0; font-family: "BSD"; font-weight: 800; font-size: 96px; line-height: .98;
-         letter-spacing: -.005em; text-transform: uppercase; white-space: nowrap; }
-#title .l { display: block; overflow: hidden; }
+.mono { font-family: "Mono", monospace; letter-spacing: .07em; text-transform: uppercase; }
+#title { left: 72px; top: 0; transform-origin: 0 0; font-family: "Fr"; font-weight: 600; font-size: 78px; line-height: 1.04;
+         letter-spacing: -.012em; white-space: nowrap; }
+#title .l { display: block; overflow: hidden; padding-bottom: .04em; }
 #title .l span { display: inline-block; }
-#title em { font-style: normal; color: var(--accent); }
-#kicker { left: 72px; font-size: 14px; color: var(--accent); }
-#sub { left: 72px; width: 980px; font-family: "Mono"; font-size: 22px; line-height: 1.55; color: var(--muted); }
-#rawbox { left: 72px; top: 168px; width: 284px; height: 505px; overflow: hidden; background: #000; }
+#t1 { color: var(--muted); }
+#title em { font-style: italic; font-weight: 400; color: var(--accent); }
+#sub { left: 72px; top: 452px; width: 860px; font-family: "Mono"; font-size: 20px; line-height: 1.6; color: var(--muted); }
+#sub b { color: var(--text); font-weight: 500; }
+.lab { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.lab b { font-weight: 500; color: var(--accent); margin-right: .6em; }
+#rawbox { left: 72px; top: 146px; width: 297px; height: 528px; overflow: hidden; background: #000; }
+#reelbox { left: 846px; top: 52px; width: 362px; height: 644px; overflow: hidden; background: #000; }
 #rawbox img, #reelbox img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
-#rawlab, #reellab { font-size: 15px; color: var(--muted); }
-#rawlab b, #reellab b { color: var(--text); font-weight: 500; }
-#reelbox { left: 872px; top: 36px; width: 365px; height: 648px; overflow: hidden; background: #000; }
-#mid { left: 404px; top: 0; width: 420px; height: 720px; }
-.trk { position: absolute; left: 0; height: 30px; }
-.seg { position: absolute; top: 0; height: 30px; }
-.isl { position: absolute; top: 8px; height: 14px; background: #6b6862; }
-.tick { position: absolute; top: -8px; width: 2px; height: 46px; margin-left: -1px; background: var(--text); }
-.note { position: absolute; font-size: 15px; color: var(--muted); white-space: nowrap; }
-#credit { left: 72px; top: 690px; font-size: 12px; color: #75726c; letter-spacing: .04em; text-transform: none; }
+#rawtag { left: 12px; top: 12px; font-size: 11px; padding: 4px 7px 3px; background: rgba(20,20,19,.78); color: var(--text); }
+#rawsub { left: 0; right: 0; bottom: 18px; text-align: center; font-family: "Mono"; font-size: 15px; color: #fff; }
+#rawsub span { background: rgba(20,20,19,.8); padding: 4px 8px 3px; }
+#rawdim { left: 0; top: 0; width: 100%; height: 100%; background: var(--ground); opacity: 0; }
+#trk { left: 72px; top: 160px; height: 22px; }
+#trk .base { position: absolute; left: 0; top: 10px; height: 2px; background: var(--line); }
+#trk .isl { position: absolute; top: 3px; height: 16px; }
+#trk .head { position: absolute; top: -6px; width: 2px; height: 34px; margin-left: -1px; background: var(--text); }
+#trklab { left: 72px; top: 128px; }
+.row { position: absolute; left: 72px; width: 760px; height: 34px; white-space: nowrap; overflow: hidden; }
+.row .tm { position: absolute; left: 0; top: 7px; width: 54px; font-family: "Mono"; font-size: 14px; color: var(--dim); }
+.row .tx { position: absolute; left: 62px; top: 4px; font-family: "Mono"; font-size: 19px; color: var(--muted); }
+.row .vd { position: absolute; top: 7px; font-size: 13px; }
+.row .st { position: absolute; left: 58px; top: 16px; height: 2px; background: var(--cut); transform-origin: 0 50%; }
+.row.pause .tx { font-size: 14px; top: 7px; color: var(--dim); }
+#sum { left: 72px; font-family: "Mono"; font-size: 16px; line-height: 1.75; color: #c9c6bf; }
+#sum .big { font-family: "Fr"; font-size: 40px; letter-spacing: -.01em; color: var(--text); line-height: 1.1; display: block; margin-bottom: 8px; }
+#sum .big em { font-style: italic; font-weight: 400; color: var(--accent); }
+#credit { left: 72px; top: 694px; font-size: 11px; color: #75726c; letter-spacing: .04em; text-transform: none; }
 </style>
 </head>
 <body>
 <div id="stage">
-  <div id="kicker" class="abs mono">Ghost Editor &middot; Claude skill</div>
-  <div id="title" class="abs"><span class="l"><span id="t1">One raw take in.</span></span><span class="l"><span id="t2">A <em>finished reel</em> out.</span></span></div>
-  <div id="sub" class="abs">It picks the best take of each line, cuts the pauses and the false start, sets the captions and renders a vertical reel.</div>
+  <div id="title" class="abs"><span class="l"><span id="t1">A raw phone take in.</span></span><span class="l"><span id="t2">A <em>finished reel</em> out.</span></span></div>
+  <div id="sub" class="abs">Ghost Editor keeps <b>the best take of each line</b>, cuts the pauses and the false starts, and sets <b>captions around the face</b>.</div>
 
-  <div id="rawlab" class="abs mono"><b>Raw take</b> &middot; 21.0 s, as shot</div>
-  <div id="rawbox" class="abs"><img id="rawimg" alt=""></div>
+  <div id="rawlab" class="abs mono lab"><b>Before</b>the raw take &middot; 13.8 s</div>
+  <div id="rawbox" class="abs"><img id="rawimg" alt=""><div id="rawdim" class="abs"></div>
+    <div id="rawtag" class="abs mono">Playing 2&times;</div><div id="rawsub" class="abs"><span id="rawsubt"></span></div></div>
 
-  <div id="mid" class="abs">
-    <div id="lab1" class="note mono" style="left:0;top:226px"><b style="color:#ecebe8;font-weight:500">Raw</b> &middot; 21.0 s</div>
-    <div id="trk1" class="trk" style="top:262px;width:420px"></div>
-    <div id="lab2" class="note mono" style="left:0;top:362px"><b style="color:#e07b45;font-weight:500">Kept</b> &middot; 8 takes &middot; 7.8 s</div>
-    <div id="trk2" class="trk" style="top:398px;width:420px"></div>
-    <div id="sum" class="note mono" style="left:0;top:470px;font-size:16px;line-height:1.75;color:#c9c6bf"></div>
-  </div>
+  <div id="trklab" class="abs mono lab">Ghost Editor &middot; take table</div>
+  <div id="trk" class="abs"><div class="base" id="tbase"></div></div>
+  <div id="rows"></div>
+  <div id="sum" class="abs"><span class="big">13.8 s &rarr; <em>4.6 s</em></span>4 takes kept &middot; 1 false start,<br>1 repeat and 4 pauses cut<br>captions on every spoken word</div>
 
-  <div id="reellab" class="abs mono"><b>Finished reel</b> &middot; Caption News style &middot; 9:16</div>
+  <div id="reellab" class="abs mono lab" style="left:846px;top:28px"><b>After</b>the finished reel &middot; 9:16</div>
   <div id="reelbox" class="abs"><img id="reelimg" alt=""></div>
-  <div id="credit" class="abs mono">Footage: Tears of Steel, &copy; Blender Foundation, CC BY 3.0</div>
+  <div id="credit" class="abs mono">Footage: Tears of Steel, &copy; Blender Foundation | mango.blender.org, CC BY 3.0</div>
 </div>
 <script src="data.js"></script>
 <script>
@@ -61,105 +71,135 @@ const D = window.DATA, FPS = 30, T = 12.0;
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lin = (t, a, b) => clamp((t - a) / (b - a));
-const eo = u => 1 - Math.pow(1 - u, 3);                       // ease out cubic
+const eo = u => 1 - Math.pow(1 - u, 3);
 const eio = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-const RAWW = 420, PX = RAWW / D.raw;                          // px per raw second
-const CUTX = 0;                                               // kept track starts at the left
-const KPX = 420 / D.cut;                                      // kept track: 7.8 s across the full width
-// --- build the tracks
-const trk1 = $("trk1"), trk2 = $("trk2");
-const base1 = document.createElement("div"); base1.className = "seg"; base1.style.cssText = `left:0;width:${RAWW}px;top:14px;height:2px;background:#3a3835`;
-trk1.appendChild(base1);
-for (const w of D.words) { const e = document.createElement("i"); e.className = "isl"; e.style.left = (w.a * PX) + "px"; e.style.width = Math.max(2, (w.b - w.a) * PX) + "px"; trk1.appendChild(e); }
-// the dropped false start (raw 13.4-16.3) and the kept pieces on the raw track
-const fs = document.createElement("div"); fs.className = "seg"; fs.id = "fs";
-fs.style.cssText = `left:${13.42 * PX}px;width:${(16.3 - 13.42) * PX}px;background:repeating-linear-gradient(135deg, rgba(184,72,58,.55) 0 3px, transparent 3px 7px);`;
-trk1.appendChild(fs);
-const fsl = document.createElement("div"); fsl.className = "note mono"; fsl.id = "fsl"; fsl.textContent = "false start";
-fsl.style.cssText += `left:${13.0 * PX}px;top:44px;color:#e0826f`; trk1.appendChild(fsl);
-const pl = document.createElement("div"); pl.className = "note mono"; pl.id = "pl"; pl.textContent = "pauses";
-pl.style.cssText += `left:${0.3 * PX}px;top:44px`; trk1.appendChild(pl);
-const kept1 = [], kept2 = [];
-D.pieces.forEach((p, i) => {
-  const a = document.createElement("div"); a.className = "seg"; a.style.cssText = `left:${p.a * PX}px;width:${(p.b - p.a) * PX}px;border:1.5px solid var(--accent);box-sizing:border-box;opacity:0`;
-  trk1.appendChild(a); kept1.push(a);
-  const b = document.createElement("div"); b.className = "seg"; b.style.cssText = `left:0;width:${(p.b - p.a) * KPX - 2}px;background:var(--accent);opacity:0`;
-  trk2.appendChild(b); kept2.push(b);
-});
-const head1 = document.createElement("i"); head1.className = "tick"; trk1.appendChild(head1);
-const head2 = document.createElement("i"); head2.className = "tick"; trk2.appendChild(head2);
-// --- frames
-const rawImg = $("rawimg"), reelImg = $("reelimg");
 const pad = n => String(n).padStart(4, "0");
-function srcAt(et) {                                          // edit time -> raw time (the cut's own map)
+const RAW_N = 413, REEL_N = 138;
+// key times
+const B0 = 2.45, SPEED = 2, RAW0 = 0.6;          // the raw take plays 2x from raw 0.6 s
+const C0 = 6.95;                                 // the cut: struck rows collapse, kept pieces pack
+const R0 = 7.4;                                  // the reel plays (4.6 s, to 12.0)
+
+// ---- the take table
+const rowsEl = $("rows"), rows = [];
+D.rows.forEach((r, i) => {
+  const e = document.createElement("div");
+  e.className = "row" + (r.k === "pause" ? " pause" : "");
+  const keep = r.v === "keep";
+  const col = keep ? "var(--accent)" : "var(--cut)";
+  e.innerHTML = `<span class="tm">${r.k === "pause" ? "" : r.a.toFixed(2)}</span><span class="tx">${r.t}</span>` +
+    `<span class="vd mono" style="color:${r.k === "pause" ? "var(--dim)" : col}">${r.v === "trim" ? "cut" : r.v}</span>` +
+    (keep ? "" : `<i class="st"></i>`);
+  rowsEl.appendChild(e);
+  rows.push({ r, e, tx: e.querySelector(".tx"), vd: e.querySelector(".vd"), st: e.querySelector(".st"), keep,
+              h: r.k === "pause" ? 26 : 34 });
+});
+rows.forEach(o => { if (o.st) o.st.style.width = (o.tx.getBoundingClientRect().width + 8) + "px"; });
+
+// ---- the track: speech islands of the raw take
+const trk = $("trk"), isl = [];
+D.rows.filter(r => r.k !== "pause").forEach(r => {
+  const e = document.createElement("i"); e.className = "isl";
+  e.style.background = r.v === "keep" ? "var(--accent)" : "repeating-linear-gradient(135deg, rgba(214,58,47,.85) 0 3px, transparent 3px 6px)";
+  trk.appendChild(e); isl.push({ r, e });
+});
+const head = document.createElement("i"); head.className = "head"; trk.appendChild(head);
+
+function srcAt(et) {                              // edit time -> raw time (the cut's own map)
   for (const p of D.pieces) if (et < p.e) return p.a + Math.max(0, et - p.s);
-  const p = D.pieces[D.pieces.length - 1]; return p.b - 1 / FPS;
+  const p = D.pieces[D.pieces.length - 1]; return Math.min(p.b + (et - p.e), D.raw - 1 / FPS);
+}
+function editAt(rt) {                             // raw time -> edit time, for a kept piece (else null)
+  for (const p of D.pieces) if (rt >= p.a && rt < p.b) return p.s + rt - p.a;
+  return null;
 }
 function setImg(img, src) { if (img.getAttribute("src") !== src) img.setAttribute("src", src); }
-// --- the timeline (pure function of t)
-const R0 = 3.6;                                               // the reel starts
+
 window.seek = function (t) {
-  // statement
-  const sIn1 = eo(lin(t, .15, .65)), sIn2 = eo(lin(t, .45, .95));
-  $("t1").style.transform = `translateY(${(1 - sIn1) * 105}%)`;
-  $("t2").style.transform = `translateY(${(1 - sIn2) * 105}%)`;
-  const k = eio(lin(t, 2.35, 2.95));                          // the statement shrinks into the title line
-  const sc = 1 - k * (1 - 0.36);
-  const ty = 250 - k * (250 - 52);
-  $("title").style.transform = `translateY(${ty}px) scale(${sc})`;
-  $("kicker").style.top = (214 - k * (214 - 30)) + "px";
-  $("kicker").style.opacity = eo(lin(t, 0, .4));
-  $("sub").style.top = (470) + "px";
-  $("sub").style.opacity = eo(lin(t, .9, 1.3)) * (1 - lin(t, 2.25, 2.5));
-  $("sub").style.transform = `translateY(${(1 - eo(lin(t, .9, 1.3))) * 10}px)`;
-  // raw panel
-  const rIn = eo(lin(t, 2.6, 3.1));
+  // 1 · the statement, then it shrinks into the header
+  $("t1").style.transform = `translateY(${(1 - eo(lin(t, .12, .6))) * 105}%)`;
+  $("t2").style.transform = `translateY(${(1 - eo(lin(t, .38, .86))) * 105}%)`;
+  const k = eio(lin(t, 2.0, 2.55));
+  $("title").style.transform = `translateY(${236 - k * (236 - 30)}px) scale(${1 - k * (1 - 0.43)})`;
+  const so = eo(lin(t, .85, 1.25)) * (1 - lin(t, 1.95, 2.2));
+  $("sub").style.opacity = so; $("sub").style.transform = `translateY(${(1 - eo(lin(t, .85, 1.25))) * 10}px)`;
+
+  // 2 · before: the raw take plays at 2x, the take table follows it
+  const rIn = eo(lin(t, 2.3, 2.75));
   $("rawbox").style.clipPath = `inset(${(1 - rIn) * 100}% 0 0 0)`;
-  $("rawlab").style.top = "136px"; $("rawlab").style.left = "72px";
+  const g = eio(lin(t, C0 + .05, C0 + .55));
+  const bx = 846 + (72 - 846) * g, by = 52 + (146 - 52) * g, bw = 362 + (297 - 362) * g, bh = 644 + (528 - 644) * g;
+  Object.assign($("rawbox").style, { left: bx + "px", top: by + "px", width: bw + "px", height: bh + "px" });
+  Object.assign($("rawlab").style, { left: bx + "px", top: (by - 24) + "px" });
   $("rawlab").style.opacity = rIn;
   let rawT;
-  if (t < R0) rawT = 12.6 + (t - 2.6);                        // the raw take plays as shot (the false start)
-  else rawT = srcAt(t - R0);                                  // then in step with the reel: the raw moment it came from
-  setImg(rawImg, `frames/raw/${pad(clamp(Math.round(rawT * FPS) + 1, 1, 630))}.jpg`);
-  // tracks
-  const m1 = eo(lin(t, 2.75, 3.15));
-  ["lab1", "trk1"].forEach(id => { $(id).style.opacity = m1; });
-  $("trk1").style.clipPath = `inset(-20px ${(1 - m1) * 100}% -70px -6px)`;
-  const mk = eo(lin(t, 3.05, 3.35));                          // the kept takes outline
-  kept1.forEach(e => e.style.opacity = mk);
-  $("fs").style.opacity = m1; $("fsl").style.opacity = m1; $("pl").style.opacity = m1 * 0.9;
-  // the kept pieces drop into the kept track, packed in order
-  const dropA = 3.25;
-  D.pieces.forEach((p, i) => {
-    const u = eio(lin(t, dropA + i * 0.045, dropA + 0.42 + i * 0.045));
-    const x0 = p.a * PX, x1 = p.s * KPX, w0 = (p.b - p.a) * PX, w1 = (p.b - p.a) * KPX - 2;
-    const e = kept2[i];
-    e.style.left = (x0 + (x1 - x0) * u) + "px";
-    e.style.width = (w0 + (w1 - w0) * u) + "px";
-    e.style.top = ((1 - u) * -128) + "px";
-    e.style.opacity = lin(t, dropA + i * 0.045, dropA + 0.06 + i * 0.045);
+  if (t < R0) rawT = RAW0 + clamp(t - B0, 0, C0 - B0) * SPEED;     // 0.6 -> 9.6, then held through the cut
+  else rawT = srcAt(t - R0);
+  setImg($("rawimg"), `frames/raw/${pad(clamp(Math.round(rawT * FPS) + 1, 1, RAW_N))}.jpg`);
+  const live = t >= R0;
+  $("rawtag").textContent = live ? "where each frame came from" : (t >= C0 ? "paused" : "playing 2\u00d7");
+  $("rawdim").style.opacity = 0.32 * eo(lin(t, C0, R0));
+  let said = "";
+  for (const r of D.rows) if (r.k !== "pause" && rawT >= r.a - 0.04 && rawT < r.b + 0.45) said = r.t;
+  if (rawT >= 9.6 && !live) said = "";
+  $("rawsubt").textContent = said; $("rawsubt").style.visibility = said ? "visible" : "hidden";
+
+  // the track (788 px wide before the cut, 380 px after it)
+  const mv = eio(lin(t, C0 + .05, C0 + .55));             // the table moves right, the raw take shrinks left
+  const LX = 72 + 348 * mv;
+  const w = 700 - (700 - 380) * mv;
+  $("trk").style.left = LX + "px"; $("trklab").style.left = LX + "px"; $("sum").style.left = LX + "px";
+  const PX = w / D.raw;
+  const tIn = eo(lin(t, 2.5, 2.9));
+  $("trk").style.opacity = tIn; $("trklab").style.opacity = tIn;
+  $("trk").style.clipPath = `inset(-10px ${(1 - tIn) * 100}% -10px -4px)`;
+  $("tbase").style.width = w + "px"; $("trk").style.width = w + "px";
+  const pk = eio(lin(t, C0 + .2, C0 + .65));                        // kept islands pack to edit time
+  isl.forEach(({ r, e }) => {
+    const keep = r.v === "keep";
+    let x = r.a * PX;
+    if (keep) { const p = D.pieces.find(p => r.a >= p.a - .01 && r.a < p.b); x += ((p.s + r.a - p.a) * PX - x) * pk; }
+    e.style.left = x + "px"; e.style.width = Math.max(2, (r.b - r.a) * PX) + "px";
+    e.style.opacity = keep ? 1 : 1 - eo(lin(t, C0, C0 + .3));
   });
-  const m2 = eo(lin(t, 3.3, 3.7));
-  $("lab2").style.opacity = m2;
-  $("sum").style.opacity = eo(lin(t, 3.9, 4.3));
-  $("sum").innerHTML = "21.0 s &rarr; 7.8 s<br>pauses trimmed &middot; false start dropped<br>captions on every spoken word";
-  // reel
-  const rv = eio(lin(t, R0 - 0.35, R0 + 0.15));
+  head.style.left = ((live ? (t - R0) : rawT * (1 - pk) + 0) * PX) + "px";
+  head.style.opacity = t < C0 ? 1 : (live ? 1 : 0);
+
+  // the rows: appear, light up with the take, verdicts land, then the cut
+  let y = 214;
+  const vx = 560 - (560 - 270) * mv;
+  const eT = live ? t - R0 : null;
+  rows.forEach((o, i) => {
+    const { r, e, tx, vd, st, keep } = o;
+    const ap = eo(lin(t, 2.55 + i * .035, 2.85 + i * .035));
+    const gone = keep ? 0 : eio(lin(t, C0 + .22, C0 + .55));
+    const h = o.h * (1 - gone);
+    e.style.top = y + "px"; e.style.height = h + "px";
+    e.style.opacity = ap * (1 - gone);
+    y += h;
+    let on = !live && rawT >= r.a && rawT < r.b + (r.k === "pause" ? 0 : .35);
+    if (live && keep) { const p = editAt(r.a + .001); on = eT >= p - .12 && eT < editAt(r.b - .001) + .35; }
+    tx.style.color = on ? "var(--text)" : (r.k === "pause" ? "var(--dim)" : "var(--muted)");
+    vd.style.left = vx + "px"; e.style.left = LX + "px";
+    vd.style.opacity = (live || t >= C0) ? 1 : eo(lin(rawT, r.b - .05, r.b + .25));
+    if (st) st.style.transform = `scaleX(${lin(t, C0, C0 + .18)})`;
+  });
+  $("sum").style.top = (y + 26) + "px";
+  $("sum").style.opacity = eo(lin(t, C0 + .45, C0 + .85));
+  $("sum").style.transform = `translateY(${(1 - eo(lin(t, C0 + .45, C0 + .85))) * 10}px)`;
+
+  // 3 · after: the finished reel
+  const rv = eio(lin(t, R0 - .4, R0 + .05));
   $("reelbox").style.clipPath = `inset(${(1 - rv) * 100}% 0 0 0)`;
+  $("reellab").style.opacity = eo(lin(t, R0 - .1, R0 + .3));
   const et = clamp(t - R0, 0, D.reel - 1 / FPS);
-  setImg(reelImg, `frames/reel/${pad(clamp(Math.floor(et * FPS + 1e-6) + 1, 1, 252))}.jpg`);
-  $("reellab").style.left = "404px"; $("reellab").style.top = "640px";
-  $("reellab").style.opacity = eo(lin(t, R0 + 0.1, R0 + 0.5));
-  // playheads
-  const live = t >= R0 - 0.05;
-  head1.style.left = (rawT * PX) + "px"; head1.style.opacity = (t < 2.75 ? 0 : 1) * eo(lin(t, 2.8, 3.1));
-  head2.style.left = (Math.min(et, D.cut) * KPX) + "px"; head2.style.opacity = live ? eo(lin(t, R0 - .05, R0 + .2)) : 0;
-  $("credit").style.opacity = eo(lin(t, 3.6, 4.0));
-  // the reel label sits above the tracks in the middle column
-  $("stage").style.opacity = eo(lin(t, 0, .12)) * (1 - lin(t, T - 0.25, T));
+  setImg($("reelimg"), `frames/reel/${pad(clamp(Math.floor(et * FPS + 1e-6) + 1, 1, REEL_N))}.jpg`);
+  $("credit").style.opacity = eo(lin(t, 2.6, 3.0));
+  $("stage").style.opacity = eo(lin(t, 0, .12)) * (1 - lin(t, T - .2, T));
 };
 window.T = T;
 window.ready = () => document.fonts.ready.then(() => Promise.all([...document.images].filter(i => i.getAttribute("src")).map(i => i.decode().catch(() => {}))));
+document.fonts.ready.then(() => { rows.forEach(o => { if (o.st) o.st.style.width = (o.tx.getBoundingClientRect().width + 8) + "px"; }); });
 window.seek(0);
 </script>
 </body>
