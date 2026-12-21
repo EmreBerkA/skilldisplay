@@ -2,32 +2,32 @@
   "skill": "Take One",
   "meta": "Claude skill · Video",
   "color": "#e07b45",
-  "request": "Make a 12-second paper cut-out film for the Vellmoor balloon meet: dawn launch, then the climb above the clouds.",
+  "request": "Make a 20-second launch ad for Sallow, our first skateboard deck: night, concrete, sodium light, cut on the beat.",
   "process": {
     "files": [
-      "first-light/STORYBOARD.md",
-      "first-light/film.html",
-      "first-light/springs.js",
-      "first-light/frames.mjs",
-      "first-light/export.mjs"
+      "sallow/STORYBOARD.md",
+      "sallow/scene.py",
+      "sallow/score.mjs",
+      "sallow/sfx.json",
+      "sallow/film.html"
     ],
-    "codeTitle": "first-light/film.html",
+    "codeTitle": "sallow/film.html",
     "code": [
-      "// every frame is a pure function of t (seeded noise only)",
-      "S.hero=makeBalloon(165,[P.cream,P.mari,P.brick,P.mari,P.cream],200,1.6);",
-      "const lift=Spring.to(t,[[0,0],[0.55,95],[1.6,175],[7.0,215]],'heavy');",
-      "for(const p of S.puffs){const y=540+(C-p.y)*2.6; …",
-      "// title strips land with a lift and settle",
-      "put(S.t1,120,170+a1.dy,{lift:a1.lift,rot:-0.025, …});"
+      "// every frame is a pure function of t; cuts on the 120 bpm grid",
+      "[12.0,14.0,'S9',0,1],   // off the kicker, over the barrier",
+      "[14.0,16.0,'S10',0,1],  // the landing, on the drop",
+      "rise('SALLOW',110,470,'800 230px BS',BONE,T,t,0.5,{shadow:24});",
+      "// bloom: the bright parts, blurred, screened back",
+      "g.globalCompositeOperation='screen';g.filter='blur(10px)';"
     ],
     "renderTitle": "Render",
-    "command": "$ SUB=4 node export.mjs 30 film.mp4",
+    "command": "$ node export.mjs 30 film.mp4 && bash mux-audio.sh …",
     "counter": {
-      "template": "{n}s / 12.0s  (SUB=4)",
+      "template": "{n}s / 20.0s",
       "from": 0,
-      "to": 11
+      "to": 19
     },
-    "done": "wrote film.mp4 · 1920x1080 · 360 frames"
+    "done": "wrote film.mp4 · 1920x1080 · 600 frames"
   },
   "timing": {
     "typeCps": 50,

@@ -1,237 +1,164 @@
-<!doctype html><html><head><meta charset="utf-8"><title>First light</title>
+<!doctype html>
+<!--
+  Sallow, Deck No. 1: the edit. Every frame is a pure function of t (seeded noise only).
+  The pictures are the Blender shots in shots/<SHOT>/fNNNN.png (scene.py); this page cuts them on the 120 bpm grid of
+  score.mjs, grades them, adds the light bloom, grain and the words.
+  ?cut=card plays the 13 s card cut (a statement over the lamp, then the ad, shortened).
+-->
+<html><head><meta charset="utf-8"><title>Sallow: Deck No. 1</title>
 <style>
-@font-face{font-family:'Fraunces';font-weight:900;src:url(node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2) format('woff2')}
-@font-face{font-family:'Fraunces';font-weight:600;src:url(node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2) format('woff2')}
-html,body{margin:0;background:#111}canvas{display:block;width:100vw;height:auto;max-height:100vh;object-fit:contain}
+@font-face{font-family:BS;font-weight:800;src:url(node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:BS;font-weight:600;src:url(node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:PM;font-weight:400;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:PM;font-weight:500;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+html,body{margin:0;background:#111}canvas{display:block;width:100vw;height:auto}
 </style>
 <script src="springs.js"></script></head>
 <body><canvas id="c"></canvas><script>
-// First light: a paper cut-out film, 12 s. Every frame is a pure function of t (seeded noise only).
-const W=1920,H=1080;const c=document.getElementById('c');c.width=W;c.height=H;const g=c.getContext('2d');
-window.FILM_DURATION=12;
-// ?card=1: the gallery card version (preview addition, not part of the film): a plain-words statement on paper strips over the opening
-const CARD=new URLSearchParams(location.search).has('card');
-
-// ---------- seeded noise ----------
-const fr=x=>x-Math.floor(x);
-const h1=(n,s)=>fr(Math.sin(n*127.1+s*311.7)*43758.5453);
-const vn=(x,s)=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return h1(i,s)*(1-u)+h1(i+1,s)*u;};
-const fbm=(x,s)=>vn(x,s)*0.6+vn(x*2.3,s+7)*0.28+vn(x*5.1,s+13)*0.12;
-const sstep=(a,b,x)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*u*(u*(u*6-15)+10);};
-const lerp=(a,b,u)=>a+(b-a)*u;
-
-// ---------- paper palette ----------
-const P={navy:'#2f3b55',slate:'#4f6688',dusk:'#7f8fae',rose:'#d9a39a',peach:'#efc39c',pale:'#f4dcae',
-  brick:'#b8452f',mari:'#eaa431',teal:'#3f7f7c',tealD:'#2e625f',leaf:'#6f9a4c',leafD:'#4d7638',moss:'#3d5d33',
-  kraft:'#a77b4f',kraftD:'#7d5735',cream:'#f1e8d6',white:'#f7f2e8',ink:'#2a2622'};
-const LIGHT=[0.85,0.62]; // shadows fall right and down (light from the upper left)
-
-// fiber tile: fine grain + long faint streaks, made once from a seed
-const fiber=(()=>{const t=document.createElement('canvas');t.width=t.height=512;const x=t.getContext('2d');const id=x.createImageData(512,512);
-  for(let i=0;i<512*512;i++){const v=128+(h1(i,3)-0.5)*70;id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v;id.data[i*4+3]=255;}
-  x.putImageData(id,0,0);x.globalAlpha=0.08;x.strokeStyle='#fff';
-  for(let k=0;k<160;k++){const y=h1(k,9)*512,x0=h1(k,10)*512,l=40+h1(k,11)*160;x.lineWidth=0.6+h1(k,12);x.beginPath();x.moveTo(x0,y);x.bezierCurveTo(x0+l*0.3,y+4*(h1(k,13)-0.5),x0+l*0.7,y+4*(h1(k,14)-0.5),x0+l,y+2);x.stroke();}
-  x.globalAlpha=0.06;x.strokeStyle='#000';
-  for(let k=0;k<120;k++){const y=h1(k,19)*512,x0=h1(k,20)*512,l=30+h1(k,21)*120;x.lineWidth=0.5;x.beginPath();x.moveTo(x0,y);x.lineTo(x0+l,y+3*(h1(k,22)-0.5));x.stroke();}
-  return t;})();
-
-// displace a closed polygon along its normals: scissor (low, stable) or torn (high, ragged)
-function roughen(pts,amp,freq,seed){const n=pts.length,o=[];let acc=0;
-  for(let i=0;i<n;i++){const a=pts[(i-1+n)%n],b=pts[i],cc=pts[(i+1)%n];if(i>0)acc+=Math.hypot(b[0]-a[0],b[1]-a[1]);
-    let nx=cc[1]-a[1],ny=-(cc[0]-a[0]);const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
-    const d=(fbm(acc*freq,seed)-0.5)*2*amp+(h1(i,seed+5)-0.5)*amp*0.35;o.push([b[0]+nx*d,b[1]+ny*d]);}
-  return o;}
-const pathOf=(x,pts)=>{x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)x.lineTo(pts[i][0],pts[i][1]);x.closePath();};
-
-// a paper piece pre-rendered once: sprite + blurred shadow. opts: color, torn, seed, height (stack depth), deco(x) extra drawing clipped to the piece
-function piece(pts,o){const torn=!!o.torn,seed=o.seed||1;
-  const amp=torn?(o.amp||7):(o.amp||1.4),freq=torn?(o.freq||0.09):(o.freq||0.02);
-  const body=roughen(pts,amp,freq,seed);const fringe=torn?roughen(pts,amp*1.25,freq,seed+31).map((p,i)=>[p[0]*0.5+body[i][0]*0.5+ (p[0]-body[i][0])*0.9,p[1]*0.5+body[i][1]*0.5+(p[1]-body[i][1])*0.9]):null;
-  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of (fringe||body).concat(body)){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);}
-  const ht=o.height??1,blur=4+ht*5,pad=Math.ceil(blur*2.5+4);
-  const cw=Math.ceil(x1-x0+pad*2),ch=Math.ceil(y1-y0+pad*2),ox=x0-pad,oy=y0-pad;
-  const s=document.createElement('canvas');s.width=cw;s.height=ch;const x=s.getContext('2d');x.translate(-ox,-oy);
-  if(fringe){pathOf(x,fringe);x.fillStyle=o.fringeColor||'#fbf7ee';x.globalAlpha=0.92;x.fill();x.globalAlpha=1;}
-  pathOf(x,body);x.fillStyle=o.color;x.fill();
-  x.save();pathOf(x,body);x.clip();
-  if(o.deco)o.deco(x,body,[x0,y0,x1,y1]);
-  // low-frequency tone so the sheet is not uniform
-  for(let k=0;k<5;k++){const bx=lerp(x0,x1,h1(k,seed+40)),by=lerp(y0,y1,h1(k,seed+41)),r=60+h1(k,seed+42)*Math.max(x1-x0,y1-y0)*0.5;
-    const gr=x.createRadialGradient(bx,by,0,bx,by,r);const dark=h1(k,seed+43)>0.5;gr.addColorStop(0,dark?'rgba(60,40,20,0.07)':'rgba(255,250,235,0.08)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(x0,y0,x1-x0,y1-y0);}
-  x.globalCompositeOperation='overlay';x.globalAlpha=o.grain??0.32;x.fillStyle=x.createPattern(fiber,'repeat');x.fillRect(x0,y0,x1-x0,y1-y0);x.restore();
-  // shadow sprite
-  const sh=document.createElement('canvas');sh.width=cw;sh.height=ch;const y=sh.getContext('2d');y.translate(-ox,-oy);y.filter=`blur(${blur}px)`;pathOf(y,fringe||body);y.fillStyle=o.shadow||'rgb(70,45,30)';y.fill();
-  return {s,sh,ox,oy,ht,alpha:o.shadowAlpha??0.42};}
-
-// draw a piece at (dx,dy) with optional rotation about a pivot and extra lift
-function put(pc,dx,dy,opt={}){const lift=opt.lift||0,ht=pc.ht+lift,rot=opt.rot||0,piv=opt.piv||[0,0],sc=opt.scale||1;
-  const off=4+ht*7;
-  const tf=(x)=>{x.translate(dx+piv[0],dy+piv[1]);if(rot)x.rotate(rot);if(sc!==1)x.scale(sc,sc);x.translate(-piv[0],-piv[1]);};
-  if(!opt.noShadow){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=pc.alpha*(opt.alpha??1)*Math.min(1,0.6+ht*0.12)*(opt.shadowMul??1);g.translate(LIGHT[0]*off,LIGHT[1]*off);tf(g);g.drawImage(pc.sh,pc.ox,pc.oy);g.restore();}
-  g.save();if(opt.alpha!==undefined)g.globalAlpha=opt.alpha;tf(g);g.drawImage(pc.s,pc.ox,pc.oy);g.restore();}
-
-// ---------- shape builders ----------
-function band(y,amp,wav,seed,depth=900,x0=-140,x1=W+140){const p=[];for(let x=x0;x<=x1;x+=5){p.push([x,y+Math.sin(x*wav+seed)*amp+(fbm(x*0.004,seed)-0.5)*amp*1.6]);}p.push([x1,y+depth],[x0,y+depth]);return p;}
-function hill(base,peaks,seed,depth=1400,x0=-160,x1=W+160){const p=[];for(let x=x0;x<=x1;x+=5){let y=base;for(const [cx,hgt,wd] of peaks)y-=hgt*Math.exp(-(((x-cx)/wd)**2));y+=(fbm(x*0.006,seed)-0.5)*26;p.push([x,y]);}p.push([x1,base+depth],[x0,base+depth]);return p;}
-function blob(cx,cy,rx,ry,bumps,seed,flat=true){const p=[];const N=180;for(let i=0;i<N;i++){const a=i/N*Math.PI*2;let r=1;for(let k=0;k<bumps;k++)r+=0.13*Math.max(0,Math.cos(a*(bumps)+h1(k,seed)*6));
-    r+= (fbm(a*1.7,seed)-0.5)*0.25;let x=cx+Math.cos(a)*rx*r,y=cy+Math.sin(a)*ry*r;if(flat&&y>cy+ry*0.35)y=cy+ry*0.35+(y-cy-ry*0.35)*0.15;p.push([x,y]);}return p;}
-function rect(x,y,w,h){const p=[];const st=6;for(let i=0;i<=w;i+=st)p.push([x+i,y]);for(let i=0;i<=h;i+=st)p.push([x+w,y+i]);for(let i=w;i>=0;i-=st)p.push([x+i,y+h]);for(let i=h;i>=0;i-=st)p.push([x,y+i]);return p;}
-function ellipse(cx,cy,rx,ry){const p=[];for(let i=0;i<120;i++){const a=i/120*Math.PI*2;p.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]);}return p;}
-function poly(arr,step=6){const p=[];for(let i=0;i<arr.length;i++){const a=arr[i],b=arr[(i+1)%arr.length];const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=0;k<n;k++)p.push([lerp(a[0],b[0],k/n),lerp(a[1],b[1],k/n)]);}return p;}
-
-// balloon envelope profile: circle top, smooth taper to the skirt. origin = circle centre
-function envelopeProfile(R){const yt=R*0.42,xt=Math.sqrt(R*R-yt*yt),yb=R*1.42,r=R*0.24;
-  const d=[-yt/R,xt/R];const L=(yb-yt)*0.55/d[1];const P1=[xt+d[0]*L,yt+d[1]*L];
-  const right=[];const a0=Math.asin(yt/R);for(let i=0;i<=60;i++){const a=-Math.PI/2+(a0+Math.PI/2)*i/60;right.push([Math.cos(a)*R,Math.sin(a)*R]);}
-  for(let i=1;i<=24;i++){const u=i/24;right.push([(1-u)**2*xt+2*(1-u)*u*P1[0]+u*u*r,(1-u)**2*yt+2*(1-u)*u*P1[1]+u*u*yb]);}
-  const hw=y=>{for(let i=1;i<right.length;i++)if(right[i][1]>=y){const a=right[i-1],b=right[i];return lerp(a[0],b[0],(y-a[1])/((b[1]-a[1])||1));}return r;};
-  const full=right.concat(right.slice(1,-1).reverse().map(p=>[-p[0],p[1]]));return {full,hw,yb,r,R};}
-
-// one balloon = a stack of pieces. pal: [gore colours], scale R
-function makeBalloon(R,pal,seed,ht=1.2,bandColor){const E=envelopeProfile(R);const pcs={};
-  const nG=8;const s=k=>Math.sin((-0.5+k/nG)*Math.PI); // meridians, spherical spacing
-  pcs.env=piece(E.full,{color:pal[0],seed,height:ht,deco:(x)=>{
-    for(let k=0;k<nG;k++){const col=pal[k%pal.length];x.beginPath();
-      for(let y=-R;y<=E.yb;y+=4){x.lineTo(E.hw(y)*s(k),y);}for(let y=E.yb;y>=-R;y-=4){x.lineTo(E.hw(y)*s(k+1),y);}x.closePath();x.fillStyle=col;x.fill();
-      // cut edge shadow between gores (the strip sits a hair above the sheet)
-      x.save();x.strokeStyle='rgba(60,35,20,0.22)';x.lineWidth=2.2;x.beginPath();for(let y=-R;y<=E.yb;y+=4)x.lineTo(E.hw(y)*s(k+1)+1.6,y);x.stroke();x.restore();}
-    if(bandColor){x.fillStyle=bandColor;x.fillRect(-R*1.2,R*0.18,R*2.4,R*0.2);x.fillStyle='rgba(60,35,20,0.2)';x.fillRect(-R*1.2,R*0.38,R*2.4,2.5);}
-    // the lit side and the shade side, as two faint paper tones, not an airbrush
-    x.fillStyle='rgba(255,246,225,0.10)';x.beginPath();x.ellipse(-R*0.38,-R*0.35,R*0.5,R*0.62,-0.3,0,7);x.fill();
-    x.fillStyle='rgba(40,25,30,0.12)';x.beginPath();x.moveTo(R*0.35,-R);x.bezierCurveTo(R*1.3,-R*0.4,R*0.9,R*1.1,E.r*0.6,E.yb);x.lineTo(E.r*1.4,E.yb);x.bezierCurveTo(R*1.5,R*0.9,R*1.4,-R*0.6,R*0.35,-R);x.fill();
-  }});
-  const sk=R*0.24,skH=R*0.17;pcs.skirt=piece(poly([[-E.r,E.yb-2],[E.r,E.yb-2],[E.r*0.78,E.yb+skH],[-E.r*0.78,E.yb+skH]],4),{color:P.kraftD,seed:seed+2,height:ht+0.2});
-  const bw=R*0.38,bh=R*0.29,by=E.yb+skH+R*0.3;pcs.basketY=by;pcs.cableTop=E.yb+skH;pcs.bw=bw;pcs.bh=bh;
-  pcs.basket=piece(rect(-bw/2,by,bw,bh),{color:P.kraft,seed:seed+3,height:ht+0.2,deco:(x)=>{x.strokeStyle='rgba(70,45,25,0.45)';x.lineWidth=Math.max(1,R/90);
-      for(let i=1;i<5;i++){x.beginPath();x.moveTo(-bw/2,by+bh*i/5);x.lineTo(bw/2,by+bh*i/5);x.stroke();}
-      for(let i=1;i<7;i++){x.beginPath();x.moveTo(-bw/2+bw*i/7,by);x.lineTo(-bw/2+bw*i/7,by+bh);x.stroke();}
-      x.fillStyle=P.kraftD;x.fillRect(-bw/2,by,bw,bh*0.18);}});
-  pcs.R=R;pcs.E=E;pcs.bottom=by+bh;
-  // flame variants (replacement animation): torn, boiling
-  pcs.flames=[0,1,2].map(v=>{const fh=R*0.62,fw=R*0.14;const pts=[];for(let i=0;i<=40;i++){const a=i/40*Math.PI*2;const y=-Math.cos(a);const w=Math.sin(a)*fw*(y<0?1:0.9)*(1-0.55*Math.max(0,-y));pts.push([w,y<0?y*fh:y*fw*0.8]);}
-    return [piece(pts,{color:'#d8532b',torn:true,amp:R*0.03,freq:0.22,seed:seed+50+v,height:0.2,shadowAlpha:0}),
-            piece(pts.map(p=>[p[0]*0.68,p[1]*0.74+fw*0.1]),{color:P.mari,torn:true,amp:R*0.025,freq:0.26,seed:seed+60+v,height:0.1,shadowAlpha:0}),
-            piece(pts.map(p=>[p[0]*0.36,p[1]*0.42+fw*0.2]),{color:'#fcebb0',torn:true,amp:R*0.015,freq:0.3,seed:seed+70+v,height:0.1,shadowAlpha:0})];});
-  return pcs;}
-
-// draw a balloon whose basket bottom sits at (x,y)
-function drawBalloon(b,x,y,t,o={}){const R=b.R,cy=y-b.bottom;const sway=o.sway??0;const piv=[0,b.pcs?0:0];
-  const burn=o.burn||0;
-  g.save();g.translate(x,cy);g.rotate(sway);
-  // cables (thin kraft threads)
-  g.strokeStyle='rgba(60,40,25,0.85)';g.lineWidth=Math.max(1,R/80);
-  for(const sx of [-1,1]){g.beginPath();g.moveTo(sx*b.E.r*0.78,b.cableTop);g.lineTo(sx*b.bw*0.42,b.basketY);g.stroke();}
-  g.beginPath();g.moveTo(-b.E.r*0.2,b.cableTop);g.lineTo(-b.bw*0.14,b.basketY);g.moveTo(b.E.r*0.2,b.cableTop);g.lineTo(b.bw*0.14,b.basketY);g.stroke();
-  if(burn>0.02){const f=b.flames[Math.floor(t*7+(o.phase||0))%3];const sc=0.3+0.75*burn;const fy=b.basketY-R*0.02;
-    for(const fp of f)put(fp,0,fy,{scale:sc,piv:[0,0],noShadow:true});}
-  put(b.env,0,0,{lift:o.lift||0});put(b.skirt,0,0,{lift:o.lift||0});put(b.basket,0,0,{lift:o.lift||0});
-  g.restore();}
-
-// cut-paper text strip
-function strip(text,font,size,col,bg,seed,padX,padY,ht){const m=document.createElement('canvas').getContext('2d');m.font=`${font} ${size}px Fraunces`;const tw=m.measureText(text).width;
-  const w=tw+padX*2,h=size*1.12+padY*2;
-  return piece(poly([[0,0],[w,-3],[w+2,h],[-1,h+2]],5),{color:bg,seed,height:ht,amp:1.6,deco:(x)=>{x.font=`${font} ${size}px Fraunces`;x.fillStyle=col;x.textBaseline='alphabetic';x.fillText(text,padX,padY+size*0.86);}});}
-
-// ---------- the world ----------
-let S={};
-function build(){
-  // sky: torn strips from high blue down to the dawn horizon (world y; parallax 0.12)
-  const skyCols=['#33496f','#3e5680','#4a6590','#5874a0','#6a85ae','#8197b9','#a8a3ba','#cfa6a2','#e3b39c','#efc39c','#f4dcae','#f6e3b8'];
-  S.sky=skyCols.map((col,i)=>({pc:piece(band(-640+i*112,9+i*1.5,0.004+i*0.0006,i*3.1,1500),{color:col,torn:true,amp:5,freq:0.05,seed:10+i,height:0.35,grain:0.22,shadowAlpha:0.3}),y:0}));
-  S.sun=piece(ellipse(0,0,92,92),{color:P.mari,seed:70,height:0.6});
-  S.sunRing=piece(ellipse(0,0,128,128),{color:'#f3c871',seed:71,height:0.3,shadowAlpha:0.22});
-  // hills, back to front
-  S.far=piece(hill(800,[[300,170,260],[820,110,300],[1350,200,240],[1820,140,280]],80),{color:'#8aa6a2',torn:true,amp:5,seed:81,height:0.6});
-  S.far2=piece(hill(845,[[120,90,200],[640,150,240],[1100,80,220],[1600,120,260]],82),{color:P.teal,seed:83,height:0.8});
-  S.mid=piece(hill(905,[[420,70,320],[1250,95,300],[1900,60,260]],84),{color:P.leaf,seed:85,height:0.9,deco:(x)=>{
-      for(let k=0;k<9;k++){x.fillStyle=k%2?'rgba(240,220,150,0.18)':'rgba(40,70,30,0.14)';x.beginPath();const y0=860+k*26;x.moveTo(-200,y0);x.bezierCurveTo(500,y0-30+k*3,1300,y0+40,2200,y0-10);x.lineTo(2200,y0+12);x.bezierCurveTo(1300,y0+52,500,y0-18+k*3,-200,y0+12);x.fill();}}});
-  S.near=piece(hill(985,[[200,40,260],[1500,55,380]],86),{color:P.leafD,seed:87,height:1.0});
-  S.ground=piece(hill(1040,[[960,18,600]],88,600),{color:P.kraft,seed:89,height:1.2,deco:(x)=>{x.fillStyle='rgba(60,40,20,0.15)';for(let k=0;k<7;k++)x.fillRect(-200,1045+k*16,2400,5);}});
-  // trees: poplars and round ones on the near hill
-  S.trees=[];const tr=[[90,960,1],[160,975,0],[255,952,1],[1580,940,1],[1650,955,0],[1730,945,1],[1800,962,1],[640,990,0]];
-  tr.forEach(([x,y,pop],i)=>{const sc=0.8+h1(i,90)*0.5;S.trees.push({x,y,trunk:piece(rect(-4*sc,-30*sc,8*sc,34*sc),{color:P.kraftD,seed:100+i,height:1.1}),
-     crown:piece(pop?ellipse(0,-78*sc,22*sc,62*sc):blob(0,-58*sc,40*sc,36*sc,5,110+i,false),{color:i%3?P.moss:'#557a3c',seed:120+i,height:1.3})});});
-  // windsock: pole + three stripes, hinged at the pole top
-  S.pole=piece(rect(-3,-120,6,124),{color:P.cream,seed:140,height:1.3});
-  S.sock=[0,1,2].map(k=>piece(poly([[k*26,-10+k*2.2],[k*26+26,-8+k*2.6],[k*26+26,10-k*2.6],[k*26,12-k*2.2]],3),{color:k%2?P.cream:P.brick,seed:141+k,height:1.4}));
-  // balloons: the hero and five others (palettes from the construction-paper box)
-  S.hero=makeBalloon(165,[P.cream,P.mari,P.brick,P.mari,P.cream],200,1.6);
-  // each one: where it ends (x, yEnd at t=12), its own climb rate v (px/s) and its depth p
-  S.others=[
-    {b:makeBalloon(30,[P.brick,P.brick],240,0.6,P.cream),x:1660,yEnd:240,v:4,p:0.2,sw:2.9},
-    {b:makeBalloon(36,[P.navy,P.mari],220,0.65),x:1010,yEnd:150,v:6,p:0.15,sw:1.3},
-    {b:makeBalloon(44,[P.navy,P.cream],250,0.75),x:1800,yEnd:610,v:5,p:0.3,sw:3.7},
-    {b:makeBalloon(40,[P.teal,P.cream],210,0.7),x:720,yEnd:660,v:3,p:0.25,sw:0.7},
-    {b:makeBalloon(58,[P.leaf,P.cream,P.leafD],230,0.9),x:880,yEnd:830,v:6,p:0.45,sw:2.1},
-    {b:makeBalloon(74,[P.brick,P.cream,P.mari],260,1.1),x:1660,yEnd:-640,v:30,p:0.75,sw:4.4},
-  ];
-  // birds: two wing states
-  S.bird=[0,1].map(k=>piece(k?poly([[-22,-6],[-8,2],[0,-2],[8,2],[22,-6],[8,6],[0,3],[-8,6]],2):poly([[-20,10],[-8,0],[0,4],[8,0],[20,10],[7,4],[0,8],[-7,4]],2),{color:P.navy,seed:300+k,height:1.4}));
-  // the cloud sea (comes down from above while we climb) and the clouds that rush past the lens
-  S.deck=[];for(let i=0;i<4;i++){const col=['#e9d9cf','#efe4da','#f5ede4',P.white][i];
-    const pts=[];const y=0;for(let x=-200;x<=W+200;x+=5){let yy=y;for(let k=0;k<9;k++){const cx=-150+k*270+h1(k,400+i)*120,r=90+h1(k,410+i)*90;const d=Math.abs(x-cx);if(d<r)yy=Math.min(yy,y-Math.sqrt(r*r-d*d)*(0.55+i*0.08));}pts.push([x,yy]);}pts.push([W+200,700],[-200,700]);
-    S.deck.push({pc:piece(pts,{color:col,torn:true,amp:6,freq:0.08,seed:420+i,height:0.6+i*0.25,grain:0.2}),y:785+i*58,p:1.0+i*0.04});}
-  S.puffs=[];const pf=[[180,560,230,95],[1720,780,250,105],[520,960,520,250],[1500,1020,560,260],[980,1080,600,270],[200,1130,500,240],[1700,1170,480,230],[900,1230,420,200]];
-  pf.forEach(([x,y,rx,ry],i)=>{S.puffs.push({x,y,v:[0,1,2].map(v=>piece(blob(0,0,rx,ry,6,500+i*7,true),{color:i%2?'#f3ebe1':P.white,torn:true,amp:7,freq:0.07,seed:510+i*5+v,height:2.2,grain:0.2}))});});
-  // small mid-air clouds passing behind the hero
-  S.midc=[];const mc=[[1450,-120,150,60],[300,-420,180,62],[1250,-780,130,52],[620,-1080,170,60]];
-  mc.forEach(([x,y,rx,ry],i)=>S.midc.push({x,y,v:[0,1,2].map(v=>piece(blob(0,0,rx,ry,5,600+i*5,true),{color:'#f1e2d6',torn:true,amp:5,freq:0.08,seed:610+i*5+v,height:0.9,grain:0.2}))}));
-  // the title strips
-  S.t1=strip('First light','900',150,P.navy,P.cream,700,46,18,1.1);
-  S.c1=strip('Write one line,','900',96,P.navy,P.cream,710,40,14,1.1);
-  S.c2=strip('get a finished short film.','900',88,P.navy,P.cream,711,40,14,1.1);
-  S.c3=strip('Storyboard, frames and render, all in code','600',42,P.cream,P.navy,712,28,12,1.0);
-  S.t2=strip('Vellmoor Balloon Meet  ·  6–8 June','600',46,P.cream,P.brick,701,30,14,1.0);
+const W=1920,H=1080,FPS=30;
+const c=document.getElementById('c');c.width=W;c.height=H;const g=c.getContext('2d');
+const CARD=new URLSearchParams(location.search).get('cut')==='card';
+const BONE='#ece4d4',SODIUM='#ec7a2e',INK='#141413';
+// ---------------- the edit decision list: [start, end, shot, first source frame, speed, extra]
+const FILM=[
+  [0.0, 2.0,'S1',0,1],
+  [2.0, 3.0,'S2',0,1],
+  [3.0, 4.0,'S3',0,1],
+  [4.0, 6.0,'S4',0,1],
+  [6.0, 8.0,'S5',0,0,{push:[1.10,1.03]}],
+  [8.0, 9.5,'S6',0,1],
+  [9.5,11.0,'S7',0,1],
+  [11.0,12.0,'S8',0,1],
+  [12.0,14.0,'S9',0,1,{push:[1.04,1.14]}],
+  [14.0,16.0,'S10',0,1],
+  [16.0,20.0,'S11',0,0,{push:[1.0,1.075],still2k:true}],
+];
+const CARDCUT=[
+  [0.0, 2.5,'S1',0,0.8,{dim:0.42}],
+  [2.5, 3.5,'S2',0,1],
+  [3.5, 5.0,'S4',15,1],
+  [5.0, 6.5,'S5',0,0,{push:[1.10,1.05]}],
+  [6.5, 7.5,'S6',10,1],
+  [7.5, 9.5,'S9',0,1,{push:[1.04,1.14]}],
+  [9.5,10.75,'S10',0,1],
+  [10.75,13.0,'S11',0,0,{push:[1.02,1.07],still2k:true}],
+];
+const EDL=CARD?CARDCUT:FILM;
+window.FILM_DURATION=CARD?13.0:20.0;
+const CUT_OFS=CARD?{name:5.0,spec1:6.5,flight:7.5,land:9.5,title:10.75}:{name:6.0,spec1:8.0,spec2:9.5,spec3:11.0,flight:12.0,land:14.0,title:16.0};
+// ---------------- helpers
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo3=x=>1-Math.pow(1-clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+function rng(s){return()=>{s=(s+0x6d2b79f5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+const cache=new Map();
+function load(src){if(!cache.has(src)){const im=new Image();im.src=src;cache.set(src,im.decode().then(()=>im))}return cache.get(src)}
+const pad=n=>String(n).padStart(4,'0');
+// grain tiles, made once from a seed
+const GT=[];{for(let k=0;k<4;k++){const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d'),d=x.createImageData(256,256),r=rng(91+k);for(let i=0;i<d.data.length;i+=4){const v=128+(r()-.5)*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);GT.push(cv)}}
+const small=document.createElement('canvas');small.width=480;small.height=270;const sg=small.getContext('2d');
+// ---------------- text
+function txt(s,x,y,font,col,alpha=1,opts={}){g.save();g.globalAlpha=alpha;g.font=font;g.fillStyle=col;g.textAlign=opts.align||'left';g.textBaseline=opts.base||'alphabetic';if(opts.ls)g.letterSpacing=opts.ls;if(opts.shadow){g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=opts.shadow}g.fillText(s,x,y);g.restore()}
+// a word that rises out of a mask, on a spring
+function rise(s,x,y,font,col,t0,t,dur=0.45,opts={}){
+  const k=Spring.unit(t-t0,'snappy');if(t<t0)return;
+  const out=opts.out!=null?eio(seg(t,opts.out,opts.out+0.25)):0;
+  g.save();g.font=font;if(opts.ls)g.letterSpacing=opts.ls;const m=g.measureText(s);g.letterSpacing='0px';const hgt=opts.h||parseInt(font.match(/(\d+)px/)[1]);
+  const left=opts.align==='right'?x-m.width:opts.align==='center'?x-m.width/2:x;
+  g.beginPath();g.rect(left-20,y-hgt*1.05,m.width+40,hgt*1.3);g.clip();
+  txt(s,x,y+(1-k)*hgt*1.1-out*hgt*1.1,font,col,1,opts);g.restore();
 }
-
-// ---------- timing ----------
-const CLIMB=1700;
-const cam=t=>CLIMB*sstep(1.2,7.4,t);
-const burnAt=t=>{const b=(a,d)=>t<a?0:Math.exp(-(((t-a-d*0.5)/(d*0.55))**4));return Math.min(1,b(0.0,1.5)+b(3.0,0.9)*0.8+b(9.3,1.0)*0.9);};
-
-window.renderFrame=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';
-  const C=cam(t),boil=Math.floor(t*7)%3;
-  g.fillStyle='#2c4166';g.fillRect(0,0,W,H);
-  // sky strips
-  for(const s of S.sky)put(s.pc,0,C*0.21+160);
-  // sun rises behind the far hills
-  const sunY=760-sstep(0,12,t)*445+C*0.2;
-  put(S.sunRing,430,sunY);put(S.sun,430,sunY);
-  // distant balloons ride between sky and hills
-  const drawOther=(o,front)=>{const y=o.yEnd+(CLIMB-C)*o.p+o.v*(12-t);if(y<-60||y-o.b.bottom>H+40)return;const sw=Math.sin(t*0.9+o.sw)*0.03;
-      if((o.p>=0.7)===front)drawBalloon(o.b,o.x+Math.sin(t*0.4+o.sw)*14,y,t,{sway:sw,burn:Math.max(0,Math.sin(t*1.7+o.sw*3))**8*0.6,phase:o.sw});};
-  for(const o of S.others)drawOther(o,false);
-  put(S.far,0,C*0.45);put(S.far2,0,C*0.55);
-  for(const m of S.midc)put(m.v[boil],m.x,m.y+C*0.85);
-  put(S.mid,0,C*0.7);
-  for(const o of S.others)drawOther(o,true);
-  put(S.near,0,C*0.95);
-  for(const tr of S.trees){put(tr.trunk,tr.x,tr.y+C*0.95);put(tr.crown,tr.x,tr.y+C*0.95,{rot:Math.sin(t*1.3+tr.x)*0.02,piv:[0,-20]});}
-  put(S.ground,0,C*1.1);
-  // windsock on the field
-  const px=1420,py=1046+C*1.1;put(S.pole,px,py);const ang=0.12+Math.sin(t*2.1)*0.06;S.sock.forEach((s,k)=>put(s,px,py-112,{rot:ang+Math.sin(t*3+k)*0.03*k,piv:[0,0]}));
-  // birds cross during the climb
-  for(let k=0;k<5;k++){const bt=t-2.3-k*0.12;if(bt<0||bt>4.5)continue;const bx=-80+bt*480+k*38,by=520-bt*30+ (k%2)*34+Math.sin(bt*2+k)*6;put(S.bird[Math.floor(t*6+k)%2],bx,by,{scale:0.9+0.1*(k%2)});}
-  // the cloud sea arrives from above
-  const da=sstep(1090,1150,C);if(da>0)for(let i=0;i<S.deck.length;i++){const d=S.deck[i];const y=d.y-(CLIMB-C)*0.6*d.p;put(d.pc,Math.sin(t*0.25+i)*20,y,{alpha:da});}
-  // hero balloon: lifts off, then the camera holds it
-  const lift=Spring.to(t,[[0,0],[0.55,95],[1.6,175],[7.0,215]],'heavy');
-  const hy=1042-lift,hx=1270+Math.sin(t*0.5)*10;
-  drawBalloon(S.hero,hx,hy,t,{sway:Math.sin(t*0.8)*0.018-0.01,burn:burnAt(t)});
-  // clouds rushing past the lens
-  for(const p of S.puffs){const y=540+(C-p.y)*2.6;if(y<-300||y>H+300)continue;put(p.v[boil],p.x,y);}
-  // title strips land with a lift and settle
-  const land=(t0)=>{const u=Spring.unit(t-t0,'heavy');return {a:sstep(t0,t0+0.25,t),lift:(1-u)*3.2,dy:(1-u)*-46};};
-  const a1=land(7.6),a2=land(8.3);
-  if(a1.a>0)put(S.t1,120,170+a1.dy,{lift:a1.lift,rot:-0.025,piv:[300,90],alpha:a1.a});
-  if(a2.a>0)put(S.t2,150,388+a2.dy,{lift:a2.lift,rot:0.012,piv:[300,40],alpha:a2.a});
-  if(CARD){const k=(t0,i)=>{const u=Spring.unit(t-t0,'heavy');const out=Spring.unit(t-3.7-i*0.08,'camera');return {a:sstep(t0,t0+0.22,t)*(1-sstep(3.75+i*0.08,4.1+i*0.08,t)),lift:(1-u)*3+out*2.5,dy:(1-u)*-40-out*260};};
-    const k1=k(0.15,0),k2=k(0.55,1),k3=k(1.05,2);
-    if(k1.a>0)put(S.c1,110,110+k1.dy,{lift:k1.lift,rot:-0.02,piv:[300,60],alpha:k1.a});
-    if(k2.a>0)put(S.c2,130,250+k2.dy,{lift:k2.lift,rot:0.01,piv:[500,60],alpha:k2.a});
-    if(k3.a>0)put(S.c3,150,400+k3.dy,{lift:k3.lift,rot:-0.006,piv:[500,30],alpha:k3.a});}
-  // vignette, very soft
-  const vg=g.createRadialGradient(W/2,H*0.55,H*0.45,W/2,H*0.55,H*1.05);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(30,18,10,0.28)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+// ---------------- one frame
+let concave=null;
+async function drawShot(clip,t){
+  const [a,b,shot,f0,speed,ex={}]=clip;
+  let src;
+  if(speed===0)src=`shots/${shot}/f0000.png`;
+  else{const n={S1:60,S2:30,S3:30,S4:60,S6:45,S7:45,S8:30,S9:60,S10:60}[shot];src=`shots/${shot}/f${pad(Math.min(n-1,f0+Math.floor((t-a)*FPS*speed+1e-6)))}.png`}
+  const im=await load(src);
+  let s=1;if(ex.push){s=ex.push[0]+(ex.push[1]-ex.push[0])*eio(seg(t,a,b))}
+  g.save();
+  // the landing: a 4-frame camera kick on the drop
+  if(shot==='S10'&&t-a<0.2){const k=1-(t-a)/0.2;g.translate(0,Math.sin((t-a)*90)*14*k)}
+  g.translate(W/2,H/2);g.scale(s,s);g.drawImage(im,-W/2,-H/2,W,H);g.restore();
+  if(ex.dim){g.fillStyle=`rgba(10,9,8,${ex.dim})`;g.fillRect(0,0,W,H)}
+}
+function finish(t){
+  // bloom: the bright parts, blurred, screened back
+  sg.filter='brightness(0.75) contrast(3.2)';sg.drawImage(c,0,0,480,270);sg.filter='none';
+  g.save();g.globalCompositeOperation='screen';g.globalAlpha=0.32;g.filter='blur(10px)';g.drawImage(small,0,0,W,H);g.restore();
+  // grade: lift the lows a hair toward warm graphite, vignette
+  const v=g.createRadialGradient(W/2,H*0.52,H*0.35,W/2,H*0.52,H*1.05);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,0.5)');g.fillStyle=v;g.fillRect(0,0,W,H);
+  // grain, subtle, new pattern every frame
+  const fr=Math.round(t*FPS),r=rng(fr*7+3);g.save();g.globalCompositeOperation='overlay';g.globalAlpha=0.025;
+  const tile=GT[fr%4],ox=Math.floor(r()*256),oy=Math.floor(r()*256);
+  for(let y=-oy;y<H;y+=256)for(let x=-ox;x<W;x+=256)g.drawImage(tile,x,y);g.restore();
+}
+function words(t){
+  const O=CUT_OFS;
+  if(!CARD){
+    // slug
+    if(t<2.0){const a=eo3(seg(t,0.35,0.7))*(1-eio(seg(t,1.7,1.95)));txt('LEVEL 6 · ROOF · 23:40',96,H-92,'500 32px PM',BONE,a*0.95,{ls:'5px',shadow:10})}
+  }else{
+    // the card's statement: what the skill does, in plain words
+    rise('ONE LINE IN.',110,520,'800 190px BS',BONE,0.15,t,0.45,{out:1.2});
+    if(t>0.35&&t<1.45){const a=eo3(seg(t,0.35,0.6))*(1-eio(seg(t,1.2,1.4)));txt('“Make a launch ad for Sallow, our skateboard deck.”',116,620,'500 50px PM',BONE,a)}
+    rise('A FINISHED AD OUT.',110,520,'800 190px BS',SODIUM,1.35,t,0.45,{out:2.3});
+    if(t>1.5&&t<2.55){const a=eo3(seg(t,1.5,1.75))*(1-eio(seg(t,2.3,2.5)));txt('Take One writes, shoots, scores and cuts it.',116,620,'500 50px PM',BONE,a)}
+  }
+  // the name
+  const tn=O.name;if(t>=tn&&t<tn+(CARD?1.5:2.0)){
+    const end=tn+(CARD?1.5:2.0);
+    g.save();g.fillStyle=`rgba(12,11,10,${0.5*eo3(seg(t,tn,tn+0.2))})`;g.fillRect(0,0,W,H);g.restore();
+    const k=Spring.unit(t-tn,'snappy');const sc=1.08-0.08*k;
+    g.save();g.translate(W/2,H/2+40);g.scale(sc,sc);txt('SALLOW',0,0,'800 400px BS',BONE,clamp((t-tn)/0.06)*(1-eio(seg(t,end-0.2,end))),{align:'center',base:'middle',ls:'-4px',shadow:30});g.restore();
+    rise('DECK No. 1',W/2,H/2+300,'500 34px PM',SODIUM,tn+0.5,t,0.4,{align:'center',ls:'10px',out:end-0.25});
+  }
+  // the specs: one per shot, with a leader line to the part
+  const spec=(t0,dur,label,sub,lx,ly,px,py)=>{
+    if(t<t0||t>t0+dur)return;const out=t0+dur-0.2;
+    const k=eo3(seg(t,t0,t0+0.3))*(1-eio(seg(t,out,out+0.2)));
+    if(px)
+    {g.save();g.strokeStyle=BONE;g.globalAlpha=0.85*k;g.lineWidth=2;g.beginPath();g.moveTo(lx,ly+14);
+    const e=eo3(seg(t,t0+0.05,t0+0.4));g.lineTo(lx+(px-lx)*e,ly+14+(py-ly-14)*e);g.stroke();
+    g.fillStyle=SODIUM;g.globalAlpha=k;g.beginPath();g.arc(px,py,7*e,0,7);g.fill();g.restore();}
+    rise(label,lx,ly,'800 120px BS',BONE,t0,t,0.4,{out:out,shadow:20});
+    if(sub){const a=eo3(seg(t,t0+0.2,t0+0.45))*(1-eio(seg(t,out,out+0.2)));txt(sub,lx+4,ly+64,'400 28px PM',BONE,a*0.85,{ls:'2px',shadow:8})}
+  };
+  if(!CARD){
+    spec(8.5,1.0,'7-PLY MAPLE','one ply dyed sodium orange',110,300,1080,560);
+    if(t>=10.0&&t<11.0&&concave){ // trace the real cross-section the 3D camera saw
+      const fi=Math.min(concave.length-1,Math.floor((t-9.5)*FPS));const pts=concave[fi];const e=eo3(seg(t,10.0,10.4))*(1-eio(seg(t,10.8,11.0)));
+      g.save();g.strokeStyle=SODIUM;g.lineWidth=5;g.globalAlpha=e;g.beginPath();pts.forEach(([x,y],i)=>{const X=x*W,Y=y*H-8;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();g.restore();
+    }
+    spec(10.0,1.0,'MID CONCAVE','',110,300,W*0.5,H*0.52);
+    spec(11.0,1.0,'8.25 × 32 IN','',110,300,0,0);
+  }else{
+    spec(6.6,0.9,'7-PLY MAPLE','one ply dyed sodium orange',110,300,1080,560);
+  }
+  // the title
+  const tt=O.title;if(t>=tt+0.5){
+    const T=tt+0.5;
+    g.save();const sh=g.createLinearGradient(0,0,W*0.55,0);sh.addColorStop(0,'rgba(10,9,8,0.55)');sh.addColorStop(1,'rgba(10,9,8,0)');g.globalAlpha=eo3(seg(t,T,T+0.4));g.fillStyle=sh;g.fillRect(0,0,W*0.6,H);g.restore();
+    rise('SALLOW',110,470,'800 230px BS',BONE,T,t,0.5,{shadow:24});
+    rise('DECK No. 1   8.25 × 32',116,560,'500 34px PM',BONE,T+0.25,t,0.4,{ls:'6px'});
+    rise('OUT 14 MARCH',116,700,'600 76px BS',SODIUM,T+0.55,t,0.4,{ls:'2px'});
+    if(!CARD)txt('Sallow is invented for this preview  ·  3D: Blender  ·  HDRI, concrete, lamp, barrier: Poly Haven (CC0)',W-96,H-56,'400 20px PM',BONE,0.6*eo3(seg(t,T+0.8,T+1.2)),{align:'right'});
+  }
+}
+window.renderFrame=async t=>{
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';
+  g.fillStyle=INK;g.fillRect(0,0,W,H);
+  const clip=EDL.find(e=>t>=e[0]&&t<e[1])||EDL[EDL.length-1];
+  await drawShot(clip,t);
+  // a short dissolve into the pack shot
+  const last=EDL[EDL.length-1];if(t>=last[0]&&t<last[0]+0.25){const prev=EDL[EDL.length-2];g.save();g.globalAlpha=1-eio(seg(t,last[0],last[0]+0.25));await drawShot(prev,Math.min(t,prev[1]-1/FPS));g.restore()}
+  finish(t);
+  words(t);
+  // fade in from black at the head, dip at the tail so the loop restarts cleanly
+  const fade=(1-eo3(seg(t,0,0.25)))+eio(seg(t,window.FILM_DURATION-0.35,window.FILM_DURATION-0.02));
+  if(fade>0){g.fillStyle=`rgba(20,20,19,${clamp(fade)})`;g.fillRect(0,0,W,H)}
 };
-document.fonts.load('900 150px Fraunces').then(()=>document.fonts.load('600 46px Fraunces')).then(()=>document.fonts.ready).then(()=>{build();window.READY=true;if(navigator.webdriver)return;let s=performance.now();const loop=n=>{window.renderFrame(((n-s)/1000)%window.FILM_DURATION);requestAnimationFrame(loop)};requestAnimationFrame(loop);});
+Promise.all([document.fonts.load('800 100px BS'),document.fonts.load('600 100px BS'),document.fonts.load('500 30px PM'),document.fonts.load('400 30px PM'),
+  fetch('shots/S7/meta.json').then(r=>r.ok?r.json():null).then(m=>{concave=m&&m.concave}).catch(()=>{})]).then(()=>{window.READY=true});
 </script></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- The underside graphic of the Sallow deck, drawn in code and rendered to graphic.png (4096x1024), which Blender maps along the deck (u = length, v = width). -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:BS;font-weight:800;src:url(node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:BS;font-weight:500;src:url(node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-500-normal.woff2) format("woff2")}
+html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="4096" height="1024"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),W=4096,H=1024;
+function rnd(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+async function draw(){
+  await document.fonts.load('800 100px BS');await document.fonts.load('500 100px BS');
+  // bone ground with a faint print grain
+  g.fillStyle='#e9e2d3';g.fillRect(0,0,W,H);
+  // the sodium sun: a big disc cut by the deck's edge, toward the nose (u high = nose)
+  g.fillStyle='#e8762c';g.beginPath();g.arc(W*0.70,H*0.5,600,0,Math.PI*2);g.fill();
+  // a graphite band across the tail, with thin rules
+  g.fillStyle='#1d1c1a';g.fillRect(0,0,W*0.205,H);
+  g.fillRect(W*0.215,0,14,H);g.fillRect(W*0.225,0,6,H);
+  // the name, huge, along the deck, knocked out of the disc in graphite
+  g.save();g.fillStyle='#1d1c1a';g.font='800 700px BS';g.textBaseline='middle';
+  g.letterSpacing='-6px';g.fillText('SALLOW',W*0.255,H*0.53);g.restore();
+  // small print in the tail band, rotated to read along the width
+  g.save();g.translate(W*0.10,H*0.5);g.rotate(-Math.PI/2);g.fillStyle='#e9e2d3';g.textAlign='center';g.textBaseline='middle';
+  g.font='800 230px BS';g.fillText('No. 1',0,-40);g.font='500 92px BS';g.letterSpacing='14px';g.fillText('8.25 × 32',0,150);g.restore();
+  // print grain and wear: tiny specks, deterministic
+  const r=rnd(7);g.globalAlpha=0.08;
+  for(let i=0;i<26000;i++){g.fillStyle=r()<0.5?'#000':'#fff';g.fillRect(r()*W,r()*H,2+r()*3,2+r()*3);}
+  g.globalAlpha=1;window.DONE=true;
+}
+draw();
+</script></body></html>

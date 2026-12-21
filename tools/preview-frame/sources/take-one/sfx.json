@@ -1,0 +1,14 @@
+{ "fps": 30, "frames": 600, "bpm": 120, "beatZeroS": 0, "beatsPerBar": 4, "key": "A", "seed": 61,
+  "cues": [
+    { "kind": "tick", "variant": "soft", "frame": 6, "label": "lamp flicker" },
+    { "kind": "tick", "variant": "soft", "frame": 11, "label": "lamp flicker" },
+    { "kind": "press", "variant": "soft", "frame": 60, "label": "wheel spin" },
+    { "kind": "whoosh", "variant": "fast", "frame": 162, "label": "pass-by" },
+    { "kind": "whoosh", "variant": "deep", "frame": 180, "label": "name" },
+    { "kind": "tick", "variant": "ui", "frame": 255, "gainDb": 4, "label": "7-ply maple" },
+    { "kind": "tick", "variant": "ui", "frame": 300, "gainDb": 4, "label": "mid concave" },
+    { "kind": "tick", "variant": "ui", "frame": 330, "gainDb": 4, "label": "8.25 x 32 in" },
+    { "kind": "riser", "variant": "soft", "frame": 405, "beats": 3, "label": "riser" },
+    { "kind": "impact", "variant": "boom", "frame": 420, "label": "landing" },
+    { "kind": "chime", "variant": "glint", "frame": 495, "label": "title" }
+  ] }

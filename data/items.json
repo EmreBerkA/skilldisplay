@@ -772,7 +772,7 @@
     "title": "Take One",
     "repo": "talsiach/take-one",
     "description": "A short film from one line: idea, storyboard, code-drawn frames, music, sound and a review, rendered to MP4.",
-    "about": "You give Claude one line, such as a 30-second launch film for your app. It works like a small studio: it studies the brand's site, pitches the idea and storyboard, draws every frame in code in headless Chrome (Google Chrome needed), writes music and sound effects in code and exports a 1080p MP4 with ffmpeg. Checks and a fresh reviewer score the cut, and a local review room takes your notes on frames. The code route is free; paid pictures, video shots, voice or songs are optional and asked for with the price. It uses a lot of Claude usage (about 0.4 to 0.7 million tokens for 30 seconds).",
+    "about": "You give Claude one line, such as a 30-second launch ad for your product. It works like a small studio: script, storyboard, frames drawn in code in headless Chrome (Google Chrome needed), music and sound effects composed in code, an edit cut on the beat and a 1080p MP4. A reviewer scores the cut and a local review room takes your notes on frames. The code route is free; paid pictures, video shots, voice or songs are optional and priced first. It uses a lot of Claude usage (about 0.4 to 0.7 million tokens for 30 seconds). Preview: 3D shots made in Blender, cut and titled by the skill.",
     "category": "video",
     "tags": [
       "generation",

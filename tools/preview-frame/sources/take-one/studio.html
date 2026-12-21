@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  The studio at work, for the explainer: the real material of this run, one job at a time
+  (the writer's words, the cinematographer's shots, the composer's score and the sound cues, the editor's timeline,
+  the reviewer's score), then it hands over to the finished film. Every frame is a pure function of t.
+  Data: STORYBOARD.md (words), shots/ (renders), audio/wave.json (mix.wav peaks), sfx.json (cues), REVIEW.json (scores).
+-->
+<html><head><meta charset="utf-8"><title>Studio</title>
+<style>
+@font-face{font-family:BS;font-weight:800;src:url(node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:PM;font-weight:400;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:PM;font-weight:500;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+html,body{margin:0;background:#141413}canvas{display:block;width:100vw;height:auto}
+</style><script src="springs.js"></script></head>
+<body><canvas id="c"></canvas><script>
+const W=1920,H=1080;const c=document.getElementById('c');c.width=W;c.height=H;const g=c.getContext('2d');
+const GROUND='#141413',TEXT='#ecebe8',MUTED='#9d9a93',LINE='#2c2b28',ACC='#e07b45';
+window.FILM_DURATION=7.6;
+const STEPS=[['Writer','the words, timed',0.0],['Cinematographer','11 shots in Blender',1.45],['Composer + sound','music and cues, on one grid',2.95],['Editor','every cut on a beat',4.45],['Reviewer','the cut, scored',5.95]];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo3=x=>1-Math.pow(1-clamp(x),3),eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+function T(s,x,y,font,col,a=1,al='left'){g.save();g.globalAlpha=a;g.font=font;g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y);g.restore()}
+const imgs={};const SH=[['S1',40],['S2',20],['S3',15],['S4',50],['S5',0],['S6',22],['S7',30],['S8',15],['S9',30],['S10',10],['S11',0]];
+const EDL=[[0,2,'S1',40],[2,3,'S2',20],[3,4,'S3',15],[4,6,'S4',50],[6,8,'S5',0],[8,9.5,'S6',22],[9.5,11,'S7',30],[11,12,'S8',15],[12,14,'S9',30],[14,16,'S10',10],[16,20,'S11',0]];
+let wave=null,sfx=null,review=null;
+const WORDS=[['0.4','LEVEL 6 · ROOF · 23:40'],['6.0','SALLOW'],['8.5','7-PLY MAPLE'],['10.0','MID CONCAVE'],['11.0','8.25 × 32 IN'],['16.5','SALLOW · DECK No. 1 · OUT 14 MARCH']];
+const SHOTLIST=['the lamp flickers on, tilt to the board','macro: a wheel starts to spin','the truck: kingpin and bushings','ground level: it rolls past the lens','the name over the underside','the nose edge: seven plies','the concave, traced','the printed underside slides by','off the kicker, over the barrier','the landing, on the drop','pack shot: title, deck, date'];
+function stepOn(t,i){const a=STEPS[i][2],b=i<4?STEPS[i+1][2]:7.15;return [eo3(seg(t,a,a+0.3)),eio(seg(t,b-0.25,b))]}
+// the rail of jobs at the top
+function rail(t){
+  let x=110;STEPS.forEach((s,i)=>{const on=t>=s[2]-0.05&&(i===4||t<STEPS[i+1][2]-0.05);const done=i<4&&t>=STEPS[i+1][2]-0.05;
+    g.save();g.font='500 22px PM';g.letterSpacing='3px';const label=s[0].toUpperCase();const w=g.measureText(label).width;
+    g.fillStyle=on?ACC:done?TEXT:MUTED;g.globalAlpha=on?1:done?0.75:0.45;g.fillText(label,x,120);
+    if(on){g.fillRect(x,136,w*eo3(seg(t,s[2],s[2]+0.35)),3)}g.restore();x+=w+56});
+}
+function thumb(shot,f){return imgs[shot+'_'+f]}
+window.renderFrame=async t=>{
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';g.fillStyle=GROUND;g.fillRect(0,0,W,H);
+  rail(t);
+  // 1 writer
+  {const [i,o]=stepOn(t,0);if(i*(1-o)>0){const a=i*(1-o);
+    T('ON SCREEN',110,250,'500 22px PM',MUTED,a);T('SHOTS',1000,250,'500 22px PM',MUTED,a);
+    WORDS.forEach(([tm,w],k)=>{const e=eo3(seg(t,0.1+k*0.08,0.4+k*0.08))*(1-o);T(tm.padStart(4,' ')+' s',110,320+k*62,'400 30px PM',ACC,e);T(w,250,320+k*62,'500 30px PM',TEXT,e)});
+    SHOTLIST.forEach((w,k)=>{const e=eo3(seg(t,0.2+k*0.05,0.5+k*0.05))*(1-o);T(String(k+1).padStart(2,'0'),1000,320+k*52,'400 26px PM',MUTED,e);T(w,1060,320+k*52,'400 26px PM',TEXT,e)});
+  }}
+  // 2 cinematographer: the real renders, one per shot
+  {const [i,o]=stepOn(t,1);if(i>0&&o<1){
+    const cw=388,ch=218,gap=22;SH.forEach(([s,f],k)=>{const col=k%4,row=Math.floor(k/4);const x=110+col*(cw+gap),y=210+row*(ch+gap);
+      const e=Spring.unit(t-(1.5+k*0.05),'snappy');const a=clamp(e)*(1-o);if(a<=0)return;
+      g.save();g.globalAlpha=a;const im=thumb(s,f);g.translate(x+cw/2,y+ch/2+(1-e)*20);g.drawImage(im,-cw/2,-ch/2,cw,ch);g.restore();
+      T(String(k+1).padStart(2,'0'),x+12,y+ch-14,'500 20px PM',TEXT,a*0.9)});
+    T('scene.py  ·  Blender 4.5  ·  Cycles  ·  1920×1080  ·  Poly Haven HDRI and concrete',110,H-70,'400 24px PM',MUTED,i*(1-o));
+  }}
+  // 3 composer + sound: the mix's waveform on the beat grid, with every cue
+  const LX=110,LW=W-220;const X=s=>LX+LW*s/20;
+  const drawWave=(y,hgt,a,reveal)=>{if(!wave)return;g.save();g.globalAlpha=a;
+    for(let b=0;b<=40;b++){g.fillStyle=b%4===0?'#3a3935':LINE;g.fillRect(X(b*0.5),y-hgt,b%4===0?2:1,hgt*2)}
+    g.fillStyle=ACC;const n=wave.peaks.length;for(let k=0;k<n;k+=2){const s=k/wave.rate;if(s>reveal)break;const p=wave.peaks[k];g.fillRect(X(s),y-p*hgt,LW/n*2-1,p*hgt*2)}g.restore()};
+  {const [i,o]=stepOn(t,2);const a=i*(1-o);if(a>0){
+    drawWave(560,190,a,20*eio(seg(t,2.95,3.75)));
+    if(sfx){let lastX=-999;sfx.cues.forEach((q,k)=>{const s=q.frame/30;const showL=X(s)-lastX>60;if(showL)lastX=X(s);const e=eo3(seg(t,3.1+k*0.06,3.35+k*0.06))*(1-o);if(e<=0)return;
+      g.save();g.globalAlpha=e;g.fillStyle=TEXT;g.fillRect(X(s),780,2,40);g.font='400 21px PM';g.translate(X(s)+6,840);g.rotate(Math.PI/5);g.fillStyle=MUTED;if(showL)g.fillText(q.label,0,0);g.restore()})}
+    T('score.mjs  ·  120 bpm  ·  A minor  ·  −14.1 LUFS  ·  11 sound cues  ·  no voice: every word on screen',110,H-70,'400 24px PM',MUTED,a);
+    for(let s=0;s<=20;s+=2)T(s+'s',X(s),335,'400 20px PM',MUTED,a*0.8,'center');
+  }}
+  // 4 editor: the clips land on the same grid, the waveform drops to the bottom lane
+  {const [i,o]=stepOn(t,3);const a=i*(1-o);if(a>0){
+    drawWave(800,70,a,20);
+    EDL.forEach(([s0,s1,sh,f],k)=>{const e=Spring.unit(t-(4.5+k*0.055),'snappy');if(t<4.5+k*0.055)return;const x0=X(s0)+2,x1=X(s1)-2,y=430;
+      g.save();g.globalAlpha=a;g.beginPath();g.rect(x0,y-(1-e)*30,x1-x0,240);g.clip();const im=thumb(sh,f);const hh=240,ww=hh*16/9;g.drawImage(im,(x0+x1)/2-ww/2,y-(1-e)*30,ww,hh);g.restore()});
+    const ph=X(20*eio(seg(t,4.7,5.9)));g.fillStyle=TEXT;g.globalAlpha=a;g.fillRect(ph,400,3,500);g.globalAlpha=1;
+    [[6,'SALLOW'],[12,'flight'],[14,'drop'],[16,'title']].forEach(([s,l])=>T(l,X(s)+8,395,'500 20px PM',ACC,a));
+    T('film.html  ·  11 cuts on a 120 bpm grid  ·  the landing on the drop at 14.0 s',110,H-70,'400 24px PM',MUTED,a);
+  }}
+  // 5 reviewer: frames of the exported cut and the score
+  {const [i]=stepOn(t,4);const o=eio(seg(t,7.15,7.55));const a=i*(1-o);if(a>0&&review){
+    review.rows.forEach(([k,v],j)=>{const e=eo3(seg(t,6.05+j*0.07,6.35+j*0.07))*(1-o);T(k,110,300+j*70,'400 34px PM',TEXT,e);
+      g.save();g.globalAlpha=e;g.fillStyle=LINE;g.fillRect(560,276+j*70,400,14);g.fillStyle=ACC;g.fillRect(560,276+j*70,400*v/10*eo3(seg(t,6.15+j*0.07,6.6+j*0.07)),14);g.restore();
+      T(String(v),990,300+j*70,'500 34px PM',TEXT,e)});
+    const im=thumb('S11',0);const e=eo3(seg(t,6.3,6.7));g.save();g.globalAlpha=e*(1-o);g.drawImage(im,1110,250,700,394);g.restore();
+    T(review.note,1110,690,'400 24px PM',MUTED,e*(1-o));
+    T(review.line,110,H-70,'400 24px PM',MUTED,a);
+  }}
+};
+async function loadAll(){
+  const want=new Set([...SH.map(([s,f])=>s+'_'+f),...EDL.map(e=>e[2]+'_'+e[3])]);
+  await Promise.all([...want].map(async k=>{const [s,f]=k.split('_');const im=new Image();im.src=`shots/${s}/f${String(+f).padStart(4,'0')}.png`;await im.decode();
+    const cv=document.createElement('canvas');cv.width=480;cv.height=270;cv.getContext('2d').drawImage(im,0,0,480,270);imgs[k]=cv}));
+  wave=await (await fetch('audio/wave.json')).json();sfx=await (await fetch('sfx.json')).json();review=await (await fetch('REVIEW.json')).json();
+}
+Promise.all([document.fonts.load('800 100px BS'),document.fonts.load('500 30px PM'),document.fonts.load('400 30px PM'),loadAll()]).then(()=>{window.READY=true});
+</script></body></html>
