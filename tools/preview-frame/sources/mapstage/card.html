@@ -44,7 +44,7 @@
     const img = $("f");
     if (img.getAttribute("src") !== src) { img.src = src; await img.decode(); }
     const out = mode === "explainer" ? 1 : ei(lin(t, 2.15, 2.6));
-    $("credit").style.opacity = mode === "explainer" ? eo(lin(t, 9.9, 10.4)) : 0;
+    $("credit").style.opacity = mode === "explainer" ? eo(lin(t, 10.8, 11.3)) : 0;
     $("rule").style.transform = `scaleX(${eo(lin(t, .1, .6))})`;
     $("l1").querySelector("span").style.transform = `translateY(${(1 - eo(lin(t, .2, .85))) * 110}%)`;
     $("l2").querySelector("span").style.transform = `translateY(${(1 - eo(lin(t, .45, 1.05))) * 110}%)`;

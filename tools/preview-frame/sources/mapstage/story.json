@@ -142,7 +142,7 @@
     1.6,
     9.6
    ],
-   "hold": 12.0,
+   "hold": 12,
    "ghost": true,
    "label": {
     "text": "Hannibal",
@@ -153,7 +153,7 @@
  ],
  "beats": [
   {
-   "t": 0.0,
+   "t": 0,
    "active": [
     "carthago-nova"
    ]
@@ -199,7 +199,7 @@
  ],
  "shots": [
   {
-   "t": 0.0,
+   "t": 0,
    "fit": [
     "carthago-nova",
     "trebia",
@@ -208,50 +208,50 @@
    "pitch": 34
   },
   {
-   "t": 5.4,
+   "t": 6.2,
    "fit": [
     "ebro",
     "pyrenees",
     "rhone"
    ],
-   "move": 2.4,
+   "move": 1.8,
    "pitch": 46
   },
   {
    "t": 8.6,
-   "fit": [
-    "rhone",
-    "alps",
-    "trebia"
+   "center": [
+    6.8526,
+    44.3361
    ],
-   "move": 2.6,
+   "zoom": 7.36,
+   "move": 2,
    "pitch": 60,
    "bearing": 18,
-   "push": 0.06,
-   "tilt": 3
+   "push": 0.03,
+   "tilt": 2
   },
   {
-   "t": 11.4,
+   "t": 10.6,
    "fit": [
     "carthago-nova",
     "trebia",
     "massalia"
    ],
-   "move": 1.8,
+   "move": 1.4,
    "pitch": 34
   }
  ],
  "cards": [
   {
    "t0": 2.6,
-   "t1": 5.2,
+   "t1": 4.4,
    "kind": "name",
    "text": "Hannibal's march",
    "sub": "Carthago Nova to the Po valley, 218 BC"
   },
   {
-   "t0": 6.6,
-   "t1": 8.4,
+   "t0": 6.4,
+   "t1": 8.2,
    "kind": "place",
    "text": "Rhône",
    "sub": "37 elephants ferried across on rafts",
@@ -259,15 +259,15 @@
   },
   {
    "t0": 8.6,
-   "t1": 10.4,
+   "t1": 10,
    "kind": "pair",
    "text": "15 days",
    "sub": "to cross the Alps",
    "source": "Polybius 3.56"
   },
   {
-   "t0": 10.3,
-   "t1": 12.0,
+   "t0": 10.8,
+   "t1": 12,
    "kind": "stamp",
    "text": "Trebia"
   }

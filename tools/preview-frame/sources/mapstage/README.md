@@ -10,9 +10,9 @@ Nothing from the skill is copied here; only the demo story and the tools that wr
 
 | File | What it is |
 |---|---|
-| `story.json` | The demo story the skill rendered (`site/work/hannibal.json` in the sandbox copy of the skill): 10 places, one primary route, 7 name beats, 4 camera shots, 4 caption cards, `look.basemap: "paper"` + `parchment` skin, terrain ×1.4, 12 s @ 30 fps. |
+| `story.json` | The demo story the skill rendered (`site/work/hannibal.json` in the sandbox copy of the skill): 10 places, one primary route, 7 name beats, 4 camera shots, 4 caption cards, `look.basemap: "paper"` + `parchment` skin, terrain ×1.4, 12 s @ 30 fps. v2 timing: every camera move ends before the next card appears, the Alps close-up uses an explicit `center`/`zoom` (a `fit` put Trebia at the frame edge), and the camera settles on the final wide at 10.6 s and holds still to the last frame, with the Trebia stamp at 10.8 s. |
 | `pw-shim.js` | Sandbox-only Playwright wrapper (see "Blocked hosts"). Installed as `node_modules/playwright/index.js` in a folder put on `NODE_PATH`, so the skill's `runtime/lib/pw.mjs` picks it up. |
-| `card.html` | Compositor for the card: the skill's 1080p frames plus one plain-words statement over the opening wide shot (0–2.6 s); in `explainer` mode no statement, only a small terrain credit at the end. Laid out at 1280×720 CSS px, recorded at device scale 1.5 (1920×1080). |
+| `card.html` | Compositor for the card: the skill's 1080p frames plus one plain-words statement over the opening wide shot (0–2.6 s); in `explainer` mode no statement, only a small terrain credit at the end (fades in at 10.8 s, once the camera is still). Laid out at 1280×720 CSS px, recorded at device scale 1.5 (1920×1080). |
 | `record-card.mjs` | Renders `card.html` over each frame (`f#####.jpg` from `final/`) to PNGs. |
 
 ## Re-render
@@ -38,8 +38,10 @@ node record-card.mjs out/hannibal/final <repo>/node_modules/@fontsource/ibm-plex
 node record-card.mjs out/hannibal/final <repo>/node_modules/@fontsource/ibm-plex-sans/files out/expl explainer
 ```
 
+Note: the explicit `zoom` of the Alps shot is in 1280×720 CSS px, so it frames correctly only in `final` (the 960×540 preview is 640×360 CSS px and looks one zoom level closer there).
+
 Then encode as in `tools/preview-frame/README.md` (card from `out/card/c%05d.png`, explainer via
-`record.mjs --result` with a lossless clip from `out/expl`, starting 1.2 s in).
+`record.mjs --result` with a lossless clip from `out/expl`, starting 1.2 s in). v2: card CRF 33, explainer two-pass CRF 33 (CRF 20 is 12.6 MB: the relief is dense real detail).
 
 ## Blocked hosts and what stood in (sandbox only)
 
