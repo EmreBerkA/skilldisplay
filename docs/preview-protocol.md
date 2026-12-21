@@ -129,6 +129,10 @@ Think film title design, broadcast graphics, music visuals and launch films, not
 
 Plan the edit before making anything: storyboard the card and the explainer shot by shot and decide what each shot needs. Then get it. Where a shot needs real footage, photos or 3D, take them from the asset sites this environment can reach and use Blender for 3D; make your own images only where no suitable real asset exists. Every video should be as high quality and detailed as possible. The rules below (licences, credits, what may not be shown) apply to footage as well as photos.
 
+### Calm and simple (Emre, 2026-12-21)
+
+Show less. Too much on-screen text and too many in-between steps tire the eye. Show only the steps a viewer needs to understand what the skill does: one clear request, the few steps that matter, then the result. Process shots (for example Blender at work) are fine when they are easy to follow, never when they confuse. Few words on screen, large and calm, held long enough to read. The goal is high quality and simple: a film people would want to share.
+
 ### Asset sources and download safety (Emre, 2026-12-20)
 
 The cloud environment allows only a fixed list of hosts. For assets these are the sources (all CC0: free for any use, no credit required; credit them anyway in the source README):

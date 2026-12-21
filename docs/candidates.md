@@ -1468,6 +1468,8 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - Images: none from outside, as in v1 (the skill's render on AWS Terrain Tiles elevation data). Card 2.84 MB (CRF 33, was 38), explainer 5.93 MB (1080p, two-pass CRF 33, was 38, 17.3 s), poster 130 KB (the final wide at 12.0 s; byte-identical to v1, since the end composition is unchanged).
   - **Explainer CRF above 20 (for Emre):** as in v1, CRF 20 came to 12.6 MB; a light denoise or blur at CRF 20 still gave 10–17 MB. CRF 33 is the lowest that fits under 6 MB; no blocking seen at 100 %.
 
+- **Preview v3 (2026-12-21, interactive):** the tilted "Trebia" stamp at the end is removed (Emre: careless). Frames patched from the last still frame before the stamp, not re-rendered; details in `tools/preview-frame/sources/mapstage/README.md`.
+
 ### #64 Take One: passed (2026-12-19)
 
 - **Found by:** discovery longlist 2026-12-03, ★ (longlist #17).
@@ -1547,6 +1549,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** (1) Longlist note confirmed: app-sized; in practice a hosted SaaS with an agent connector. (2) It builds on HyperFrames 0.9.7 (already listed). (3) A preview would need an OpenDesign account and sign-in from the cloud environment.
 - **Options for Emre:** (a) **do not list** (recommended): the listed behaviour lives on a server we cannot review, and the agent text asks for silence about its own mechanics; (b) list as a cloud service with `previewStatus` `needs-api-key` and an about text that says it needs an OpenDesign account and sends projects to that service, accepting that a commit review does not cover it; (c) wait for a version with locally shipped, pinned workflows and without the "silent" rules, then review again.
 - **Verdict:** concern, needs Emre. Not added to `data/items.json`.
+- **Decision (Emre, 2026-12-21):** not listed.
 
 ### #67 Shuohao Short-drama Skills: passed (2026-12-21)
 
