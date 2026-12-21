@@ -787,5 +787,26 @@
     "installCommand": "git clone https://github.com/talsiach/take-one.git ~/.claude/skills/take-one && git -C ~/.claude/skills/take-one checkout 501b38e12119",
     "previewStatus": "done",
     "reviewedCommit": "501b38e12119852efd52f7b66c2bb457f4bffe57"
+  },
+  {
+    "id": "music-skill",
+    "title": "Music Skill",
+    "repo": "owoevan-dev/music-skill",
+    "path": "skills/music-production",
+    "description": "Writes original instrumental music as editable notes, then performs, mixes and masters it to MP3, MIDI and stems.",
+    "about": "You ask Claude for a piece in plain words, such as a one-minute looping town theme for your RPG. Claude plans the form and writes every note into a project file; the scripts check the score, play it on free sampled instruments and synths with player-like timing, then mix and master it. You get an MP3, WAV, MIDI, a stem per part and the project, so any bar can be changed and rendered again. No AI audio model and no key. The one-time setup downloads about 1 GB (up to 12 GB with every sound bank).",
+    "category": "video",
+    "tags": [
+      "generation",
+      "rendering"
+    ],
+    "requiresApiKey": false,
+    "dependencies": [
+      "python",
+      "ffmpeg"
+    ],
+    "installCommand": "git clone https://github.com/owoevan-dev/music-skill.git ~/skills-src/music-skill && git -C ~/skills-src/music-skill checkout a1ac2f3688aa && cp -R ~/skills-src/music-skill/skills/music-production ~/.claude/skills/music-production",
+    "previewStatus": "none",
+    "reviewedCommit": "a1ac2f3688aad82f15b09450b843ba782cbcf656"
   }
 ]
