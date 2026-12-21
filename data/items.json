@@ -808,5 +808,19 @@
     "installCommand": "git clone https://github.com/owoevan-dev/music-skill.git ~/skills-src/music-skill && git -C ~/skills-src/music-skill checkout a1ac2f3688aa && cp -R ~/skills-src/music-skill/skills/music-production ~/.claude/skills/music-production",
     "previewStatus": "none",
     "reviewedCommit": "a1ac2f3688aad82f15b09450b843ba782cbcf656"
+  },
+  {
+    "id": "shuohao-short-drama",
+    "title": "Shuohao Short-drama Skills",
+    "repo": "eternityspring/shuohao-skills",
+    "description": "Turns a novel into AI short-drama pre-production: outline, characters, sets, script, staging and storyboard.",
+    "about": "You give Claude a novel, such as a 60-episode web-novel adaptation. Seven skills write the outline, character profiles with image and voice prompts, sets and props, the screenplay, where everyone stands, and a storyboard with video prompts for MiniMax H3 and Seedance. Scripts check each step and render a review page. You get JSON, Markdown and HTML. Six skills need only Node, no key; character-refs makes reference images with your own model (ComfyUI, codex, an OpenAI key or a command). Chinese-first.",
+    "category": "video",
+    "tags": ["generation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/eternityspring/shuohao-skills.git ~/skills-src/shuohao-skills && git -C ~/skills-src/shuohao-skills checkout d40251d278d6 && cp -R ~/skills-src/shuohao-skills/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "d40251d278d60b0e88c812685fb005e835334125"
   }
 ]
