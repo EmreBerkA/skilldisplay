@@ -1,0 +1,32 @@
+{
+  "skill": "Ghost Editor",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Keep my best takes and cut this raw phone take into a Kinetic doc reel.",
+  "process": {
+    "files": [
+      "assets/talk.mp4",
+      "build/words.whisper.json",
+      "build/face.json",
+      "cut.json",
+      "tools/build.py"
+    ],
+    "codeTitle": "tools/build.py",
+    "code": [
+      "# dropped: \"Eh-\" (false start), \"be tender.\" (repeat), 4 pauses",
+      "K = KineticDoc(P, fmt=\"A\", music=None, tail=0.45)",
+      "K.page(\"turn\", 0.9333, 1.5667, \"grey\", [[(\"be\", …)],",
+      "       [(\"honest!\", \"honest\", \"red\", 250)]])",
+      "K.quiet(t(\"what\") - 0.1)",
+      "K.build(BIG={\"tender#1\", \"love\", \"is\"}, RED={\"love\"})"
+    ],
+    "renderTitle": "Render",
+    "command": "$ scripts/hf.sh render reel -o build/reel.mp4 -q delivery",
+    "done": "7.8 MB · 4.6s video · rendered in 18.1s"
+  },
+  "timing": {
+    "typeCps": 46,
+    "hold": 1.6,
+    "workFor": 2.0
+  }
+}

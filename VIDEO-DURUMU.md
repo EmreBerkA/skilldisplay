@@ -1,6 +1,6 @@
 # Video durumu
 
-Son güncelleme: 18 Aralık 2026. `nightly` dalındaki `data/items.json` ve `docs/candidates.md` dosyalarına göre hazırlandı. 18 Aralık gecesinin işleri `nightly` dalında, henüz `main` dalına merge edilmedi.
+Son güncelleme: 21 Aralık 2026. `nightly` dalındaki `data/items.json` ve `docs/candidates.md` dosyalarına göre hazırlandı. 19–21 Aralık işleri `nightly` dalında, `main` dalına merge bekliyor.
 
 ## 1. Video hazır, senin geri bildirimini bekliyor
 
@@ -8,7 +8,7 @@ Son güncelleme: 18 Aralık 2026. `nightly` dalındaki `data/items.json` ve `doc
 
 ## 2. Onaylandı (merge bekliyor)
 
-Stickman Video Director, Claude Video Vision, Matt Pocock Skills v3 (18 Aralık).
+Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" etiketi kaldırıldı (21 Aralık).
 
 ## 3. Karar sende
 
@@ -22,8 +22,8 @@ Stickman Video Director, Claude Video Vision, Matt Pocock Skills v3 (18 Aralık)
 
 | Skill | Not |
 |---|---|
-| Ghost Editor (#61) | Gece job'ı videosunu yapabilir. Apple Silicon Mac için yapılmış; job'ın Linux ortamında çalışıp çalışmadığına bakılmalı. |
-| MapStage (#63) | Gece job'ı videosunu yapabilir. Harita karolarını anahtarsız açık sunuculardan çekiyor. |
+| Music Skill (#65) | Anahtarsız; enstrümantal müzik yazıp çalıyor ve mix'liyor. |
+| Shuohao Short-drama Skills (#67) | Anahtarsız (karakter görseli adımı hariç); romanı kısa dizi ön hazırlığına çeviriyor. Dokümanlar Çince. |
 
 ## 5. API anahtarı isteyenler (ayrı yol)
 
@@ -38,10 +38,12 @@ Bu skill'lerin videosunu gece çalışan job'lar yapmıyor, sen ayrıca ele alı
 - Video Podcast Maker (#59)
 - HeyGen Skills (#62)
 
-## 6. Ne güvenlik kontrolü ne video var
+## 6. Listelenmeyenler
 
 **Reddedildi:** Chengfeng Videocut (#58). Claude Code için kurulum yolu yok (bir Codex plugin'i). Ayrıca açılışta, incelenmemiş bir runtime yükleyicisini sormadan indirip çalıştırıyor ve kalıcı bir arka plan servisi kuruyor.
 
+**Senin kararınla listelenmedi:** OpenMotion (#66, 21 Aralık). Ajanın ne yapacağını incelenen kod değil şirketin sunucusu belirliyor; kurulum metni bazı adımları kullanıcıya söylememesini istiyor; OpenDesign hesabı istiyor.
+
 **Senin kararını bekleyen 7 büyük koleksiyon:** Meng To, Scientific Agent Skills, Trail of Bits, Claude Code Game Studios, gstack, Marketing Skills, Compound Engineering.
 
-**Diğerleri:** longlist'te kalan adaylar (`docs/longlist.md`). Sıradaki inceleme #17 Take One. Lisansı NOASSERTION olan #8, #9 ve #11 atlandı.
+**Diğerleri:** longlist'te kalan adaylar (`docs/longlist.md`). Sıradaki inceleme #21 Drama Skills. Lisansı NOASSERTION olan #8, #9 ve #11 atlandı.

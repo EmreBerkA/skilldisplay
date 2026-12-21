@@ -1,0 +1,104 @@
+{
+ "raw": 13.75,
+ "reel": 4.6,
+ "cut": 4.1333,
+ "pieces": [
+  {
+   "a": 0.8667,
+   "b": 1.8,
+   "s": 0.0,
+   "e": 0.9333
+  },
+  {
+   "a": 2.6667,
+   "b": 3.3,
+   "s": 0.9333,
+   "e": 1.5667
+  },
+  {
+   "a": 6.7,
+   "b": 7.7333,
+   "s": 1.5667,
+   "e": 2.6
+  },
+  {
+   "a": 8.2,
+   "b": 9.7333,
+   "s": 2.6,
+   "e": 4.1333
+  }
+ ],
+ "rows": [
+  {
+   "k": "line",
+   "t": "Be tender to her.",
+   "a": 1.01,
+   "b": 1.58,
+   "v": "keep"
+  },
+  {
+   "k": "pause",
+   "t": "pause 1.2 s",
+   "a": 1.58,
+   "b": 2.8,
+   "v": "trim"
+  },
+  {
+   "k": "line",
+   "t": "Be honest!",
+   "a": 2.8,
+   "b": 3.25,
+   "v": "keep"
+  },
+  {
+   "k": "drop",
+   "t": "Eh\u2013",
+   "a": 3.34,
+   "b": 3.62,
+   "v": "false start"
+  },
+  {
+   "k": "pause",
+   "t": "pause 1.4 s",
+   "a": 3.62,
+   "b": 4.97,
+   "v": "trim"
+  },
+  {
+   "k": "drop",
+   "t": "be tender.",
+   "a": 4.97,
+   "b": 5.35,
+   "v": "repeat"
+  },
+  {
+   "k": "pause",
+   "t": "pause 1.5 s",
+   "a": 5.35,
+   "b": 6.83,
+   "v": "trim"
+  },
+  {
+   "k": "line",
+   "t": "Remind her",
+   "a": 6.83,
+   "b": 7.52,
+   "v": "keep"
+  },
+  {
+   "k": "pause",
+   "t": "pause 0.8 s",
+   "a": 7.52,
+   "b": 8.33,
+   "v": "trim"
+  },
+  {
+   "k": "line",
+   "t": "what love is.",
+   "a": 8.33,
+   "b": 8.78,
+   "v": "keep"
+  }
+ ],
+ "_note": "pieces: raw a-b -> edit s-e (the cut's build/edl_map.json); rows: the take table, raw seconds (measured word times)"
+}

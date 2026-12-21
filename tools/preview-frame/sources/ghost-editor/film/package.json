@@ -1,0 +1,10 @@
+{
+  "name": "ghost-editor-preview-film",
+  "private": true,
+  "type": "module",
+  "description": "The card film for the Ghost Editor preview (v2). Playwright comes from the environment (pre-installed).",
+  "dependencies": {
+    "@fontsource/fraunces": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.2"
+  }
+}

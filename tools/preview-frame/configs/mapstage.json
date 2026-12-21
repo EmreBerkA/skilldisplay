@@ -1,0 +1,36 @@
+{
+  "skill": "MapStage",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Map Hannibal's march of 218 BC on old paper: Carthago Nova, over the Alps, to the Trebia.",
+  "process": {
+    "files": [
+      "work/hannibal.json",
+      "out/r1/preview.mp4",
+      "out/r1/preview-contact.jpg",
+      "out/r1/state.json",
+      "out/r1/final.mp4"
+    ],
+    "codeTitle": "work/hannibal.json",
+    "code": [
+      "\"look\": { \"basemap\": \"paper\", \"skin\": \"parchment\", \"terrain\": 1.4 },",
+      "{ \"id\": \"march\", \"side\": \"red\", \"role\": \"primary\", \"draw\": [1.6, 9.6],",
+      "  \"via\": [\"carthago-nova\", \"saguntum\", \"ebro\", … \"alps\", \"trebia\"] },",
+      "{ \"t\": 8.6, \"center\": [6.85, 44.34], \"zoom\": 7.36, \"pitch\": 60, … },",
+      "{ \"t0\": 10.8, \"t1\": 12.0, \"kind\": \"stamp\", \"text\": \"Trebia\" }"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node runtime/render.mjs final --out out/r1",
+    "counter": {
+      "template": "({n}/360)",
+      "from": 1,
+      "to": 360
+    },
+    "done": "QA PASS · 360 frames · no hard cuts, freezes or voids · final.mp4 (12.0 s, 1080p)"
+  },
+  "timing": {
+    "typeCps": 44,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

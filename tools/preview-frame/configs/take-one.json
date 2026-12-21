@@ -1,0 +1,37 @@
+{
+  "skill": "Take One",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Make a 20-second launch ad for Sallow, our first skateboard deck: night, concrete, sodium light, cut on the beat.",
+  "process": {
+    "files": [
+      "sallow/STORYBOARD.md",
+      "sallow/scene.py",
+      "sallow/score.mjs",
+      "sallow/sfx.json",
+      "sallow/film.html"
+    ],
+    "codeTitle": "sallow/film.html",
+    "code": [
+      "// every frame is a pure function of t; cuts on the 120 bpm grid",
+      "[12.0,14.0,'S9',0,1],   // off the kicker, over the barrier",
+      "[14.0,16.0,'S10',0,1],  // the landing, on the drop",
+      "rise('SALLOW',110,470,'800 230px BS',BONE,T,t,0.5,{shadow:24});",
+      "// bloom: the bright parts, blurred, screened back",
+      "g.globalCompositeOperation='screen';g.filter='blur(10px)';"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node export.mjs 30 film.mp4 && bash mux-audio.sh …",
+    "counter": {
+      "template": "{n}s / 20.0s",
+      "from": 0,
+      "to": 19
+    },
+    "done": "wrote film.mp4 · 1920x1080 · 600 frames"
+  },
+  "timing": {
+    "typeCps": 50,
+    "hold": 1.6,
+    "workFor": 2.0
+  }
+}

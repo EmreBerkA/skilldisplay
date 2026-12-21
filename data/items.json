@@ -729,13 +729,13 @@
     "title": "Ghost Editor",
     "repo": "kurbaitaev/ghost-editor",
     "description": "Turns a raw talking-head phone take into a finished vertical reel: best takes, captions, scenes and sound, in 21 styles.",
-    "about": "You hand Claude a raw phone recording and name a style. It transcribes every take, picks the best version of each sentence, trims the pauses and tracks your face so captions and cards never cover it, then plans motion scenes, sound effects and optional B-roll on the spoken words. You approve a contact sheet and a small preview before the final 1080x1920 render. Built and tested on Apple-silicon Macs. A free Gemini key is optional; it checks B-roll and sends those frames to Google. It can also post the reel through Zernio, only after your yes.",
+    "about": "You hand Claude a raw phone recording and name a style. It transcribes every take, keeps the best version of each sentence, trims the pauses and tracks your face so captions never cover it, then plans captions, scenes, sound and optional B-roll on the spoken words. You approve a preview before the 1080x1920 render. Built on Apple-silicon Macs; the core cut also ran on Linux. A free Gemini key is optional; it sends B-roll frames to Google. Posting via Zernio needs your yes. Footage: Tears of Steel, Blender Foundation, CC BY 3.0.",
     "category": "video",
     "tags": ["editing", "captions", "rendering"],
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg", "python"],
     "installCommand": "git clone https://github.com/kurbaitaev/ghost-editor.git ~/.claude/skills/ghost-editor && git -C ~/.claude/skills/ghost-editor checkout 3f0fd7dd32f7",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "3f0fd7dd32f78b1d75542fbc7d3ff9e673b5c130"
   },
   {
@@ -764,7 +764,63 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "git clone https://github.com/hopechen067/MapStage.git ~/skills-src/mapstage && git -C ~/skills-src/mapstage checkout de55c81d1aa3 && cp -R ~/skills-src/mapstage/mapstage ~/.claude/skills/mapstage",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a"
+  },
+  {
+    "id": "take-one",
+    "title": "Take One",
+    "repo": "talsiach/take-one",
+    "description": "A short film from one line: idea, storyboard, code-drawn frames, music, sound and a review, rendered to MP4.",
+    "about": "You give Claude one line, such as a 30-second launch ad for your product. It works like a small studio: script, storyboard, frames drawn in code in headless Chrome (Google Chrome needed), music and sound effects composed in code, an edit cut on the beat and a 1080p MP4. A reviewer scores the cut and a local review room takes your notes on frames. The code route is free; paid pictures, video shots, voice or songs are optional and priced first. It uses a lot of Claude usage (about 0.4 to 0.7 million tokens for 30 seconds). Preview: 3D shots made in Blender, cut and titled by the skill.",
+    "category": "video",
+    "tags": [
+      "generation",
+      "animation",
+      "rendering"
+    ],
+    "requiresApiKey": false,
+    "dependencies": [
+      "nodejs",
+      "ffmpeg"
+    ],
+    "installCommand": "git clone https://github.com/talsiach/take-one.git ~/.claude/skills/take-one && git -C ~/.claude/skills/take-one checkout 501b38e12119",
+    "previewStatus": "done",
+    "reviewedCommit": "501b38e12119852efd52f7b66c2bb457f4bffe57"
+  },
+  {
+    "id": "music-skill",
+    "title": "Music Skill",
+    "repo": "owoevan-dev/music-skill",
+    "path": "skills/music-production",
+    "description": "Writes original instrumental music as editable notes, then performs, mixes and masters it to MP3, MIDI and stems.",
+    "about": "You ask Claude for a piece in plain words, such as a one-minute looping town theme for your RPG. Claude plans the form and writes every note into a project file; the scripts check the score, play it on free sampled instruments and synths with player-like timing, then mix and master it. You get an MP3, WAV, MIDI, a stem per part and the project, so any bar can be changed and rendered again. No AI audio model and no key. The one-time setup downloads about 1 GB (up to 12 GB with every sound bank).",
+    "category": "video",
+    "tags": [
+      "generation",
+      "rendering"
+    ],
+    "requiresApiKey": false,
+    "dependencies": [
+      "python",
+      "ffmpeg"
+    ],
+    "installCommand": "git clone https://github.com/owoevan-dev/music-skill.git ~/skills-src/music-skill && git -C ~/skills-src/music-skill checkout a1ac2f3688aa && cp -R ~/skills-src/music-skill/skills/music-production ~/.claude/skills/music-production",
+    "previewStatus": "none",
+    "reviewedCommit": "a1ac2f3688aad82f15b09450b843ba782cbcf656"
+  },
+  {
+    "id": "shuohao-short-drama",
+    "title": "Shuohao Short-drama Skills",
+    "repo": "eternityspring/shuohao-skills",
+    "description": "Turns a novel into AI short-drama pre-production: outline, characters, sets, script, staging and storyboard.",
+    "about": "You give Claude a novel, such as a 60-episode web-novel adaptation. Seven skills write the outline, character profiles with image and voice prompts, sets and props, the screenplay, where everyone stands, and a storyboard with video prompts for MiniMax H3 and Seedance. Scripts check each step and render a review page. You get JSON, Markdown and HTML. Six skills need only Node, no key; character-refs makes reference images with your own model (ComfyUI, codex, an OpenAI key or a command). Chinese-first.",
+    "category": "video",
+    "tags": ["generation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/eternityspring/shuohao-skills.git ~/skills-src/shuohao-skills && git -C ~/skills-src/shuohao-skills checkout d40251d278d6 && cp -R ~/skills-src/shuohao-skills/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "d40251d278d60b0e88c812685fb005e835334125"
   }
 ]

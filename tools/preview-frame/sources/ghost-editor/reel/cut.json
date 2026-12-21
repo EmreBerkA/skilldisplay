@@ -1,0 +1,14 @@
+{
+ "source": "/tmp/claude-0/ge2/reel/assets/talk.mp4",
+ "denoised": "/tmp/claude-0/ge2/work/talk.wav",
+ "segments": [
+  [0.88, 1.80, "Be tender to her."],
+  [2.68, 3.30, "Be honest!"],
+  [6.70, 7.72, "Remind her"],
+  [8.20, 9.75, "what love is."]
+ ],
+ "eyes": [0.5, 0.2],
+ "tight": 1.0,
+ "framings": ["wide"],
+ "grade": ""
+}
