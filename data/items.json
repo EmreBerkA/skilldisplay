@@ -822,5 +822,19 @@
     "installCommand": "git clone https://github.com/eternityspring/shuohao-skills.git ~/skills-src/shuohao-skills && git -C ~/skills-src/shuohao-skills checkout d40251d278d6 && cp -R ~/skills-src/shuohao-skills/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "d40251d278d60b0e88c812685fb005e835334125"
+  },
+  {
+    "id": "drama-skills",
+    "title": "Drama Skills",
+    "repo": "zenstory-ai/drama-skills",
+    "description": "Turns an idea or a novel into a short drama: script, look, storyboard, image and video prompts, and the cut.",
+    "about": "You give Claude an idea or a novel, such as a 24-episode vertical drama. Twelve skills plan the episodes, write each script, set the look of characters and places, and build a storyboard with image, video and music prompts for Seedance, MiniMax, Kling and others. A local dashboard shows the documents; the edit skill cuts generated shots with ffmpeg. You get Markdown documents and, with generated media, a finished episode. Writing needs no key; generation uses your own OpenAI, Seedance or MiniMax key after you confirm a preview. Chinese-first.",
+    "category": "video",
+    "tags": ["generation", "editing"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/zenstory-ai/drama-skills.git ~/skills-src/drama-skills && git -C ~/skills-src/drama-skills checkout 14bc7302948990ce && cp -R ~/skills-src/drama-skills/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "14bc7302948990ceb1fcde4f7ae6b7c9cee6d9fa"
   }
 ]
