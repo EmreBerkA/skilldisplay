@@ -806,7 +806,7 @@
       "ffmpeg"
     ],
     "installCommand": "git clone https://github.com/owoevan-dev/music-skill.git ~/skills-src/music-skill && git -C ~/skills-src/music-skill checkout a1ac2f3688aa && cp -R ~/skills-src/music-skill/skills/music-production ~/.claude/skills/music-production",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "a1ac2f3688aad82f15b09450b843ba782cbcf656"
   },
   {
