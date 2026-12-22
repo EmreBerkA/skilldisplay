@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cast at Dawn: the plan</title>
+<style>
+  @font-face { font-family: 'Fell'; src: url('node_modules/@fontsource/im-fell-english/files/im-fell-english-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Fell'; font-style: italic; src: url('node_modules/@fontsource/im-fell-english/files/im-fell-english-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Plex Mono'; src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Plex Mono'; font-weight: 500; src: url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+  :root { --ground: #141413; --ink: #f1ece2; --accent: #e07b45; }
+  html, body { margin: 0; background: #141413; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #141413; }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+  .plate { position: absolute; left: 50%; top: 50%; width: 2200px; height: 1238px; margin: -619px 0 0 -1100px; transform-origin: 50% 50%; }
+  .plate img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  canvas.fx { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .scrim { position: absolute; inset: 0; background:
+      radial-gradient(120% 90% at 0% 100%, rgba(8,8,8,.78) 0%, rgba(8,8,8,.35) 38%, rgba(8,8,8,0) 62%),
+      radial-gradient(160% 120% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  .text { position: absolute; left: 132px; bottom: 118px; width: 1240px; color: var(--ink); }
+  .tag { font: 500 23px/1 'Plex Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 22px; }
+  .tag i { display: block; width: 56px; height: 2px; background: var(--accent); }
+  .tag span { color: #d9d2c5; letter-spacing: .08em; text-transform: none; }
+  .note { position: absolute; right: 64px; bottom: 52px; font: 400 19px/1 'Plex Mono', monospace; color: #9d9a93; letter-spacing: .04em; }
+  .title { font: 400 92px/1.02 'Fell', serif; margin-top: 26px; letter-spacing: -.005em; }
+  .meta { font: 400 25px/1.4 'Plex Mono', monospace; color: #cfc7b9; margin-top: 18px; letter-spacing: .02em; }
+  .line { font: italic 400 44px/1.28 'Fell', serif; color: #efe8dc; margin-top: 22px; max-width: 1180px; }
+  .prompt { font: 400 27px/1.5 'Plex Mono', monospace; color: #e6dfd2; margin-top: 26px; max-width: 1160px; }
+  .prompt b { font-weight: 500; color: var(--accent); }
+  .w { opacity: 0; }
+  /* dashboard beat */
+  #dash { background: #141413; }
+  #slab { position: absolute; left: 640px; top: 112px; width: 1600px; height: 900px; transform-origin: 0% 50%;
+          box-shadow: -40px 50px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); border-radius: 6px; overflow: hidden; }
+  #slab img { width: 1600px; height: 900px; display: block; }
+  #slabShade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,20,19,0) 40%, rgba(20,20,19,.6) 100%); }
+  #dashText { position: absolute; left: 132px; bottom: 132px; width: 520px; color: var(--ink); }
+  #dashText .title { font-size: 104px; line-height: .98; }
+  #dashText .meta { font-size: 24px; line-height: 1.6; }
+  #fade { position: absolute; inset: 0; background: #141413; opacity: 0; }
+  #grain { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; mix-blend-mode: overlay; opacity: .14; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Beat 1: the script (SHOT-EP001-001 illustrated) -->
+  <div class="layer" id="b1">
+    <div class="plate" id="p1"><img src="plate_tower_a.jpg"><img id="p1b" src="plate_tower_b.jpg" style="opacity:0"></div>
+    <canvas class="fx" id="rain1" width="1920" height="1080"></canvas>
+    <div class="scrim"></div>
+    <div class="note">Blender illustration of the plan</div>
+    <div class="text" id="t1">
+      <div class="tag"><i></i>Script<span>EP001-SC001</span></div>
+      <div class="title">Harrow’s Reach bell tower · night, storm</div>
+      <div class="line">On the third stroke a hairline crack runs up through the bell’s lip.</div>
+    </div>
+  </div>
+  <!-- Beat 2: the storyboard (SHOT-EP001-002 illustrated) -->
+  <div class="layer" id="b2">
+    <div class="plate" id="p2"><img src="plate_crack_a.jpg"><img id="p2b" src="plate_crack_b.jpg"></div>
+    <canvas class="fx" id="rain2" width="1920" height="1080"></canvas>
+    <div class="scrim"></div>
+    <div class="note">Blender illustration of the plan</div>
+    <div class="text" id="t2">
+      <div class="tag"><i></i>Storyboard<span>SHOT-EP001-002 · 4s</span></div>
+      <div class="title">The crack</div>
+      <div class="meta">close-up · fixed · the bell swings through frame</div>
+      <div class="prompt" id="pr2"></div>
+    </div>
+  </div>
+  <!-- Beat 3: the video prompt (SHOT-EP001-007 illustrated) -->
+  <div class="layer" id="b3">
+    <div class="plate" id="p3"><img src="plate_pour_b.jpg"></div>
+    <canvas class="fx" id="sparks" width="1920" height="1080"></canvas>
+    <div class="scrim"></div>
+    <div class="scrim" style="background:linear-gradient(to top, rgba(10,8,6,.62) 0%, rgba(10,8,6,.25) 30%, rgba(10,8,6,0) 48%)"></div>
+    <div class="note">Blender illustration of the plan</div>
+    <div class="text" id="t3">
+      <div class="tag"><i></i>Video prompt<span>MOTION-EP001-007 · 6s</span></div>
+      <div class="title">The pour</div>
+      <div class="prompt" id="pr3" style="max-width:900px"></div>
+    </div>
+  </div>
+  <!-- Beat 4: the skill's own dashboard -->
+  <div class="layer" id="dash">
+    <div id="slab"><img src="dash_detail.png"><div id="slabShade"></div></div>
+    <div id="dashText">
+      <div class="tag"><i></i>Dashboard</div>
+      <div class="title">Cast at Dawn</div>
+      <div class="meta">EP001 · 10 shots · 52 s<br>script · storyboard · prompts</div>
+    </div>
+  </div>
+  <canvas id="grain" width="960" height="540"></canvas>
+  <div id="fade"></div>
+</div>
+<script>
+const FPS = 30, DUR = 10.5;
+const B = { b1: [0, 2.85], b2: [2.55, 5.55], b3: [5.25, 8.25], dash: [7.95, 10.5] };
+const XF = 0.3; // crossfade
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const lerp = (a, b, t) => a + (b - a) * t;
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+// words of the two prompts, taken from the skill's documents (shortened only at the end)
+const PR2 = [['First frame', true], ['close-up of the worn lip of a great bronze bell swinging through a narrow beam of warm storm-lantern light …', false]];
+const PR3 = [['a rope of glowing white-gold molten bronze pours down into the pouring cup of a mould buried in dark sand, throwing a fountain of fine sparks …', false]];
+function wordsInto(el, parts) {
+  el.innerHTML = '';
+  parts.forEach(([txt, bold], k) => {
+    if (bold) { const b = document.createElement('b'); b.textContent = txt + '  '; b.className = 'w'; el.appendChild(b); return; }
+    txt.split(' ').forEach(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w + ' '; el.appendChild(s); });
+  });
+  return [...el.querySelectorAll('.w')];
+}
+const W2 = wordsInto(document.getElementById('pr2'), PR2);
+const W3 = wordsInto(document.getElementById('pr3'), PR3);
+
+function layerOpacity(id, t) {
+  const [a, b] = B[id];
+  const fin = a === 0 ? 1 : clamp((t - a) / XF);
+  const fout = b >= DUR ? 1 : clamp((b - t) / XF);
+  return ease(Math.min(fin, fout));
+}
+function textIn(el, t, t0) {
+  // tag, then title, then the rest: short rises with overlap
+  [...el.children].forEach((c, i) => {
+    const k = easeOut(clamp((t - t0 - i * 0.16) / 0.55));
+    c.style.opacity = k; c.style.transform = `translateY(${(1 - k) * 18}px)`;
+  });
+}
+function revealWords(ws, t, t0, rate) {
+  ws.forEach((w, i) => { const k = clamp((t - t0 - i / rate) / 0.25); w.style.opacity = k; });
+}
+
+// rain: streaks drifting sideways, three depths
+const rainDrops = (() => { const r = rng(7), d = []; for (let i = 0; i < 1100; i++) d.push({ x: r() * 2400 - 240, y: r() * 1300, z: r(), p: r() }); return d; })();
+function drawRain(cv, t, strength, tint) {
+  const c = cv.getContext('2d'); c.clearRect(0, 0, 1920, 1080); if (strength <= 0) return;
+  c.lineCap = 'round';
+  for (const d of rainDrops) {
+    const sp = 1900 + d.z * 2600, len = 26 + d.z * 70;
+    const y = ((d.y + t * sp) % 1300) - 110, x = d.x - (y + 110) * 0.27 + Math.sin(d.p * 9) * 6;
+    c.strokeStyle = `rgba(${tint},${(0.05 + d.z * 0.22) * strength})`;
+    c.lineWidth = 0.7 + d.z * 1.6;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x - len * 0.27, y - len); c.stroke();
+  }
+}
+
+// sparks rising from the pouring cup and the crucible lip
+const SP = { cup: [0, 0], lip: [0, 0] };
+const sparkList = (() => { const r = rng(21), s = []; for (let i = 0; i < 380; i++) s.push({ b: r() * 3.4 - 0.4, src: r() < .8 ? 'cup' : 'lip', vx: (r() - .5) * 420, vy: -(220 + r() * 640), life: .45 + r() * 1.1, sz: .6 + r() * 1.8, f: r() }); return s; })();
+function drawSparks(cv, t, ox, sc) {
+  const c = cv.getContext('2d'); c.clearRect(0, 0, 1920, 1080);
+  c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+  for (const s of sparkList) {
+    const a = t - s.b; if (a < 0 || a > s.life) continue;
+    const [sx, sy] = SP[s.src];
+    const g = 520;
+    const px = sx + s.vx * a + Math.sin(a * 7 + s.f * 20) * 8, py = sy + s.vy * a + 0.5 * g * a * a;
+    const vx = s.vx, vy = s.vy + g * a, k = 1 - a / s.life;
+    const X = 960 + (px - 960) * sc + ox, Y = 540 + (py - 540) * sc;
+    const tail = 0.012 + 0.02 * s.f;
+    const hot = Math.pow(k, 0.7);
+    c.strokeStyle = `rgba(255,${120 + 90 * hot | 0},${40 + 60 * hot | 0},${0.22 * k})`;
+    c.lineWidth = s.sz * 4.5;
+    c.beginPath(); c.moveTo(X, Y); c.lineTo(X - vx * tail * sc, Y - vy * tail * sc); c.stroke();
+    c.strokeStyle = `rgba(255,${200 + 50 * hot | 0},${150 + 90 * hot | 0},${0.95 * k})`;
+    c.lineWidth = s.sz * (0.5 + 0.7 * k);
+    c.beginPath(); c.moveTo(X, Y); c.lineTo(X - vx * tail * sc, Y - vy * tail * sc); c.stroke();
+  }
+  c.globalCompositeOperation = 'source-over';
+}
+
+// film grain: a few fixed noise tiles, cycled
+const grainTiles = (() => { const r = rng(5), out = []; for (let k = 0; k < 6; k++) { const id = new ImageData(960, 540); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (r() - .5) * 90; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } out.push(id); } return out; })();
+
+function flash(t) { // lightning envelope
+  const f = (t0, a, d) => t < t0 ? 0 : (t - t0 < 0.05 ? (t - t0) / 0.05 * a : a * Math.exp(-(t - t0 - 0.05) / d));
+  return clamp(f(0.95, 1, 0.16) + f(1.32, 0.55, 0.1));
+}
+
+window.renderFrame = function (n) {
+  const t = n / FPS;
+  for (const id of Object.keys(B)) document.getElementById(id).style.opacity = layerOpacity(id, t);
+  // beat 1: slow push up the slope, lightning
+  { const k = clamp(t / 2.85); const s = 1.0 + 0.055 * ease(k);
+    document.getElementById('p1').style.transform = `translate(${-40 * k}px, ${30 * k}px) scale(${s * 0.88})`;
+    document.getElementById('p1b').style.opacity = flash(t);
+    drawRain(document.getElementById('rain1'), t, 0.7, '200,215,235');
+    textIn(document.getElementById('t1'), t, 0.25); }
+  // beat 2: the crack runs up on the strike at 3.55 s
+  { const k = clamp((t - 2.55) / 3.0); const strike = 3.55;
+    const jolt = t > strike && t < strike + .25 ? Math.sin((t - strike) * 60) * 4 * (1 - (t - strike) / .25) : 0;
+    document.getElementById('p2').style.transform = `translate(${125 - 40 * k + jolt}px, ${10 + jolt * .5}px) scale(${0.975 + 0.035 * ease(k)}) rotate(${-0.6 + 1.0 * ease(k)}deg)`;
+    const run = clamp((t - strike) / 0.55);
+    const edge = 100 - easeOut(run) * 100; // % from top where the reveal edge sits
+    const m = `linear-gradient(to top, #000 0%, #000 ${100 - edge - 6}%, transparent ${100 - edge}%)`;
+    const p2b = document.getElementById('p2b'); p2b.style.webkitMaskImage = run > 0 ? m : 'linear-gradient(transparent,transparent)';
+    drawRain(document.getElementById('rain2'), t + 4, 0.35, '170,190,225');
+    textIn(document.getElementById('t2'), t, 2.85);
+    revealWords(W2, t, 3.35, 26); }
+  // beat 3: lateral track along the stream, sparks
+  { const k = clamp((t - 5.25) / 3.0); const ox = 36 - 72 * ease(k), sc = 0.9 + 0.03 * k;
+    const fl = 1 + 0.025 * Math.sin(t * 23) + 0.015 * Math.sin(t * 41 + 1);
+    const p3 = document.getElementById('p3'); p3.style.transform = `translate(${ox}px, 0) scale(${sc})`; p3.style.filter = `brightness(${fl})`;
+    drawSparks(document.getElementById('sparks'), t - 5.25, ox, sc);
+    textIn(document.getElementById('t3'), t, 5.55);
+    revealWords(W3, t, 5.95, 24); }
+  // beat 4: the dashboard, turned toward us
+  { const k = ease(clamp((t - 7.95) / 2.55));
+    document.getElementById('slab').style.transform = `perspective(2600px) translateX(${40 - 60 * k}px) rotateY(${-17 + 6 * k}deg) rotateX(${3 - 1 * k}deg) scale(${0.96 + 0.03 * k})`;
+    textIn(document.getElementById('dashText'), t, 8.2); }
+  // grain and the loop fade
+  const g = document.getElementById('grain').getContext('2d'); g.putImageData(grainTiles[n % 6], 0, 0);
+  document.getElementById('fade').style.opacity = ease(clamp((t - (DUR - 0.4)) / 0.4));
+};
+window.FILM = { fps: FPS, frames: Math.round(DUR * FPS) };
+window.setSparkSources = (cup, lip) => { SP.cup = cup; SP.lip = lip; };
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]);
+</script>
+</body>
+</html>

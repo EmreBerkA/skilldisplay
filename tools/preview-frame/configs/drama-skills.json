@@ -1,0 +1,27 @@
+{
+  "skill": "Drama Skills",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Turn my idea into a short drama: in 1887 a bellfounder's daughter casts the village bell alone before dawn.",
+  "process": {
+    "files": [
+      "项目开发/creative-brief.md",
+      "剧集/EP001/剧本.md",
+      "剧集/EP001/视觉设定.md",
+      "剧集/EP001/分镜.md",
+      "剧集/EP001/视频提示词.md"
+    ],
+    "codeTitle": "剧集/EP001/分镜.md",
+    "code": [
+      "## SHOT-EP001-002 · The crack",
+      "- 景别/机位：close-up on the lip of the bell from inside the belfry …",
+      "- 动作：the clapper strikes; a hairline crack races up from the rim …",
+      "### 首帧提示词",
+      "> 16:9 close-up of the worn lip of a great bronze church bell …"
+    ],
+    "renderTitle": "Check",
+    "command": "$ python3 creator_markdown_check.py 剧集/EP001",
+    "done": "OK: 剧集/EP001"
+  },
+  "timing": { "typeCps": 45, "hold": 1.6, "workFor": 2.4 }
+}

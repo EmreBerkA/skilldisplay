@@ -834,7 +834,7 @@
     "requiresApiKey": false,
     "dependencies": ["python", "ffmpeg"],
     "installCommand": "git clone https://github.com/zenstory-ai/drama-skills.git ~/skills-src/drama-skills && git -C ~/skills-src/drama-skills checkout 14bc7302948990ce && cp -R ~/skills-src/drama-skills/skills/* ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "14bc7302948990ceb1fcde4f7ae6b7c9cee6d9fa"
   },
   {
