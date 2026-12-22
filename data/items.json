@@ -836,5 +836,20 @@
     "installCommand": "git clone https://github.com/zenstory-ai/drama-skills.git ~/skills-src/drama-skills && git -C ~/skills-src/drama-skills checkout 14bc7302948990ce && cp -R ~/skills-src/drama-skills/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "14bc7302948990ceb1fcde4f7ae6b7c9cee6d9fa"
+  },
+  {
+    "id": "story-to-handdrawn-video",
+    "title": "Story to Hand-drawn Video",
+    "repo": "gnipbao/story-to-handdrawn-video",
+    "path": "skill-package/story-to-handdrawn-video",
+    "description": "Turns a short Chinese story, or your own drawn pages, into a silent hand-drawn diary-comic video.",
+    "about": "You give Claude a short story in Chinese, such as a few lines about a cat at the window, and pick one of 297 hand-drawn styles or show a reference picture. An image tool draws a character sheet and one page per sentence, caption lettered by hand above the picture; local scripts split each page and Remotion reveals the caption, then the black-and-white drawing, then the colour, or turns pages with a curl. You get a silent 3:4 MP4. Drawing new pages needs Codex's image tool or an OpenAI key; your own scanned pages animate with no key. Chinese-first.",
+    "category": "video",
+    "tags": ["animation", "generation", "conversion"],
+    "requiresApiKey": true,
+    "dependencies": ["nodejs", "python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/gnipbao/story-to-handdrawn-video.git ~/skills-src/story-to-handdrawn-video && git -C ~/skills-src/story-to-handdrawn-video checkout 198aefa9b298 && npm --prefix ~/skills-src/story-to-handdrawn-video ci && cp -R ~/skills-src/story-to-handdrawn-video/skill-package/story-to-handdrawn-video ~/.claude/skills/ && export STORY_VIDEO_PROJECT=~/skills-src/story-to-handdrawn-video",
+    "previewStatus": "needs-api-key",
+    "reviewedCommit": "198aefa9b298af3a20d3bd757c93433623d38ccd"
   }
 ]
