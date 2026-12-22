@@ -1,0 +1,32 @@
+{
+  "skill": "Shuohao Short-drama Skills",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Turn my short story The Seventh Cup into a short-drama plan: cast, sets, script, staging and storyboard.",
+  "process": {
+    "files": [
+      "第七盏茶-outline.json",
+      "第七盏茶-cast.json",
+      "第七盏茶-script.json",
+      "第七盏茶-staging.json",
+      "第七盏茶-storyboard.json"
+    ],
+    "codeTitle": "第七盏茶-storyboard.json",
+    "code": [
+      "// segment E01-03 = one video generation, cut 3 of 5",
+      "\"beats\": [13, 13], \"seconds\": 3, \"size\": \"close\",",
+      "\"camera\": \"Push In\", \"lens\": \"40mm 标准，浅景深\",",
+      "\"frame\": \"特写，陆鸣把第七盏茶推到窗边空椅子前…\",",
+      "// H3 video prompt, cut points derived from the seconds",
+      "\"[Shot 3] At 00:06.000, the camera cuts to <Picture 3>: …\""
+    ],
+    "renderTitle": "Check",
+    "command": "$ node novel-storyboard.mjs validate 第七盏茶-storyboard.json --script …",
+    "done": "1 集 / 5 段 / 23 个分镜全部通过校验（共 62s / 目标 60s / 1 个生成批次）"
+  },
+  "timing": {
+    "typeCps": 40,
+    "hold": 1.6,
+    "workFor": 2.4
+  }
+}

@@ -814,13 +814,13 @@
     "title": "Shuohao Short-drama Skills",
     "repo": "eternityspring/shuohao-skills",
     "description": "Turns a novel into AI short-drama pre-production: outline, characters, sets, script, staging and storyboard.",
-    "about": "You give Claude a novel, such as a 60-episode web-novel adaptation. Seven skills write the outline, character profiles with image and voice prompts, sets and props, the screenplay, where everyone stands, and a storyboard with video prompts for MiniMax H3 and Seedance. Scripts check each step and render a review page. You get JSON, Markdown and HTML. Six skills need only Node, no key; character-refs makes reference images with your own model (ComfyUI, codex, an OpenAI key or a command). Chinese-first.",
+    "about": "You give Claude a story or novel, such as a 60-episode web-novel adaptation. Seven skills write the outline, character profiles with image and voice prompts, sets and props, the screenplay, where everyone stands as each scene opens, and a storyboard with video prompts for MiniMax H3 and Seedance. Scripts check each step and render a review page. You get JSON, Markdown and HTML, not images or video. Six skills need only Node, no key; character-refs makes reference images with your own model. Chinese-first. Preview frames: our Blender previs (Poly Haven CC0).",
     "category": "video",
     "tags": ["generation"],
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/eternityspring/shuohao-skills.git ~/skills-src/shuohao-skills && git -C ~/skills-src/shuohao-skills checkout d40251d278d6 && cp -R ~/skills-src/shuohao-skills/skills/* ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "d40251d278d60b0e88c812685fb005e835334125"
   },
   {
