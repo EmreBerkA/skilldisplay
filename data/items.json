@@ -851,5 +851,20 @@
     "installCommand": "git clone https://github.com/gnipbao/story-to-handdrawn-video.git ~/skills-src/story-to-handdrawn-video && git -C ~/skills-src/story-to-handdrawn-video checkout 198aefa9b298 && npm --prefix ~/skills-src/story-to-handdrawn-video ci && cp -R ~/skills-src/story-to-handdrawn-video/skill-package/story-to-handdrawn-video ~/.claude/skills/ && export STORY_VIDEO_PROJECT=~/skills-src/story-to-handdrawn-video",
     "previewStatus": "needs-api-key",
     "reviewedCommit": "198aefa9b298af3a20d3bd757c93433623d38ccd"
+  },
+  {
+    "id": "digital-human-koubo",
+    "title": "Digital Human Koubo",
+    "repo": "andyhuo520/digital-human-koubo",
+    "path": "skills/digital-human-koubo",
+    "description": "Turns a script into a talking-head video spoken by an AI presenter made from one photo, in one of five editing styles.",
+    "about": "You give Claude your content, such as a product to recommend or a news event to explain, and pick one of five styles, from a calm explainer to a vertical clip with bold captions or a tutorial. Claude writes the script, quotes the cost and waits for your yes, then generates 15-second talking clips with Grok Video through Renoise and checks each by listening. Remotion adds captions, charts and maps, and a cover becomes the first frame. You get an MP4 labelled as AI-made. Clips cost Renoise credits. Use only your own face and voice, or ones you may use. Chinese-first; editing works best on macOS.",
+    "category": "video",
+    "tags": ["generation", "editing", "captions"],
+    "requiresApiKey": true,
+    "dependencies": ["nodejs", "python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/andyhuo520/digital-human-koubo.git ~/skills-src/digital-human-koubo && git -C ~/skills-src/digital-human-koubo checkout f661a6c047bb && cp -R ~/skills-src/digital-human-koubo/skills/digital-human-koubo ~/skills-src/digital-human-koubo/skills/finance-explainer ~/.claude/skills/",
+    "previewStatus": "needs-api-key",
+    "reviewedCommit": "f661a6c047bb74ea306ef58aeb1d461a52c01871"
   }
 ]
