@@ -902,5 +902,20 @@
     "installCommand": "git clone https://github.com/xikhar/papercraft.git ~/skills-src/papercraft && git -C ~/skills-src/papercraft checkout d47993ebd53c && cp -R ~/skills-src/papercraft/skills/papercraft ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "d47993ebd53cb26e9ea9ad8af4a145ef8bfe033b"
+  },
+  {
+    "id": "cinematic-skill",
+    "title": "Cinematic Skill",
+    "repo": "Moh4696/cinematic-skill",
+    "path": "skills/cinematic-film",
+    "description": "Narrated documentary and explainer films drawn entirely in code: one camera over a wall of photos, maps and cards.",
+    "about": "You ask Claude for a short film on any subject, such as a 90-second documentary about the Wright brothers or a launch film for your product. Claude researches and writes the script for your approval, records a free scratch voice, finds public-domain archive photos with their licences, and builds one continuous camera move over a board of prints, maps, stamps and counters that land on the narrator's words. You get an MP4 with synthesised sound effects, burned-in captions, an SRT and credits. No key needed; the final voice can be any TTS.",
+    "category": "video",
+    "tags": ["animation", "rendering", "captions"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/Moh4696/cinematic-skill.git ~/skills-src/cinematic-skill && git -C ~/skills-src/cinematic-skill checkout bf435561c620 && cp -R ~/skills-src/cinematic-skill/skills/cinematic-film ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "bf435561c6203f90f971300efe952b68b5ec3417"
   }
 ]
