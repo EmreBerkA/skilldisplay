@@ -917,5 +917,19 @@
     "installCommand": "git clone https://github.com/Moh4696/cinematic-skill.git ~/skills-src/cinematic-skill && git -C ~/skills-src/cinematic-skill checkout bf435561c620 && cp -R ~/skills-src/cinematic-skill/skills/cinematic-film ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "bf435561c6203f90f971300efe952b68b5ec3417"
+  },
+  {
+    "id": "award-site-builder",
+    "title": "Award Site Builder",
+    "repo": "juliobsz/skills",
+    "description": "Builds award-level websites from a one-line prompt, then screenshots and scores them the way a design jury would.",
+    "about": "You ask Claude for a site in one line, such as a portfolio for a type designer named Ana or a launch page for a coffee roaster. Claude picks one idea from the subject's own world, sets palette, type and grid, and builds it in Next.js or Astro with GSAP motion, page transitions and optional WebGL. It shoots the production build on desktop, a slowed phone and reduced motion, checks speed, accessibility and SEO, and has a fresh critic score it until each category reaches 8. You get the finished site. The second skill, jury, scores any URL with a ranked fix list. No key needed.",
+    "category": "design",
+    "tags": ["web", "ui", "animation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/juliobsz/skills.git ~/skills-src/juliobsz-skills && git -C ~/skills-src/juliobsz-skills checkout 9532295aa6e0 && cp -R ~/skills-src/juliobsz-skills/awwwards ~/skills-src/juliobsz-skills/jury ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "9532295aa6e02a84225c5f41dcbe81386e8e1ca6"
   }
 ]
