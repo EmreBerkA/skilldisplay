@@ -887,5 +887,20 @@
     "installCommand": "git clone https://github.com/danielwh2/sprite-stacking.git ~/skills-src/sprite-stacking && git -C ~/skills-src/sprite-stacking checkout d375859b6950 && cp -R ~/skills-src/sprite-stacking/skills/sprite-stacking ~/.claude/skills/ && pip install pillow numpy",
     "previewStatus": "none",
     "reviewedCommit": "d375859b6950fd9b33c91dbf69a991bbf1e4a784"
+  },
+  {
+    "id": "papercraft",
+    "title": "Papercraft",
+    "repo": "xikhar/papercraft",
+    "path": "skills/papercraft",
+    "description": "Builds games, scenes, web pages and short films in a pop-up papercraft style, in the browser with three.js or Canvas.",
+    "about": "You ask Claude for something made of paper, such as a dome on Mars as a pop-up diorama or an 8-second vertical Reel of a lighthouse town waking up. Claude writes a paper spec for your subject, then builds it in code: printed card pieces that fold up on hinges from a printed ground, soft coloured shadows, a tilt-shift lens and quiet paper sounds. You get a browser scene, game or page, and with Playwright and ffmpeg an MP4 in any format. No key needed; image generators are optional.",
+    "category": "design",
+    "tags": ["animation", "web", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/xikhar/papercraft.git ~/skills-src/papercraft && git -C ~/skills-src/papercraft checkout d47993ebd53c && cp -R ~/skills-src/papercraft/skills/papercraft ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "d47993ebd53cb26e9ea9ad8af4a145ef8bfe033b"
   }
 ]
