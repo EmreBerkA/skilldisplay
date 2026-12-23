@@ -866,5 +866,26 @@
     "installCommand": "git clone https://github.com/andyhuo520/digital-human-koubo.git ~/skills-src/digital-human-koubo && git -C ~/skills-src/digital-human-koubo checkout f661a6c047bb && cp -R ~/skills-src/digital-human-koubo/skills/digital-human-koubo ~/skills-src/digital-human-koubo/skills/finance-explainer ~/.claude/skills/",
     "previewStatus": "needs-api-key",
     "reviewedCommit": "f661a6c047bb74ea306ef58aeb1d461a52c01871"
+  },
+  {
+    "id": "sprite-stacking",
+    "title": "Sprite Stacking",
+    "repo": "danielwh2/sprite-stacking",
+    "path": "skills/sprite-stacking",
+    "description": "Turns four pixel-art views of an object into a fake-3D sprite you can spin, ready for web games, Godot, Unity or Phaser.",
+    "about": "You ask for a rotatable pixel-art object, such as a sports car, a watchtower or a tree for a top-down game, or bring four drawn views of it. Claude draws the top, side, front and back views in a small Python script (or uses yours), and the skill carves them into a strip of flat slices that, drawn bottom to top, read as a solid object from every angle. It checks the result on a contact sheet. You get the slice strip, a check image, a browser viewer that spins it and records a 360° clip, and code for your engine. Runs locally, no key.",
+    "category": "image",
+    "tags": [
+      "generation",
+      "conversion",
+      "rendering"
+    ],
+    "requiresApiKey": false,
+    "dependencies": [
+      "python"
+    ],
+    "installCommand": "git clone https://github.com/danielwh2/sprite-stacking.git ~/skills-src/sprite-stacking && git -C ~/skills-src/sprite-stacking checkout d375859b6950 && cp -R ~/skills-src/sprite-stacking/skills/sprite-stacking ~/.claude/skills/ && pip install pillow numpy",
+    "previewStatus": "none",
+    "reviewedCommit": "d375859b6950fd9b33c91dbf69a991bbf1e4a784"
   }
 ]
