@@ -1,0 +1,10 @@
+{
+ "grade": "natural",
+ "photos": [
+  {"id": "SAIL", "file": "sail.png", "kind": "photo"},
+  {"id": "NIGHT", "file": "night.png", "kind": "photo"},
+  {"id": "CABIN", "file": "cabin.png", "kind": "photo"},
+  {"id": "DECK", "file": "deck.png", "kind": "photo"}
+ ],
+ "recreations": ["All four plates are 3D renders made for this film (Blender, CC0 Poly Haven models and skies), not photographs."]
+}

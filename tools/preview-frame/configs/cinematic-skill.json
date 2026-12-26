@@ -1,0 +1,27 @@
+{
+  "skill": "Cinematic Skill",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Make a narrated documentary opening about a ship that sailed home with no one aboard.",
+  "process": {
+    "files": [
+      "script.json",
+      "beats.md",
+      "audio/timing.json",
+      "scene.py",
+      "out/final.mp4"
+    ],
+    "codeTitle": "scene.py",
+    "code": [
+      "# every hit lands on the narrator's word",
+      "film.add(BigText(\"1741\", …, W(1, \"seventeen\") - 0.05, …))",
+      "film.add(Print(\"CABIN\", cx, cy, 3600, rot=1.3, …))",
+      "film.add(Counter(…, 0, L(4) + 0.05, start=31, …))",
+      "film.add(BigText(\"The Vesper Gull\", …, T + 0.30, …))"
+    ],
+    "renderTitle": "Render",
+    "command": "$ python3 render.py --project vesper-gull --size 3840x2160 --out out/final.mp4",
+    "done": "wrote out/final.mp4 (361 frames in 362s)"
+  },
+  "timing": { "typeCps": 50, "hold": 1.5, "workFor": 2.2 }
+}
