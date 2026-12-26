@@ -1,0 +1,22 @@
+{
+  "skill": "Papercraft",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "A pop-up paper scene for our storybook: a hill village wakes at dawn, then the hill stands up and walks.",
+  "process": {
+    "files": ["prints.js", "tortoise.js", "scene.js", "index.html"],
+    "codeTitle": "scene.js",
+    "code": [
+      "// terrace 1, the low road",
+      "house(0, 128, { wall: C.rose, roof: C.navy, smoke: true });",
+      "tower(1, 16, { r: 0.75, h: 2.9, wall: C.rose, roof: C.plum });",
+      "// the hill opens its eyes, stands up and walks",
+      "neck: sm(4.38, 5.3, t), lid: sm(5.1, 5.44, t) …",
+      "H.mixMood('predawn', 'sunrise', k);"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node capture.cjs out/film 1920x1080 30 film",
+    "done": "pieces 983"
+  },
+  "timing": { "typeCps": 42, "hold": 1.6, "workFor": 2.2 }
+}
