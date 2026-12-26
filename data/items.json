@@ -916,5 +916,20 @@
     "installCommand": "git clone https://github.com/juliobsz/skills.git ~/skills-src/juliobsz-skills && git -C ~/skills-src/juliobsz-skills checkout 9532295aa6e0 && cp -R ~/skills-src/juliobsz-skills/awwwards ~/skills-src/juliobsz-skills/jury ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "9532295aa6e02a84225c5f41dcbe81386e8e1ca6"
+  },
+  {
+    "id": "visual-explainer",
+    "title": "Visual Explainer",
+    "repo": "nicobailon/visual-explainer",
+    "path": "plugins/visual-explainer",
+    "description": "Turns code, plans and ideas into animated diagram pages, visual reviews and slide decks that open in your browser.",
+    "about": "You ask Claude to explain something as a picture, such as how a job queue retries failed work, what a code change breaks, or which of two designs to pick. Claude gathers the facts, draws the diagrams and writes one HTML page where the figures lead and the text is short. You can step through a process, click a part to ask about it, and pick options to send back to Claude. It also makes slide decks and, on request, MP4 explainers (these need ffmpeg and Chrome). You get an HTML file that opens in your browser. No key needed; voice-over for videos is optional and uses your own key.",
+    "category": "design",
+    "tags": ["web", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/nicobailon/visual-explainer.git ~/skills-src/visual-explainer && git -C ~/skills-src/visual-explainer checkout 916b21212eac && cp -R ~/skills-src/visual-explainer/plugins/visual-explainer ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "916b21212eac7ed002d00ef5dd12695099775521"
   }
 ]
