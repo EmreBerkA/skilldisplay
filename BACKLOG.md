@@ -72,6 +72,8 @@ Rule for Development skills: the preview explains what the skill does; visuals c
   - Done (2026-12-21 night job): Barley clip as the raw take, 13.75 s to 4 takes, Kinetic doc style, silent output. Emre approved (2026-12-21).
 - [x] 24. MapStage fix: at the end the "Trebia" label in the top right slides away; it looks careless. Fix it and recheck every frame of the ending. Commit `Preview v2: MapStage`.
   - Done (2026-12-21): v2 night job fixed the drifting labels; v3 (interactive) removed the tilted Trebia stamp. Emre approved.
+- [ ] 26. Music Skill v2 (Emre, 2026-12-23): he liked the film, but the self-made Blender background (snow plain, train, aurora) looks low quality. Replace it with a real photo from Poly Haven (an HDRI rendered to a flat 16:9 plate, CC0, credited in the source README), e.g. a night, snow or mountain landscape; no made-up aurora, no self-drawn scenery. Keep the subject, the brief and the part-by-part writing, and keep "Calm and simple": simple, never basic. Commit `Preview v2: Music Skill`.
+
 - [x] 25. Take One v2: Emre felt the skill's potential was not used. It is a visual skill: use everything available (longer, richer film, more scenes and detail, its music and sound tools, Blender where it helps, real assets where reachable) for a detailed, high-quality film. Commit `Preview v2: Take One`.
   - Done (2026-12-21 night job): Blender night skate-deck ad with Poly Haven assets, own score and cues. Emre approved (2026-12-21).
 
