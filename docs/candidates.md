@@ -2361,3 +2361,18 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Three.js Skills teaches the library, Teardown and Cutaway each make one kind of film, Scroll Craft builds scroll pages. This is a full kit from building a lit 3D scene to checking it in Safari and recording it. It overlaps with them in parts; the product reel and the see-through video parts are new here.
 - **Notes:** for a preview: `threejs-scene` or `render-reel` with an invented machine or building, not the author's motor or pavilion. No key needed.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `web`, `animation`, `rendering`; path `skills`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `abb53d2322de84e18c644c4fb43bbddd2cb6ca7e`; install pinned to that commit).
+
+### #101 Lemo Wake: concern, not listed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #184).
+- **Concern in one line:** a careful, well-made skill that turns one still picture into a short loop, but its licence is noncommercial. **Not listed, under the licence rule in `CLAUDE.md`; Emre can overrule (options below).**
+- **Commit:** `f070df8bdf891d792012aabc054582b16e04f759` (lemomo-ai/lemo-wake, main, 2026-10-17, "plugin.json: display name Lemo-Wake"); 428 stars (longlist, not re-checked). Pushed within the last 3 months (72 days). 15 commits since 2026-10-04, one author. One other branch (the film gallery), not reviewed.
+- **Folder:** three Agent Skills in `skills/`: `wake` (makes the loop), `layers` (splits a picture into layers), `upload` (shares a film to the project's gallery). 57 files, 844 KB. No executables, archives or symlinks.
+- **Files read:** In part: `_models.py` (consent and download), `doctor.mjs`, `submit.py` (the upload itself), the licence and sharing parts of the README, the licence header. Searched only: everything else. The review stopped at the licence; it is not a full code review.
+- **License:** CC BY-NC 4.0 for code and text: no commercial use without the author's permission. The same author's Opuscar was rejected in review #38.
+- **API key:** none. Optional local models are downloaded from Hugging Face after a one-time question.
+- **Red flags (security):** none found in what was read. Models are checked by size and SHA-256 before use. No telemetry seen.
+- **Point of attention:** the `upload` skill forks the project with the user's own `gh` login and opens a public pull request with the film under CC BY-NC. The instructions ask for consent on rights and people first.
+- **Compared with listed skills:** Rossark Motion and Animate also bring drawings to life in code. None starts from a finished photo or painting in quite this way.
+- **Options for Emre:** (a) leave it out (recommended); (b) finish the review and list it with a clear "noncommercial only" note; (c) ask the author for an open licence.
+- **Verdict:** concern. Not added to `data/items.json`.
