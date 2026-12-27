@@ -1,0 +1,3 @@
+// logo.svg and the tiny source picture out of the page's last frame, then a render of logo.svg for the overlay
+const { chromium } = require('playwright'), fs = require('fs'); (async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1600, height: 900 } }); p.on('pageerror', (e) => console.log('ERR', e.message)); await p.goto('file://' + process.argv[2] + '/w/logo_motion.html?film'); await p.evaluate(() => window.ready); await p.screenshot({ path: 'w/final.png' });
+  fs.writeFileSync('w/logo.svg', await p.evaluate(() => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="560 100 480 680">${document.querySelector('#logo').innerHTML}</svg>`)); await b.close(); })();

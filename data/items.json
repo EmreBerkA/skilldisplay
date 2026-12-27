@@ -1076,7 +1076,7 @@
     "requiresApiKey": false,
     "dependencies": ["python", "ffmpeg"],
     "installCommand": "git clone https://github.com/nolangz/pixel2motion.git ~/skills-src/pixel2motion && git -C ~/skills-src/pixel2motion checkout ac0077c429d4 && mkdir -p ~/.claude/skills/pixel2motion && git -C ~/skills-src/pixel2motion archive HEAD | tar -x -C ~/.claude/skills/pixel2motion",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "ac0077c429d44b415ad16fe8ab463f892d00d413"
   },
   {

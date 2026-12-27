@@ -1,0 +1,20 @@
+{
+  "skill": "Pixel2Motion",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "The only copy of our logo is this tiny, blurry picture. Make it sharp, and make it move.",
+  "process": {
+    "files": ["logo.svg", "logo_motion.html"],
+    "codeTitle": "logo_motion.html",
+    "code": [
+      "/* the fitted geometry: numbers only, so one shape can become the other … */",
+      "const HULL = [[640,372],[960,372],[960,486],[892,560], …",
+      "const SAIL_A = [[812,344],[812,280],[812,214], …",
+      "      STEAM_A = [[806,346],[742,300],[862,250], …"
+    ],
+    "renderTitle": "Compare the redrawn logo with the picture",
+    "command": "$ python scripts/render_overlay.py logo.svg logo.png --out 01.png …",
+    "done": "IoU=0.9412  src_only=60  render_only=31"
+  },
+  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.2 }
+}
