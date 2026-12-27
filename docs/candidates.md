@@ -2459,3 +2459,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Cinetic is closest: launch films with an idea behind them. This one can start from a website address, and it measures its own result: a script fails the film for corner labels, slide layouts, empty frames or an end card held too long.
 - **Notes:** for a preview: an invented brand with its own small website to capture, silent, with one strong 3D moment.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `branding`; path root; dependencies `nodejs`, `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c`; install pinned to that commit).
+
+
+### #106 Codixel: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #63).
+- **Commit:** `604a9dcbcc4e386bc48188b5f7f49099f5d04db7` (mankidev/codixel, 2026-11-02, "Self-critique, part balance and leaf vein rules"); 341 stars (longlist, not re-checked). Pushed within the last 3 months. 71 commits since 2026-10-31, one author. No tags or other branches.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md` and one drawing library, `core/pixel.js`. 37 files, 23 MB, nearly all README pictures. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`. In part: the README, and the file and PNG functions of `core/pixel.js`. The rest of `pixel.js` was searched only (network, processes, eval, environment, file access). Six README pictures were looked at. No hidden Unicode or HTML comments.
+- **License:** MIT.
+- **Install:** README: a git clone into the skills folder. Our command checks out the reviewed commit and copies only `SKILL.md`, `core` and `LICENSE`. No package manager, hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** Node.js. `ffmpeg` only for long MP4 loops; a background removal tool such as `rembg` only if the user already has one.
+- **API key:** none.
+- **Red flags:** none. The library makes no network calls and starts no processes. It uses only Node's own `fs` and `zlib`, to read a PNG and to write the files it is told to write. No reads of SSH, environment, git config or other credentials.
+- **Points of attention (minor):**
+  - **(1) Rights to the reference picture.** Detailed subjects are made by turning the user's picture into pixels. The skill does not search for one unless asked. If a picture looks like someone else's art and the result will be published, it says once that permission is needed, then follows the user's decision.
+  - **(2) README pictures.** The demos show reference pictures without naming their source. Our install command leaves them out.
+- **Agent text:** clean: work one step at a time, show the result, ask before going on. Text searches for how things move are allowed, photo searches are not. No vendor promotion.
+- **Compared with listed skills:** Sprite Stacking makes 3D-looking sprites from stacked layers, and Agent Sprite Forge needs an image service. This one turns a picture into pixel art, gives it bones, and draws fire, smoke and scenes in code, without a key.
+- **Notes:** for a preview: a full scene drawn in code (river, fire, storm) or our own reference picture brought to life. Do not use the README's pictures.
+- **Verdict:** pass. Added to `data/items.json` (image; tags `animation`, `generation`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `604a9dcbcc4e386bc48188b5f7f49099f5d04db7`; install pinned to that commit).

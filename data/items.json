@@ -1180,5 +1180,19 @@
     "installCommand": "git clone https://github.com/Tejashmakwana/motionmaxxing.git ~/skills-src/motionmaxxing && git -C ~/skills-src/motionmaxxing checkout 8c8ec0f2a6f6 && mkdir -p ~/.claude/skills/motionmaxxing && git -C ~/skills-src/motionmaxxing archive HEAD | tar -x -C ~/.claude/skills/motionmaxxing",
     "previewStatus": "none",
     "reviewedCommit": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c"
+  },
+  {
+    "id": "codixel",
+    "title": "Codixel",
+    "repo": "mankidev/codixel",
+    "description": "Turns a picture into animated pixel art, and draws fire, smoke, water and whole scenes in code.",
+    "about": "You give Claude a picture of a character, creature or vehicle. It removes the background, turns it into clean pixel art, adds bones and animates it, showing you each step before going on. Effects and scenes need no picture: fire, smoke, beams, rivers and forests are drawn in code, with light and movement based on how the real thing behaves. You get a GIF to judge first, then a sprite sheet ready for a game. Use your own pictures, or ones whose licence allows it. No API key needed.",
+    "category": "image",
+    "tags": ["animation", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/mankidev/codixel.git ~/skills-src/codixel && git -C ~/skills-src/codixel checkout 604a9dcbcc4e && mkdir -p ~/.claude/skills/codixel && git -C ~/skills-src/codixel archive HEAD SKILL.md core LICENSE | tar -x -C ~/.claude/skills/codixel",
+    "previewStatus": "none",
+    "reviewedCommit": "604a9dcbcc4e386bc48188b5f7f49099f5d04db7"
   }
 ]
