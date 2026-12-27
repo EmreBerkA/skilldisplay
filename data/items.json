@@ -1136,5 +1136,20 @@
     "installCommand": "git clone https://github.com/nateherkai/scroll-craft.git ~/skills-src/scroll-craft && git -C ~/skills-src/scroll-craft checkout 75d81f74e836 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/scroll-craft/plugins/nateherk-design/skills/scroll-craft ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "75d81f74e83692add18cd7a8a8e078b8a887a579"
+  },
+  {
+    "id": "open-3d-skills",
+    "title": "Open 3D Skills",
+    "repo": "Moh4696/open-3d-skills",
+    "path": "skills",
+    "description": "Nine skills for 3D websites: sunlit scenes built in code, machines that come apart, and fast product reels.",
+    "about": "You ask for a real or invented place, a machine or a product in 3D. Claude collects the real measurements, builds everything in code with Three.js, and lights it with a low sun, soft shadows and night lamps. It can take a machine apart with labels on every part, cut one model into a fast product reel, or let a film play as the visitor scrolls. It then checks the page in Chrome and Safari engines at three screen sizes and records a smooth 60 fps video. No key needed for scenes, exploded views and reels; a few extras use clips from an AI video service you choose.",
+    "category": "3d",
+    "tags": ["web", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/Moh4696/open-3d-skills.git ~/skills-src/open-3d-skills && git -C ~/skills-src/open-3d-skills checkout abb53d2322de && mkdir -p ~/.claude/skills && cp -R ~/skills-src/open-3d-skills/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "abb53d2322de84e18c644c4fb43bbddd2cb6ca7e"
   }
 ]

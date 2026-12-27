@@ -2338,3 +2338,26 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(b) List it with a clear frame.** Only "match the movement of a reference, with your own look", and `about` would say: "Copy movement, not someone's fonts, pictures or code, unless you have the right to." Needs the rest of the code review first.
   - **(c) Ask the author** to add a rights question to `SKILL.md` and drop "steal", then review again.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #100 Open 3D Skills: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #216).
+- **Commit:** `abb53d2322de84e18c644c4fb43bbddd2cb6ca7e` (Moh4696/open-3d-skills, main, 2026-11-30, "Add render-reel: product reels cut through render looks"); 621 stars (longlist, not re-checked). Pushed within the last 3 months (28 days). 5 commits since 2026-10-31, one author, who also made the listed Cinematic Skill. No tags or other branches.
+- **Folder:** `skills/` holds 9 Agent Skills: `threejs-scene`, `exploded-view`, `render-reel`, `scroll-film`, `alpha-cutout`, `cursor-rig`, `motion-assets`, `site-check`, `frame-capture`. Each has a `SKILL.md` and small tools (Python scripts, browser code, two working demos and a starter scene). 74 files, 3.8 MB, mostly README pictures. No executables, archives or symlinks.
+- **Files read:** In full: `install.sh`, `serve.py` (the same file twice), and the `SKILL.md` of `threejs-scene`, `render-reel` and `exploded-view`. Nearly in full (very long lines cut): the other six `SKILL.md`. In part: `record.py` (browser start and recording), the README down to the requirements. Searched only (network, processes, eval, environment, file access, agent-directed text): the other ten Python scripts, the browser code, the references and tests. No hidden Unicode, no HTML comments.
+- **License:** MIT (root `LICENSE`). The scenes and textures are made in code; no third-party models or pictures. No legal doubt.
+- **Install:** README: `npx skills add`, the plugin marketplace, or `curl | bash` with `install.sh`. Our command does not use the script: it checks out the reviewed commit and copies the nine folders. No hooks, MCP server or install scripts in the skills. No npm or PyPI package.
+- **Dependencies:** Python 3.9+ with Playwright, Pillow, NumPy and OpenCV (`requirements.txt`), `ffmpeg`, Chromium and WebKit through Playwright.
+- **API key:** none for the main skills (3D scenes, exploded views, product reels, checking, recording). `cursor-rig` and the clips for `scroll-film` and `alpha-cutout` need pictures or clips from an image or video service of the user's choice; the skills themselves call none. `previewStatus` `none`.
+- **Red flags:** none.
+  - **Network:** the scripts open only the page address they are given. The demos load three.js from jsDelivr at a fixed version (0.169.0), without a hash. No telemetry or uploads.
+  - **Local server:** `serve.py` listens on 127.0.0.1 unless told otherwise.
+  - **Files and processes:** `ffmpeg` and `ffprobe` are started with argument lists. Writes go to the output paths given. The scripts delete nothing outside their own output, as far as searched. `record.py` looks in Playwright's own browser cache for a browser. No reads of credentials, SSH, git config or tokens.
+- **Points of attention (minor):**
+  - **(1) `curl | bash` in the README.** The script itself is clean: it clones the repo, links the skills, skips folders it did not make and can remove its own. But it follows the moving `main`, and the links change with every update. Our command avoids it.
+  - **(2) Very general folder names.** `site-check` or `frame-capture` could clash with other skills of the same name.
+  - **(3) Copying a reel's style.** `render-reel` rebuilds the timing and looks of a reference video. It asks for plain text instead of logos and an "unofficial" line on fan pieces.
+- **Agent text:** clean and careful: show the plan and the cost and wait for a yes before paying for anything, never quote a price from memory, use true specs or say they are invented, report what was not checked. No vendor promotion.
+- **Compared with listed skills:** Three.js Skills teaches the library, Teardown and Cutaway each make one kind of film, Scroll Craft builds scroll pages. This is a full kit from building a lit 3D scene to checking it in Safari and recording it. It overlaps with them in parts; the product reel and the see-through video parts are new here.
+- **Notes:** for a preview: `threejs-scene` or `render-reel` with an invented machine or building, not the author's motor or pavilion. No key needed.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `web`, `animation`, `rendering`; path `skills`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `abb53d2322de84e18c644c4fb43bbddd2cb6ca7e`; install pinned to that commit).
