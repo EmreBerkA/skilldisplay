@@ -1,12 +1,7 @@
 ---
 // @ts-nocheck: checked in its own project, see README
 import Base from '../layouts/Base.astro';
-import Word from '../components/Word.astro';
 ---
-<Base title="No pipe here" description="This page is a silent pipe: nothing speaks at this address. Go back to the Halm organ workshop and start from the lowest note.">
-  <div class="lost">
-    <Word class="lost__word" />
-    <h1 data-split="lines" data-intro>This pipe is silent.</h1>
-    <p>There is no page at this address. <a class="link" href="/">Start again at sixteen feet</a>.</p>
-  </div>
+<Base title="Page not found" description="This page came undone. Go back to Undo, the shoe that comes apart on purpose." word="404" scene="lost">
+  <section class="lost"><h1>This page came undone.</h1><p><a class="pull" href="/"><span>Back to the shoe</span></a></p></section>
 </Base>

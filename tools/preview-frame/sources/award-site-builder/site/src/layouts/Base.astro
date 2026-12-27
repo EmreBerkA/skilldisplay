@@ -1,57 +1,44 @@
 ---
 // @ts-nocheck: checked in its own project, see README
 import { ClientRouter } from 'astro:transitions';
-import { site } from '../data/site';
-import Word from '../components/Word.astro';
+import { site, drop } from '../data/site';
 import '../styles/engine.css';
 import '../styles/site.css';
-interface Props { title?: string; description?: string; image?: string; schema?: Record<string, unknown> }
-const { title, description = site.description, image = '/og.jpg', schema } = Astro.props;
-const home = Astro.url.pathname === '/';
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const og = new URL(image, Astro.site).href;
-const jsonLd = schema ?? { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, email: `mailto:${site.email}`, description: site.description };
-const inOrgans = Astro.url.pathname.startsWith('/organs/');
+interface Props { title?: string; description?: string; word: string; scene: string }
+const { title, description = site.description, word, scene } = Astro.props;
+const path = Astro.url.pathname, full = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+const canonical = new URL(path, Astro.site).href, og = new URL('/og.jpg', Astro.site).href;
+const ld = { '@context': 'https://schema.org', '@type': 'Product', name: 'Undo', brand: { '@type': 'Brand', name: site.name }, description: site.description, image: og, offers: { '@type': 'Offer', price: drop.price, priceCurrency: 'EUR', availability: 'https://schema.org/PreOrder', availabilityStarts: drop.iso } };
 ---
 <!doctype html>
 <html lang="en" transition:animate="none">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#0b0d0d" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content="website" /><meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={fullTitle} /><meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} /><meta property="og:image" content={og} />
-    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} /><meta name="twitter:image" content={og} />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
-    <link rel="preload" href="/fonts/instrument-sans-400_700-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <script is:inline>
-      document.documentElement.classList.add('js');
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
-    </script>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#cc3310" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content={site.name} /><meta property="og:title" content={full} /><meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} /><meta property="og:image" content={og} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={full} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={og} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+    <link rel="preload" href="/fonts/anybody-100_900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
     <ClientRouter fallback="swap" />
   </head>
-  <body>
+  <body data-scene={scene} data-word={word}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div id="gl" transition:persist="gl" aria-hidden="true"></div>
-    <div id="curtain" transition:persist="curtain" aria-hidden="true">{Array.from({ length: 16 }, () => <i class="curtain__pipe" />)}</div>
-    <div id="loader" role="status" aria-label="Loading"><div class="loader__w"><Word class="hero__word" /></div><span hidden data-loader-count></span></div>
-    <header class="top" data-tone-watch>
-      <a class="top__name" href="/" aria-label="Halm, home" aria-current={home ? 'page' : undefined}><Word stems={false} /></a>
+    <div id="stage" transition:persist="stage" aria-hidden="true">
+      <div class="word" data-w={word}>{Array.from({ length: 5 }, (_, i) => <span class="word__s" style={`--i:${i}`}><b>{word}</b></span>)}</div>
+      <img class="still still--stage" src="/stills/hero.webp" width="1600" height="900" alt="" fetchpriority="high" />
+      <canvas class="shoe"></canvas>
+    </div>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <i></i>)}</div>
+    <header class="top">
+      <a class="brand" href="/" aria-label="Bight, home" aria-current={path === '/' ? 'page' : undefined}><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 6h20a5 5 0 0 1 0 10H9" /><path d="M9 1v18" /></svg><span>Bight</span></a>
       <nav aria-label="Main">
-        <a class="speak" href="/#voice"><span data-t="Voice">Voice</span></a>
-        <a class="speak" href="/#organs" aria-current={inOrgans ? 'true' : undefined}><span data-t="Organs">Organs</span></a>
-        <a class="speak" href="/#write"><span data-t="Write to us">Write to us</span></a>
+        <a class="pull" href="/parts/" aria-current={path.startsWith('/parts') ? 'page' : undefined}><span>Parts</span></a>
+        <a class="pull" href="/#colours"><span>Colours</span></a>
+        <a class="pull" href="/#drop"><span>14 Feb</span></a>
       </nav>
     </header>
-    <slot name="fixed" />
     <main id="main" tabindex="-1"><slot /></main>
     <script>
       // @ts-ignore: the engine files come from the skill (see README)

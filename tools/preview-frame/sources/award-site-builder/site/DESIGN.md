@@ -1,36 +1,33 @@
-# Halm: design notes (made with the skill's phases 0 to 2)
+# Undo: design notes (made with the skill's phases 0 to 2)
 
-Brief: "Make a website for Halm, a workshop that builds pipe organs." One line, everything else assumed.
-Audience: churches, concert halls and private players who might commission an organ. Job: earn a letter to the workshop.
-Stack: Astro. A content-only showcase where motion is the product.
+Brief: "Make a drop page for Undo, a sneaker you can take apart." One line, everything else assumed.
+Audience: people who queue for a shoe. Job: show why this one is different, then get the date into their calendar.
+Stack: Astro with three.js. One launch page where motion is the product, and the product is a real 3D object.
 
 ## Three concepts
 | | Idea | Anchor | Signature | O/F/Fe/P |
 |---|---|---|---|---|
-| A. Formal / physics | Every section is half as long as the one above it and an octave higher: 16, 8, 4, 2, 1 | half the pipe, one octave up | scroll the full length of a 16 foot pipe | 5/5/4/1 |
-| B. Name | Halm means stalk: the first pipes were cut reeds. The stems of the name are pipes | the name | the stems of h and l grow | 4/5/5/1 |
-| C. Process | The site is a voicing room: each section starts out of tune and is brought in | voicing | drag to tune | 4/4/3/2 |
+| A. Name and construction | The shoe has no glue, so the page can undo it: pull the lace, five parts float apart, UNDO becomes REDO | five parts, one lace | the scroll takes the shoe apart and laces it up again | 5/5/4/1 |
+| B. Material | The page is one 105 cm lace, threaded through every section | the lace | scroll pulls the lace | 4/4/3/2 |
+| C. Formal | A size chart: the page is set in 12 widths, 36 to 47 | sizes | pick a size, the type changes width | 4/3/5/3 |
 
-Pick A. Steal the growing stems from B for the loader, the hero and the 404.
+Pick A. From C it keeps the width axis: words change width, never size.
+Dropped on the way: a cord running outside the shoe down to the sole. It looked good, but a real shoe is built that way.
 
 ## Concept card
-Idea:        you travel down an organ, and each part is half as long as the last, an octave higher
-Metaphor:    a rank of pipes
-Signature:   the scroll descends a 16 foot pipe front while light moves across the metal (relit in WebGL)
-Emotion:     standing under something very large, in the dark, before it sounds
-Motion verb: speak: things rise from the foot up, like a column of air
-Screenshot:  the name, its two stems running off the top of the screen beside the copper pipes
+Idea:        a shoe you can take apart, so the page takes it apart
+Metaphor:    five layers, one lace
+Signature:   the scroll undoes the shoe, then laces it up again and turns it
+Emotion:     wanting to touch it
+Motion verb: pull: things slide out sideways in bands, left and right in turn, like a lace leaving its eyelets
+Screenshot:  the shoe in front of its own four-letter name
 
 ## System
-Palette: ebony #0b0d0d, tin #d3d8d7, ink on tin #111615, gilt #d8a548 (mouths, focus), felt #6e1317 (one section)
-Type: Instrument Sans only. Width axis at 75 for display, 100 for text. Display sizes halve with the sections.
-Grid: 12 columns, lines at 1, 7, 10. Radius 0. Ease expo.out, 1.0 to 1.4 s, stagger 30 to 60 ms.
+Colour: one hue per colourway, ground, shoe and type. Only the lace steps out of it.
+  Ember #cc3310 / ice lace, Moss #1f5b3c / pink lace, Chalk #cfc9bd / red lace
+Type: Anybody only. The width axis does the work (50 to 125). One word always fills the screen width.
+Bands: five, one per part. The word, the page change and the hovers all slide in them.
+Radius 0. One clock (GSAP). Idle: the shoe breathes and turns a little.
+Light: one softbox from upper left and a sampled dome, drawn several times per frame and averaged.
 
-16  400svh  scene, one viewport travelling down the pipe front
- 8  200svh  sticky image right, one paragraph at a time left
- 4  100svh  tin field: index list above, one pipe front below that rebuilds itself per organ
- 2   50svh  red bench, 49 pipes you can play
- 1   25svh  one line of contact
-
-Genericness test: the first plan had a photo hero and three cards. Cut both. No counters, no eyebrow labels,
-no cursor follower. Dark ground and one accent is a default, so the ground is a real picture and the page goes light at 4.
+Genericness test: the first plan had a specification table and three cards. Cut both. No counters, no eyebrow labels, no cursor follower.

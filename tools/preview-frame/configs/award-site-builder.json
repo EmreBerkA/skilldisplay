@@ -2,20 +2,20 @@
   "skill": "Award Site Builder",
   "meta": "Claude skill · Design",
   "color": "#d0659c",
-  "request": "Make a website for Halm, a workshop that builds pipe organs.",
+  "request": "Make a drop page for Undo, a sneaker you can take apart.",
   "process": {
     "files": [
       "DESIGN.md",
       "src/pages/index.astro",
-      "src/engine/gl/relight.ts",
-      "public/light/forest.webp"
+      "src/shoe/geometry.ts",
+      "src/motion/setup.ts"
     ],
     "codeTitle": "DESIGN.md, the one idea",
     "code": [
-      "Idea:        each part is half as long as the last,",
-      "             an octave higher",
-      "Signature:   the scroll descends a 16 foot pipe front",
-      "Motion verb: speak: things rise from the foot up"
+      "Idea:        a shoe you can take apart,",
+      "             so the page takes it apart",
+      "Signature:   the scroll undoes the shoe, then laces it up",
+      "Motion verb: pull: things slide out sideways in bands"
     ],
     "renderTitle": "Check",
     "command": "$ node jury/scripts/audit.mjs http://127.0.0.1:4400/",
