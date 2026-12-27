@@ -1209,5 +1209,19 @@
     "installCommand": "git clone https://github.com/lovisdotio/motion2code.git ~/skills-src/motion2code && git -C ~/skills-src/motion2code checkout 0f0032889976 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motion2code/skills/motion2code ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "0f003288997604487df04c1b7a0586900d3e36bb"
+  },
+  {
+    "id": "machine",
+    "title": "Machine",
+    "repo": "airsuphq/machine-skill",
+    "description": "Turns one line into a realistic 3D machine that runs on real physics, opens up and can be broken.",
+    "about": "You name a machine: a jet engine, a mechanical watch, a pump. Claude builds it part by part at its real size, in real materials, on a studio set. A small physics model moves everything and works out the numbers you see. You can turn it, drive it with a slider, cut it open, take it apart, or break it and watch what fails. You get one web page and, if you want, a film of about 28 seconds. The numbers are a simplified model, not engineering proof. No API key needed.",
+    "category": "3d",
+    "tags": ["animation", "rendering", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg"],
+    "installCommand": "git clone https://github.com/AirsupHQ/machine-skill.git ~/skills-src/machine-skill && git -C ~/skills-src/machine-skill checkout e0bd066ac5be && mkdir -p ~/.claude/skills/machine && git -C ~/skills-src/machine-skill archive HEAD SKILL.md LICENSE package.json kit references scripts examples | tar -x -C ~/.claude/skills/machine",
+    "previewStatus": "none",
+    "reviewedCommit": "e0bd066ac5beaf48512935de2fc0f0e55636853a"
   }
 ]

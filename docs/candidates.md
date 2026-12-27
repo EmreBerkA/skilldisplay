@@ -2502,3 +2502,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** none does this. Pixel2Motion starts from a still logo; this one starts from a finished video and rebuilds it as editable code. Unlike Reanimate (#99, waiting for Emre), it takes a video file and does not copy animations or files from other people's sites.
 - **Notes:** for a preview: our own flat clip on the left, the rebuilt code version on the right, then one colour and one word changed.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `conversion`, `animation`, `web`; path `skills/motion2code`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `0f003288997604487df04c1b7a0586900d3e36bb`; install pinned to that commit).
+
+
+### #108 Machine: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #230).
+- **Commit:** `e0bd066ac5beaf48512935de2fc0f0e55636853a` (airsuphq/machine-skill, 2026-10-13, "Refinery examples for plant training"); 781 stars (longlist, not re-checked). Pushed within the last 3 months (76 days). 8 commits over two days, one author.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, a 3D runtime (`kit/lab-kit.js`), a page template, physics recipes, four example machines, and scripts for screenshots and films. 53 files, 11 MB, mostly pictures. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `inline.mjs`, `serve.mjs`, `guard.mjs`, `LAUNCH.md`. In part: the README, the music and encoding part of `record.mjs`. Searched only (network, processes, eval, environment, file access, agent-directed text): `lab-kit.js`, the other scripts, examples, film pages and the solver reference. No hidden Unicode.
+- **License:** MIT (Airsup). three.js is MIT, the fonts are OFL, FreePD music is CC0.
+- **Install:** README: `npx skills add` or a git clone, both newest version. Our command checks out the reviewed commit and copies only the parts the skill uses. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** Node.js 18+, `ffmpeg`, and Playwright with Chromium for screenshots and films (installed by the user, version not pinned). A computer with a real graphics card for smooth pages.
+- **API key:** none.
+- **Red flags:** none.
+  - **Network:** finished pages load three.js 0.170.0 (fixed version) from jsDelivr, fonts from Google, and light pictures from Poly Haven. `record.mjs` downloads a music track from archive.org only when asked with `--music freepd:…`, and keeps it in `~/.cache/machine-skill`. No telemetry.
+  - **Files and processes:** `ffmpeg` and `ffprobe` are started with argument lists. The only delete is the silent copy of the film it just made. The small web server listens on 127.0.0.1 only. `shot.mjs` runs JavaScript given on the command line inside the page; that is its purpose. No reads of SSH, git config or other credentials.
+- **Points of attention (minor):**
+  - **(1) The numbers are a small model, not engineering proof.** The skill says so, compares the result with public figures and shows the equations. Do not use it for safety decisions.
+  - **(2) Company project.** Airsup sells factory software and links its site in the README. The skill text and the made pages do not promote it.
+- **Agent text:** clean: every number must come from the calculation, simplifications are named, and the agent looks at its own pictures at least four times.
+- **Compared with listed skills:** Anatomy and Diorama explain things as drawn or miniature scenes, and Cutaway takes an object apart from a picture. This one calculates how the machine runs: thrust, torque and flow drive the motion, and "break it" shows what fails.
+- **Notes:** for a preview: one machine people know but never see inside, such as a mechanical watch or a steam engine: it runs, opens, comes apart. No real brand on it.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `animation`, `rendering`, `web`; path root; dependencies `nodejs`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `e0bd066ac5beaf48512935de2fc0f0e55636853a`; install pinned to that commit).
