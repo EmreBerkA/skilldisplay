@@ -1,0 +1,21 @@
+{
+  "skill": "Motion2Code",
+  "meta": "Claude skill · Motion",
+  "color": "#e4572e",
+  "request": "This weather clip promises sun, and the forecast just changed. Rebuild the video as code, so I can fix it.",
+  "process": {
+    "files": ["study/sheet.png", "study/frames/", "diff/sheet.png", "forecast.html"],
+    "codeTitle": "forecast.html",
+    "code": [
+      "const weather = \"sunny\";   // \"sunny\" | \"rain\"",
+      "",
+      "const tl = gsap.timeline({ paused: true, repeat: -1 });",
+      "tl.to(sun, { a: 72, duration: DUR }, 0);",
+      "window.anim = { tl, duration: DUR, seek(t) { … } };"
+    ],
+    "renderTitle": "Check against the video",
+    "command": "$ python3 scripts/check_anim.py forecast.html --runtime",
+    "done": "[ok]  duration=8  seam_end=0.0  determinism=0.0"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}

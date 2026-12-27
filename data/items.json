@@ -1207,7 +1207,7 @@
     "requiresApiKey": false,
     "dependencies": ["python", "ffmpeg"],
     "installCommand": "git clone https://github.com/lovisdotio/motion2code.git ~/skills-src/motion2code && git -C ~/skills-src/motion2code checkout 0f0032889976 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motion2code/skills/motion2code ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "0f003288997604487df04c1b7a0586900d3e36bb"
   },
   {

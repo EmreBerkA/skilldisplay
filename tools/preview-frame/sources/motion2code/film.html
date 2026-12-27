@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face { font-family: Mono; src: url(mono.woff2) } html, body { margin: 0; background: #000; overflow: hidden } .l { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0 }
+.bar { position: absolute; top: 0; width: 5px; height: 1080px; background: #F6EBD2 }
+#slab { position: absolute; left: 84px; top: 924px; height: 104px; background: #14141C; color: #F6EBD2; font: 60px/104px Mono; white-space: pre; overflow: hidden; box-sizing: border-box; padding: 0 34px } #slab b { font-weight: 400; color: #F9B233 } #slab i { display: inline-block; width: 5px; height: 62px; margin: 0 0 -10px 3px; background: #F6EBD2 }
+</style><img class="l" id="src"><iframe class="l" id="wire" src="index.html?external=1"></iframe><iframe class="l" id="code" src="index.html?external=1"></iframe><div class="bar" id="b1"></div><div class="bar" id="b2"></div><div id="slab"></div>
+<script>
+const $ = (i) => document.getElementById(i), cl = (x) => Math.max(0, Math.min(1, x)), io = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, NS = 'http://www.w3.org/2000/svg';
+const LIT = { '#20304a': '#9DBDF0', '#14141c': '#9DBDF0', '#2c4163': '#9DBDF0', '#18253a': '#5D7BAA', '#6e3519': '#D08C5C', '#44535f': '#7F93A6', '#5a6b7c': '#B5C6D8' };
+const hex = (c) => { const m = c.match(/^rgba?\((\d+)\D+(\d+)\D+(\d+)/); return m ? '#' + [1, 2, 3].map((i) => (+m[i]).toString(16).padStart(2, '0')).join('') : c.toLowerCase(); };
+let wd, over;
+function wireInit() {
+  wd = $('wire').contentDocument; over = wd.createElementNS(NS, 'g'); wd.getElementById('stage').append(over);
+  const st = wd.createElement('style'); st.textContent = '#stage *{vector-effect:non-scaling-stroke} body{background:#11151E!important}'; wd.head.append(st); wd.getElementById('sky').style.fill = '#11151E';
+}
+function wireDraw(x0, x1) {
+  let g = '', h = '';
+  for (const e of wd.querySelectorAll('#stage path, #stage circle, #stage rect, #stage text')) {
+    if (e.closest('defs') || e.id === 'sky' || over.contains(e)) continue; const ln = e.classList.contains('ln') || e.closest('.ln');
+    let c = hex((ln ? e.getAttribute('stroke') : e.getAttribute('fill') || e.closest('[fill]')?.getAttribute('fill')) || '#F6EBD2'); c = LIT[c] || c; e.style.fill = 'none'; e.style.stroke = c; e.style.strokeWidth = ln ? 4 : 3; if (e.closest('#rain') || e.closest('#cloud') || e.closest('#dBrolly')) { e.style.display = 'none'; continue; }
+    if (e.tagName !== 'path') continue; const m = e.getCTM(), big = e.closest('#man,#dog') || e.id.startsWith('hills'); const pt = (x, y) => [(m.a * x + m.c * y + m.e).toFixed(1), (m.b * x + m.d * y + m.f).toFixed(1)];
+    const box = e.getBoundingClientRect(); if (box.right < 0 || box.left > 1920) continue; const t = e.getAttribute('d').trim().split(/\s+/); let i = 0, p = [0, 0];
+    while (i < t.length) { const k = { M: 2, L: 2, Q: 4, C: 6, Z: 0 }[t[i]], a = t.slice(i + 1, i + 1 + k).map(Number); if (k) { const q = pt(a[k - 2], a[k - 1]); if (k === 6 && big) { const u = pt(a[0], a[1]), v = pt(a[2], a[3]); h += `M${p}L${u}M${q}L${v}`; g += `<circle cx="${u[0]}" cy="${u[1]}" r="3.6" fill="#F6EBD2"/><circle cx="${v[0]}" cy="${v[1]}" r="3.6" fill="#F6EBD2"/>`; } g += `<rect x="${q[0] - 5}" y="${q[1] - 5}" width="10" height="10" fill="#11151E" stroke="#F6EBD2" stroke-width="2.5"/>`; p = q; } i += 1 + k; }
+  }
+  over.innerHTML = `<path d="${h}" fill="none" stroke="#F6EBD2" stroke-opacity=".45" stroke-width="1.6"/>` + g;
+}
+const F = { w0: 70, w1: 108, c0: 112, c1: 146, del: 172, type: 186, go: 202, chg: 66 };
+window.frameAt = async (f) => {
+  const t = (f / 30) % 8; const im = $('src'); im.src = `s/${String(f % 240 + 1).padStart(4, '0')}.png`; await im.decode();
+  const a = 1925 * io((f - F.w0) / (F.w1 - F.w0)), b = 1925 * io((f - F.c0) / (F.c1 - F.c0));
+  $('wire').style.visibility = a > 0 && b < 1920 ? 'visible' : 'hidden'; $('wire').style.clipPath = `inset(0 ${Math.max(0, 1920 - a)}px 0 ${b}px)`; $('code').style.visibility = b > 0 ? 'visible' : 'hidden'; $('code').style.clipPath = `inset(0 ${Math.max(0, 1920 - b)}px 0 0)`;
+  $('b1').style.left = a - 5 + 'px'; $('b2').style.left = b - 5 + 'px'; $('b1').style.visibility = a > 0 && a < 1925 ? 'visible' : 'hidden'; $('b2').style.visibility = b > 0 && b < 1925 ? 'visible' : 'hidden';
+  if (a > 0 && b < 1920) { const w = $('wire').contentWindow; w.anim.change(0); w.anim.seek(t); wireDraw(); }
+  const c = $('code').contentWindow; c.anim.change(cl((f - F.go) / F.chg)); c.anim.seek(t);
+  const cur = f % 30 < 18 || (f > F.del - 4 && f < F.go) ? '<i></i>' : '<i style="opacity:0"></i>'; let s;
+  if (f < F.w0 + 4) s = 'forecast.mp4'; else if (f < F.c0) s = 'forecast.svg'.slice(0, 9) + '<b>html</b>'.replace('html', 'html'.slice(0, Math.max(0, Math.floor((f - F.w0 - 6) / 2)))); else {
+    const w = f < F.del ? 'sunny' : f < F.type ? 'sunny'.slice(0, Math.max(0, 5 - Math.floor((f - F.del) / 2))) : 'rain'.slice(0, Math.floor((f - F.type) / 3) + 1); const line = 'weather = '; s = line + `<b>"${w}${f >= F.del - 12 && f < F.go + 6 ? cur : ''}"</b>`; if (f < F.c0 + 16) s = line.slice(0, f - F.c0 + 1); }
+  $('slab').style.boxShadow = a > 84 && b < 700 ? '0 0 0 3px #F6EBD2' : 'none'; $('slab').innerHTML = s; $('slab').style.width = f < F.c0 ? '500px' : 500 + 206 * io((f - F.c0) / 10) + 'px';
+};
+addEventListener('load', async () => { await document.fonts.load('60px Mono'); const t = setInterval(() => { if (['wire', 'code'].every((i) => $(i).contentDocument.documentElement.dataset.ready)) { clearInterval(t); wireInit(); window.ready = 1; } }, 50); });
+</script>

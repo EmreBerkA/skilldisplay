@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tomorrow's weather</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: Jost; font-weight: 800; src: url(jost-latin-800-normal.woff2) }
+  @font-face { font-family: Jost; font-weight: 600; src: url(jost-latin-600-normal.woff2) }
+  html, body { margin: 0; height: 100%; background: #F4E4BE; overflow: hidden }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+  text { font-family: Jost, sans-serif; font-weight: 800 }
+  .ln { fill: none; stroke-linecap: round; stroke-linejoin: round }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="frame"><rect width="1920" height="1080"/></clipPath><clipPath id="slot"><rect x="90" y="150" width="860" height="196"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+    <rect id="sky" width="1920" height="1080"/>
+    <g id="sun"><g id="rays"></g><circle id="disc" r="262"/></g>
+    <g id="rain" class="ln" stroke-width="7"></g>
+    <path id="hillsFar"/><path id="hillsNear"/>
+    <g id="town"></g>
+    <rect id="ground" y="884" width="1920" height="196"/><g id="kerb"></g>
+    <g id="cloud"></g>
+    <g id="dog">
+      <path id="dTail" class="ln" stroke-width="17"/><g id="dFar"></g>
+      <path id="dBody" d="M -128 -112 C -160 -112 -168 -60 -140 -46 C -90 -36 40 -34 104 -50 C 140 -62 140 -122 104 -122 C 60 -122 -80 -116 -128 -112 Z"/>
+      <g id="dNear"></g>
+      <g id="dBrolly" transform="translate(-6 -112)"><path class="ln pole" d="M 0 4 L 0 -150" stroke-width="8"/><path class="can" d="M 0 -196 C -92 -190 -150 -140 -158 -84 C -134 -106 -76 -106 -53 -84 C -36 -106 36 -106 53 -84 C 76 -106 134 -106 158 -84 C 150 -140 92 -190 0 -196 Z"/><path class="ln pole" d="M 0 -196 L 0 -212" stroke-width="8"/></g>
+      <g id="dHead"><path d="M -34 18 C -40 -40 -14 -72 26 -72 C 58 -72 66 -48 88 -42 L 136 -32 C 154 -28 152 0 134 4 C 100 12 70 10 48 14 C 30 22 10 40 -6 44 Z"/><circle id="dNose" cx="143" cy="-24" r="13"/><circle id="dEye" cx="52" cy="-38" r="6.5"/><path id="dEar" d="M 10 -62 C -22 -62 -34 -22 -30 18 C -28 40 6 38 14 16 C 22 -8 34 -44 10 -62 Z"/></g>
+      <path id="dCollar" class="ln" d="M 78 -128 L 112 -92" stroke-width="13"/>
+    </g>
+    <path id="lead" class="ln" stroke-width="6"/>
+    <g id="man">
+      <path id="armFar" class="ln" stroke-width="42"/>
+      <path id="legFar" class="ln" stroke-width="46"/><path id="shoeFar" d="M -24 0 C -26 -30 -4 -38 18 -30 L 52 -18 C 68 -12 66 0 58 0 Z"/>
+      <path id="legNear" class="ln" stroke-width="46"/><path id="shoeNear" d="M -24 0 C -26 -30 -4 -38 18 -30 L 52 -18 C 68 -12 66 0 58 0 Z"/>
+      <g id="torso">
+        <path id="coat" d="M -44 -300 C -74 -292 -82 -240 -88 -160 L -112 66 C -60 84 60 84 104 66 L 70 -170 C 66 -250 62 -292 34 -300 Z"/>
+        <path id="scarf" d="M -48 -312 C -20 -296 20 -296 46 -314 L 48 -284 C 20 -266 -24 -266 -50 -284 Z"/><path id="scarfTail" d="M -40 -300 L -152 -286 L -146 -250 L -38 -272 Z"/>
+        <g id="head"><path id="face" d="M -44 -396 L 50 -396 L 50 -372 L 76 -352 L 52 -344 C 52 -308 26 -296 0 -296 C -30 -296 -44 -318 -44 -350 Z"/><path id="tache" d="M 22 -336 C 36 -350 58 -348 74 -332 C 56 -326 36 -324 22 -336 Z"/><circle id="eye" cx="34" cy="-366" r="6.5"/>
+          <path id="hat" d="M -84 -388 C -62 -402 -48 -400 -46 -402 C -44 -470 -30 -478 4 -470 C 38 -480 52 -466 52 -402 C 60 -400 82 -400 92 -386 C 60 -376 -52 -376 -84 -388 Z"/><path id="band" d="M -47 -416 L 53 -416 L 53 -398 L -47 -398 Z"/></g>
+      </g>
+      <g id="brolly"><path class="ln pole" d="M 0 26 C 0 54 30 54 30 30 M 0 26 L 0 -268" stroke-width="11"/><path id="canopy" class="can"/><path class="ln pole" d="M 0 -300 L 0 -326" stroke-width="10"/></g>
+      <path id="armNear" class="ln" stroke-width="46"/><circle id="hand" r="23"/>
+    </g>
+    <text id="small" x="118" y="140" style="font-weight:600" font-size="50" letter-spacing="9">TOMORROW</text>
+    <g id="word" clip-path="url(#slot)" font-size="196"></g>
+  </g>
+</svg>
+<script src="gsap.min.js"></script>
+<script>
+(() => {
+// ------------------------------------------------------------------ change this word
+const weather = "sunny";            // "sunny" | "rain"
+// ------------------------------------------------------------------ palette sampled from the clip, one row per weather
+const SKY = {
+  sunny: { sky: '#A9D8CF', far: '#7DBBA4', near: '#4E9A82', town: '#F6EBD2', roof: '#D9583B', ground: '#F4E4BE', kerb: '#DDC48E', word: '#20304A' },
+  rain:  { sky: '#54708A', far: '#46647A', near: '#355266', town: '#B9C4C6', roof: '#8E4A42', ground: '#8FA0A6', kerb: '#6F838C', word: '#F6EBD2' }
+};
+const INK = '#20304A', RED = '#E4572E', SUN = '#F9B233', SKIN = '#F2C199', TAN = '#A85A32', DARK = '#6E3519', CREAM = '#F6EBD2';
+const DUR = 8, SPEED = 360, NS = 'http://www.w3.org/2000/svg', $ = (id) => document.getElementById(id);
+const add = (p, n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
+const lerp = (a, b, k) => a + (b - a) * k, cl = (x) => Math.max(0, Math.min(1, x)), S = Math.sin, PI = Math.PI, f1 = (x) => +x.toFixed(1);
+const back = (x) => { x = cl(x) - 1; return 1 + 2.7 * x * x * x + 1.7 * x * x; }, io = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+const mix = (k) => (n) => gsap.utils.interpolate(SKY.sunny[n], SKY.rain[n], k);
+let K = weather === 'rain' ? 1 : 0;   // 0 = sunny, 1 = rain, between = the change
+
+// ------------------------------------------------------------------ shapes
+for (let i = 0; i < 20; i++) add($('rays'), 'path', { d: i % 2 ? 'M -17 -306 L 17 -306 L 0 -372 Z' : 'M -25 -306 L 25 -306 L 0 -430 Z', transform: `rotate(${i * 18})`, fill: SUN });
+$('disc').setAttribute('fill', RED);
+const hills = (id, base, amp, w) => { let d = `M ${-w} 1080 L ${-w} ${base}`; for (let x = -w; x < 1920 + w; x += w) { const h = w / 2, c = h * .45; d += ` C ${-0 + x + c} ${base} ${x + h - c} ${base - amp} ${x + h} ${base - amp} C ${x + h + c} ${base - amp} ${x + w - c} ${base} ${x + w} ${base}`; } $(id).setAttribute('d', d + ' L 1920 1080 Z'.replace('1920', 1920 + w)); };
+hills('hillsFar', 800, 150, 960); hills('hillsNear', 850, 84, 720);
+const HOUSE = [[150, 120, 150], [330, 90, 210], [980, 170, 120], [1500, 100, 170], [1640, 130, 130], [2330, 100, 200], [2470, 150, 130]], TREE = [[620, 1], [760, .8], [1250, 1.1], [1980, .9], [2110, 1.15], [2720, 1]];
+const town = [], H = [];
+for (const o of [0, 2880]) {
+  for (const [x, w, h] of HOUSE) { const g = add($('town'), 'g', { 'data-x': x + o }); H.push([add(g, 'rect', { x: 0, y: 884 - h, width: w, height: h }), 'town'], [add(g, 'path', { d: `M -14 ${884 - h} L ${w / 2} ${884 - h - 74} L ${w + 14} ${884 - h} Z` }), 'roof']); add(g, 'rect', { x: w / 2 - 16, y: 884 - h + 30, width: 32, height: 40, fill: INK }); town.push([g, x + o]); }
+  for (const [x, s] of TREE) { const g = add($('town'), 'g', {}); add(g, 'path', { d: `M 0 884 L 0 ${884 - 130 * s}`, class: 'ln', stroke: DARK, 'stroke-width': 11 }); H.push([add(g, 'path', { d: `M 0 ${884 - 270 * s} C ${50 * s} ${884 - 270 * s} ${58 * s} ${884 - 80 * s} 0 ${884 - 80 * s} C ${-58 * s} ${884 - 80 * s} ${-50 * s} ${884 - 270 * s} 0 ${884 - 270 * s} Z` }), 'near']); town.push([g, x + o]); }
+}
+const kerb = []; for (let i = 0; i < 18; i++) kerb.push(add($('kerb'), 'rect', { y: 1004, width: 84, height: 12 }));
+const cloudG = $('cloud'), CL = []; for (const [x, y, r] of [[-560, 0, 120], [-400, -40, 170], [-160, 6, 190], [80, -30, 210], [330, 8, 180], [540, -20, 150], [700, 10, 110]]) CL.push(add(cloudG, 'circle', { cx: x, cy: y, r, fill: '#DCE4E2' }));
+const drops = []; for (let i = 0; i < 90; i++) drops.push([add($('rain'), 'path', { d: 'M 0 0 L -13 58', stroke: '#CFE3E6' }), (i * 733.7) % 2100, (i * 419.3) % 1180, 3 + i % 2]);
+const words = { sunny: [], rain: [] };
+const M = document.createElement('canvas').getContext('2d');
+const lay = () => { M.font = '800 196px Jost'; for (const [w, s] of [['sunny', 'SUNNY'], ['rain', 'RAIN']]) [...s].forEach((ch, i) => { const e = add($('word'), 'text', { x: 108 + M.measureText(s.slice(0, i)).width, y: 330 }); e.textContent = ch; words[w].push(e); }); };
+const paint = (sel, c, a = 'fill') => document.querySelectorAll(sel).forEach((e) => e.setAttribute(a, c));
+paint('#coat,#hat', INK); paint('#armNear', '#2C4163', 'stroke'); paint('#armFar', '#18253A', 'stroke'); paint('#legNear', '#5A6B7C', 'stroke'); paint('#legFar', '#44535F', 'stroke'); paint('#shoeNear,#shoeFar,#eye,#dEye,#dNose', '#14141C'); paint('#scarf,#band', SUN); paint('#scarfTail', '#E09A1C'); paint('#face,#hand', SKIN); paint('#tache', DARK);
+paint('.pole', '#14141C', 'stroke'); paint('.can', RED); paint('#dBrolly .can', SUN); paint('#dBody,#dHead path', TAN); paint('#dEar', DARK); paint('#dTail', TAN, 'stroke'); paint('#dCollar,#lead', RED, 'stroke'); $('rays').parentNode.setAttribute('transform', 'translate(1200 500)');
+
+// ------------------------------------------------------------------ one timeline: the sun turns, the word bounces
+const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'none' } });
+const sun = { a: 0 }, hop = [0, 1, 2, 3, 4].map(() => ({ y: 0 }));
+tl.to(sun, { a: 72, duration: DUR }, 0);
+hop.forEach((h, i) => { for (const at of [2, 6]) tl.to(h, { y: -34, duration: .22, ease: 'power2.out' }, at + i * .09).to(h, { y: 0, duration: .4, ease: 'bounce.out' }, at + .22 + i * .09); });
+tl.set({}, {}, DUR);
+
+// ------------------------------------------------------------------ the walk: a pure function of t
+const foot = (p, A, up) => { p = ((p % 1) + 1) % 1; if (p < .5) return [A - 4 * A * p, 0, 0]; const q = (p - .5) * 2, e = q * q * (3 - 2 * q); return [-A + 2 * A * e, -up * S(PI * q), 26 * S(2 * PI * q) * (q < .5 ? 1 : .8)]; };
+const leg = (hx, hy, fx, fy, l) => { const dx = fx - hx, dy = fy - hy, d = Math.min(Math.hypot(dx, dy), 2 * l - .5), a = Math.atan2(dy, dx) - Math.acos(d / 2 / l); return `M ${f1(hx)} ${f1(hy)} L ${f1(hx + l * Math.cos(a))} ${f1(hy + l * S(a))} L ${f1(fx)} ${f1(fy)}`; };
+const DL = []; for (const [g, c] of [['dFar', DARK], ['dNear', TAN]]) for (const x of [-116, 92]) DL.push([add($(g), 'path', { class: 'ln', stroke: c, 'stroke-width': 25 }), x, g === 'dFar' ? .5 : 0]);
+const T = (id, x, y, r = 0, s = '') => (typeof id === 'string' ? $(id) : id).setAttribute('transform', `translate(${f1(x)} ${f1(y)}) rotate(${f1(r)}) ${s}`);
+
+function draw(t) {
+  const c = mix(io(K * 1.6)), k = K;
+  for (const [id, n] of [['sky', 'sky'], ['hillsFar', 'far'], ['hillsNear', 'near'], ['ground', 'ground'], ['small', 'word']]) $(id).setAttribute('fill', c(n));
+  const cs = { town: c('town'), roof: c('roof'), near: c('near'), kerb: c('kerb'), word: c('word') };
+  T('sun', 1200, 500 + 760 * io(k * 1.5), 0); T('rays', 0, 0, sun.a);
+  $('hillsFar').setAttribute('transform', `translate(${f1(-(t * 120) % 960)} 0)`); $('hillsNear').setAttribute('transform', `translate(${f1(-(t * 180) % 720)} 0)`);
+  for (const [g, x] of town) { let X = ((x - t * SPEED + 400) % 5760 + 5760) % 5760 - 400; T(g, X, 0); } for (const [e, n] of H) e.setAttribute('fill', cs[n]);
+  kerb.forEach((e, i) => { e.setAttribute('x', f1(((i * 120 - t * SPEED + 120) % 2160 + 2160) % 2160 - 120)); e.setAttribute('fill', cs.kerb); });
+  T(cloudG, lerp(2900, 1420, io(k * 1.25)) + 14 * S(t * PI / 2), 70);
+  $('rain').setAttribute('opacity', cl((k - .45) * 4)); for (const [e, x, y, n] of drops) { const yy = (y + t * n * 1180 / 2) % 1180; T(e, x - yy * .22, yy - 80); }
+  words.sunny.forEach((e, i) => { T(e, 0, hop[i].y + 230 * io(k * 2.4 - i * .1)); e.setAttribute('fill', cs.word); }); words.rain.forEach((e, i) => { T(e, 0, hop[i].y - 230 * (1 - back(k * 2.1 - .75 - i * .1))); e.setAttribute('fill', cs.word); });
+  // man
+  const G = 938, mx = 1130, bob = 7 * Math.cos(4 * PI * t), hy = G - 236 + bob; T('man', mx, 0);
+  for (const [n, o] of [['Near', 0], ['Far', .5]]) { const [x, y, r] = foot(t + o, 90, 64), ay = G - 22 + y; $('leg' + n).setAttribute('d', leg(-4, hy, x - 4, ay, 122)); T('shoe' + n, x - 2, G + y, r); }
+  T('torso', 0, hy, 1.5 + 1.2 * S(4 * PI * t)); T('scarfTail', 0, 0, 0, `skewY(${f1(7 * S(4 * PI * t + 1))})`);
+  const sw = S(2 * PI * t + PI), up = io(k * 2.2 - .35), open = back(k * 2.6 - 1.35), shx = -2, shy = hy - 248;
+  const hx = lerp(56 + 34 * sw, 92, up), hY = lerp(hy - 44 - 10 * Math.abs(sw), hy - 226, up), ex = lerp(-14 + 14 * sw, 66, up), ey = lerp(hy - 138, hy - 150, up);
+  $('armNear').setAttribute('d', `M ${shx} ${f1(shy)} Q ${f1(ex)} ${f1(ey)} ${f1(hx)} ${f1(hY)}`); T('hand', hx, hY);
+  T('brolly', hx, hY, lerp(168 + 14 * sw, -3 + 1.5 * S(2 * PI * t), up), `scale(${f1(lerp(.8, 1.06, up) * 10) / 10})`);
+  const o = lerp(.07, 1, cl(open) + (open > 1 ? open - 1 : 0)), w = 262 * o, y0 = lerp(-60, -168, cl(open)), r = 34 * cl(open);
+  $('canopy').setAttribute('d', `M 0 -300 C ${f1(-w * .58)} -296 ${f1(-w * .95)} ${f1(y0 - 76)} ${f1(-w)} ${f1(y0)} C ${f1(-w * .84)} ${f1(y0 - r)} ${f1(-w * .5)} ${f1(y0 - r)} ${f1(-w * .34)} ${f1(y0)} C ${f1(-w * .2)} ${f1(y0 - r)} ${f1(w * .2)} ${f1(y0 - r)} ${f1(w * .34)} ${f1(y0)} C ${f1(w * .5)} ${f1(y0 - r)} ${f1(w * .84)} ${f1(y0 - r)} ${f1(w)} ${f1(y0)} C ${f1(w * .95)} ${f1(y0 - 76)} ${f1(w * .58)} -296 0 -300 Z`);
+  // dog
+  const dx = 1580 + 10 * S(PI * t / 2), dy = G + 26 + 4 * Math.cos(8 * PI * t); T('dog', dx, dy, S(4 * PI * t));
+  for (const [e, x, o] of DL) { const [a, b] = foot(t * 2 + o + (x > 0 ? .25 : 0), 45, 26); e.setAttribute('d', `M ${x} -62 L ${f1(x + a * .5)} -34 L ${f1(x + a)} ${f1(-12 + b)} L ${f1(x + a + 14)} ${f1(-12 + b)}`); }
+  T('dHead', 122, -128, -8 + 4 * S(4 * PI * t + .6)); T('dEar', 0, 0, 5 * S(4 * PI * t)); const wag = 26 * S(8 * PI * t); $('dTail').setAttribute('d', `M -140 -92 Q ${-196} -112 ${f1(-204 + wag * .5)} ${f1(-176 + Math.abs(wag) * .3)}`);
+  const db = back(k * 2.6 - 1.5); T('dBrolly', -6, -112, -4 + 2 * S(4 * PI * t), `scale(${f1(Math.max(0, db) * 100) / 100})`); $('dBrolly').setAttribute('visibility', db > .01 ? 'visible' : 'hidden');
+  const lx = mx + 34, ly = hy - 90, cx = dx + 94, cy = dy - 112; $('lead').setAttribute('d', `M ${f1(lx)} ${f1(ly)} Q ${f1((lx + cx) / 2 - 20)} ${f1(cy + 60 + 8 * S(4 * PI * t))} ${f1(cx)} ${f1(cy)}`); $('armFar').setAttribute('d', `M 6 ${f1(shy + 10)} Q 52 ${f1(hy - 170)} 34 ${f1(ly)}`);
+}
+tl.eventCallback('onUpdate', () => draw(tl.time() % DUR));
+window.anim = { tl, duration: DUR, seek(t) { t = Math.min(DUR, Math.max(0, t)); tl.pause(); tl.time(t, false); draw(t % DUR); }, play(a = 0) { tl.time(a); tl.play(); }, pause() { tl.pause(); }, change(k) { K = k; } };
+const q = new URLSearchParams(location.search);
+document.fonts.load('800 100px Jost').then(() => document.fonts.load('600 50px Jost')).then(() => { lay(); anim.seek(0); if (q.has('t')) anim.seek(+q.get('t')); else if (!q.has('external')) tl.play(0); document.documentElement.dataset.ready = '1'; });
+})();
+</script>
+</body>
+</html>
