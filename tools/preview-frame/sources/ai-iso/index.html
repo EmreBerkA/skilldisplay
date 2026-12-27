@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fig 7: Dinner decider</title>
+<!-- One line-art object that works: pull the lever and it decides who cooks, what, and who washes up. Plain SVG, no libraries. -->
+<style>
+@font-face { font-family: Plate; src: url(ibm-plex-mono-latin-500-normal.woff2); font-weight: 500 }
+:root { --page:#0c0d0e; --panel:#141516; --body:#17191a; --deck:#1d1f21; --line:#8b9095; --detail:#54595e; --live:#f4f3ee; --paper:#f4f3ee; --ink:#141516 }
+:root[data-theme=light] { --page:#e9eaea; --panel:#f6f6f5; --body:#fbfbfa; --deck:#ffffff; --line:#6b7075; --detail:#a9adb1; --live:#111213; --paper:#111213; --ink:#f6f6f5 }
+* { box-sizing: border-box; margin: 0 } body { background: var(--page); min-height: 100vh; display: grid; place-items: center; font: 500 13px/1 Plate, ui-monospace, monospace; letter-spacing: .14em; color: var(--line); overflow: hidden }
+#fig { width: min(96vw, 170vh); aspect-ratio: 16/9; background: var(--panel); border-radius: 18px; position: relative; overflow: hidden }
+.row { position: absolute; left: 34px; right: 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; text-transform: uppercase } .row.t { top: 30px } .row.b { bottom: 30px } .row .fig, #read { text-transform: none } #read { color: var(--live) }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; touch-action: none }
+.face { fill: var(--body); stroke: var(--line); stroke-width: 1.7; vector-effect: non-scaling-stroke; stroke-linejoin: round } .face.top { fill: var(--deck) } .glass { fill: #0e0f10 } :root[data-theme=light] .glass { fill: #f0f0ee }
+.detail { fill: none; stroke: var(--detail); stroke-width: 1.35; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round } .solid { fill: var(--detail) } text { font: 500 11px Plate, monospace; fill: var(--line); letter-spacing: .06em } .live { fill: var(--live) } .liveline { stroke: var(--live) !important }
+.lever { cursor: grab } .paper { fill: var(--paper); stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke } .paper-t { fill: var(--ink) }
+</style></head><body><div id="fig"><div class="row t"><span class="fig">Fig 7</span><span>Dinner decider</span></div><svg id="stage" viewBox="0 0 1600 900" role="img" tabindex="0" aria-label="A small slot machine that decides dinner. Pull the lever or press space."></svg><div class="row b"><span>Pull the lever</span><span id="read">ready</span></div></div>
+<script>
+'use strict';
+const C = Math.cos(Math.PI/6), S = Math.sin(Math.PI/6), Z = 1.36, OX = 800, OY = 520;
+const P = (x,y,z) => [((x-y)*C)*Z + OX, ((x+y)*S - z)*Z + OY], D = (x,y,z) => [(x-y)*C*Z, ((x+y)*S - z)*Z];
+const plane = (O,U,V) => { const o=P(...O), u=D(...U), v=D(...V); return `matrix(${u[0]} ${u[1]} ${v[0]} ${v[1]} ${o[0]} ${o[1]})`; };
+const TOP = (x,y,z) => plane([x,y,z],[1,0,0],[0,1,0]), FRONT = (x,y,z) => plane([x,y,z],[1,0,0],[0,0,-1]), SIDE = (x,y,z) => plane([x,y,z],[0,-1,0],[0,0,-1]);
+const rect = (t,w,h,r=0,c='face') => `<g transform="${t}"><rect class="${c}" width="${w}" height="${h}" rx="${r}"/></g>`;
+const box = (x,y,z,w,d,h,r=0) => rect(SIDE(x+w,y+d,z+h),d,h,Math.min(r,h/4)) + rect(FRONT(x,y+d,z+h),w,h,Math.min(r,h/4)) + rect(TOP(x,y,z+h),w,d,r,'face top');
+const on = (t, s, a='') => `<g transform="${t}" ${a}>${s}</g>`, L = (d, c='detail') => `<path class="${c}" d="${d}"/>`, T = (x,y,s,size,c='',a='middle') => `<text x="${x}" y="${y}" class="${c}" style="font-size:${size}px" text-anchor="${a}">${s}</text>`;
+
+/* what the machine knows */
+const REELS = [ ['MUM','DAD','GRANDMA','YOU','NOBODY','THE DOG'], ['SOUP','PANCAKES','PIZZA','BEANS','NOODLES','TOAST'], ['DAD','YOU','THE CAT','MUM','NOBODY','GRANDMA'] ], HEAD = ['COOKS','DINNER','WASHES UP'];
+/*       part         x    y    z    w    d    h
+         counter     -330 -200 -14  660  460   14
+         base        -150  -70   0  300  236   46
+         cabinet     -150  -70  46  300  110  182
+         sign        -112  -56 228  224   70   58
+         lever       on the right wall, pivot (150, -14, 120)
+         cat          205   40   0   (a cat is four boxes)      */
+let s = '';
+s += box(-330,-200,-14,660,460,14,16) + on(TOP(-330,-200,0), Array.from({length:7},(_,i)=>L(`M${40+i*94},14 V446`)).join(''), 'opacity=".28"');
+// a salt mill and a plate, for company
+s += on(TOP(-262,-92,0), `<ellipse class="face top" cx="40" cy="40" rx="58" ry="58"/><ellipse class="detail" cx="40" cy="40" rx="40" ry="40"/>`) + box(-258,84,0,34,34,62,6) + box(-252,90,62,22,22,12,5) + on(FRONT(-258,118,62), L('M6,16 H28 M6,24 H28') + T(17,46,'S',13));
+s += box(-150,-70,0,300,236,46,8);
+s += on(SIDE(150,166,46), Array.from({length:8},(_,i)=>L(`M${16+i*9},12 V34`)).join(''));
+s += box(-150,-70,46,300,110,182,10);
+s += on(SIDE(150,40,228), Array.from({length:6},(_,i)=>L(`M14,${132+i*7} H52`)).join('') + '<circle class="detail" cx="10" cy="10" r="2.4"/><circle class="detail" cx="100" cy="10" r="2.4"/><circle class="detail" cx="10" cy="172" r="2.4"/><circle class="detail" cx="100" cy="172" r="2.4"/>');
+s += on(TOP(-150,-70,228), '<rect class="detail" x="8" y="8" width="284" height="94" rx="6"/>');
+s += box(-112,-56,228,224,70,58,8);
+s += on(FRONT(-112,14,286), '<rect class="detail" x="7" y="7" width="210" height="44" rx="5"/>' + T(112,39,'DINNER?',30,'live sign') + Array.from({length:19},(_,i)=>`<circle class="bulb" cx="${14+i*10.9}" cy="3.6" r="1.5"/><circle class="bulb" cx="${14+i*10.9}" cy="54.6" r="1.5"/>`).join(''));
+s += on(TOP(-112,-56,286), Array.from({length:9},(_,i)=>L(`M${22+i*22},16 V54`)).join(''));
+// front of the cabinet: three reels
+s += '<defs>' + [0,1,2].map(i=>`<clipPath id="c${i}"><rect x="${14+i*92}" y="44" width="88" height="86" rx="5"/></clipPath>`).join('') + '</defs>';
+s += on(FRONT(-150,40,228), '<rect class="detail" x="7" y="7" width="286" height="168" rx="8"/>' + [0,1,2].map(i=>{ const x=14+i*92;
+  return T(x+44,34,HEAD[i],11.5) + `<rect class="face glass" x="${x}" y="44" width="88" height="86" rx="5"/><g clip-path="url(#c${i})"><g class="strip" id="r${i}"></g></g><path class="mark" d="M${x-3},82 l6,5 l-6,5 Z M${x+91},82 l-6,5 l6,5 Z"/>`; }).join('') + L('M22,146 H278 M22,154 H278 M22,162 H278'));
+// base top: the slot the ticket comes out of
+s += on(TOP(-150,40,46), '<rect class="face glass" x="88" y="16" width="124" height="7" rx="3"/>' + L('M20,108 H70 M230,108 H280')) + '<g id="ticket"></g>';
+// lever: a flat boss on the wall and an arm that swings towards you
+s += on(SIDE(150,40,228), '<circle class="face" cx="55" cy="96" r="21"/><circle class="detail" cx="55" cy="96" r="13"/>') + '<g class="lever" id="lever"></g>';
+s += '<g id="cat"></g><g id="cur"></g>';
+const stage = document.querySelector('#stage'), $ = (q) => document.querySelector(q); stage.innerHTML = s;
+document.head.insertAdjacentHTML('beforeend', '<style>.mark{fill:var(--line)} .bulb{fill:var(--detail)} .bulb.on{fill:var(--live)}</style>');
+
+/* one state, one render */
+const st = { arm: 0, pos: [0,3,0], spin: null, ticket: 0, words: null, ear: 0, eyes: 0, tail: 0, pulls: 0, held: false, hint: 0 };
+const now = () => performance.now()/1000, clamp = (x,a=0,b=1) => Math.min(b,Math.max(a,x)), out = (x) => 1-(1-x)**3, io = (x) => x*x*(3-2*x), mod = (a,n) => ((a%n)+n)%n;
+const seq = [[4,2,4],[1,1,2],[3,4,0]];                     // the first pulls are dealt in order, then it is up to chance
+function pull() { if (st.spin) return; const goal = seq[st.pulls] || REELS.map(r => Math.floor(Math.random()*r.length)); st.pulls++; st.words = null; st.ticket = 0; st.eyes = 0; st.spin = { t0: now(), goal, from: st.pos.map((p,i)=>mod(p,REELS[i].length)) }; }
+function strip(i, p, v) { const R = REELS[i], n = R.length, x = 14+i*92+44, H = 46; let o = ''; const k = Math.floor(p);
+  for (let j=-2;j<=2;j++) { const w = R[mod(k+j,n)], y = 87 + (j-(p-k))*H, on = Math.abs(y-87) < 9 && v < 1; const size = Math.min(19, 76/(w.length*.68)); if (v < 7) o += T(x, y+size*.36, w, size, on && !st.spin ? 'live' : on ? 'live' : ''); else for (let q=-1;q<=1;q++) o += `<g opacity=".34">${T(x, y+size*.36+q*v*.62, w, size)}</g>`; }
+  $('#r'+i).innerHTML = o; }
+function lever(a) { // the arm swings in the plane of the wall, x = 158, from upright (0) to down in front (1)
+  const g = a*1.72 - .10, x = 160, y0 = -15, z0 = 132, R = 104, y = y0+Math.sin(g)*R, z = z0+Math.cos(g)*R, p0 = P(150,y0,z0), p1 = P(x,y0,z0), p2 = P(x,y,z), c = st.held || a>.02 ? ' liveline' : '';
+  $('#lever').innerHTML = `<path class="hit" d="M${p1} L${p2}" stroke="transparent" stroke-width="60" fill="none"/><path d="M${p0} L${p1}" class="face${c}" style="stroke-width:15;vector-effect:none"/><path d="M${p0} L${p1}" style="stroke:var(--body);stroke-width:12;fill:none"/><path d="M${p1} L${p2}" class="face${c}" style="stroke-width:12.6;stroke-linecap:round;vector-effect:none"/><path d="M${p1} L${p2}" style="stroke:var(--body);stroke-width:9.4;stroke-linecap:round;fill:none"/><circle class="face${c}" cx="${p2[0]}" cy="${p2[1]}" r="25"/><path class="detail${c}" d="M${p2[0]-13},${p2[1]-6} a15,15 0 0 1 10,-10"/>`; }
+function ticket(k) { // paper out of the slot, across the base and over its edge
+  if (k<=0) { $('#ticket').innerHTML=''; return; } const w = st.words, len = 138*k, y0 = 60, edge = 166, flat = Math.min(len, edge-y0), hang = len-flat, id = (st.pulls);
+  const body = (o) => ['NO. '+String(id).padStart(3,'0'), w[0]+' COOKS', w[1], w[2], 'WASHES UP'].map((q,i)=>T(56, 17+i*20+(i>0?3:0)+o, q, i===0?8.5:Math.min(15.5,100/(q.length*.66)),'paper-t')).join('');
+  $('#ticket').innerHTML = `<defs><clipPath id="ta"><rect x="0" y="0" width="112" height="${flat}"/></clipPath></defs>` + on(TOP(-56,y0,46.6), `<rect class="paper" width="112" height="${flat}"/><g clip-path="url(#ta)">${body(len-138)}</g>`) + (hang>0 ? `<defs><clipPath id="tb"><rect x="0" y="0" width="112" height="${hang}"/></clipPath></defs>` + on(FRONT(-56,edge+.6,46.6), `<rect class="paper" width="112" height="${Math.min(hang,46)}"/>`) : ''); }
+function cat(ear, eyes, tail) { // a cat is four boxes, two ears and an opinion
+  const x=210, y=92, q = 7*Math.sin(tail), tl = [P(x+14,y-46,10), P(x+14-10,y-86,8+q*.3), P(x+30+q,y-112,14), P(x+52+q*2,y-104,30+q)];
+  let c = `<path d="M${tl[0]} C${tl[1]} ${tl[2]} ${tl[3]}" class="face" style="stroke-width:19;fill:none;stroke-linecap:round;vector-effect:none"/><path d="M${tl[0]} C${tl[1]} ${tl[2]} ${tl[3]}" style="stroke:var(--body);stroke-width:16.4;fill:none;stroke-linecap:round"/>`;
+  c += box(x,y-50,0,56,66,50,14) + box(x+3,y+8,0,18,24,14,6) + box(x+35,y+8,0,18,24,14,6);
+  const hz = 50, tri = (a,b,d) => `<path class="face" d="M${a} L${b} L${d} Z"/>`; const hx=x-2, hy=y-22;
+  c += tri(P(hx+4,hy+10,hz+44),P(hx+10,hy+10,hz+66-ear*9),P(hx+24,hy+10,hz+44)) + tri(P(hx+36,hy+10,hz+44),P(hx+50,hy+10,hz+66-ear*3),P(hx+56,hy+10,hz+44));
+  c += box(hx,hy,hz,60,48,44,16);
+  const e = (ex) => eyes>.05 ? `<ellipse cx="${ex}" cy="19" rx="6.4" ry="${7*eyes}" class="live"/><ellipse cx="${ex}" cy="19" rx="1.8" ry="${5.4*eyes}" style="fill:var(--body)"/>` : L(`M${ex-6},19 q6,5 12,0`,'detail liveline0');
+  c += on(FRONT(hx,hy+48,hz+44), e(17)+e(43)+L('M27,27 h6 l-3,3.4 Z M30,30.4 v3 M30,33.4 q-4,4 -8,1 M30,33.4 q4,4 8,1')+L('M12,28 L-4,26 M12,31 L-3,33 M48,28 L64,26 M48,31 L63,33'));
+  $('#cat').innerHTML = c; }
+function render(t) {
+  let v = [0,0,0], stopT = [1.25,1.75,2.45];
+  if (st.spin) { const e = t-st.spin.t0; st.pos = st.pos.map((p,i)=>{ const n=REELS[i].length, d = mod(st.spin.goal[i]-st.spin.from[i],n)+n*(2+i), k = clamp(e/stopT[i]), f = (u)=> u<.86 ? 1.045*(1-(1-u/.86)**1.9) : 1.045-.045*io((u-.86)/.14); v[i] = Math.abs(f(clamp(k+.004))-f(clamp(k-.004)))/.008*d/stopT[i]*46/60; return st.spin.from[i]+d*f(k); });
+    if (e>2.6 && !st.words) st.words = st.spin.goal.map((g,i)=>REELS[i][g]); if (e>2.7) st.ticket = clamp((e-2.7)/1.0); const cat3 = st.words && st.words[2]==='THE CAT'; st.eyes = cat3 ? out(clamp((e-2.62)/.14)) : 0; st.ear = cat3 ? out(clamp((e-2.62)/.2)) : 0; if (e>3.7) { st.spin=null; } }
+  if (!st.held && st.arm>0) { const dt = Math.min(.05, t-(render.t||t)); st.arm = Math.max(0, st.arm - dt*3.4); } render.t = t;
+  REELS.forEach((_,i)=>strip(i,st.pos[i],v[i])); lever(st.arm); ticket(st.ticket && Math.floor(io(st.ticket)*24)/24); cat(st.ear, st.eyes, t*(st.eyes?5:1.3));
+  document.querySelectorAll('.bulb').forEach((b,i)=>b.classList.toggle('on', st.spin ? (Math.floor(t*14)+i)%3===0 : st.words ? Math.floor(t*3)%2===i%2 : i%4===0));
+  $('#read').textContent = st.words ? st.words.join(' · ').toLowerCase() : st.spin ? 'deciding …' : st.held ? 'pull' : 'ready'; }
+/* the same pull for hand, mouse and keyboard */
+const toArm = (e) => { const r = stage.getBoundingClientRect(), k = Math.min(r.width/1600,r.height/900), y = (e.clientY-r.top-(r.height-900*k)/2)/k, a = P(160,-15,236)[1], b = P(160,88,120)[1]; return clamp((y-a)/(b-a)); };
+stage.addEventListener('pointerdown', (e) => { if (e.target.closest('#lever')) { st.held = true; stage.setPointerCapture(e.pointerId); } });
+stage.addEventListener('pointermove', (e) => { if (st.held) st.arm = toArm(e); });
+stage.addEventListener('pointerup', () => { if (st.held && st.arm>.6) pull(); st.held = false; });
+window.addEventListener('keydown', (e) => { if (e.key===' ' || e.key==='Enter') { e.preventDefault(); if (!e.repeat && !st.spin) { st.arm = 1; pull(); } } if (e.key==='l') document.documentElement.dataset.theme = document.documentElement.dataset.theme ? '' : 'light'; });
+const loop = () => { render(now()); requestAnimationFrame(loop); }; loop();
+</script></body></html>

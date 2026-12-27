@@ -1,0 +1,21 @@
+{
+  "skill": "AI Iso",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Every evening: what's for dinner, who cooks, who washes up? Draw me a little machine that decides.",
+  "process": {
+    "files": ["index.html"],
+    "codeTitle": "index.html",
+    "code": [
+      "// front of the cabinet: three reels",
+      "s += on(FRONT(-150,40,228), …",
+      "// lever: a flat boss on the wall and an arm that swings …",
+      "// a cat is four boxes, two ears and an opinion",
+      "function cat(ear, eyes, tail) { …"
+    ],
+    "renderTitle": "Pull the lever in a browser, read the figure back",
+    "command": "$ node t.cjs .",
+    "done": "dad · pancakes · the cat"
+  },
+  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.2 }
+}

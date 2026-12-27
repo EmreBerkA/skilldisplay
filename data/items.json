@@ -1293,7 +1293,7 @@
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "git clone https://github.com/MrBongoC/ai-iso-skill.git ~/skills-src/ai-iso-skill && git -C ~/skills-src/ai-iso-skill checkout 44b4da771414 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/ai-iso-skill/skills/iso-figure ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "44b4da7714148eef547cc1b102e433472dfe3531"
   },
   {

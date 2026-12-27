@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1600,height:900}});p.setDefaultTimeout(8000);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.clock.install({time:0});await p.goto('file://'+process.argv[2]+'/fig/index.html');await p.evaluate(()=>document.fonts.ready);await p.clock.runFor(100);await p.screenshot({path:'/dev/shm/i0.png'});
+await p.keyboard.press(' ');await p.clock.runFor(900);await p.screenshot({path:'/dev/shm/i1.png'});await p.clock.runFor(4000);console.log(await p.textContent('#read'));await p.keyboard.press(' ');await p.clock.runFor(4600);console.log(await p.textContent('#read'));await p.screenshot({path:'/dev/shm/i2.png'});await b.close()})()
