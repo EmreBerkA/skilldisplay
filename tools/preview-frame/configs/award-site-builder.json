@@ -1,0 +1,25 @@
+{
+  "skill": "Award Site Builder",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Make a website for Halm, a workshop that builds pipe organs.",
+  "process": {
+    "files": [
+      "DESIGN.md",
+      "src/pages/index.astro",
+      "src/engine/gl/relight.ts",
+      "public/light/forest.webp"
+    ],
+    "codeTitle": "DESIGN.md, the one idea",
+    "code": [
+      "Idea:        each part is half as long as the last,",
+      "             an octave higher",
+      "Signature:   the scroll descends a 16 foot pipe front",
+      "Motion verb: speak: things rise from the foot up"
+    ],
+    "renderTitle": "Check",
+    "command": "$ node jury/scripts/audit.mjs http://127.0.0.1:4400/",
+    "done": "0 FAIL, 0 WARN"
+  },
+  "timing": { "typeCps": 40, "hold": 1.6, "workFor": 2.2 }
+}

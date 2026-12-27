@@ -1,0 +1,63 @@
+---
+// @ts-nocheck: checked in its own project, see README
+import { ClientRouter } from 'astro:transitions';
+import { site } from '../data/site';
+import Word from '../components/Word.astro';
+import '../styles/engine.css';
+import '../styles/site.css';
+interface Props { title?: string; description?: string; image?: string; schema?: Record<string, unknown> }
+const { title, description = site.description, image = '/og.jpg', schema } = Astro.props;
+const home = Astro.url.pathname === '/';
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(image, Astro.site).href;
+const jsonLd = schema ?? { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, email: `mailto:${site.email}`, description: site.description };
+const inOrgans = Astro.url.pathname.startsWith('/organs/');
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0b0d0d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} /><meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} /><meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} /><meta name="twitter:image" content={og} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href="/fonts/instrument-sans-400_700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="gl" transition:persist="gl" aria-hidden="true"></div>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true">{Array.from({ length: 16 }, () => <i class="curtain__pipe" />)}</div>
+    <div id="loader" role="status" aria-label="Loading"><div class="loader__w"><Word class="hero__word" /></div><span hidden data-loader-count></span></div>
+    <header class="top" data-tone-watch>
+      <a class="top__name" href="/" aria-label="Halm, home" aria-current={home ? 'page' : undefined}><Word stems={false} /></a>
+      <nav aria-label="Main">
+        <a class="speak" href="/#voice"><span data-t="Voice">Voice</span></a>
+        <a class="speak" href="/#organs" aria-current={inOrgans ? 'true' : undefined}><span data-t="Organs">Organs</span></a>
+        <a class="speak" href="/#write"><span data-t="Write to us">Write to us</span></a>
+      </nav>
+    </header>
+    <slot name="fixed" />
+    <main id="main" tabindex="-1"><slot /></main>
+    <script>
+      // @ts-ignore: the engine files come from the skill (see README)
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      start(setupMotion);
+    </script>
+  </body>
+</html>

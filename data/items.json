@@ -914,7 +914,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/juliobsz/skills.git ~/skills-src/juliobsz-skills && git -C ~/skills-src/juliobsz-skills checkout 9532295aa6e0 && cp -R ~/skills-src/juliobsz-skills/awwwards ~/skills-src/juliobsz-skills/jury ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "9532295aa6e02a84225c5f41dcbe81386e8e1ca6"
   },
   {

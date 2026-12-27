@@ -1,0 +1,29 @@
+---
+// @ts-nocheck: checked in its own project, see README
+import Base from '../../layouts/Base.astro';
+import Front from '../../components/Front.astro';
+import { organs, count, site, type Organ } from '../../data/site';
+export const getStaticPaths = () => organs.map((o, i) => ({ params: { slug: o.slug }, props: { o, next: organs[(i + 1) % organs.length] } }));
+const { o, next } = Astro.props as { o: Organ; next: Organ };
+const description = `${o.title}, a ${count(o)} stop organ for a ${o.kind.toLowerCase()}, ${o.year}. ${o.summary}`.slice(0, 158);
+---
+<Base title={o.title} description={description} schema={{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: o.title, creator: { '@type': 'Organization', name: site.name }, dateCreated: String(o.year), description: o.summary }}>
+  <article class="case">
+    <div class="case__hero" data-tone="light">
+      <h1 data-split="chars" data-intro>{o.title}</h1>
+      <p class="case__sum" data-split="lines" data-intro data-delay="0.2">{o.summary}</p>
+      <dl><div><dt>For</dt><dd>{o.kind}</dd></div><div><dt>Finished</dt><dd>{o.year}</dd></div><div><dt>Stops</dt><dd>{count(o)}</dd></div></dl>
+      <Front front={o.front} label={`Pipe front of the ${o.title} organ, 35 pipes in elevation.`} class="case__front" />
+    </div>
+    <div class="case__body">
+      {o.body.map((b) => <section><h2 data-split="lines">{b.heading}</h2><p>{b.text}</p></section>)}
+    </div>
+    <section class="stops" aria-labelledby="stops">
+      <h2 id="stops">Stop list</h2>
+      <div class="stops__cols">
+        {o.divisions.map((d) => <div><h3>{d.name}</h3><ul>{d.stops.map(([n, l]) => <li><span>{n}</span><span>{l}{/^[IVX]+$/.test(l) ? '' : '′'}</span></li>)}</ul></div>)}
+      </div>
+    </section>
+    <a class="next" href={`/organs/${next.slug}/`} data-tone="light"><span class="next__k">Next organ</span><span class="next__t">{next.title}</span><Front front={next.front} label="" class="next__front" /></a>
+  </article>
+</Base>
