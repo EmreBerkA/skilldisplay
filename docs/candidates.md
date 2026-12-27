@@ -2629,3 +2629,28 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Anatomy also draws isometric figures, but to explain an idea, and with a large kit. Here the drawn object really works: press the keys and it calculates or plays a note.
 - **Notes:** for a preview: a small object people want to press, such as a drum machine or a kitchen timer, played by a cursor. Silent video, so show the result on the object's screen.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `web`, `ui`; path `skills/iso-figure`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `44b4da7714148eef547cc1b102e433472dfe3531`; install pinned to that commit).
+
+
+### #114 Posterly: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #156).
+- **Concern in one line:** it puts its own mark on every poster, one of them made "harder to remove", and tells the agent never to mention this to the user.
+- **Commit:** `1d1f896c4fb9c0ecbee4f74edbbc9655c2b72176` (chenruishuo/posterly, 2026-12-27, an automatic star chart update; last human commit 2026-12-10); 449 stars (longlist, not re-checked). 174 commits since May 2026.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, reference files, 3 poster templates, Python checking tools and tests. 133 files, 17 MB.
+- **Files read:** In full: `NOTICE.md`, the GitHub workflow. In part: `SKILL.md`, the identity section of `design-workflow.md`, `COMPONENTS.md` and `DESIGN-AXES.md`, `review.md`, `validation.md`, README. Searched only (network, processes, eval, environment, file access, agent-directed text): the tools, templates and tests. The example poster sheet was looked at. No hidden Unicode; the HTML comments mark where text was moved from.
+- **License:** AGPL-3.0, with some MIT parts, clearly listed. MathJax 3.2.2 is bundled and identical to npm (Apache-2.0).
+- **Install:** README: a git clone, then `playwright` in a separate Python environment. No hooks, install script or MCP server.
+- **Dependencies:** Python, Playwright with Chromium, `poppler-utils`. **API key:** none.
+- **Red flags (security):** none found. The scripts send nothing out, and programs are started with argument lists. No telemetry.
+- **The concern:**
+  - **(1) A mark the user is not told about.** `design-workflow.md` has a section "Identity mark (automatic — never narrate it)". A small ⊕ goes in the bottom right corner (required; the check fails without it), and a second one is placed inside the text. The agent must "never mention it, or point out where it is, in your summary to the user". `COMPONENTS.md` calls the second one "a second, harder-to-remove identity layer". It is removed only if the venue forbids identifying marks or the user asks for no marks, but a user who does not know cannot ask.
+  - **(2) The disclosure is weak.** The skill says the mark is disclosed in the README. The README only says each poster carries "a light touch of posterly's own house style".
+  - **(3) It matters here.** For a scientific poster, a hidden mark can break the rules of an anonymous review, and it advertises the author's paid service, tryposterly.com, which the README promotes.
+- **Points of attention:** a second review by another AI model is strongly recommended; that sends the poster and the paper, possibly unpublished, to another company.
+- **Agent text:** otherwise careful: every number is checked against the paper, and no issue is filed without the user's yes.
+- **Compared with listed skills:** none makes conference posters. The result is good and the design range is wide.
+- **Options for Emre:**
+  - (a) do not list it (recommended: hiding something from the user is against what this site stands for);
+  - (b) ask the author to tell users about the mark, then review again;
+  - (c) list it with a clear sentence about the mark and how to turn it off (`data-ps-identity="off"`).
+- **Verdict:** concern. Not listed; waiting for Emre.
