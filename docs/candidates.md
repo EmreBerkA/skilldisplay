@@ -2395,3 +2395,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(b) List it as `needs-api-key`** after a full review, with `about` naming the affiliate link and advising against home addresses.
   - **(c) Ask the author** to use a plain link in `SKILL.md`; then review again.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #103 Huashu Art Motion: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #169).
+- **Concern in one line:** no malicious code was found, but the skill installs pictures that may not be reused, offers ready styles named after living brands and shows (South Park, Rick and Morty, Ghibli, Pixar), and its sister skill Huashu Motion is still waiting for Emre's decision. **Not listed; Emre decides (options below).**
+- **Commit:** `c55891be984aed48fa687809f2e3859382e2cf8d` (alchaincyf/huashu-art-motion, main, 2026-12-27, "docs: add Thai README"); 8.2k stars (longlist, not re-checked). Pushed the day before this review. 37 commits since 2026-10-06, one author (the author of Huashu Motion). One other branch, not reviewed.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md` (in Chinese), more than 50 style cards, nine animation "grammars", a browser drawing engine, Python tools and demo films. 522 files, 75 MB. No executables, archives or symlinks.
+- **Files read:** In part: `SKILL.md` (nearly all), `references/capabilities.md` (long lines cut), `capabilities.py` (key and voice handling), two style cards, the README's licence and showcase parts. Searched only: the other scripts (network, processes, environment, file access), references, engine and demos. Not a full code review.
+- **License:** MIT for code and text, with exceptions named in the README: fonts (OFL), one stroke file (Arphic licence), the author's cartoon likeness and character frames, and pictures of Clawd, Anthropic's mascot.
+- **The main points:**
+  - **Bundled pictures without a licence to reuse.** The author's character frames (`demos/_shared/hero/`, `long_scroll/frames/`, `assets/角色/`) are "provided only for this skill's demonstrations". The showcase also holds GIFs with Clawd and with Mario, Nintendo's character. All of this installs with the skill.
+  - **Styles of living brands and artists.** There are cards for South Park, Rick and Morty, Ghibli, Pixar, Makoto Shinkai, Yayoi Kusama and Kirby. In its favour: the cards say to learn the drawing style, not to copy characters, places or lines, and the many old masters (Van Gogh, Monet, Rembrandt) are free to use.
+  - **Voice copying.** An optional part trains a copy of a voice at ByteDance's speech service. It is off by default, asks for cloud, payment and training permission separately, and speaks of "your own recording", but the parts read have no rule about other people's voices.
+- **Red flags (security):** none found in what was read or searched. Network use is Wikimedia Commons for reference paintings and, only when set up, the speech service. Keys are read from named variables or one chosen file and are not saved in the settings. The local page server is on 127.0.0.1. Python packages come through `uv run --with` without versions.
+- **API key:** none for the animations; the voice part needs a paid key.
+- **Compared with listed skills:** Claude Drawing Skill (83 styles) and Anidoodle (32 styles) also draw in painters' styles by code. This one is stronger on moving between eras in one film.
+- **Options for Emre:**
+  - **(a) Decide together with Huashu Motion**, and leave both out until then (recommended).
+  - **(b) List it after a full review**, with an install that leaves out the demo pictures, and texts and a preview that use only public-domain painters.
+  - **(c) Leave it out for good.**
+- **Verdict:** concern. Not added to `data/items.json`.
