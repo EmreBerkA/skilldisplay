@@ -946,5 +946,20 @@
     "installCommand": "npm install kinetograph@0.4.4 && mkdir -p ~/.claude/skills && cp -R node_modules/kinetograph/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "6c7c8882a7b6948d25c88a2c81fd9322bbb31147"
+  },
+  {
+    "id": "floorplan",
+    "title": "Floorplan",
+    "repo": "haydenschmitty/floorplan",
+    "path": "skills/floorplan",
+    "description": "Draws an interactive map of your app, with a plain-English name and description for every part, file and web request.",
+    "about": "You ask for a map of your app. Claude scans the project on your computer, groups the files into parts, and writes a plain name and one line for every file and web request. You get a map that opens in your browser: zoom from the big picture down to single files, follow a guided tour, see which parts sit behind each screen, and get a quick check for exposed keys and unprotected endpoints. You can also ask it questions, answered through your own Claude Code or Codex. It can draw a plan of an app that is not built yet. No key needed; the map is a local file and is kept out of git.",
+    "category": "design",
+    "tags": ["web", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/haydenschmitty/floorplan.git ~/skills-src/floorplan && git -C ~/skills-src/floorplan checkout 94f81b463b76 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/floorplan/skills/floorplan ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "94f81b463b7617e06d873ac71323ce71644c8399"
   }
 ]
