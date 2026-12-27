@@ -2,26 +2,26 @@
   "skill": "Music Skill",
   "meta": "Claude skill · Video",
   "color": "#e07b45",
-  "request": "Write an original main title theme for Northlight, a film about a night train under the aurora.",
+  "request": "Write a calm, original one-minute piece for piano and strings to go under my stargazing timelapse.",
   "process": {
     "files": [
-      "northlight/compose.py",
-      "northlight/song.json",
-      "northlight/final2/score.mid",
-      "northlight/final2/stems/",
-      "northlight/final2/master.wav"
+      "long-exposure/compose.py",
+      "long-exposure/song.json",
+      "long-exposure/final/score.mid",
+      "long-exposure/final/stems/",
+      "long-exposure/final/master.wav"
     ],
-    "codeTitle": "northlight/compose.py",
+    "codeTitle": "long-exposure/compose.py",
     "code": [
-      "# The theme: a falling motif … answered by a rise; sequenced …",
-      "THEME = [(5, 1, 'A4', 1.5, 70), (5, 2.5, 'F#4', 0.5, 64), …",
-      "melody = song.part('melody', 'melody', 'vsco 0:60', …)",
-      "# Piano: the train's wheels, eighths grouped 3+3+2, on every chord.",
-      "expression.apply(song.project, seed=blocks.seed('Northlight'), …)"
+      "# The theme: one short note, one long one a step or a leap above. …",
+      "THEME = [(5, 1, 'G#4', 1, 58), (5, 2, 'B4', 2, 66), …",
+      "piano = song.part('piano', 'melody', 'vcsl 0:0', …)",
+      "# Left hand: a slow walk in eighths, root, fifth, then …",
+      "expression.apply(song.project, seed=blocks.seed('Long Exposure'), …)"
     ],
     "renderTitle": "Render",
-    "command": "$ python studio.py render northlight/song.json --output northlight/final2",
-    "done": "Render of Northlight: TECHNICAL_PASS_AUDITION_PENDING in 26.9 s"
+    "command": "$ python studio.py render long-exposure/song.json --output long-exposure/final",
+    "done": "Render of Long Exposure: TECHNICAL_PASS_AUDITION_PENDING in 19.6 s"
   },
   "timing": { "typeCps": 45, "hold": 1.6, "workFor": 2.4 }
 }

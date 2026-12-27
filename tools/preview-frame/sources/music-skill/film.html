@@ -11,7 +11,7 @@ canvas{display:block}
 </style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas>
 <script>
-// Northlight: the score written part by part over a real night sky (plate.py), then the skill's own piano roll playing it.
+// Long Exposure: the score written part by part over a real night sky (plate.py), then the skill's own piano roll playing it.
 // Every frame is a pure function of its number (render(f)); the recorder calls it and takes a screenshot.
 const FPS = 30, DUR = 16.0, W = 1920, H = 1080;
 const cv = document.getElementById('c'), g = cv.getContext('2d');
@@ -19,21 +19,21 @@ const notesC = new OffscreenCanvas(W, H), ng = notesC.getContext('2d');
 const glowC = new OffscreenCanvas(W, H), gg = glowC.getContext('2d');
 
 // the skill's roll geometry, drawn at 2824x1080 and scaled to the film's width
-const RW = 2824, S = W / RW, R_TOP = 162, R_PITCH_BOTTOM = 966, SEMI = 12.36923076923077, LO = 36, PPS = 270, PLAY = 847;
+const RW = 2824, S = W / RW, R_TOP = 162, R_PITCH_BOTTOM = 966, SEMI = 14.357142857142858, LO = 35, PPS = 270, PLAY = 847;
 const Y0 = 70;                                  // where the roll's top row lands in the film
 const yOf = p => Y0 + (R_PITCH_BOTTOM - (p - LO + 1) * SEMI - R_TOP) * S;
 const xRoll = (t, now) => (PLAY + (t - now) * PPS) * S;
-const T0 = 23.6;                                 // the piece's second at the playhead when the roll starts to play
-const LEN = 45.305;
+const T0 = 39.6;                                 // the piece's second at the playhead when the roll starts to play
+const LEN = 55.103;
 const xOver = t => 130 + t / LEN * (W - 260);
 
 const COL = { lead: '#ffb05c', harmony: '#8ad8d6', bass: '#7e9cff' };
 const GROUPS = [
-  { parts: ['melody', 'violins'], name: 'Melody', inst: 'HORN · VIOLINS', cls: 'lead' },
-  { parts: ['strings'], name: 'Chords', inst: 'STRINGS', cls: 'harmony' },
+  { parts: ['piano'], name: 'Melody', inst: 'PIANO, RIGHT HAND', cls: 'lead' },
+  { parts: ['piano_left'], name: 'Accompaniment', inst: 'PIANO, LEFT HAND', cls: 'harmony' },
+  { parts: ['violas'], name: 'Harmony', inst: 'VIOLAS', cls: 'harmony' },
   { parts: ['cellos'], name: 'Bass', inst: 'CELLOS', cls: 'bass' },
-  { parts: ['piano'], name: 'Wheels', inst: 'PIANO, 3 + 3 + 2', cls: 'harmony' },
-  { parts: ['harp', 'bells', 'timpani'], name: 'Colour', inst: 'HARP · BELLS · TIMPANI', cls: 'harmony' },
+  { parts: ['violins'], name: 'Second melody', inst: 'VIOLINS', cls: 'lead' },
 ];
 const G_START = 0.35, G_STEP = 1.08, G_DRAW = 0.95;
 const MORPH0 = 6.05, MORPH1 = 7.25, ROLL0 = 7.25;
@@ -80,14 +80,63 @@ function drawNote(ctx, x0, x1, p, col, alpha) {
   ctx.fillRect(x0, y, Math.max(1.4, x1 - x0 - 2 * S), h);
 }
 
+// Each note begins as a point of light: it flares as it is written or played, then stays as a faint star on the note's
+// head. A small round core, a soft halo and a hairline of diffraction, like a bright star on a long exposure.
+const STAR = { lead: [255, 226, 184], harmony: [196, 240, 238], bass: [196, 210, 255] };
+function star(x, y, cls, a, size) {
+  if (a < 0.02 || x < -60 || x > W + 60) return;
+  const c = STAR[cls].join(','), R = 26 * size;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a);
+  let gr = g.createRadialGradient(x, y, 0, x, y, R);
+  gr.addColorStop(0, `rgba(${c},0.95)`); gr.addColorStop(0.10, `rgba(${c},0.75)`); gr.addColorStop(0.28, `rgba(${c},0.20)`); gr.addColorStop(1, `rgba(${c},0)`);
+  g.fillStyle = gr; g.fillRect(x - R, y - R, 2 * R, 2 * R);
+  const L = R * 1.7;
+  for (const [dx, dy] of [[L, 0], [0, L]]) {
+    gr = g.createLinearGradient(x - dx, y - dy, x + dx, y + dy);
+    gr.addColorStop(0, `rgba(${c},0)`); gr.addColorStop(0.5, `rgba(${c},0.6)`); gr.addColorStop(1, `rgba(${c},0)`);
+    g.fillStyle = gr; g.fillRect(x - (dx || 0.6), y - (dy || 0.6), 2 * (dx || 0.6), 2 * (dy || 0.6));
+  }
+  g.restore();
+}
+const yMid = p => yOf(p) + S + (SEMI - 2) * S / 2;
+const twinkle = (t, s, p) => 0.24 + 0.08 * Math.sin(t * 2.1 + s * 5.3 + p);
+
+function starsWritten(t, fade) {
+  const m = ease((t - MORPH0) / (MORPH1 - MORPH0));
+  GROUPS.forEach((G, gi) => {
+    const a = G_START + gi * G_STEP, k = ease((t - a) / G_DRAW);
+    if (k <= 0) return;
+    const pen = lerp(xOver(0) - 4, xOver(LEN) + 4, k), after = Math.max(0, t - a - G_DRAW) * 900;
+    const lead = G.cls === 'lead';
+    for (const part of ROLL.parts) if (G.parts.includes(part.name)) for (const [s, , p] of part.notes) {
+      const d = pen - xOver(s);
+      if (d < 0) continue;
+      const flare = Math.exp(-(d + after) / 240);
+      star(lerp(xOver(s), xRoll(s, T0), m), yMid(p), G.cls, fade * ((lead ? 0.95 : 0.5) * flare + (lead ? twinkle(t, s, p) : 0)), lead ? 0.7 + 0.5 * flare : 0.55);
+    }
+  });
+}
+function starsPlayed(t, fade) {
+  const now = T0 + (t - ROLL0);
+  for (const part of ROLL.parts) {
+    const lead = part.class === 'lead';
+    for (const [s, , p] of part.notes) {
+      const age = now - s;
+      const flare = age < 0 ? 0 : Math.min(1, age / 0.06) * Math.exp(-age / 0.45);
+      star(xRoll(s, now), yMid(p), part.class, fade * ((lead ? 1.15 : 0.6) * flare + (lead ? twinkle(t, s, p) : 0)), lead ? 0.75 + 1.1 * flare : 0.8);
+    }
+  }
+}
+
 function written(t) {
   // the parts written one after another, then the whole score folding into the roll's scale at T0
   ng.clearRect(0, 0, W, H);
   const m = ease((t - MORPH0) / (MORPH1 - MORPH0));
   const X = s => lerp(xOver(s), xRoll(s, T0), m);
   const pens = [];
-  GROUPS.forEach((G, gi) => {
-    const a = G_START + gi * G_STEP;
+  // violas first: a held bed behind the left hand's walking figure
+  [2, 1, 3, 0, 4].forEach(gi => {
+    const G = GROUPS[gi], a = G_START + gi * G_STEP;
     const k = ease((t - a) / G_DRAW);
     if (k <= 0) return;
     const pen = lerp(xOver(0) - 4, xOver(LEN) + 4, k);
@@ -101,7 +150,7 @@ function written(t) {
         const reveal = clamp((pen - xs) / 40);
         const x0 = X(s), x1 = m > 0 ? X(e) : Math.min(xOver(e), pen);
         if (x1 < -20 || x0 > W + 20) continue;
-        drawNote(ng, x0, x1, p, col, (0.35 + 0.65 * reveal) * (part.class === 'harmony' ? lerp(0.85, 0.34, m) : 1));
+        drawNote(ng, x0, x1, p, col, (0.35 + 0.65 * reveal) * (part.name === 'violas' ? lerp(0.5, 0.36, m) : part.name === 'piano_left' ? lerp(0.9, 0.8, m) : 1));
       }
     }
   });
@@ -129,7 +178,7 @@ function beam(x, a) {
   g.save(); g.globalCompositeOperation = 'lighter';
   let gr = g.createLinearGradient(x - 60, 0, x + 60, 0);
   gr.addColorStop(0, 'rgba(190,225,255,0)'); gr.addColorStop(0.5, `rgba(200,230,255,${0.10 * a})`); gr.addColorStop(1, 'rgba(190,225,255,0)');
-  const top = Y0 - 10, bot = yOf(36) + 10;
+  const top = Y0 - 10, bot = yOf(LO) + 10;
   const vg = g.createLinearGradient(0, top, 0, bot);
   // crisp core
   gr = g.createLinearGradient(0, top, 0, bot);
@@ -153,7 +202,7 @@ function text(str, x, y, font, col, alpha, track = 0) {
 }
 
 function labels(t) {
-  // one part named at a time, low left on the snow
+  // one part named at a time, low left on the dark ground
   const L = 132, B = 958;
   GROUPS.forEach((G, gi) => {
     const a = G_START + gi * G_STEP - 0.05, b = a + G_STEP;
@@ -162,15 +211,15 @@ function labels(t) {
     const al = Math.min(kin, kout);
     if (al <= 0) return;
     const dy = (1 - kin) * 14 - (1 - kout) * 10;
-    text(`${String(gi + 1).padStart(2, '0')} / 05`, L, B - 92 + dy, '400 22px "Plex Mono"', '#9d9a93', al, 3);
+    text(`${String(gi + 1).padStart(2, '0')} / 05`, L, B - 96 + dy, '400 22px "Plex Mono"', '#9d9a93', al, 3);
     text(G.name, L - 3, B - 18 + dy, '500 84px Cormorant', '#f1ede4', al, 0);
-    text(G.inst, L, B + 22 + dy, '500 22px "Plex Mono"', COL[G.cls], al, 3.5);
+    text(G.inst, L, B + 34 + dy, '500 22px "Plex Mono"', COL[G.cls], al, 3.5);
   });
   // a short rule under the label, growing with the five parts
   const prog = clamp((t - G_START) / (GROUPS.length * G_STEP));
   const al = 1 - easeOut((t - (MORPH0 - 0.05)) / 0.4);
   if (prog > 0 && al > 0) {
-    g.save(); g.globalAlpha = 0.55 * al; g.fillStyle = '#ecebe8'; g.fillRect(L, B + 48, 300 * prog, 1.5); g.restore();
+    g.save(); g.globalAlpha = 0.55 * al; g.fillStyle = '#ecebe8'; g.fillRect(L, B + 60, 300 * prog, 1.5); g.restore();
   }
 }
 
@@ -180,11 +229,11 @@ function titles(t) {
   if (k <= 0) return;
   const out = 1 - easeOut((t - 15.35) / 0.6);
   const al = k * out;
-  text('Northlight', L - 6, B - 20 + (1 - k) * 16, '600 132px Cormorant', '#f4f0e6', al, 1);
+  text('Long Exposure', L - 6, B - 20 + (1 - k) * 16, '600 132px Cormorant', '#f4f0e6', al, 1);
   const k2 = easeOut((t - (MORPH0 + 0.85)) / 0.8) * out;
-  text('ORIGINAL SCORE · MAIN TITLE', L, B + 62 + (1 - k2) * 10, '500 22px "Plex Mono"', '#d8d4ca', k2, 4);
+  text('ORIGINAL MUSIC FOR PIANO AND STRINGS', L, B + 62 + (1 - k2) * 10, '500 22px "Plex Mono"', '#d8d4ca', k2, 4);
   const k3 = easeOut((t - (MORPH0 + 1.5)) / 0.8) * out;
-  const meta = ['76 BPM', 'D MAJOR', '8 INSTRUMENTS', '0:49'];
+  const meta = ['72 BPM', 'E MAJOR', '5 PARTS', '1:00'];
   g.save(); g.font = '400 22px "Plex Mono"'; if ('letterSpacing' in g) g.letterSpacing = '3px';
   let x = W - 132; const y = B + 62 + (1 - k3) * 10;
   for (let i = meta.length - 1; i >= 0; i--) {
@@ -215,14 +264,15 @@ window.render = async function (f) {
     const pens = written(t);
     const fade = 1 - clamp((t - ROLL0) / 0.4);
     compositeNotes(fade, null);
+    starsWritten(t, fade);
     for (const [x, cls, k] of pens) {
       // the pen: a soft vertical light that sweeps the score as each part is written
       g.save(); g.globalCompositeOperation = 'lighter';
       const a = Math.sin(Math.PI * k) * 0.9;
       const gr = g.createLinearGradient(x - 40, 0, x + 40, 0);
       gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, COL[cls]); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      g.globalAlpha = 0.12 * a; g.fillStyle = gr; g.fillRect(x - 40, Y0 - 20, 80, yOf(36) - Y0 + 40);
-      g.globalAlpha = 0.5 * a; g.fillStyle = COL[cls]; g.fillRect(x - 0.75, Y0 + 10, 1.5, yOf(36) - Y0 - 10);
+      g.globalAlpha = 0.12 * a; g.fillStyle = gr; g.fillRect(x - 40, Y0 - 20, 80, yOf(LO) - Y0 + 40);
+      g.globalAlpha = 0.5 * a; g.fillStyle = COL[cls]; g.fillRect(x - 0.75, Y0 + 10, 1.5, yOf(LO) - Y0 - 10);
       g.restore();
     }
     beamA = easeOut((t - MORPH0 - 0.6) / 0.6);
@@ -232,10 +282,20 @@ window.render = async function (f) {
     const im = await rollFrame(k);
     ng.clearRect(0, 0, W, H);
     ng.drawImage(im, 0, Y0, im.width * S, im.height * S);
+    // the left hand again on top, brighter, where the held violas share its pitches (same notes, same places)
+    const now = T0 + k / FPS;
+    const cellos = ROLL.parts.find(q => q.name === 'cellos').notes;
+    for (const part of ROLL.parts) if (part.name === 'piano_left') for (const [s, e, p] of part.notes) {
+      if (cellos.some(n => n[2] === p && Math.abs(n[0] - s) < 0.2)) continue;   // the bass line keeps its own colour
+      const x0 = xRoll(s, now), x1 = xRoll(e, now);
+      if (x1 > 0 && x0 < W) drawNote(ng, x0, x1, p, now >= s && now < e ? '#d6f6f3' : COL.harmony, 0.8);
+    }
+    ng.globalAlpha = 1;
     compositeNotes(clamp((t - ROLL0) / 0.4), null);
     beamA = 1;
   }
   if (beamA > 0) beam(xRoll(T0, T0), beamA);
+  if (t >= ROLL0) starsPlayed(t, clamp((t - ROLL0) / 0.4));
   labels(t);
   titles(t);
   finish(t, f);
