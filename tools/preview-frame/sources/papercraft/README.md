@@ -34,6 +34,15 @@ passing back through the eye; the flower the neck sat on moved aside; a few vill
 pieces in the `APART` list moved a little. Joints still overlap by design where nobody sees them: legs and neck go into
 the belly sheet under the shell.
 
+## v3 (2026-12-27)
+
+In v2 the neck read as a loose tube under the shell: it had one width all the way back, hung well below the rim, and
+nothing widened it into the body. Now a broad sheet, the root of the neck (`root` in `tortoise.js`), comes out of the
+belly, narrows to the neck and carries the same scales, with the shade of the rim printed on it. It slides forward last,
+behind the head. Once the head is out, the neck also draws up close under the rim. A ball inside the joint of head
+and neck closes a thin dark slit at the nape, and the sleeves have finer lips, so the neck reads as one skin. Checked again on every film frame: head, neck and root never
+cross the shell wall and never touch the page.
+
 ## Rebuild
 
 ```sh
