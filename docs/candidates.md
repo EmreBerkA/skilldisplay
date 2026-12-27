@@ -2279,3 +2279,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Award Site Builder, Taste Skill and Frontend Design build strong pages in general; GSAP Skills teaches an animation library. This one is only about pages where scrolling is the timeline: film that moves under the wheel, layered scenes, one planned high point, and checks at every scroll position.
 - **Notes:** for a preview: an invented brand with open-licence photos or footage (Poly Haven, or made in Blender), and no kie.ai pictures.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `web`, `animation`, `generation`; path `plugins/nateherk-design/skills/scroll-craft`; dependencies `nodejs`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `75d81f74e83692add18cd7a8a8e078b8a887a579`; install pinned to that commit).
+
+### #97 Three.js Awesome Graphics: concern, not listed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #213).
+- **Concern in one line:** no security problem was found, but the pack contains code and pictures from projects that have no licence, and republishes them as MIT "by project rule". Users would think they may use them freely. **Not listed; Emre decides (options below).**
+- **Commit:** `9384ecd3073733427b21748eb07d10b288142392` (scottstts/Threejs-Awesome-Graphics-Agent-Skills, main, 2026-12-04, "update readme library image"); 1.1k stars (longlist, not re-checked). Pushed within the last 3 months (24 days). 106 commits since 2026-06-19. Also on npm as `threejs-awesome-graphics-agent-skills`.
+- **Folder:** `skills/` holds 28 Agent Skills (717 files) with full Three.js examples: oceans, clouds, fire, sand, cloth, glass, plants, buildings. 941 files, 190 MB with the example gallery. One WebAssembly file and several binary lookup tables; no executables or symlinks.
+- **Files read:** In full or nearly: `source_materials/THIRD_PARTY_NOTICES.md`, all asset licence notes, the README down to the install table, `package.json`. In part: `source_materials/README.md` (licence lines). Searched only: everything else (network, processes, eval, file access, licence words). The npm package, the WebAssembly file and the 28 `SKILL.md` files were **not** reviewed; the review stopped at the licence.
+- **License:** the root says MIT, `package.json` says "MIT AND GPL-3.0-only".
+- **The main problem:**
+  - **Unlicensed work given a licence.** `THIRD_PARTY_NOTICES.md` says so itself: `momentchan/r3f-gist` "no license observed ... treated as MIT by project rule for unlicensed source materials" and `rocksdanister/rain` "no license observed; treated as MIT by project rule". `gioeledallapozza/FFTOCEAN` is "MIT by project rule" too, with two of its pictures included. `source_materials/README.md` gives the same label to more sources, among them a CodePen used for the lava material. Without a licence, only the original author can allow copying; a rule in someone else's repo cannot.
+  - **Mixed GPL parts.** Three examples (rain puddle, sand, denim) are GPL-3.0. They are marked, but a user who copies one into a closed game may have to publish that game's source. The site would show only one licence.
+- **Red flags (security):** none found in the search. The installer copies the skills into the chosen agent's folder and, when updating or uninstalling, deletes the skill folders it recorded before. The gallery server listens on 127.0.0.1. No telemetry seen.
+- **API key:** none.
+- **Compared with listed skills:** Three.js Skills, Shader Skills and Three.js Game Skills cover much of the same ground with clear licences. This pack goes further in realism (oceans, clouds, materials).
+- **Options for Emre:**
+  - **(a) Leave it out (recommended)**, under the licence rule in `CLAUDE.md`: legal doubt, and listed skills cover the job.
+  - **(b) Ask the author** to remove the unlicensed sources or get permission, then do a full review of the new commit, including the npm package.
+- **Verdict:** concern. Not added to `data/items.json`.
