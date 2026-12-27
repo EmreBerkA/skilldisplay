@@ -2611,3 +2611,21 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** the official Remotion skills teach the tool. This one is a set of finished looks: tell one story, then see it as a woodcut, clay, pixel art or stained glass.
 - **Notes:** for a preview: a very strong candidate: one new small story (not the kettle) jumping through six or seven styles in time.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `7f7afbd4c5a216135e51be354cb245dcfabedb3a`; install pinned to that commit).
+
+
+### #113 AI Iso: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #74).
+- **Commit:** `44b4da7714148eef547cc1b102e433472dfe3531` (mrbongoc/ai-iso-skill, 2026-10-04, "readme with recordings of both figures"); 389 stars (longlist, not re-checked). Pushed within the last 3 months, but only just (85 days). 4 commits on one day, one author. One tag, `v1.0.0`.
+- **Folder:** `skills/iso-figure` is the Agent Skill: a single `SKILL.md`, text only. The repo also has two example pages and two recordings. 10 files, 428 KB. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md` (except its last line) and README. Searched only (network, processes, eval, environment, agent-directed text): the two example pages and the plugin files. Both recordings were looked at. No hidden Unicode or HTML comments.
+- **License:** MIT.
+- **Install:** README: the plugin marketplace or a copy of the folder, both newest version. Our command checks out the reviewed commit and copies the skill folder. No hooks, MCP server, install scripts or packages.
+- **Dependencies:** none. A browser to open and check the result.
+- **API key:** none.
+- **Red flags:** none. The skill has no code of its own to run; the agent writes one web page. The rules forbid outside scripts in that page. The example pages load only Google Fonts.
+- **Points of attention (minor):** little activity since the first day, and the look is fixed: dark or light, two greys, thin lines.
+- **Agent text:** clean: no real company logos, product shapes or trademarks. No vendor promotion.
+- **Compared with listed skills:** Anatomy also draws isometric figures, but to explain an idea, and with a large kit. Here the drawn object really works: press the keys and it calculates or plays a note.
+- **Notes:** for a preview: a small object people want to press, such as a drum machine or a kitchen timer, played by a cursor. Silent video, so show the result on the object's screen.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `web`, `ui`; path `skills/iso-figure`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `44b4da7714148eef547cc1b102e433472dfe3531`; install pinned to that commit).

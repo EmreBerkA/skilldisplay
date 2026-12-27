@@ -1280,5 +1280,20 @@
     "installCommand": "git clone https://github.com/deenukhan/animation-styles.git ~/.claude/skills/animation-styles && git -C ~/.claude/skills/animation-styles checkout 7f7afbd4c5a2 && npm --prefix ~/.claude/skills/animation-styles ci",
     "previewStatus": "none",
     "reviewedCommit": "7f7afbd4c5a216135e51be354cb245dcfabedb3a"
+  },
+  {
+    "id": "ai-iso",
+    "title": "AI Iso",
+    "repo": "mrbongoc/ai-iso-skill",
+    "path": "skills/iso-figure",
+    "description": "Draws small line-art objects you can really use, like a calculator that calculates or a synth that plays.",
+    "about": "You name an object with parts to press: a calculator, a synth, a kitchen timer, a light switch. Claude first decides what pressing a part should do, then draws the object in thin lines from an angle, as if on a page of a technical book. The parts work: keys go down, the screen shows the result, notes play, and a caption tells you the current state. It works with a mouse, a touch screen or the keyboard, in dark and light. You get one small web page file with no libraries. No API key needed.",
+    "category": "design",
+    "tags": ["web", "ui"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/MrBongoC/ai-iso-skill.git ~/skills-src/ai-iso-skill && git -C ~/skills-src/ai-iso-skill checkout 44b4da771414 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/ai-iso-skill/skills/iso-figure ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "44b4da7714148eef547cc1b102e433472dfe3531"
   }
 ]
