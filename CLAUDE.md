@@ -76,5 +76,5 @@ Owner: Emre. He reviews every change and makes commits himself.
 - Recurring discover-and-preview slots are disabled. Emre sends the night tasks and times each evening; do not ask for times.
 - `VIDEO-DURUMU.md` (Turkish) tracks which previews wait for his feedback.
 - `docs/samples/tos-05-vertical.mp4`: talking clip with sound, sound used only while making a preview; published previews stay silent.
-- Dependabot `css-what` alert: waits for an upstream `svgo` release; no action.
+- Dependabot alerts (5 on 2026-12-27: domutils and css-select high, css-what, svgo and astro moderate): all from astro → svgo 4.1.0 → css-select 6.0.0, build-time only, our own SVGs. Emre chose to wait for an `svgo` release that takes css-select 7; no override, no astro downgrade.
 - Idea he has not decided on: a monthly diff check of listed repos since `reviewedCommit`.
