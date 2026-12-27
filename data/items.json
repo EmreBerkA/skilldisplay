@@ -1020,5 +1020,19 @@
     "installCommand": "git clone https://github.com/op7418/guizang-ppt-skill.git ~/skills-src/guizang-ppt-skill && git -C ~/skills-src/guizang-ppt-skill checkout 93d21bf4a73a && mkdir -p ~/.claude/skills/guizang-ppt-skill && git -C ~/skills-src/guizang-ppt-skill archive HEAD | tar -x -C ~/.claude/skills/guizang-ppt-skill",
     "previewStatus": "none",
     "reviewedCommit": "93d21bf4a73a851907a6eb00acbf30618236667a"
+  },
+  {
+    "id": "diorama",
+    "title": "Diorama",
+    "repo": "sloemo01/diorama",
+    "description": "Builds tiny looping 3D worlds you can turn around, with little animated people, in pixel-art or ink-outlined toon looks.",
+    "about": "You name a place or a moment, such as “a bakery at closing time”. Claude asks which look you want (pixel art, outlined toon, or both) and whether to use free models or build everything itself. It studies the subject, builds the scene in Three.js on a small slab, gives the people and machines their routines, then checks frames for floating feet, frozen loops and bodies passing through walls. You get a web page with a looping scene you can spin with the mouse. It can also explain how a machine works, step by step. No key needed; the guide is very long, so it uses many tokens.",
+    "category": "3d",
+    "tags": ["generation", "animation", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "npx --yes @sloemo/diorama@1.2.1 ~/.claude/skills/diorama",
+    "previewStatus": "none",
+    "reviewedCommit": "a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07"
   }
 ]

@@ -2084,3 +2084,28 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with Frontend Slides (listed):** both make one-file HTML decks. Frontend Slides offers many looks and PowerPoint conversion; this one has two strict, finished looks with WebGL backgrounds, locked page layouts, and a real speaker mode (notes, timer, laser pointer, second window for the audience). Against it: the instructions are in Chinese.
 - **Notes:** agent text is clean: no injection, no silent rules. For a preview: the Swiss style with one strong colour, or the magazine style with the moving ink background, both without real brands.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `web`, `animation`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `93d21bf4a73a851907a6eb00acbf30618236667a`; install pinned to that commit).
+
+### #88 Diorama: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #214).
+- **Commit:** `a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07` (sloemo01/diorama, main, 2026-11-16, "chore: print the playbook line before the media line; v1.2.1"); 803 stars (longlist, not re-checked). Pushed within the last 3 months (42 days). 38 commits since 2026-10-24, nearly all by the author. No tags, no other branches.
+- **Folder:** the repo root is the Agent Skill: a very long `SKILL.md` (3,760 lines, 252 KB; frontmatter `name`, `description`, `version` 5.7.0, `license`), about 50 reference files, copy-in Three.js modules and test scripts in `templates/`, worked examples in `verify/`, and the installer `bin.js`. 177 files, 22 MB, mostly demo clips that are not installed. No executables, archives or symlinks.
+- **Files read:** In full: `bin.js`, `package.json`, `scripts/publish.sh`, `templates/build.mjs`, `references/external-models.md`. In part: `SKILL.md` (about the first 420 lines: intake, sourcing, research, licences; section list for the rest), `templates/qa/frames.mjs` (evaluation and ffmpeg parts), the README install and update text. Searched only (network, processes, eval, environment, installs, agent-directed text): the rest of `SKILL.md`, the other references, templates, `verify/`, `archive/`. No hidden Unicode; the two HTML comments are template placeholders.
+- **License:** MIT (root `LICENSE`, `package.json`, frontmatter). No legal doubt for the skill itself.
+- **Install:** README: an npm package that copies the folder to a place you choose. Our command runs that installer at the reviewed version. It copies files only, refuses a folder that is not empty, and runs nothing afterwards. The package has no install scripts and no dependencies.
+- **Published package:** `@sloemo/diorama` 1.2.1 downloaded as data; the tarball matches the registry's sha512, and every file in it is byte-identical to the reviewed commit. The registry names the same commit. No npm provenance record. The optional `--media` package (demo clips) was not checked and is not in our command.
+- **Dependencies:** Node.js 18+. A scene project uses `three` and `esbuild`; the checks use `playwright-core`, a local Chrome, `ffmpeg` and Pillow. The skill names them without versions.
+- **API key:** none. Paid models or downloads need the user's yes. `previewStatus` `none`.
+- **Red flags:** none.
+  - **Network:** the installer contacts only the npm registry, and only with `--media`. While building, the agent searches free model libraries (Polyfork, Sketchfab, Poly Haven, ambientCG and others) when the user picks a mode that uses downloaded models. No telemetry or uploads.
+  - **Files and processes:** the test scripts open the local scene in a headless browser and call `ffmpeg` with an argument list. They read their own settings from the environment, plus the home folder only to find Chrome. No reads of credentials, SSH or git config. The only delete is the installer's own temp folder.
+- **Points of attention:**
+  - **(1) Models that are code.** For Polyfork the skill prefers importing a `.mjs` file straight from `polyfork.dev` into the page. That is a stranger's script running in the scene, with no version or hash. The same models exist as GLB files, which are only data. Choosing "Fully agent-modeled" avoids it completely.
+  - **(2) Outside text as instructions.** The same file points the agent to Polyfork's `/llms.txt` and `/prompt.txt`, which can change at any time.
+  - **(3) Video references.** It suggests `yt-dlp` to pull short clips as motion reference. The clips are for study only, but YouTube's terms may not allow the download.
+  - **(4) Copyrighted characters in the demos.** One README demo is a Pokémon battle. The skill forbids ripped game models, but does not stop fan scenes.
+  - **(5) Size.** Reading all of `SKILL.md` costs a lot of tokens (about 60,000), and it repeats and overrides itself in places.
+- **Agent text:** no injection and nothing hidden from the user. The README's install prompt openly tells agents to use npm, not GitHub, so that downloads are counted. That is self-interest, but harmless.
+- **Compared with listed skills:** Three.js Skills teaches the library, Three.js Game Skills builds games, Papercraft has one paper look. This one makes small, looping, rotatable stage scenes with animated people, in pixel-art or outlined toon looks.
+- **Notes:** strict licence rules for downloaded models (no NC, ND or ripped assets, credits kept). For a preview: "Fully agent-modeled", an invented place, no known characters.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `web`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07`; install pinned to npm 1.2.1).
