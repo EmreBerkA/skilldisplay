@@ -2314,3 +2314,27 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Canvas Design, Drawing Skill and Anidoodle make print-like posters in code, with no key.
 - **Options for Emre:** (a) leave it out (recommended); (b) look again if the author removes the 12 posters and the repo becomes active, then list it as `needs-api-key`.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #99 Reanimate: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #173).
+- **Concern in one line:** the code looks clean and well made, but the skill's job is to clone animations from other people's websites, up to "pixel-perfect" with their fonts, shaders, pictures and models, and it hardly asks about rights. **Not listed; Emre decides (options below).**
+- **Commit:** `3f7a55a2986a84ca2173e86ee9127eefe31d046d` (NiazMorshed2007/reanimate, main, 2026-10-31, "Merge pull request #2 from NiazMorshed2007/vercel-examples"); 3.1k stars (longlist, not re-checked). Pushed within the last 3 months (58 days). 20 commits in three days, one author. One other branch, not reviewed.
+- **Folder:** `skills/reanimate/` is the Agent Skill: `SKILL.md`, five guides and ten script files (TypeScript for Bun). The rest is the author's demo site. 378 files, 38 MB. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `setup.sh`, `lib.ts`, `package.json`. In part: `capture.ts` (saving of web files, start and trigger), `references/webgl.md`, the README's install and method parts, the licence lines of both READMEs. Searched only: the other scripts and guides, the demo site. No full code review was done of `gl.ts`, `gl-hooks.js`, `compare.ts` and `easing.ts`. One hidden joiner character in a demo e-mail address, harmless.
+- **License:** MIT for the skill itself.
+- **Install:** `npx skills add`. The first run installs `ffmpeg-static`, `pixelmatch`, `pngjs` and `playwright` with Bun and downloads Chromium. There is a lock file, but the setup does not insist on it.
+- **API key:** none.
+- **The main point, other people's work:**
+  - The description offers to "clone, copy, replicate, recreate, reverse-engineer, port or "steal"" parts of any site. Examples in the README copy card effects from stripe.com.
+  - With `--assets` it saves the site's scripts, shaders and 3D models; pixel-faithful mode also asks for the same fonts, colours and pictures.
+  - `SKILL.md` has no step that asks whether the user may copy. The limits are one line in the README ("make sure you may use what you copy"), one line at the end of `webgl.md`, and "the user may not copy" as a reason to stop.
+  - The demo site in the same repo shows this in practice: rebuilt parts of Stripe, WorkOS, Clerk, Vercel and others, and its README says it ports Stripe's shaders and uses Stripe's and WorkOS's pictures. These files do not install with the skill.
+  - In its favour: the default level copies only timing and movement and leaves the look to the user. Studying motion this way is normal practice.
+- **Red flags (security):** none found in what was read. It opens the address it is given in a fresh browser, without the user's logins, and writes and cleans only its own output folders. It starts only its own `ffmpeg`. No telemetry, credential reads or uploads.
+- **Compared with listed skills:** none does this job. Rossark Motion also measures a reference video, but tells users to make original art for anything they publish.
+- **Options for Emre:**
+  - **(a) Do not list it (recommended).** The site would send people to a tool whose main promise is copying other companies' work.
+  - **(b) List it with a clear frame.** Only "match the movement of a reference, with your own look", and `about` would say: "Copy movement, not someone's fonts, pictures or code, unless you have the right to." Needs the rest of the code review first.
+  - **(c) Ask the author** to add a rights question to `SKILL.md` and drop "steal", then review again.
+- **Verdict:** concern. Not added to `data/items.json`.
