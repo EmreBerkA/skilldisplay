@@ -991,5 +991,20 @@
     "installCommand": "git clone --filter=blob:none --no-checkout https://github.com/Leonxlnx/cinetic.git ~/skills-src/cinetic && git -C ~/skills-src/cinetic sparse-checkout set skills/cinetic-studio && git -C ~/skills-src/cinetic checkout 07e41b240ad4 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/cinetic/skills/cinetic-studio ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "07e41b240ad41e3831732b2257e491882b6c4ef3"
+  },
+  {
+    "id": "make-the-film",
+    "title": "Make the Film",
+    "repo": "JamesDimachkie/make-the-film",
+    "path": "skills/make-the-film",
+    "description": "Turns one line into a short film with sound, with every frame and every note made in code from scratch.",
+    "about": "You give Claude one line, such as “a ten-second film with a twist”. Claude picks a small story, tests the hardest shot first, then writes its own code to draw every frame and make the sound. It puts together a rough cut early, looks at its own frames, fixes what a viewer would miss, and checks the finished file. You get a short film with sound, plus the source to change it. The skill is only written instructions, with no ready-made tools or templates, so the look can be anything from ink to pixel art. No key needed; a strong graphics card helps with 3D looks.",
+    "category": "video",
+    "tags": ["generation", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["ffmpeg", "python"],
+    "installCommand": "git clone https://github.com/JamesDimachkie/make-the-film.git ~/skills-src/make-the-film && git -C ~/skills-src/make-the-film checkout 04f6df495234 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/make-the-film/skills/make-the-film ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "04f6df4952349a4f6a3abfb4e542f7e1d3817f78"
   }
 ]
