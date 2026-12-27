@@ -1324,5 +1324,20 @@
     "installCommand": "git clone https://github.com/Garinmckayl/anima.git ~/skills-src/anima && git -C ~/skills-src/anima checkout a040ffafcd88 && mkdir -p ~/.claude/skills/anima && git -C ~/skills-src/anima archive HEAD SKILL.md LICENSE kit references scripts examples ani | tar -x -C ~/.claude/skills/anima",
     "previewStatus": "none",
     "reviewedCommit": "a040ffafcd8828470414f965e7316261c10780c0"
+  },
+  {
+    "id": "showtime",
+    "title": "Showtime",
+    "repo": "faviovazquez/showtime",
+    "path": "skills/showtime",
+    "description": "A video studio on your own computer: describe a video and get it finished, with voice, music and captions.",
+    "about": "You describe the video you want, or hand over your own footage. Claude writes the plan, builds the scenes, records a voice, adds music and captions, and checks the finished file before showing it to you. It makes explainers, trailers, tutorials, data stories and short vertical clips, and it can cut a long recording and remove the \"ums\". Everything is made on your computer and nothing is uploaded. The first setup downloads up to 1.8 GB of tools. It only uses claims it can trace to a source. No API key needed.",
+    "category": "video",
+    "tags": ["generation", "editing", "captions"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "nodejs"],
+    "installCommand": "git clone https://github.com/FavioVazquez/showtime.git ~/skills-src/showtime && git -C ~/skills-src/showtime checkout 2efdb115bec3 && mkdir -p ~/.claude/skills/showtime && git -C ~/skills-src/showtime archive HEAD:skills/showtime . ':(exclude)tests' | tar -x -C ~/.claude/skills/showtime",
+    "previewStatus": "none",
+    "reviewedCommit": "2efdb115bec3c8024b766dd93044619cd7ee00f7"
   }
 ]

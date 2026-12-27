@@ -2773,3 +2773,29 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (b) list only the `3d-generalist` plugin, after a review of Crucible;
   - (c) list everything with a clear sentence about sound and picture rights.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+
+### #120 Showtime: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #48).
+- **Commit:** `2efdb115bec3c8024b766dd93044619cd7ee00f7` (faviovazquez/showtime, 2026-10-16, "Guides: leave notes on a video…"); 350 stars (longlist, not re-checked). Pushed within the last 3 months (72 days). 86 commits since 2026-09-28, one author. Newest tag `v0.4.6`.
+- **Folder:** `skills/showtime` is the Agent Skill: a command line video studio in Python and Node with guides, templates and tests. The repo is also a plugin with one hook, a progress monitor and an MCP server. 1,383 files, 44 MB. One archive, a small test file; no executables or symlinks.
+- **Files read:** In full: `SKILL.md`, `PRIVACY.md`, `hooks.json`, `monitors.json`, both MCP settings files. In part (targeted scan, large repo): `SECURITY.md`, `plugin.json`, `setup.py`, `usage.py`, `cli_receipt.py`, `progress-monitor.mjs`, the start script. Searched only (shell use, eval, licences that forbid commercial use): the rest of the skill. Not read: the website, benchmarks, tests and most guides. Twelve demo pictures were looked at. Hidden Unicode: only byte order marks that the code removes.
+- **License:** MIT for the code. The Showtime logo has its own terms. Bundled Basic Pitch model from Spotify: Apache-2.0, credited.
+- **Install:** README: a plugin or `npx`. Our command checks out the reviewed commit and copies only the skill, without the hook, monitor, MCP server settings and tests.
+- **Published package:** npm `@faviovazquez/showtime-mcp` 0.4.6 (2026-10-16) was compared with the repo. Apart from the left-out tests, five files differ: three guides and two files of the notes page, which were changed in the repo later. Their contents were not compared line by line. Our command does not use the package.
+- **Dependencies:** Python 3.8+ with `uv`, Node.js 20+. `showtime setup` then downloads `ffmpeg`, Chrome, a voice model and other tools into `~/.showtime`, 1.4 to 1.8 GB.
+- **API key:** none. Voice, captions and speech recognition run on the user's computer.
+- **Red flags:** none.
+  - **Downloads:** the listed tools and models have a fixed address and a checksum, and a file that does not match is refused. Python packages have fixed versions, without checksums.
+  - **Network:** otherwise only what the user asks for: open media searches, a named website, a named pull request. No telemetry, and it switches off the telemetry of two libraries it uses.
+  - **Processes and servers:** no shell strings found. The local pages listen on 127.0.0.1 and need a key for each session.
+  - **Session log:** the plugin's hook reads the current session's log after each turn to count tokens. By its own notes it takes only numbers, model name and time. Our install leaves the hook out.
+- **Points of attention (minor):**
+  - **(1) A big download** the first time. The agent should give size and time first.
+  - **(2) Two optional parts are not for commercial use:** MusicGen music and one speech model. Neither is installed by default, and the tool warns.
+  - **(3) A list of past looks** is kept on the computer so that videos do not repeat. `showtime history off` stops it.
+- **Agent text:** clean and strict: no invented claims, numbers, quotes or logos, notes on the board are data, ask before dropping recorded content. No vendor promotion.
+- **Compared with listed skills:** OpenMontage is closest, but works with many paid services. This one does everything on the user's computer: voice, music, captions, cutting real footage, and a check of every finished file.
+- **Notes:** for a preview: one sentence becomes a finished short film with captions, or our own sample clip gets cut and captioned. The demo app Tidepool is the author's invention; make our own.
+- **Verdict:** pass. Added to `data/items.json` (video; tags `generation`, `editing`, `captions`; path `skills/showtime`; dependencies `python`, `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `2efdb115bec3c8024b766dd93044619cd7ee00f7`; install pinned to that commit).
