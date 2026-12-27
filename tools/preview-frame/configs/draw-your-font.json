@@ -1,0 +1,21 @@
+{
+  "skill": "Draw Your Font",
+  "meta": "Claude skill · Image",
+  "color": "#4fae7b",
+  "request": "Mia is six and just wrote her whole alphabet in crayon. Turn the photo into a real font.",
+  "process": {
+    "files": ["crops/", "labels.json", "preview.png", "Mia'sHand.ttf"],
+    "codeTitle": "labels.json",
+    "code": [
+      "{\"0\": \"A\", \"1\": \"B\", \"2\": \"C\", \"3\": \"D\", \"4\": \"E\", …",
+      " \"26\": \"!\", \"27\": \"-\", \"28\": \"0\", … \"37\": \"9\"}",
+      "",
+      "$ draw-your-font segment crop.png -d work --delta 14",
+      "Found 38 glyph candidates across 1 photo(s)."
+    ],
+    "renderTitle": "Build",
+    "command": "$ draw-your-font build -d work --labels labels.json --name \"Mia's Hand\" --smooth 1",
+    "done": "Built 38 glyphs → Mia'sHand.ttf"
+  },
+  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.2 }
+}

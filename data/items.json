@@ -1062,7 +1062,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "npm install -g draw-your-font@0.2.0 && mkdir -p ~/.claude/skills && cp -R \"$(npm root -g)/draw-your-font/skills/draw-your-font\" ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "a5f6a02e681124b6bdec370f3ec93cfb3a8aae53"
   },
   {
