@@ -1194,5 +1194,20 @@
     "installCommand": "git clone https://github.com/mankidev/codixel.git ~/skills-src/codixel && git -C ~/skills-src/codixel checkout 604a9dcbcc4e && mkdir -p ~/.claude/skills/codixel && git -C ~/skills-src/codixel archive HEAD SKILL.md core LICENSE | tar -x -C ~/.claude/skills/codixel",
     "previewStatus": "none",
     "reviewedCommit": "604a9dcbcc4e386bc48188b5f7f49099f5d04db7"
+  },
+  {
+    "id": "motion2code",
+    "title": "Motion2Code",
+    "repo": "lovisdotio/motion2code",
+    "path": "skills/motion2code",
+    "description": "Rebuilds a flat motion design video as clean, editable code that loops and stays sharp at any size.",
+    "about": "You give Claude a short motion design clip. It studies the video frame by frame, measures the colours and timing, and rebuilds it as vector shapes moved by one timeline. Scripts then put the video and the code side by side and score the difference, so mistakes show up as numbers. The result weighs a few kilobytes, loops cleanly, and you can change a word, a colour or the speed in a text editor. A screen recording can become a working web page. Use clips you made or may reuse. No API key needed.",
+    "category": "motion",
+    "tags": ["conversion", "animation", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/lovisdotio/motion2code.git ~/skills-src/motion2code && git -C ~/skills-src/motion2code checkout 0f0032889976 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motion2code/skills/motion2code ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "0f003288997604487df04c1b7a0586900d3e36bb"
   }
 ]

@@ -2479,3 +2479,26 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Sprite Stacking makes 3D-looking sprites from stacked layers, and Agent Sprite Forge needs an image service. This one turns a picture into pixel art, gives it bones, and draws fire, smoke and scenes in code, without a key.
 - **Notes:** for a preview: a full scene drawn in code (river, fire, storm) or our own reference picture brought to life. Do not use the README's pictures.
 - **Verdict:** pass. Added to `data/items.json` (image; tags `animation`, `generation`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `604a9dcbcc4e386bc48188b5f7f49099f5d04db7`; install pinned to that commit).
+
+
+### #107 Motion2Code: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #185).
+- **Commit:** `0f003288997604487df04c1b7a0586900d3e36bb` (lovisdotio/motion2code, 2026-10-19, "README: link to the live showcase"); 373 stars (longlist, not re-checked). Pushed within the last 3 months (70 days). Only 2 commits, minutes apart, one author.
+- **Folder:** `skills/motion2code` is the Agent Skill: `SKILL.md`, 6 reference files, Python scripts and page templates. The repo is also a plugin, with a gallery of finished examples. 64 files, 8.2 MB, mostly gallery clips. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`. In part: `_m2c.py` (video, local server, browser), `check_anim.py` (the browser check), `interfaces-and-sites.md`, the README up to the page contract, `plugin.json`. Searched only (network, processes, eval, environment, file access, agent-directed text): the other scripts, references, templates, adapters and gallery. No hidden Unicode.
+- **License:** MIT.
+- **Install:** README: the plugin marketplace, `npx skills add`, or a copy of the folder; all take the newest version. Our command checks out the reviewed commit and copies the skill folder. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** Python 3.9+, `ffmpeg`, and Playwright with Chrome or Chromium for the checks (installed by the user, version not pinned).
+- **API key:** none.
+- **Red flags:** none.
+  - **Processes:** `ffmpeg` and `ffprobe` are started with argument lists, never through a shell.
+  - **Network:** the scripts send nothing out. The check opens the page through a small web server on 127.0.0.1 only, and fails a page that asks for anything outside a short list of hosts. No telemetry.
+  - **Files:** no reads of SSH, environment, git config or other credentials.
+- **Points of attention (minor):**
+  - **(1) Outside files in the result.** Finished pages load GSAP from cdnjs, sometimes flubber from jsDelivr, and Google Fonts, so they need the internet and visitors' browsers contact those hosts. GSAP is free to use but is not open source.
+  - **(2) Rights to the video.** The skill rebuilds any clip it is given, and says nothing about whose clip it is. Its examples are the author's own AI-made videos. Our text tells people to use a clip they made or may reuse.
+- **Agent text:** clean: measure instead of guessing, never hide the video or traced frames in the result. The README names the video service behind the examples (fal); the skill does not promote it.
+- **Compared with listed skills:** none does this. Pixel2Motion starts from a still logo; this one starts from a finished video and rebuilds it as editable code. Unlike Reanimate (#99, waiting for Emre), it takes a video file and does not copy animations or files from other people's sites.
+- **Notes:** for a preview: our own flat clip on the left, the rebuilt code version on the right, then one colour and one word changed.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `conversion`, `animation`, `web`; path `skills/motion2code`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `0f003288997604487df04c1b7a0586900d3e36bb`; install pinned to that commit).
