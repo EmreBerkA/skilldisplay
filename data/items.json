@@ -1034,5 +1034,20 @@
     "installCommand": "npx --yes @sloemo/diorama@1.2.1 ~/.claude/skills/diorama",
     "previewStatus": "none",
     "reviewedCommit": "a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07"
+  },
+  {
+    "id": "animate",
+    "title": "Animate",
+    "repo": "cth9191/animate",
+    "path": "plugins/animate/skills/animate",
+    "description": "Makes short animated stories and explainers in code, in seven looks from cut paper to riso print and pixel art.",
+    "about": "You give Claude a subject, such as “a 45-second history of the bicycle, in cut paper”. It checks the facts, then shows you the story, a few finished-looking frames and a full storyboard, and waits for your yes each time. Only then does it animate: every drawing and every note of the music is made in code, and one scene can change shape into the next. It measures its own cut for text that runs off the screen, weak timing and sound level. You get an MP4 for phone, square or wide screens. It can also use your own song, voice or product screenshots. No key needed.",
+    "category": "motion",
+    "tags": ["animation", "generation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg"],
+    "installCommand": "git clone https://github.com/cth9191/animate.git ~/skills-src/animate && git -C ~/skills-src/animate checkout 7e5eb56feb2d && mkdir -p ~/.claude/skills && cp -R ~/skills-src/animate/plugins/animate/skills/animate ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "7e5eb56feb2dd573f890e1b7b34748af43d58263"
   }
 ]
