@@ -14,13 +14,25 @@ Brief: "A pop-up paper scene for our storybook: a hill village wakes at dawn, th
 | Path | What it is |
 |---|---|
 | `scene.js` | the page, the village, the meadow, the light (before dawn to sunrise), the timeline and the camera. `?stage=card` shows the same pieces in plain stock, `?stage=print` with ink under bench light; `?late=1.2` holds the first shot longer (both for the explainer) |
-| `tortoise.js` | the hill: four telescoping terraces of flat shell panels; legs and neck as sleeves that slide out of one another; the head, the eyes and their lids |
+| `tortoise.js` | the hill: four telescoping terraces of flat shell panels; legs and neck as sleeves that slide out of one another, the neck along the path of the head; the head, the eyes and their lids |
 | `prints.js` | the palette, outlines and layered prints: shell scutes, lawns, houses, trees, flowers, villagers, sheep |
 | `comp.html`, `compose.cjs` | the cut-paper title strips and torn-edge wipes laid over the rendered frames |
 | `capture.cjs` | renders frames through the skill's `window.__papercraft` hook, on a fixed clock, from a loopback server with all other hosts blocked |
 
 Not kept here: the skill's own files (`lib/`, `harness.js`), three.js, the font, renders. Title font: Caprasimo
 (`@fontsource/caprasimo` 6.0.0, SIL OFL 1.1).
+
+## v2 (2026-12-27)
+
+In v1 the head and neck came out through the front wall of the shell. Now the front of the hill lifts a little higher
+first, the head slides out level under the rim, and only then rises in front of the wall. The neck follows the head's
+own path (ten short sleeves instead of four), so it stays under the rim and in front of the wall to the end.
+
+A mesh-against-mesh check (moving pieces in every film frame, the standing set once unfolded) found smaller cuts, also
+fixed: birds that took off through roofs climb outside the village; the eyelids roll up behind the brow instead of
+passing back through the eye; the flower the neck sat on moved aside; a few village pieces, four far hills and the meadow
+pieces in the `APART` list moved a little. Joints still overlap by design where nobody sees them: legs and neck go into
+the belly sheet under the shell.
 
 ## Rebuild
 

@@ -60,10 +60,10 @@ export function buildTortoise(H) {
       c.position.set(Math.cos(a) * 1.86 + 0.1, -0.02, Math.sin(a) * 1.86); c.rotation.set(0, Math.PI / 2 - a, 0); shin.add(c); }
     return { x, z, ph, thigh, shin }; });
 
-  // neck: four sleeves that slide out of one another; the head rides on the last
+  // neck: sleeves that slide out of one another along the path the head takes; the head rides on the first
   const neckG = new THREE.Group(); body.add(neckG);
-  const neck = [0, 1, 2, 3].map((k) => { const g = new THREE.Group(), q = 1.92 - k * 0.12; neckG.add(g);
-    g.add(roll([xRing(-1.3, 0, q * 0.98, q * 0.96), xRing(0.75, 0, q, q * 0.98)], 11, 2.2, skin(shade(C.skin, k % 2 ? 0.05 : -0.05), { size: 0.5, creases: NR }), 62)); return g; });
+  const neck = Array.from({ length: 10 }, (_, k) => { const g = new THREE.Group(), q = 1.5 + k * 0.03; neckG.add(g);
+    g.add(roll([xRing(-1.3, 0, q * 0.86, q * 0.86), xRing(-0.4, 0, q * 0.97, q * 0.96), xRing(0.75, 0, q, q * 0.98)], 11, 2.2, skin(shade(C.skin, k % 2 ? -0.05 : 0.05), { size: 0.5, creases: NR }), 62)); return g; });
   const head = new THREE.Group(); neckG.add(head);
   const face = (P) => { const { box } = P, X = (u) => box.x0 + box.w * u, Y = (v) => box.y0 + box.h * v; // u: round the head, 0.25 its left cheek, 0.5 the crown, 0.75 its right
     P.layer((g) => { g.fillStyle = C.skinLt; for (const u of [0, 1]) D.ell(g, X(u), Y(0.55), box.w * 0.19, box.h * 0.62); }, C.skinLt, { rim: 0.6 });              // the pale throat
@@ -77,12 +77,12 @@ export function buildTortoise(H) {
     e.add(disc(0.88, C.skinDk, 0.0), disc(0.74, C.cream, 0.09), disc(0.54, C.mustard, 0.18), disc(0.3, '#1d1512', 0.27), disc(0.1, '#fff8e8', 0.34, -0.12, 0.13));
     const pv = new THREE.Group(); pv.position.set(0, 0.72, 0.36); e.add(pv);
     const lid = makeCard(Array.from({ length: 28 }, (_, i) => [Math.cos(-i / 28 * 6.283) * 0.86, -0.72 + Math.sin(-i / 28 * 6.283) * -0.8]), { paint: (P) => { P.gradient(shade(C.skin, 0.22), C.skin); for (let k = 0; k < 3; k++) P.layer((g) => { g.fillStyle = k % 2 ? shade(C.skin, 0.08) : C.skinLt; g.beginPath(); g.ellipse(0, -0.1 - k * 0.1, 0.95, 1.0 - k * 0.26, 0, Math.PI, 0); g.fill(); }, C.skinLt, { rim: 0.6, depth: 0.7 }); P.draw((g) => { g.strokeStyle = C.ink; g.lineWidth = 0.07; g.lineCap = 'round'; g.beginPath(); g.ellipse(0, -0.95, 0.6, 0.22, 0, Math.PI, 0); g.stroke(); }); }, paper, thickness: 0.08, edgeWidth: 0.04, pxPerUnit: 130, seed: seed++, contact: null, folds: [] });
-    pv.add(lid);   // the lid slides up into a slot in the brow
+    pv.add(lid);
     const brow = makeCard([...Array.from({ length: 15 }, (_, i) => { const a = 0.35 + i / 14 * 2.44; return [Math.cos(a) * 1.0, Math.sin(a) * 1.0]; }), ...Array.from({ length: 15 }, (_, i) => { const a = 2.79 - i / 14 * 2.44; return [Math.cos(a) * 0.98, Math.sin(a) * 0.7 - 0.02]; })], { paint: (P) => { P.gradient(C.skinLt, C.skin); P.layer((g) => { g.fillStyle = shade(C.skin, -0.12); for (let i = 0; i < 6; i++) D.ell(g, -0.7 + i * 0.28, 0.78 - Math.abs(i - 2.5) * 0.07, 0.09, 0.07); }, C.skin, {}); }, paper, thickness: 0.1, edgeWidth: 0.04, pxPerUnit: 130, seed: seed++, contact: null, folds: [] });
     brow.position.z = 0.46; brow.rotation.z = s * -0.14; if (s > 0) e.add(brow); return pv; });
 
   const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * t * (t * (6 * t - 15) + 10); };
-  const wp = V(0, 0, 0), frac = (x) => x - Math.floor(x), CYCLE = 5.4, DUTY = 0.8, A = DUTY * CYCLE / 2;
+  const frac = (x) => x - Math.floor(x), CYCLE = 5.4, DUTY = 0.8, A = DUTY * CYCLE / 2;
   /** pose({ x, z, yaw, s, front, rear, neck, lid, look, nod, t }): the whole tortoise as a pure function of its state. */
   function pose(o) {
     let base = 0; for (const [k, st] of steps.entries()) { const p = st.spring.p; st.g.position.y = base + st.T.h * (p - 1) + 0.035 * (k + 1); base = st.g.position.y + st.T.h; }
@@ -94,11 +94,15 @@ export function buildTortoise(H) {
       const hy = body.position.y + L.x * Math.sin(body.rotation.z) - 0.9 - L.z * body.rotation.x, tilt = Math.atan2(fx - L.x, Math.max(2, hy));
       L.thigh.position.set(L.x, hy, L.z); L.thigh.rotation.z = tilt; L.thigh.visible = L.shin.visible = o.front > 0.02; L.shin.position.set(fx, up - 0.03 + Math.min(0, hy - 2.9), L.z); L.shin.rotation.z = tilt * 0.45 - (stance ? 0 : Math.sin(Math.PI * q) * 0.22);
       L.foot = { x: fx, z: L.z, down: stance }; }
-    neckG.visible = o.neck > 0.01; const n = o.neck, ang = [0.42, 0.5, 0.44, 0.3]; wp.set(4.2 + 7.6 * n, 0.15 - 0.35 * n - 1.35 * Math.sin(Math.PI * Math.min(1, n * 1.15)), 0); let yw = 0;
-    neck.forEach((g, k) => { g.position.copy(wp); g.rotation.set(0, yw, ang[k] * n, 'YZX'); const a = ang[k] * n; yw += o.look * 0.2; wp.x += Math.cos(a) * 1.28 * n; wp.y += Math.sin(a) * 1.28 * n; wp.z -= Math.sin(yw) * 1.28 * n * 0.6; });
-    head.position.copy(wp); head.rotation.set(0, o.look, (o.nod || 0) - 0.02, 'YZX');
-    for (const pv of lids) { const k = Math.min(1, o.lid * 1.45), q = Math.max(0, o.lid - 0.69) / 0.31; pv.position.set(0, 0.72 + 0.9 * k - 0.95 * q, 0.36 - 1.7 * q); }
+    // the head keeps level just over the page until it is out from under the rim, then rises in front of the wall
+    neckG.visible = o.front > 0.52; const tl = Math.atan2(yf - yr, 16.7), floor = (x) => (1.95 - (yf + yr) / 2 - x * Math.sin(tl)) / Math.cos(tl), X0 = 6, X1 = 13.4, y1 = floor(X1), run = (X1 - X0) * 1.04, RISE = 6.7;
+    const P = [[X1, y1], [16.1, y1 - 0.45 + 0.25 * o.rear], [16.1, 0.95 + 0.5 * o.rear], [18, 1.25 + 0.5 * o.rear]], S = o.neck * (run + RISE);
+    const path = (d) => { if (d <= run) { const x = X1 - (run - d) / 1.04; return [x, Math.max(y1 + (X1 - x) * 0.28, floor(x)), -0.273, 0]; }
+      const u = (d - run) / RISE, v = 1 - u, B = [v * v * v, 3 * v * v * u, 3 * v * u * u, u * u * u], G = [v * v, 2 * v * u, u * u], at = (c) => B.reduce((q, w, i) => q + w * P[i][c], 0), to = (c) => G.reduce((q, w, i) => q + w * (P[i + 1][c] - P[i][c]), 0); return [at(0), at(1), Math.atan2(to(1), to(0)), u]; };
+    neck.forEach((g, k) => { const [x, y, a, u] = path(Math.max(0, S - 0.1 - k * 1.05)); g.position.set(x, y, -o.look * 1.6 * u * u); g.rotation.set(0, o.look * 0.8 * u, a, 'YZX'); });
+    { const [x, y, a, u] = path(S), k = sm(0.25, 1, u); head.position.set(x, y, -o.look * 1.6 * u * u); head.rotation.set(0, o.look * k, (1 - k) * -tl + 0.3 * Math.max(0, a) * (1 - k) + k * ((o.nod || 0) - 0.02), 'YZX'); }
+    for (const pv of lids) { pv.visible = o.lid < 0.88; pv.scale.y = Math.max(0.1, 1 - o.lid); }   // the lid rolls up behind the brow
     tail.rotation.set(0, Math.sin(c) * 0.25 * gait, -0.5 * (1 - o.rear));
   }
-  return { track, body, steps, legs, head, pose, sm };
+  return { track, body, steps, legs, neckG, head, pose, sm };
 }

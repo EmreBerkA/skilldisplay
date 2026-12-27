@@ -11,7 +11,7 @@
       "house(0, 128, { wall: C.rose, roof: C.navy, smoke: true });",
       "tower(1, 16, { r: 0.75, h: 2.9, wall: C.rose, roof: C.plum });",
       "// the hill opens its eyes, stands up and walks",
-      "neck: sm(4.38, 5.3, t), lid: sm(5.1, 5.44, t) …",
+      "neck: sm(4.3, 5.36, t), lid: sm(5.1, 5.44, t) …",
       "H.mixMood('predawn', 'sunrise', k);"
     ],
     "renderTitle": "Render",
