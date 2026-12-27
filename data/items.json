@@ -1151,5 +1151,20 @@
     "installCommand": "git clone https://github.com/Moh4696/open-3d-skills.git ~/skills-src/open-3d-skills && git -C ~/skills-src/open-3d-skills checkout abb53d2322de && mkdir -p ~/.claude/skills && cp -R ~/skills-src/open-3d-skills/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "abb53d2322de84e18c644c4fb43bbddd2cb6ca7e"
+  },
+  {
+    "id": "interface-skills",
+    "title": "Interface Skills",
+    "repo": "jakubkrehel/skills",
+    "path": "skills",
+    "description": "17 skills that polish an app's interface: motion, type, colour, layout, and three versions of a part to choose from.",
+    "about": "You ask for help with a screen, a button or a whole app. Claude checks motion, type, colours, spacing, wording and accessibility against exact values and fixes what is off. It can also build three really different versions of one part and let you flip between them in your own app, show every state of a part on one page, or sweep the app from phone to desktop width and save before and after pictures. No key needed. Two extras to know about: one works alone for hours on a local branch, and one reads your past agent chats on a project to suggest better tools; both start only when you call them.",
+    "category": "design",
+    "tags": ["ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/jakubkrehel/skills.git ~/skills-src/jakubkrehel-skills && git -C ~/skills-src/jakubkrehel-skills checkout 0c1a63218beb && mkdir -p ~/.claude/skills && cp -R ~/skills-src/jakubkrehel-skills/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "0c1a63218beb7600046ab5e8b5bd6b6518468a36"
   }
 ]
