@@ -1093,5 +1093,19 @@
     "installCommand": "git clone https://github.com/charlie947/motion-graphics-skills.git ~/skills-src/motion-graphics-skills && git -C ~/skills-src/motion-graphics-skills checkout 66e3609353f4 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motion-graphics-skills/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "66e3609353f41b34b22ddf40c68698ad04cc4d4b"
+  },
+  {
+    "id": "cutaway",
+    "title": "Cutaway",
+    "repo": "Nyxera0x/cutaway",
+    "description": "Rebuilds a picture of a robot creature or machine in 3D, then films it taking itself apart piece by piece.",
+    "about": "You give Claude one picture, such as a robot mantis or an invented device. Claude measures its proportions, writes a checklist, and builds the object from code in Three.js: shells, gears, pistons, lenses. It shows you a still next to your picture and waits for your yes before filming. Then every part opens under its own camera, the whole object bursts apart and snaps back together. You get a web page with a button for every part and a 60 fps film with sound made in code. No key needed; building one object can use many tokens, and a good graphics card helps.",
+    "category": "3d",
+    "tags": ["generation", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/Nyxera0x/cutaway.git ~/.claude/skills/cutaway && cd ~/.claude/skills/cutaway && git checkout 5d8f1c6efe0e && npm ci && npx playwright install chromium",
+    "previewStatus": "none",
+    "reviewedCommit": "5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a"
   }
 ]
