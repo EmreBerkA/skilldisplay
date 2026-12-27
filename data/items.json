@@ -1295,5 +1295,20 @@
     "installCommand": "git clone https://github.com/MrBongoC/ai-iso-skill.git ~/skills-src/ai-iso-skill && git -C ~/skills-src/ai-iso-skill checkout 44b4da771414 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/ai-iso-skill/skills/iso-figure ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "44b4da7714148eef547cc1b102e433472dfe3531"
+  },
+  {
+    "id": "brand-identity",
+    "title": "Brand Identity",
+    "repo": "fatihaydost/brand-identity-skill",
+    "path": "skills/brand-identity",
+    "description": "Designs a logo, typefaces and colours together from one idea, then hands you a brand book.",
+    "about": "You describe your brand, who it is for and who you compete with. Claude designs three different identities, each built on one idea that gives you the logo, the letters and the colours together. Scripts measure what can be measured: contrast, colour blindness, small logo sizes, font licences and the letters your languages need. You compare the three side by side and pick one. Then you get a PDF brand book, logo files and colour codes for developers. It can also refresh a brand you already have. It does no trademark search. No API key needed.",
+    "category": "design",
+    "tags": ["branding", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "git clone https://github.com/fatihaydost/brand-identity-skill.git ~/skills-src/brand-identity-skill && git -C ~/skills-src/brand-identity-skill checkout 463936260215 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/brand-identity-skill/skills/brand-identity ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "4639362602153ddeed49b593dd7f286bfa9627c2"
   }
 ]
