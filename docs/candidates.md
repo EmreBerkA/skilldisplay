@@ -1658,6 +1658,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **Files and processes:** every child process is an argument list (ffmpeg, ffprobe, `/usr/bin/curl`), with no shell anywhere. Writes go only under `out/<project>/` and to `tempfile` folders (`lipsync_score.py` removes its own; `confetti.py` leaves its PNG frames in `/tmp`). No reads of SSH, git config or credential files. The only environment read is `ATLASCLOUD_API_KEY`. No hooks, no install scripts, nothing that runs on its own.
 - **Notes:** (1) Agent text is otherwise clean: no hidden Unicode, no HTML comments, no "do not tell the user" text. (2) The example JSON files hold the author's absolute paths (`/Users/qiutian/...`) and Atlas OSS URLs; they are harmless, because the examples already carry `keyframe_url`. (3) `vox-director.skill` is a plain zip of the same files (checked). (4) For a preview: every stage needs the paid key; without one only the beat map and prompts can be shown.
 - **Verdict:** concern, needs Emre. Not added to `data/items.json`. If he chooses (b): category video, tags `generation`, `animation`, `captions`; dependencies `python`, `ffmpeg`; `requiresApiKey` true; `previewStatus` `needs-api-key`; `reviewedCommit` `6a85a7c341610442a6a5b1885e6e0217ab82a11f`; install with a clone pinned to that commit.
+- **Emre's decision (2026-12-27):** option (c), do not list.
 - **Emre's decision (2026-12-21):** option (a), do not list.
 
 ### #71 Story to Hand-drawn Video: passed (2026-12-22)

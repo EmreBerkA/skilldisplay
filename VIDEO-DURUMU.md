@@ -9,10 +9,12 @@ Son güncelleme: 26 Aralık 2026. `nightly` dalındaki `data/items.json` ve `doc
 | Music Skill (#65) | Videoyu beğendin ama arka plandaki Blender'da yapılmış aurora kalitesiz duruyor. Kararın: v2'de notaların arkasında gerçek bir Poly Haven fotoğrafı (BACKLOG görev 26). |
 | Shuohao Short-drama (#67) | Onaylı. Ekrandaki Çince kalıyor (senin kararın). |
 | Drama Skills (#68) | Beğendin. Onaylı. Çince klasör adları ve panel kalıyor (senin kararın). |
+| Papercraft (#74) | Çok beğendin. Tek düzeltme: kaplumbağanın kafası çıkarken duvarın içinden geçiyor (BACKLOG 27). |
+| Award Site Builder (#77) | Site güzel ama org atölyesi konusu ilgi çekmiyor; yeni konu: uydurma bir sneaker lansmanı (BACKLOG 28). |
 
 ## 2. Onaylandı (merge bekliyor)
 
-Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" etiketi kaldırıldı (21 Aralık).
+Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" etiketi kaldırıldı (21 Aralık). Cinematic Skill ve Sprite Stacking (27 Aralık).
 
 ## 3. Karar sende
 
@@ -24,7 +26,7 @@ Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" e
 
 ## 4. Güvenlikten geçti, video bekliyor
 
-23 Aralık incelemesinden geçti; videoları 27 Aralık gecesi yapılıyor (01:00 Papercraft #74, 02:00 Cinematic Skill #76, 03:00 Award Site Builder #77, 04:00 Sprite Stacking #75). Award Site Builder reponun Awwwards adlı skill'i; nötr başlıkla listelendi, marka ekranda geçmeyecek.
+Visual Explainer (#78), Kinetograph (#80), Floorplan (#81): 27 Aralık incelemesinden geçti.
 
 ## 5. API anahtarı isteyenler (ayrı yol)
 
@@ -44,7 +46,7 @@ Bu skill'lerin videosunu gece çalışan job'lar yapmıyor, sen ayrıca ele alı
 
 **Reddedildi:** Chengfeng Videocut (#58). Claude Code için kurulum yolu yok (bir Codex plugin'i). Ayrıca açılışta, incelenmemiş bir runtime yükleyicisini sormadan indirip çalıştırıyor ve kalıcı bir arka plan servisi kuruyor.
 
-**Senin kararınla listelenmedi:** OpenMotion (#66, 21 Aralık). Ajanın ne yapacağını incelenen kod değil şirketin sunucusu belirliyor; kurulum metni bazı adımları kullanıcıya söylememesini istiyor; OpenDesign hesabı istiyor. Vox Director (#70, 21 Aralık): ünlü yüzü ve markayı engelleyen model filtrelerini aşmayı özellik olarak anlatıyor, gerçek kişinin yüzünü ve sesini izin kuralı olmadan kopyalıyor. OpenStoryline (#69, 21 Aralık): 3 aydır güncellenmemiş, aslında bir web uygulaması, LLM ve VLM anahtarı istiyor. CapCut CLI (#73, 23 Aralık): plugin kurulumu sabitlenmemiş sürümü kendiliğinden kuruyor; cloud modu CapCut uygulamasını taklit ederek ByteDance'in özel API'sine ses yüklüyor. Digital Human Koubo (#72, 23 Aralık): listeden çıkarıldı; ajana Renoise reklam linkini takip koduyla verdiriyor.
+**Senin kararınla listelenmedi:** OpenMotion (#66, 21 Aralık). Ajanın ne yapacağını incelenen kod değil şirketin sunucusu belirliyor; kurulum metni bazı adımları kullanıcıya söylememesini istiyor; OpenDesign hesabı istiyor. Vox Director (#70, 21 Aralık): ünlü yüzü ve markayı engelleyen model filtrelerini aşmayı özellik olarak anlatıyor, gerçek kişinin yüzünü ve sesini izin kuralı olmadan kopyalıyor. OpenStoryline (#69, 21 Aralık): 3 aydır güncellenmemiş, aslında bir web uygulaması, LLM ve VLM anahtarı istiyor. CapCut CLI (#73, 23 Aralık): plugin kurulumu sabitlenmemiş sürümü kendiliğinden kuruyor; cloud modu CapCut uygulamasını taklit ederek ByteDance'in özel API'sine ses yüklüyor. Digital Human Koubo (#72, 23 Aralık): listeden çıkarıldı; ajana Renoise reklam linkini takip koduyla verdiriyor. App Store Screenshots (#79, 27 Aralık): Apple'ın dağıtılmasını yasakladığı cihaz çerçevesi görsellerini repoda dağıtıyor.
 
 **Senin kararını bekleyen 7 büyük koleksiyon:** Meng To, Scientific Agent Skills, Trail of Bits, Claude Code Game Studios, gstack, Marketing Skills, Compound Engineering.
 
