@@ -2725,3 +2725,26 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Logo Design makes a mark only. This one builds logo, type and colours from one idea, measures them, and hands over a brand book.
 - **Notes:** for a preview: a very strong candidate: one invented brand, three identities side by side, one picked, then the brand book and small uses. No real company, no real competitor on screen.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `branding`, `generation`; path `skills/brand-identity`; dependencies `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4639362602153ddeed49b593dd7f286bfa9627c2`; install pinned to that commit).
+
+
+### #118 Anima: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #77).
+- **Commit:** `a040ffafcd8828470414f965e7316261c10780c0` (garinmckayl/anima, 2026-12-27, merge of pull request #18, "icon-library"); 342 stars (longlist, not re-checked). Pushed within the last 3 months. 36 commits since 2026-10-11, two main authors.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, reference files, a drawing kit with 444 biology icons, eight finished figures and Node scripts. It also holds a small document format (`ani/`) and the project website. 178 files, 22 MB. No executables, archives or symlinks.
+- **Files read:** In part: `SKILL.md`, README, `fetch-protein.mjs`, `pdb-lib/source.mjs`, `ani/package.json`. Searched only (network, processes, eval, environment, file access, agent-directed text): the kit, other scripts, examples, references and `ani/`. The eight figure pictures were looked at. No hidden Unicode or HTML comments.
+- **License:** MIT, with both copyright lines: this author, and Ryan of the listed skill Anatomy, whose kit it builds on.
+- **Install:** README: `npx skills add`, newest version. Our command checks out the reviewed commit and copies only the parts the skill uses, without the website. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** Node.js, no packages for the figures (`ajv` only for the optional `ani/` tools). Chrome for the checks; `ffmpeg` and Inkscape optional.
+- **API key:** none.
+- **Red flags:** none.
+  - **Network:** only `fetch-protein.mjs`, when run, asks public science databases (RCSB, OPM) for a protein; it sends the protein's ID or the search words. The ID, name and file size are checked. No telemetry in the skill; the project's own website has a visitor counter, which our command leaves out.
+  - **Files and processes:** Chrome, `ffmpeg` and Inkscape are started with argument lists, Chrome with a fresh temporary profile. One example runs its own text as code (`new Function`), a fixed piece from the same file. No reads of SSH, git config or other credentials.
+- **Points of attention (minor):**
+  - **(1) Not medical advice.** The figures explain; they do not advise. The skill puts that note on every figure and needs a source for every number. A mistake is still possible, so a specialist should check before teaching with it.
+  - **(2) Examples about drugs.** Two finished figures explain how cocaine, amphetamine and addiction work in the brain. They are factual and sourced, with no advice on use.
+  - **(3) It takes time.** The skill itself estimates 30 to 90 minutes for a small figure, and asks before a very large one.
+- **Agent text:** clean: "accuracy takes precedence over decorative detail", weak evidence is named as weak. The README asks for donations and links a hosted editor; `SKILL.md` does not.
+- **Compared with listed skills:** Anatomy explains technical ideas through invented machines. Anima draws real biology: cells, nerves, organs, proteins, with sources.
+- **Notes:** for a preview: a heart beat, a nerve signal or a plant bending to light, slow and clear. Not one of the drug examples.
+- **Verdict:** pass. Added to `data/items.json` (image; tags `generation`, `animation`, `web`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a040ffafcd8828470414f965e7316261c10780c0`; install pinned to that commit).

@@ -1310,5 +1310,19 @@
     "installCommand": "git clone https://github.com/fatihaydost/brand-identity-skill.git ~/skills-src/brand-identity-skill && git -C ~/skills-src/brand-identity-skill checkout 463936260215 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/brand-identity-skill/skills/brand-identity ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "4639362602153ddeed49b593dd7f286bfa9627c2"
+  },
+  {
+    "id": "anima",
+    "title": "Anima",
+    "repo": "garinmckayl/anima",
+    "description": "Draws moving, interactive biology figures, from nerve cells to proteins, with a source for every number.",
+    "about": "You name something from biology: a nerve cell, a heart, how a plant bends toward light. Claude collects trusted sources first, then draws the real structure in fine lines and makes it work: signals travel, gates open, molecules move. Readers can pause it, point at any part for an explanation and switch between states. Every number has a source, and simplifications are listed. It can fetch the real shape of a protein and export pictures for papers and slides. For learning, not medical advice. No API key needed.",
+    "category": "image",
+    "tags": ["generation", "animation", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/Garinmckayl/anima.git ~/skills-src/anima && git -C ~/skills-src/anima checkout a040ffafcd88 && mkdir -p ~/.claude/skills/anima && git -C ~/skills-src/anima archive HEAD SKILL.md LICENSE kit references scripts examples ani | tar -x -C ~/.claude/skills/anima",
+    "previewStatus": "none",
+    "reviewedCommit": "a040ffafcd8828470414f965e7316261c10780c0"
   }
 ]
