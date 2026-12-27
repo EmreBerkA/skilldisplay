@@ -989,7 +989,7 @@
     "requiresApiKey": false,
     "dependencies": ["python", "ffmpeg"],
     "installCommand": "git clone --filter=blob:none --no-checkout https://github.com/Leonxlnx/cinetic.git ~/skills-src/cinetic && git -C ~/skills-src/cinetic sparse-checkout set skills/cinetic-studio && git -C ~/skills-src/cinetic checkout 07e41b240ad4 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/cinetic/skills/cinetic-studio ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "07e41b240ad41e3831732b2257e491882b6c4ef3"
   },
   {

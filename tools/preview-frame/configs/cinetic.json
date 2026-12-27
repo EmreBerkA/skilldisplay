@@ -1,0 +1,22 @@
+{
+  "skill": "Cinetic",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "A launch film for Nightjar, our sleeper train. Fall asleep in one place, wake up in another.",
+  "process": {
+    "files": ["film.py", "car.py"],
+    "codeTitle": "film.py",
+    "code": [
+      "L1, L2, L3 = line('Fall asleep here.'), line('Wake up here.'), …",
+      "# the letters run into eight lit windows, and back into letters",
+      "FL1 = kinetic.InkFlow(M1, MWALL, guide=GUIDE)",
+      "FL2 = kinetic.InkFlow(MWALL, M2, guide=GUIDE)",
+      "# here becomes there",
+      "SLOT = graphic.Slot(L2, 'Wake up ', 'here.', to=L3)"
+    ],
+    "renderTitle": "Check the pace",
+    "command": "$ python scripts/tempo.py film.mp4 --out pace.json",
+    "done": "film.mp4  12.20s  median changed area 4.1%"
+  },
+  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.2 }
+}
