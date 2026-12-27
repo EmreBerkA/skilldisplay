@@ -1,0 +1,154 @@
+{
+  "$schema": "floorplan/architecture@1",
+  "project": {
+    "name": "Hollow Peak",
+    "summary": "Hollow Peak runs a small ski mountain: it starts and stops four lifts, checks passes at the gates, makes snow at night and decides each morning whether the mountain opens.",
+    "entrypoints": [
+      "srv.js"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "screens",
+      "label": "Screens",
+      "kind": "ui",
+      "summary": "The four screens staff and skiers look at: the lift hut, the ticket desk, the gates and the big board.",
+      "paths": [
+        "scr"
+      ]
+    },
+    {
+      "id": "server",
+      "label": "Main server",
+      "kind": "service",
+      "summary": "Answers every screen, checks staff PINs and passes each request to the right part.",
+      "paths": [
+        "srv.js",
+        "rt",
+        "lib/pin.js"
+      ]
+    },
+    {
+      "id": "lifts",
+      "label": "Lifts",
+      "kind": "feature",
+      "summary": "Starts, slows and stops the four chairlifts, and halts them all in an emergency.",
+      "paths": [
+        "lifts"
+      ]
+    },
+    {
+      "id": "gates",
+      "label": "Gates and passes",
+      "kind": "feature",
+      "summary": "Sells passes, checks them at the gate and counts who is waiting.",
+      "paths": [
+        "gates"
+      ]
+    },
+    {
+      "id": "weather",
+      "label": "Weather and snow",
+      "kind": "feature",
+      "summary": "Watches wind and snow depth, makes snow on cold nights and decides if the mountain opens.",
+      "paths": [
+        "wx",
+        "lib/mstr.js"
+      ]
+    },
+    {
+      "id": "timed",
+      "label": "Daily routine",
+      "kind": "worker",
+      "summary": "What the mountain does by itself at set times, from the morning check to the night's snow.",
+      "paths": [
+        "jobs"
+      ]
+    },
+    {
+      "id": "records",
+      "label": "Records",
+      "kind": "data",
+      "summary": "Keeps passes, rides, lift checks and stops.",
+      "paths": [
+        "lib/db1.js"
+      ],
+      "packages": [
+        "better-sqlite3"
+      ]
+    },
+    {
+      "id": "motors",
+      "label": "Lift motors",
+      "kind": "external",
+      "summary": "The real machines on the mountain.",
+      "packages": [
+        "modbus-serial"
+      ]
+    },
+    {
+      "id": "forecast",
+      "label": "Wind station",
+      "kind": "external",
+      "summary": "Sends the strongest gust on the peak."
+    },
+    {
+      "id": "email",
+      "label": "Office email",
+      "kind": "external",
+      "summary": "Receives the evening report.",
+      "packages": [
+        "nodemailer"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "lunch",
+      "title": "Why lift 3 stops at 12:20",
+      "steps": [
+        {
+          "node": "jobs/crn.js",
+          "note": "The daily routine watches the clock. At 12:20 it calls a file named tmp_g."
+        },
+        {
+          "node": "lifts/tmp_g.js",
+          "note": "That file stops lift 3 and starts it again 40 minutes later, signed “gary”."
+        },
+        {
+          "node": "lifts/ctl_v3.js",
+          "note": "The lift control does as it is told."
+        },
+        {
+          "node": "lifts/mtr.js",
+          "note": "Lift 3 stands still until 13:00."
+        }
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "node": "screens",
+      "title": "What people see",
+      "note": "Four screens: hut, ticket desk, gate and board."
+    },
+    {
+      "node": "server",
+      "title": "One place answers",
+      "note": "Every button ends up here."
+    },
+    {
+      "node": "lifts",
+      "title": "The lifts",
+      "note": "Everything that moves a chair."
+    }
+  ],
+  "edges": [
+    {
+      "from": "wx/wnd2.js",
+      "to": "forecast",
+      "kind": "http",
+      "label": "wind"
+    }
+  ]
+}

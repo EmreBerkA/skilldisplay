@@ -1,0 +1,20 @@
+{
+  "skill": "Floorplan",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Gary retired. His code still runs our ski lifts, and nobody understands it. Draw us a map.",
+  "process": {
+    "files": ["floorplan/architecture.json", "floorplan/descriptions/lifts.json", "floorplan/index.html"],
+    "codeTitle": "floorplan/descriptions/lifts.json",
+    "code": [
+      "\"lifts/estp.js\": { \"name\": \"Emergency stop\", … },",
+      "\"lifts/ctl_v3.js\": { \"name\": \"Lift control\", … },",
+      "\"lifts/tmp_g.js\": { \"name\": \"Gary's lunch\",",
+      "  \"description\": \"Stops lift 3 every day at 12:20, …\" }"
+    ],
+    "renderTitle": "Build the map",
+    "command": "$ node scripts/build.mjs .",
+    "done": "DESCRIPTIONS  files 24/24 · routes 7/7 · modules 10/10"
+  },
+  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.2 }
+}
