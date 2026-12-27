@@ -1252,5 +1252,19 @@
     "installCommand": "git clone https://github.com/sevenevesai/riso-windowseat.git && cd riso-windowseat && git checkout 765630967e49 && cd tools && npm ci && npm run setup",
     "previewStatus": "none",
     "reviewedCommit": "765630967e495c3fce8a5e3ce2175bb8069c79da"
+  },
+  {
+    "id": "blueprint",
+    "title": "Blueprint",
+    "repo": "nyxera0x/blueprint",
+    "description": "Turns a sketch or a floor plan into a realistic 3D house, and films it building itself.",
+    "about": "You give Claude a pen sketch, a floor plan or a few pictures of the look you want. It reads the sizes first, then builds the house in Blender the way a carpenter would: every post, board, tile and window is its own part. It compares its pictures with yours and fixes what differs. The film opens on your sketch, thousands of parts fly in and land on the paper, and then the camera walks inside. Use your own plan or sketch. It shows an idea, it is not a plan to build from. A strong graphics card helps. Music needs your own ElevenLabs key.",
+    "category": "3d",
+    "tags": ["generation", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["blender", "python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/Nyxera0x/blueprint.git ~/skills-src/blueprint && git -C ~/skills-src/blueprint checkout 2d3463e42de9 && mkdir -p ~/.claude/skills/blueprint && git -C ~/skills-src/blueprint archive HEAD . ':(exclude)docs' | tar -x -C ~/.claude/skills/blueprint",
+    "previewStatus": "none",
+    "reviewedCommit": "2d3463e42de902bef64157fdfb0dc1d09790b740"
   }
 ]

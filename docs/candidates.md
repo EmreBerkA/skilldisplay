@@ -2569,3 +2569,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** none has this look. Algorithmic Art makes abstract pictures from rules; this one makes printed-looking scenes and short films with a story, and writes the music for them.
 - **Notes:** for a preview: a very strong candidate. A new short scene of our own (a lighthouse at night, a heron at dusk), rendered in Firefox, silent. Do not show the author's films as ours.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `rendering`; no `path`, because the whole repo is needed; dependencies `nodejs`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `765630967e495c3fce8a5e3ce2175bb8069c79da`; install pinned to that commit).
+
+
+### #111 Blueprint: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #234).
+- **Commit:** `2d3463e42de902bef64157fdfb0dc1d09790b740` (nyxera0x/blueprint, 2026-11-24, "a sketch, a plan or references in, a 3D house that builds itself out"); 373 stars (longlist, not re-checked). Pushed within the last 3 months. Only 1 commit, so no history to judge.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, a Blender kit, three complete example houses in Python, and a sound kit with 12 recorded samples. 55 files, 25 MB, mostly README GIFs. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, README, `sfx/samples/SOURCES.md`, the courtyard's `fetch_assets.py`. In part: `music.py` (key, request, mixing), `sfx/__main__.py`. Searched only (network, processes, eval, environment, file access, agent-directed text): the three houses, `bkit.py`, the other sound files. The four GIFs and the sketch were looked at. No hidden Unicode or HTML comments.
+- **License:** MIT. The 12 sound samples are CC0, each listed with its author and Freesound page. Materials and plants from Poly Haven are CC0 and are downloaded, not bundled.
+- **Install:** README: `npx skills add`, newest version. Our command checks out the reviewed commit and copies everything except the README pictures. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** Blender 4.2+, Python 3 (`pillow`; `opencv-python` and `numpy` to read a plan), `ffmpeg`. A strong graphics card for the films (tested on an 8 GB NVIDIA card).
+- **API key:** none for the house, pictures, film and action sounds. Music uses the user's own ElevenLabs key; without it the film gets a simple bed made in code. `requiresApiKey` false; `previewStatus` `none`.
+- **Red flags:** none.
+  - **Network:** `fetch_assets.py` downloads from Poly Haven's API into `~/.blueprint/polyhaven`, only when run. File names from the API's answer are used for saving without a check, so it trusts Poly Haven. `music.py` talks only to ElevenLabs, only with a key. No telemetry.
+  - **Files and processes:** `ffmpeg` and the skill's own sound script are started with argument lists. `film.py` runs the skill's own `build.py` inside Blender (Python `exec`, a local file). It deletes only its own temporary sound file. The key is read from the environment or a `.env` file; no reads of SSH, git config or other credentials.
+- **Points of attention (minor):**
+  - **(1) Other people's plans and pictures.** One README example starts from a real sales brochure. The skill says such a plan stays with the person who brought it, and does not ship it. Our text asks people to use their own plan or sketch.
+  - **(2) Not a building plan.** The house is a picture of an idea; nothing checks if it would stand or meet building rules.
+- **Agent text:** clean. No vendor promotion.
+- **Compared with listed skills:** Floorplan (#81) makes plans; the Blender skills are general. This one starts from a sketch and ends with a film of the house building itself out of thousands of separate parts.
+- **Notes:** for a preview: our own simple sketch becoming a house. The example films need a graphics card, so plan a small house, low resolution and few samples on the cloud machine.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `rendering`; path root; dependencies `blender`, `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `2d3463e42de902bef64157fdfb0dc1d09790b740`; install pinned to that commit).
