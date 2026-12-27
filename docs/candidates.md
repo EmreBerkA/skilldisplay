@@ -2591,3 +2591,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Floorplan (#81) makes plans; the Blender skills are general. This one starts from a sketch and ends with a film of the house building itself out of thousands of separate parts.
 - **Notes:** for a preview: our own simple sketch becoming a house. The example films need a graphics card, so plan a small house, low resolution and few samples on the cloud machine.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `rendering`; path root; dependencies `blender`, `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `2d3463e42de902bef64157fdfb0dc1d09790b740`; install pinned to that commit).
+
+
+### #112 Animation Styles: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #201).
+- **Commit:** `7f7afbd4c5a216135e51be354cb245dcfabedb3a` (deenukhan/animation-styles, 2026-11-10, "SKILL.md: use [idea] and [style] placeholders in the description"); 320 stars (longlist, not re-checked). Pushed within the last 3 months. 4 commits on one day, one author. One tag, `v1.0.0`; two branches.
+- **Folder:** the repo root is the Agent Skill and a Remotion project: `SKILL.md`, 39 styles in TypeScript, two scripts, and a video and thumbnail of each style. 120 files, 37 MB, mostly the videos. No executables, archives or symlinks.
+- **Files read:** In full: `package.json`, `new-project.mjs`. In part: `SKILL.md` (not the middle of section 3), the README's start, install and closing sections, `render.mjs`, `package-lock.json` (install scripts). Searched only (network, processes, eval, environment, file access, agent-directed text): the style code and `SETUP.md`. Thirteen thumbnails were looked at. No hidden Unicode or HTML comments.
+- **License:** MIT for the code and drawings. Remotion has its own licence: free for individuals and small teams, a company licence for teams of more than 3 people; the README says so. The README names the lists the style names came from and says no code or art was copied; that was not checked.
+- **Install:** README: a git clone, then `npm install`. Our command checks out the reviewed commit and uses `npm ci`, so the lock file decides the versions (301 packages; only `esbuild` has an install script). No hooks or MCP server. Not on npm or PyPI.
+- **Dependencies:** Node.js 18+. The first render downloads a headless Chrome once (about 100 MB). `ffmpeg` only for one contact sheet, optional.
+- **API key:** none.
+- **Red flags:** none. The scripts copy the project to a new folder (never over an existing one that has files) and start Remotion and `ffmpeg` with argument lists. On Windows Remotion is started through the shell, so odd characters in a film name could be misread. No network calls of its own beyond Google Fonts, no telemetry in the repo, no reads of SSH, git config or other credentials.
+- **Points of attention (minor):**
+  - **(1) Install steps written for the agent.** The README has a section "If you're Claude: how to install this skill", which takes the newest version and pulls updates. It matches what it says, but our pinned command is safer.
+  - **(2) Short, silent films.** The templates are 5 seconds, upright (4:5), without sound.
+- **Agent text:** clean, with good content rules: no real brands, people, maps or flags, no copying of a known film or character, no invented facts. No vendor promotion in `SKILL.md`; the README links the author's Instagram.
+- **Compared with listed skills:** the official Remotion skills teach the tool. This one is a set of finished looks: tell one story, then see it as a woodcut, clay, pixel art or stained glass.
+- **Notes:** for a preview: a very strong candidate: one new small story (not the kettle) jumping through six or seven styles in time.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `7f7afbd4c5a216135e51be354cb245dcfabedb3a`; install pinned to that commit).

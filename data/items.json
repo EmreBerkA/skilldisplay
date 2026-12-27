@@ -1266,5 +1266,19 @@
     "installCommand": "git clone https://github.com/Nyxera0x/blueprint.git ~/skills-src/blueprint && git -C ~/skills-src/blueprint checkout 2d3463e42de9 && mkdir -p ~/.claude/skills/blueprint && git -C ~/skills-src/blueprint archive HEAD . ':(exclude)docs' | tar -x -C ~/.claude/skills/blueprint",
     "previewStatus": "none",
     "reviewedCommit": "2d3463e42de902bef64157fdfb0dc1d09790b740"
+  },
+  {
+    "id": "animation-styles",
+    "title": "Animation Styles",
+    "repo": "deenukhan/animation-styles",
+    "description": "Tells your five-second story in any of 39 looks, from woodcut and watercolour to clay and pixel art.",
+    "about": "You give Claude a small idea, such as rain filling a pond, and pick a style. It plans the story in six beats, draws the objects once, and builds a short film in that look: chalkboard, papercut, stained glass, silent film, toy bricks and many more. Then say \"now make it pixel art\" and the same story comes back in a new style. Everything is drawn in code, without an image or video model. Films are five seconds long, upright and silent. Remotion needs a paid licence for teams of more than 3 people. No API key needed.",
+    "category": "motion",
+    "tags": ["animation", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/deenukhan/animation-styles.git ~/.claude/skills/animation-styles && git -C ~/.claude/skills/animation-styles checkout 7f7afbd4c5a2 && npm --prefix ~/.claude/skills/animation-styles ci",
+    "previewStatus": "none",
+    "reviewedCommit": "7f7afbd4c5a216135e51be354cb245dcfabedb3a"
   }
 ]
