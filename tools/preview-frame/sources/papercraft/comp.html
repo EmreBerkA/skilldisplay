@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cap;src:url(title.woff2)}html,body{margin:0;background:#141413;overflow:hidden}#f{position:absolute;inset:0;width:1920px;height:1080px}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "papercraft/": "./papercraft/" } }</script><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// Lays cut-paper title strips and torn-edge wipes over the rendered frames. Strips are printed with the skill's 2D kit.
+import * as P2 from 'papercraft/lib/paperkit-2d.js';
+await document.fonts.load('100px Cap'); const g = document.querySelector('#c').getContext('2d'), sheet = P2.paperSheet({ size: 512, color: '#fbf5e8', seed: 9 });
+const cl = (x) => Math.min(1, Math.max(0, x)), rise = (x) => { if (x <= 0) return 0; const k = 1 - Math.exp(-7 * x) * Math.cos(11 * x); return k; };
+function strip(text, size, ink, paper, seed) { // one die-cut strip, lettering cut from a second sheet
+  const m = document.createElement('canvas').getContext('2d'); m.font = `${size}px Cap`; const w = m.measureText(text).width / 100 + 0.8, h = size / 100 * 1.52, r = P2.rng(seed);
+  const pts = P2.roughen(P2.shape.rect(w, h).map(([x, y], i) => [x + (i % 3 ? 0.05 : -0.03), y + (i % 2 ? 0.035 : 0)]), r, { keepBase: false });
+  return { ...P2.printCard(pts, { pxPerUnit: 100, sheet, seed, paint: (P) => { P.gradient(P2.shade(paper, 0.04), P2.shade(paper, -0.05)); P.layer((q) => { q.save(); q.scale(1, -1); q.fillStyle = ink; q.font = `${size / 100}px Cap`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(text, 0, -h / 2 + 0.02); q.restore(); }, ink, { depth: 0.55, lip: 0.6, shadow: 0.9 }); P.rim({ width: 0.03 }); } }), w: w * 100, h: h * 100 }; }
+function put(s, x, y, rot, k) { // a strip on a hinge along its top edge: folds down toward the viewer, casts a shadow that closes in
+  if (k <= 0.02) return; const a = (1 - k) * Math.PI / 2, sy = Math.cos(a); if (sy <= 0.02) return; const c = s.canvas, W = s.box.w * 100, Hh = s.box.h * 100;
+  for (const pass of [0, 1]) { g.save(); g.translate(x, y); g.rotate(rot); if (pass === 0) { g.shadowColor = 'rgba(8,8,24,0.6)'; g.shadowBlur = 16 + 30 * Math.abs(1 - k); g.shadowOffsetX = 9; g.shadowOffsetY = 12; }
+    g.drawImage(c, 0, 0, W, Hh * sy); if (pass === 1 && k < 0.98) { g.globalAlpha = 0.35 * (1 - k); g.fillStyle = '#1a1020'; g.fillRect(0, 0, W, Hh * sy); } g.restore(); } }
+const CREAM = '#f7ecd4', INK = '#2b2430', CORAL = '#d2523d';
+const S = { a: strip('Describe a scene.', 96, INK, CREAM, 3), b: strip('It pops up in paper,', 80, CREAM, CORAL, 5), c: strip('built in code.', 80, CREAM, CORAL, 8), fold: strip('1  Fold', 88, INK, CREAM, 11), print: strip('2  Print', 88, CREAM, CORAL, 12), light: strip('3  Light', 88, INK, '#efb850', 13) };
+const load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('missing ' + u)); i.src = u; });
+const io = (t, a, b) => rise(t - a) * (1 - cl((t - b) / 0.22) ** 2);
+const torn = P2.rng(4), edge = Array.from({ length: 80 }, (_, i) => Math.sin(i * 0.5) * 26 + Math.sin(i * 1.3 + 1) * 12 + (torn() - 0.5) * 16);
+function wipe(img, p) { // the next sheet is laid over from the left, its torn edge leading
+  const X = -160 + p * 2400, path = (o) => { g.beginPath(); g.moveTo(-10, -10); edge.forEach((e, i) => g.lineTo(X + e + o - i * 3.4, i * 14)); g.lineTo(-10, 1100); g.closePath(); };
+  g.save(); g.shadowColor = 'rgba(20,12,24,0.55)'; g.shadowBlur = 40; g.shadowOffsetX = 14; g.fillStyle = '#fbf5e8'; path(14); g.fill(); g.restore(); g.save(); path(0); g.clip(); g.drawImage(img, 0, 0, 1920, 1080); g.restore(); }
+const ez = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+window.draw = async (mode, i, src) => { const t = i / 30; const im = await Promise.all(src.map((s) => load(s))); g.drawImage(im[0], 0, 0, 1920, 1080);
+  if (mode === 'card') { put(S.a, 84, 76, -0.02, io(t, 0.2, 1.5)); put(S.b, 84, 70, -0.014, io(t, 1.72, 3.72)); put(S.c, 84, 202, 0.01, io(t, 1.92, 3.78)); }
+  if (mode === 'exp') { if (im[1]) wipe(im[1], ez(i < 95 ? (t - 2.3) / 0.45 : (t - 3.6) / 0.45)); put(S.fold, 84, 76, -0.02, io(t, 0.25, 2.3)); put(S.print, 84, 76, -0.02, io(t, 2.55, 3.6)); put(S.light, 84, 76, -0.02, io(t, 3.85, 4.95)); } };
+window.ok = true;
+</script>

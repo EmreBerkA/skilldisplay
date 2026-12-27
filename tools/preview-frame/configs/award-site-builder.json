@@ -1,0 +1,25 @@
+{
+  "skill": "Award Site Builder",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Make a drop page for Undo, a sneaker you can take apart.",
+  "process": {
+    "files": [
+      "DESIGN.md",
+      "src/pages/index.astro",
+      "src/shoe/geometry.ts",
+      "src/motion/setup.ts"
+    ],
+    "codeTitle": "DESIGN.md, the one idea",
+    "code": [
+      "Idea:        a shoe you can take apart,",
+      "             so the page takes it apart",
+      "Signature:   the scroll undoes the shoe, then laces it up",
+      "Motion verb: pull: things slide out sideways in bands"
+    ],
+    "renderTitle": "Check",
+    "command": "$ node jury/scripts/audit.mjs http://127.0.0.1:4400/",
+    "done": "0 FAIL, 0 WARN"
+  },
+  "timing": { "typeCps": 40, "hold": 1.6, "workFor": 2.2 }
+}

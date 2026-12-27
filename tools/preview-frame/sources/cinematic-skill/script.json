@@ -1,0 +1,44 @@
+{
+ "title": "The Vesper Gull",
+ "takes": [
+  {
+   "take": "T01_ship",
+   "lines": [
+    {
+     "id": 1,
+     "text": "In 1741, the Vesper Gull sailed with 31 men.",
+     "spoken": "In seventeen forty-one, the Vesper Gull sailed with thirty-one men.",
+     "hero": "the ship at sunrise, full frame",
+     "typed": "1741",
+     "gap_after": 0.3
+    },
+    {
+     "id": 2,
+     "text": "After 94 days, she came home.",
+     "spoken": "After ninety-four days, she came home.",
+     "hero": "the chart: her route out and back",
+     "typed": "DAYS AT SEA",
+     "gap_after": 0.35
+    },
+    {
+     "id": 3,
+     "text": "Her lamps were lit. Her table was set.",
+     "spoken": "Her lamps were lit. Her table was set.",
+     "hero": "the lamplit cabin table",
+     "typed": "",
+     "gap_after": 0.3
+    },
+    {
+     "id": 4,
+     "text": "But there was no one aboard.",
+     "spoken": "But there was no one aboard.",
+     "hero": "the empty deck, the crew counter falls to zero; then the ship at night with the title",
+     "typed": "CREW · THE VESPER GULL"
+    }
+   ]
+  }
+ ],
+ "fact_notes": [
+  "Invented story: the ship, the voyage, the dates and the crew are fiction. No real vessel is meant."
+ ]
+}

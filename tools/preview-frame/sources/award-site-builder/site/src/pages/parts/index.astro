@@ -1,0 +1,18 @@
+---
+// @ts-nocheck: checked in its own project, see README
+import Base from '../../layouts/Base.astro';
+import { parts } from '../../data/site';
+---
+<Base title="Parts" description="Buy one part of Undo instead of a new pair: lace, upper, insole, foam or outsole, each with its own price." word="PARTS" scene="parts">
+  <section class="parts">
+    <h1>Buy one part, <br />not a new pair.</h1>
+    <ul>
+      {parts.map((p, i) => <li id={p.id} data-part={p.id} class:list={[i === 0 && 'is-on']}>
+        <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}><b>{p.name}</b><span>€{p.price}</span></button>
+        <p>{p.text}</p>
+      </li>)}
+    </ul>
+    <img class="still still--parts" src="/stills/open.webp" width="1600" height="900" alt="The five parts of Undo floating one above the other." loading="lazy" />
+  </section>
+  <footer class="foot"><p>Prices are per shoe pair, invented like the shoe.</p><a class="pull" href="/#drop"><span>14 Feb, 10:00</span></a></footer>
+</Base>

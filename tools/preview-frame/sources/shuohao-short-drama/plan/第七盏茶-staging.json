@@ -1,0 +1,274 @@
+{
+ "source": "第七盏茶",
+ "lang": "zh",
+ "locations": [
+  {
+   "sceneId": "S01",
+   "name": "听雨楼大堂",
+   "readFrom": "picture",
+   "items": [
+    {
+     "name": "北墙雨窗",
+     "alt": "north rain window",
+     "box": [
+      0.43,
+      0.178,
+      0.596,
+      0.382
+     ],
+     "plan": [
+      0.3,
+      0.0,
+      0.62,
+      0.02
+     ],
+     "on": false
+    },
+    {
+     "name": "北墙条案",
+     "alt": "north wall console table",
+     "box": [
+      0.326,
+      0.345,
+      0.409,
+      0.441
+     ],
+     "plan": [
+      0.054,
+      0.006,
+      0.226,
+      0.049
+     ],
+     "on": false
+    },
+    {
+     "name": "窗边空椅子",
+     "alt": "empty armchair by the window",
+     "box": [
+      0.472,
+      0.324,
+      0.523,
+      0.49
+     ],
+     "plan": [
+      0.408,
+      0.081,
+      0.493,
+      0.181
+     ],
+     "on": true
+    },
+    {
+     "name": "雕花屏风",
+     "alt": "carved lattice screen",
+     "box": [
+      0.667,
+      0.32,
+      0.757,
+      0.571
+     ],
+     "plan": [
+      0.81,
+      0.006,
+      0.85,
+      0.33
+     ],
+     "on": false
+    },
+    {
+     "name": "窗前茶桌",
+     "alt": "tea table by the window",
+     "box": [
+      0.462,
+      0.452,
+      0.517,
+      0.54
+     ],
+     "plan": [
+      0.408,
+      0.21,
+      0.492,
+      0.315
+     ],
+     "on": false
+    },
+    {
+     "name": "西侧茶桌",
+     "alt": "west tea table",
+     "box": [
+      0.259,
+      0.464,
+      0.342,
+      0.557
+     ],
+     "plan": [
+      0.098,
+      0.297,
+      0.182,
+      0.403
+     ],
+     "on": false
+    },
+    {
+     "name": "茶罐架",
+     "alt": "tea jar shelf",
+     "box": [
+      0.844,
+      0.423,
+      0.983,
+      0.529
+     ],
+     "plan": [
+      0.966,
+      0.288,
+      0.998,
+      0.488
+     ],
+     "on": false
+    },
+    {
+     "name": "客座圈椅",
+     "alt": "guest armchair",
+     "box": [
+      0.44,
+      0.381,
+      0.512,
+      0.604
+     ],
+     "plan": [
+      0.408,
+      0.344,
+      0.493,
+      0.444
+     ],
+     "on": true
+    },
+    {
+     "name": "柜台",
+     "alt": "counter",
+     "box": [
+      0.759,
+      0.577,
+      1.0,
+      1.0
+     ],
+     "plan": [
+      0.794,
+      0.525,
+      0.866,
+      0.875
+     ],
+     "on": false
+    },
+    {
+     "name": "茶柜",
+     "alt": "tea cabinet",
+     "box": [
+      0.892,
+      0.249,
+      1.0,
+      1.0
+     ],
+     "plan": [
+      0.94,
+      0.534,
+      0.997,
+      0.866
+     ],
+     "on": false
+    },
+    {
+     "name": "大门",
+     "alt": "front door",
+     "box": [
+      0.0,
+      0.298,
+      0.131,
+      0.797
+     ],
+     "plan": [
+      0.0,
+      0.575,
+      0.012,
+      0.75
+     ],
+     "on": false
+    },
+    {
+     "name": "门边茶桌",
+     "alt": "table by the door",
+     "box": [
+      0.0,
+      0.731,
+      0.243,
+      0.991
+     ],
+     "plan": [
+      0.138,
+      0.735,
+      0.222,
+      0.84
+     ],
+     "on": false
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "ep": 1,
+   "scene": 1,
+   "sceneId": "S01",
+   "lighting": "雨夜打烊前",
+   "cast": [
+    {
+     "id": "C01",
+     "name": "沈青禾"
+    },
+    {
+     "id": "C02",
+     "name": "陆鸣"
+    },
+    {
+     "id": "C04",
+     "name": "阿满"
+    }
+   ],
+   "places": [
+    {
+     "id": "C01",
+     "name": "沈青禾",
+     "present": true,
+     "item": "窗边空椅子",
+     "side": "east",
+     "along": 0.5,
+     "posture": "stand",
+     "facing": "west"
+    },
+    {
+     "id": "C02",
+     "name": "陆鸣",
+     "present": false,
+     "item": null,
+     "side": null,
+     "along": null,
+     "posture": null,
+     "facing": null
+    },
+    {
+     "id": "C04",
+     "name": "阿满",
+     "present": true,
+     "item": "柜台",
+     "side": "east",
+     "along": 0.36,
+     "posture": "stand",
+     "facing": "west"
+    }
+   ],
+   "extras": 0,
+   "extrasWhere": null,
+   "why": "打烊前只剩两人：沈青禾在窗边擦父亲的空椅子，阿满在柜台后收拾；陆鸣第一拍才推门进来，开场不在。剧本没有别的客人，其余座位空着。"
+  }
+ ]
+}

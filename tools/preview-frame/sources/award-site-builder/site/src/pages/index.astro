@@ -1,0 +1,40 @@
+---
+// @ts-nocheck: checked in its own project, see README
+import Base from '../layouts/Base.astro';
+import { parts, colours, sizes, drop, site } from '../data/site';
+---
+<Base word="UNDO" scene="home">
+  <section class="undo" id="top">
+    <div class="undo__fix"><div class="undo__hero">
+      <h1><span class="sr-only">Undo: </span>A shoe you can take apart.</h1>
+      <p>Five parts, no glue. Pull the lace.</p>
+    </div>
+    <p class="undo__redo">One part wears out. Swap it, lace it up, run on.</p></div>
+    <div class="labels" aria-label="The five parts" role="list">
+      {parts.map((p) => <a role="listitem" href={`/parts/#${p.id}`} class="label" data-label={p.id}><i></i><span>{p.name}</span></a>)}
+    </div>
+    <img class="still still--open" src="/stills/open.webp" width="1600" height="900" alt="Undo in five parts, floating one above the other: lace, knitted upper, printed insole, ridged foam and rubber outsole." loading="lazy" />
+  </section>
+
+  <section class="colours" id="colours" aria-labelledby="hc">
+    <div class="colours__in">
+      <h2 id="hc" class="sr-only">Colours</h2>
+      <img class="still still--look" src="/stills/ember.webp" width="1600" height="900" alt="Undo from the side in the chosen colour." loading="lazy" />
+      <div class="picks" role="group" aria-label="Choose a colour">
+        {colours.map((c, i) => <button type="button" class="pick" data-look={c.id} aria-pressed={i === 0 ? 'true' : 'false'}><b>{c.name}</b><span>{c.lace}</span></button>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="drop" id="drop" aria-labelledby="hd">
+    <h2 id="hd" class="drop__date"><span class="drop__d">14 Feb</span><span class="drop__t">10:00</span></h2>
+    <div class="drop__side">
+      <p>Sunday, 10:00 CET. {drop.pairs} pairs, €{drop.price}.</p>
+      <fieldset class="sizes"><legend>Your size (EU)</legend>
+        <div>{sizes.map((s) => <label><input type="radio" name="size" value={s} checked={s === 42} /><span>{s}</span></label>)}</div>
+      </fieldset>
+      <button type="button" class="remind"><span>Put <b data-size>42</b> in my calendar</span></button>
+    </div>
+  </section>
+  <footer class="foot"><p>Bight, 2026. An invented shoe.</p><a class="pull" href="/parts/"><span>Buy one part</span></a><a class="pull" href={`mailto:${site.email}`}><span>{site.email}</span></a></footer>
+</Base>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Cormorant';src:url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Cormorant';src:url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Cormorant';src:url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic}
+@font-face{font-family:'Plex Mono';src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Plex Mono';src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500}
+html,body{margin:0;background:#0b0c0f;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Northlight: the score written part by part over the night plain, then the skill's own piano roll playing it.
+// Every frame is a pure function of its number (render(f)); the recorder calls it and takes a screenshot.
+const FPS = 30, DUR = 16.0, W = 1920, H = 1080;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const notesC = new OffscreenCanvas(W, H), ng = notesC.getContext('2d');
+const glowC = new OffscreenCanvas(W, H), gg = glowC.getContext('2d');
+
+// the skill's roll geometry, drawn at 2824x1080 and scaled to the film's width
+const RW = 2824, S = W / RW, R_TOP = 162, R_PITCH_BOTTOM = 966, SEMI = 12.36923076923077, LO = 36, PPS = 270, PLAY = 847;
+const Y0 = 70;                                  // where the roll's top row lands in the film
+const yOf = p => Y0 + (R_PITCH_BOTTOM - (p - LO + 1) * SEMI - R_TOP) * S;
+const xRoll = (t, now) => (PLAY + (t - now) * PPS) * S;
+const T0 = 23.6;                                 // the piece's second at the playhead when the roll starts to play
+const LEN = 45.305;
+const xOver = t => 130 + t / LEN * (W - 260);
+
+const COL = { lead: '#ffb05c', harmony: '#54e2a8', bass: '#96c0ff' };
+const GROUPS = [
+  { parts: ['melody', 'violins'], name: 'Melody', inst: 'HORN · VIOLINS', cls: 'lead' },
+  { parts: ['strings'], name: 'Chords', inst: 'STRINGS', cls: 'harmony' },
+  { parts: ['cellos'], name: 'Bass', inst: 'CELLOS', cls: 'bass' },
+  { parts: ['piano'], name: 'Wheels', inst: 'PIANO, 3 + 3 + 2', cls: 'harmony' },
+  { parts: ['harp', 'bells', 'timpani'], name: 'Colour', inst: 'HARP · BELLS · TIMPANI', cls: 'harmony' },
+];
+const G_START = 0.35, G_STEP = 1.08, G_DRAW = 0.95;
+const MORPH0 = 6.05, MORPH1 = 7.25, ROLL0 = 7.25;
+
+let ROLL = null, PLATE = null;
+const rollImgs = new Map();
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+function hash(n) { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 4); n = Math.imul(n, 0x27d4eb2d); n = n ^ (n >>> 15); return (n >>> 0) / 4294967296; }
+
+async function load() {
+  ROLL = await (await fetch('roll.json')).json();
+  PLATE = new Image(); PLATE.src = 'plate.png'; await PLATE.decode();
+  await document.fonts.load('600 120px Cormorant'); await document.fonts.load('500 64px Cormorant');
+  await document.fonts.load('italic 500 40px Cormorant');
+  await document.fonts.load('400 20px "Plex Mono"'); await document.fonts.load('500 20px "Plex Mono"');
+  // grain tile, made once from a fixed seed
+  const gt = new OffscreenCanvas(256, 256), gx = gt.getContext('2d'), id = gx.createImageData(256, 256);
+  for (let i = 0; i < 256 * 256; i++) { const v = (hash(i * 7 + 3) * 255) | 0; id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v; id.data[i * 4 + 3] = 255; }
+  gx.putImageData(id, 0, 0); window.GRAIN = gt;
+}
+async function rollFrame(k) {
+  if (!rollImgs.has(k)) { const im = new Image(); im.src = `rolls/r${String(k).padStart(4, '0')}.png`; await im.decode(); rollImgs.set(k, im); if (rollImgs.size > 6) rollImgs.delete(rollImgs.keys().next().value); }
+  return rollImgs.get(k);
+}
+
+function plate(t) {
+  // slow push toward the horizon; the sky darkened under the music so the notes read
+  const z = 1.0 + 0.055 * (t / DUR);
+  const pw = W * 1.06 * z, ph = pw * PLATE.height / PLATE.width;
+  const ax = 0.46, ay = 0.70;
+  g.drawImage(PLATE, W * ax - pw * ax, H * ay - ph * ay - 40, pw, ph);
+  const dark = 0.50;
+  let gr = g.createLinearGradient(0, 0, 0, H * 0.70);
+  gr.addColorStop(0, `rgba(6,8,12,${dark + 0.18})`); gr.addColorStop(0.75, `rgba(6,8,12,${dark})`); gr.addColorStop(1, 'rgba(6,8,12,0.08)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H * 0.70);
+  // ground: deepen the foreground so the words sit on it
+  gr = g.createLinearGradient(0, H * 0.70, 0, H);
+  gr.addColorStop(0, 'rgba(6,8,12,0.0)'); gr.addColorStop(1, 'rgba(6,8,12,0.62)');
+  g.fillStyle = gr; g.fillRect(0, H * 0.70, W, H * 0.30);
+}
+
+function drawNote(ctx, x0, x1, p, col, alpha) {
+  const y = yOf(p) + S, h = Math.max(2, (SEMI - 2) * S);
+  ctx.globalAlpha = alpha; ctx.fillStyle = col;
+  ctx.fillRect(x0, y, Math.max(1.4, x1 - x0 - 2 * S), h);
+}
+
+function written(t) {
+  // the parts written one after another, then the whole score folding into the roll's scale at T0
+  ng.clearRect(0, 0, W, H);
+  const m = ease((t - MORPH0) / (MORPH1 - MORPH0));
+  const X = s => lerp(xOver(s), xRoll(s, T0), m);
+  const pens = [];
+  GROUPS.forEach((G, gi) => {
+    const a = G_START + gi * G_STEP;
+    const k = ease((t - a) / G_DRAW);
+    if (k <= 0) return;
+    const pen = lerp(xOver(0) - 4, xOver(LEN) + 4, k);
+    if (k < 1) pens.push([pen, G.cls, k]);
+    for (const part of ROLL.parts) {
+      if (!G.parts.includes(part.name)) continue;
+      const col = COL[part.class];
+      for (const [s, e, p] of part.notes) {
+        const xs = xOver(s);
+        if (xs > pen) continue;
+        const reveal = clamp((pen - xs) / 40);
+        const x0 = X(s), x1 = m > 0 ? X(e) : Math.min(xOver(e), pen);
+        if (x1 < -20 || x0 > W + 20) continue;
+        drawNote(ng, x0, x1, p, col, (0.35 + 0.65 * reveal) * (part.class === 'harmony' ? lerp(0.85, 0.34, m) : 1));
+      }
+    }
+  });
+  ng.globalAlpha = 1;
+  return pens;
+}
+
+function compositeNotes(alpha, beamX) {
+  gg.clearRect(0, 0, W, H);
+  gg.filter = 'blur(9px)'; gg.drawImage(notesC, 0, 0); gg.filter = 'none';
+  g.save(); g.globalAlpha = alpha;
+  g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.6 * alpha; g.drawImage(glowC, 0, 0);
+  g.globalAlpha = 0.35 * alpha; g.filter = 'blur(2px)'; g.drawImage(notesC, 0, 0); g.filter = 'none';
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 0.96 * alpha; g.drawImage(notesC, 0, 0);
+  g.restore();
+}
+
+function beam(x, a) {
+  // the playhead as a thin ray of light, brightest where the notes cross it
+  if (a <= 0) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  let gr = g.createLinearGradient(x - 60, 0, x + 60, 0);
+  gr.addColorStop(0, 'rgba(120,255,200,0)'); gr.addColorStop(0.5, `rgba(150,255,215,${0.10 * a})`); gr.addColorStop(1, 'rgba(120,255,200,0)');
+  const top = Y0 - 10, bot = yOf(36) + 10;
+  const vg = g.createLinearGradient(0, top, 0, bot);
+  // crisp core
+  gr = g.createLinearGradient(0, top, 0, bot);
+  gr.addColorStop(0, 'rgba(255,250,240,0)'); gr.addColorStop(0.15, `rgba(255,250,240,${0.55 * a})`); gr.addColorStop(0.85, `rgba(255,250,240,${0.55 * a})`); gr.addColorStop(1, 'rgba(255,250,240,0)');
+  g.fillStyle = gr; g.fillRect(x - 1, top, 2, bot - top);
+  // flare: notes near the head, blurred hard
+  // flare: the notes at the head, blurred and faded out sideways (no hard edge)
+  gg.clearRect(0, 0, W, H); gg.filter = 'blur(12px)'; gg.drawImage(notesC, 0, 0); gg.filter = 'none';
+  gg.globalCompositeOperation = 'destination-in';
+  const mk = gg.createLinearGradient(x - 110, 0, x + 110, 0);
+  mk.addColorStop(0, 'rgba(0,0,0,0)'); mk.addColorStop(0.5, 'rgba(0,0,0,1)'); mk.addColorStop(1, 'rgba(0,0,0,0)');
+  gg.fillStyle = mk; gg.fillRect(0, 0, W, H); gg.globalCompositeOperation = 'source-over';
+  g.globalAlpha = 0.7 * a; g.drawImage(glowC, 0, 0);
+  g.restore();
+}
+
+function text(str, x, y, font, col, alpha, track = 0) {
+  g.save(); g.globalAlpha = alpha; g.font = font; g.fillStyle = col;
+  if ('letterSpacing' in g) g.letterSpacing = `${track}px`;
+  g.fillText(str, x, y); g.restore();
+}
+
+function labels(t) {
+  // one part named at a time, low left on the snow
+  const L = 132, B = 958;
+  GROUPS.forEach((G, gi) => {
+    const a = G_START + gi * G_STEP - 0.05, b = a + G_STEP;
+    const last = gi === GROUPS.length - 1;
+    const kin = easeOut((t - a) / 0.22), kout = last ? 1 - easeOut((t - (MORPH0 - 0.05)) / 0.4) : 1 - easeOut((t - (b - 0.13)) / 0.12);
+    const al = Math.min(kin, kout);
+    if (al <= 0) return;
+    const dy = (1 - kin) * 14 - (1 - kout) * 10;
+    text(`${String(gi + 1).padStart(2, '0')} / 05`, L, B - 92 + dy, '400 22px "Plex Mono"', '#9d9a93', al, 3);
+    text(G.name, L - 3, B - 18 + dy, '500 84px Cormorant', '#f1ede4', al, 0);
+    text(G.inst, L, B + 22 + dy, '500 22px "Plex Mono"', COL[G.cls], al, 3.5);
+  });
+  // a short rule under the label, growing with the five parts
+  const prog = clamp((t - G_START) / (GROUPS.length * G_STEP));
+  const al = 1 - easeOut((t - (MORPH0 - 0.05)) / 0.4);
+  if (prog > 0 && al > 0) {
+    g.save(); g.globalAlpha = 0.55 * al; g.fillStyle = '#ecebe8'; g.fillRect(L, B + 48, 300 * prog, 1.5); g.restore();
+  }
+}
+
+function titles(t) {
+  const L = 132, B = 958;
+  const k = easeOut((t - (MORPH0 + 0.35)) / 0.9);
+  if (k <= 0) return;
+  const out = 1 - easeOut((t - 15.35) / 0.6);
+  const al = k * out;
+  text('Northlight', L - 6, B - 20 + (1 - k) * 16, '600 132px Cormorant', '#f4f0e6', al, 1);
+  const k2 = easeOut((t - (MORPH0 + 0.85)) / 0.8) * out;
+  text('ORIGINAL SCORE · MAIN TITLE', L, B + 62 + (1 - k2) * 10, '500 22px "Plex Mono"', '#d8d4ca', k2, 4);
+  const k3 = easeOut((t - (MORPH0 + 1.5)) / 0.8) * out;
+  const meta = ['76 BPM', 'D MAJOR', '8 INSTRUMENTS', '0:49'];
+  g.save(); g.font = '400 22px "Plex Mono"'; if ('letterSpacing' in g) g.letterSpacing = '3px';
+  let x = W - 132; const y = B + 62 + (1 - k3) * 10;
+  for (let i = meta.length - 1; i >= 0; i--) {
+    const w = g.measureText(meta[i]).width;
+    x -= w; text(meta[i], x, y, '400 22px "Plex Mono"', i === 0 ? COL.lead : '#bdb9b0', k3, 3);
+    if (i) { x -= 34; g.globalAlpha = k3 * 0.6; g.fillStyle = '#7d7a73'; g.fillRect(x + 14, y - 7, 5, 1.5); }
+  }
+  g.restore();
+}
+
+function finish(t, f) {
+  // vignette, a light grain, fade in and out
+  const vg = g.createRadialGradient(W * 0.5, H * 0.55, H * 0.35, W * 0.5, H * 0.55, H * 1.05);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  g.save(); g.globalAlpha = 0.035; g.globalCompositeOperation = 'overlay';
+  const ox = (hash(f * 13 + 1) * 256) | 0, oy = (hash(f * 17 + 5) * 256) | 0;
+  g.translate(-ox, -oy); g.fillStyle = g.createPattern(window.GRAIN, 'repeat'); g.fillRect(0, 0, W + 256, H + 256); g.restore();
+  const fin = clamp(t / 0.25), fout = 1 - clamp((t - (DUR - 0.45)) / 0.45);
+  const a = 1 - Math.min(fin, fout);
+  if (a > 0) { g.fillStyle = `rgba(11,12,15,${a})`; g.fillRect(0, 0, W, H); }
+}
+
+window.render = async function (f) {
+  const t = f / FPS;
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+  plate(t);
+  let beamA = 0;
+  if (t < ROLL0 + 0.4) {
+    const pens = written(t);
+    const fade = 1 - clamp((t - ROLL0) / 0.4);
+    compositeNotes(fade, null);
+    for (const [x, cls, k] of pens) {
+      // the pen: a soft vertical light that sweeps the score as each part is written
+      g.save(); g.globalCompositeOperation = 'lighter';
+      const a = Math.sin(Math.PI * k) * 0.9;
+      const gr = g.createLinearGradient(x - 40, 0, x + 40, 0);
+      gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, COL[cls]); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.globalAlpha = 0.12 * a; g.fillStyle = gr; g.fillRect(x - 40, Y0 - 20, 80, yOf(36) - Y0 + 40);
+      g.globalAlpha = 0.5 * a; g.fillStyle = COL[cls]; g.fillRect(x - 0.75, Y0 + 10, 1.5, yOf(36) - Y0 - 10);
+      g.restore();
+    }
+    beamA = easeOut((t - MORPH0 - 0.6) / 0.6);
+  }
+  if (t >= ROLL0) {
+    const k = Math.min(Math.round((t - ROLL0) * FPS), Math.round((DUR - ROLL0) * FPS));
+    const im = await rollFrame(k);
+    ng.clearRect(0, 0, W, H);
+    ng.drawImage(im, 0, Y0, im.width * S, im.height * S);
+    compositeNotes(clamp((t - ROLL0) / 0.4), null);
+    beamA = 1;
+  }
+  if (beamA > 0) beam(xRoll(T0, T0), beamA);
+  labels(t);
+  titles(t);
+  finish(t, f);
+  return true;
+};
+window.READY = load();
+</script></body></html>

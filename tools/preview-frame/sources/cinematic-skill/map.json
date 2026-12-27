@@ -1,0 +1,52 @@
+{
+ "maps": [
+  {
+   "name": "atlantic",
+   "source": "vesper-gull/assets/data-land.json",
+   "object": "land",
+   "projection": {
+    "type": "equirect",
+    "lon0": -24,
+    "lat0": 45
+   },
+   "clip": [
+    -72,
+    18,
+    26,
+    72
+   ],
+   "frame": [
+    -60,
+    24.5,
+    13,
+    61
+   ],
+   "places": {
+    "Texel": [
+     53.0,
+     4.3
+    ],
+    "Dover": [
+     50.9,
+     1.4
+    ],
+    "Lizard": [
+     49.0,
+     -6.5
+    ],
+    "Lost": [
+     39.0,
+     -46.5
+    ],
+    "Count": [
+     51.0,
+     -28.5
+    ],
+    "Rose": [
+     53.2,
+     -49.5
+    ]
+   }
+  }
+ ]
+}

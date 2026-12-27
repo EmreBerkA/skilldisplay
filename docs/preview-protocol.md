@@ -133,6 +133,8 @@ Plan the edit before making anything: storyboard the card and the explainer shot
 
 Show less. Too much on-screen text and too many in-between steps tire the eye. Show only the steps a viewer needs to understand what the skill does: one clear request, the few steps that matter, then the result. Process shots (for example Blender at work) are fine when they are easy to follow, never when they confuse. Few words on screen, large and calm, held long enough to read. The goal is high quality and simple: a film people would want to share.
 
+Simple does not mean basic or plain (Emre, 2026-12-22). Simple means few words and few steps, so the viewer is never confused; the craft stays at the highest level: rich, detailed, cinematic images, careful typography, lighting, colour, motion and finish, at the bar of HyperFrames ("The Long Hour") and Algorithmic Art ("Nightbloom"). A plain or bare-looking video fails, however clear it is.
+
 ### Asset sources and download safety (Emre, 2026-12-20)
 
 The cloud environment allows only a fixed list of hosts. For assets these are the sources (all CC0: free for any use, no credit required; credit them anyway in the source README):

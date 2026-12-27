@@ -1,0 +1,131 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- The Seventh Cup: the result film for the Shuohao Short-drama Skills preview.
+     Every state is a pure function of t (window.seek), so recording is frame-exact.
+     Media (Blender previs stills, report screenshots) live in ./media, not in the repo; see README. -->
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-sc/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-sc/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/ibm-plex-mono/400.css">
+<style>
+  :root { --ground:#141413; --text:#ecebe8; --muted:#9d9a93; --amber:#e3a35c; --teal:#7fb5b1; }
+  html,body { margin:0; background:var(--ground); }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--ground); }
+  .layer { position:absolute; inset:0; will-change:transform,opacity; }
+  .full { position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover; }
+  #bBg { filter: blur(44px) brightness(.2) saturate(.8); transform: scale(1.1); }
+  #sheetWrap { position:absolute; left:0; top:0; transform-origin:0 0; }
+  #sheet { display:block; box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.35); }
+  #sheetLight { position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(120% 90% at 30% 10%, rgba(255,214,160,.0) 0%, rgba(40,22,10,.18) 60%, rgba(10,6,3,.42) 100%); mix-blend-mode:multiply; }
+  #flyer { position:absolute; left:0; top:0; transform-origin:0 0; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .slate { position:absolute; left:84px; bottom:72px; font:400 19px/1 'IBM Plex Mono', monospace; letter-spacing:.08em; color:rgba(236,235,232,.86); display:flex; gap:22px; align-items:center; }
+  .slate .dot { width:9px; height:9px; border-radius:50%; background:var(--amber); box-shadow:0 0 10px rgba(227,163,92,.6); }
+  .slate .zh { font-family:'Noto Serif SC', serif; font-weight:600; letter-spacing:.12em; font-size:22px; }
+  .tag { position:absolute; width:380px; font-size:19px !important; line-height:1.6 !important; border-left:1px solid var(--amber); padding-left:16px; font:400 15px/1 'IBM Plex Mono', monospace; letter-spacing:.12em; text-transform:uppercase; color:rgba(236,235,232,.78); }
+    .lab { position:absolute; font:600 32px/1 'Noto Serif SC', serif; letter-spacing:.14em; text-transform:uppercase; color:#f1e6d6; text-shadow:0 2px 14px rgba(0,0,0,.75); white-space:nowrap; }
+  .lab i { display:block; font:400 17px/1 'IBM Plex Mono', monospace; font-style:normal; letter-spacing:.14em; color:rgba(241,230,214,.7); margin-top:10px; }
+  .lab::before { content:''; position:absolute; left:-26px; top:13px; width:14px; height:1px; background:var(--amber); }
+  #title { position:absolute; left:96px; bottom:96px; color:#f3ebe0; text-shadow:0 2px 22px rgba(0,0,0,.8); }
+  #title .zh { font:600 96px/1 'Noto Serif SC', serif; letter-spacing:.18em; }
+  #title .en { font:400 21px/1 'IBM Plex Mono', monospace; letter-spacing:.22em; text-transform:uppercase; color:rgba(243,235,224,.78); margin-top:26px; }
+  #credit { position:absolute; right:60px; bottom:34px; font:400 13px/1 'IBM Plex Mono', monospace; letter-spacing:.08em; color:rgba(236,235,232,.5); }
+  #shade { position:absolute; inset:0; pointer-events:none; background: radial-gradient(55% 45% at 12% 92%, rgba(8,5,3,.78) 0%, rgba(8,5,3,0) 100%); }
+  #vignette { position:absolute; inset:0; pointer-events:none; background: radial-gradient(130% 100% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  #grain { position:absolute; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:overlay; }
+  #fade { position:absolute; inset:0; background:var(--ground); pointer-events:none; }
+</style></head>
+<body><div id="stage">
+  <!-- B: the skill's real storyboard report, segment E01-03 -->
+  <div class="layer" id="B">
+    <img class="full" id="bBg" src="media/master.png">
+    <div id="sheetWrap"><img id="sheet" src="media/sb_card.png"><div id="sheetLight"></div></div>
+    <div class="tag" id="tagPrevis">Storyboard frame E01-03 · 3<br>pictured here as Blender previs;<br>the skill writes the plan, not images</div>
+  </div>
+  <!-- A: the storyboard frame E01-03 f3, rendered as previs -->
+  <div class="layer" id="A"><img class="full" id="aImg" src="media/cupsclose.png"></div>
+  <img id="flyer" src="media/cupsclose.png" width="1920" height="1080">
+  <div class="slate" id="slate"><span class="dot"></span><span class="zh">第七盏茶</span><span>E01-03 · SHOT 3 · 特写 CLOSE · 3s</span></div>
+  <!-- C: the plan on the table -->
+  <div class="layer" id="C"><img class="full" id="cImg" src="media/desk.png">
+    <div class="lab" id="l1">Cast<i>5 characters</i></div>
+    <div class="lab" id="l2">Script<i>episode 1 · 26 beats</i></div>
+    <div class="lab" id="l3">Staging<i>top view</i></div>
+    <div class="lab" id="l4">Storyboard<i>23 shots · 62 s</i></div>
+    <div id="shade"></div>
+    <div id="title"><div class="zh">第七盏茶</div><div class="en">The Seventh Cup · short-drama plan</div></div>
+    <div id="credit">3D previs: Blender · assets: Poly Haven (CC0)</div>
+  </div>
+  <div id="vignette"></div>
+  <canvas id="grain" width="960" height="540"></canvas>
+  <div id="fade"></div>
+</div>
+<script>
+const CFG = window.CFG || {};
+// geometry filled in from the measured report screenshot (see README):
+const SHEET = CFG.sheet || { w: 1316, h: 2100, slot: { x: 30, y: 398, w: 1256, h: 706 } };
+const LABELS = CFG.labels || [[1450, 480], [1450, 584], [1450, 688], [1450, 792]];
+const DUR = 10.0;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;   // in-out cubic
+const eo = x => 1 - Math.pow(1 - x, 3);
+const mix = (a, b, k) => a + (b - a) * k;
+const $ = id => document.getElementById(id);
+// deterministic grain
+const g = $('grain').getContext('2d'); const gi = g.createImageData(960, 540);
+function grain(f) { let s = (f * 9301 + 49297) % 233280; const d = gi.data;
+  for (let i = 0; i < d.length; i += 4) { s = (s * 9301 + 49297) % 233280; const v = (s / 233280) * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  g.putImageData(gi, 0, 0); }
+// sheet placement while it is on screen: fitted into the frame with margins, slow drift
+function sheetPose(t) {
+  const s = 860 / SHEET.w;                     // the card shown 860 px wide, like a page under the lamp
+  const x0 = (1920 - SHEET.w * s) / 2, y0 = 64;
+  const k = ease(lin(t, 4.3, 7.0));               // after the frame has landed, drift down the page
+  return { x: x0, y: y0 - mix(0, 300, k), s };
+}
+window.seek = function (t) {
+  const f = Math.round(t * 30);
+  // A: previs frame, slow push toward the seventh cup
+  const pa = ease(lin(t, 0, 3.4));
+  const aS = mix(1.0, 1.06, pa);
+  $('aImg').style.transform = `scale(${aS})`; $('aImg').style.transformOrigin = '62% 42%';
+  const flight = ease(lin(t, 3.0, 4.1));
+  const pose = sheetPose(t);
+  // the frame flies into its slot on the sheet (match cut A -> B)
+  const sl = SHEET.slot;
+  const tx = pose.x + sl.x * pose.s, ty = pose.y + sl.y * pose.s, tw = sl.w * pose.s;
+  // start = full frame as currently scaled
+  const fx = mix(-(aS - 1) * 1920 * .62, tx, flight), fy = mix(-(aS - 1) * 1080 * .42, ty, flight), fw = mix(1920 * aS, tw, flight);
+  $('flyer').style.transform = `translate(${fx}px,${fy}px) scale(${fw / 1920})`;
+  $('flyer').style.opacity = t < 3.0 ? 0 : (t < 4.6 ? 1 : 1 - lin(t, 4.6, 4.9));
+  $('A').style.opacity = t < 3.0 ? 1 : 0;
+  $('slate').style.opacity = lin(t, 0.5, 1.1) * (1 - lin(t, 2.7, 3.0));
+  $('slate').style.transform = `translateY(${mix(10, 0, eo(lin(t, 0.5, 1.2)))}px)`;
+  // B: the sheet
+  const bIn = ease(lin(t, 3.2, 4.0)), bOut = ease(lin(t, 6.35, 6.9));
+  $('B').style.opacity = bIn * (1 - bOut);
+  $('sheetWrap').style.transform = `translate(${pose.x}px,${pose.y}px) scale(${pose.s})`;
+  $('tagPrevis').style.left = (pose.x + SHEET.w * pose.s + 36) + 'px'; $('tagPrevis').style.top = (ty + 6) + 'px';
+  $('tagPrevis').style.opacity = lin(t, 4.3, 4.8) * (1 - bOut);
+  // C: the plan on the table
+  const cIn = ease(lin(t, 6.6, 7.3));
+  $('C').style.opacity = cIn * (1 - lin(t, 9.65, 10.0));
+  $('cImg').style.transform = `scale(${mix(1.0, 1.05, ease(lin(t, 6.5, 10)))})`; $('cImg').style.transformOrigin = '55% 55%';
+  ['l1', 'l2', 'l3', 'l4'].forEach((id, i) => {
+    const a = eo(lin(t, 7.5 + i * 0.28, 8.1 + i * 0.28));
+    const e = $(id); e.style.left = LABELS[i][0] + 'px'; e.style.top = LABELS[i][1] + 'px';
+    e.style.opacity = a; e.style.transform = `translateY(${mix(12, 0, a)}px)`;
+  });
+  const ti = eo(lin(t, 8.3, 9.0));
+  $('title').style.opacity = ti; $('shade').style.opacity = ti; $('title').style.transform = `translateY(${mix(14, 0, ti)}px)`;
+  $('credit').style.opacity = lin(t, 8.6, 9.0);
+  // lantern breathing on the 3D stills
+  const fl = 1 + 0.018 * Math.sin(t * 7.1) + 0.012 * Math.sin(t * 13.7 + 1);
+  $('aImg').style.filter = `brightness(${fl})`; $('cImg').style.filter = `brightness(${fl}) contrast(1.06) saturate(.9)`;
+  $('fade').style.opacity = 1 - lin(t, 0, 0.35);
+  grain(f);
+};
+window.DURATION = DUR;
+window.seek(0);
+</script>
+</body></html>
