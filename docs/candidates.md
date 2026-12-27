@@ -2236,3 +2236,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with Teardown (listed):** both make a 3D object that opens up on camera. Teardown builds a real machine as a working model you explain and explore. Cutaway starts from one picture, rebuilds that invented robot or creature in a dense, detailed style and makes a scored 60 fps film of it. The results look quite different, so it is not a duplicate.
 - **Notes:** for a preview: a new creature with many joints, such as a robot mantis or crab, not one of the three examples. Start from our own drawn or described reference, and say so.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `rendering`; path root; dependencies `nodejs`, `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a`; install pinned to that commit).
+
+### #95 Rossark Motion: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #181).
+- **Commit:** `a64ec1782915f14fd8c31ee08df1d2574d81b0d1` (rossark0/rossark-motion-skill, main, 2026-12-13, "Revert "Demo comment uses the new duolingo skill name""); 1.0k stars (longlist, not re-checked). Pushed within the last 3 months (15 days). 13 commits since 2026-10-22, one author. No tags or other branches.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, a notes template (`MOTION.md`), a small motion engine and live-face code for SwiftUI and React Native, three measuring tools, and four demo scenes in Swift with their GIFs and MP4s. 26 files, 11 MB, mostly demo media. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `README.md`, all three tools (`sheet.sh`, `track_edges.py`, `sample_colors.py`), `demo/render.swift`. Searched only: `MOTION.md`, the four template files (their imports are SwiftUI, React, Reanimated and react-native-svg), the demo scenes. No hidden Unicode, no HTML comments. The four GIFs were looked at: cartoon characters, no real people.
+- **License:** MIT (root `LICENSE`). No legal doubt for the code.
+- **Install:** README: `npx skills@latest add`. Our command checks out the reviewed commit and copies the folder without git data. No hooks, MCP server, install scripts or packages.
+- **Dependencies:** none for the method. The tools need `ffmpeg` and Python (standard library only). The templates need an Xcode or React Native project; the demo renderer needs macOS 14+.
+- **API key:** none. `previewStatus` `none`.
+- **Red flags:** none. No network calls, telemetry, credential, home folder or environment reads, and no deletes. The Python tools only start `ffmpeg` and `ffprobe` with argument lists and print numbers; the shell script writes one picture with quoted arguments.
+- **Points of attention (minor):**
+  - **(1) Duolingo-like demo.** A comment in one demo says its boy follows a "duolingo-character-style", and the look is close to that brand's characters. The skill itself tells users to make original characters for anything published. Our preview must not use this look.
+  - **(2) Copying from a video.** One chapter explains how to measure a reference video very exactly. It says an exact copy is fine only for a private test.
+  - **(3) App first.** The ready code is for iPhone and React Native apps. For a web page there is only the method, so the agent writes that part itself.
+- **Agent text:** clean: the project's own rules come before the skill's, reduced motion is respected, and the agent must say what it has not seen on a real device. It credits the two designers whose interface rules it follows. No vendor promotion.
+- **Compared with listed skills:** Emil Kowalski Skills and Motion Design Skill are about interfaces, timing and mood; pixelfx is about game effects. This one is about making a drawn character or scene feel alive: blinking, breathing, shifting weight, plants and flames that move.
+- **Notes:** for a preview: one still drawing that comes to life, on the web with the skill's method, with our own character design.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `ui`; path root; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a64ec1782915f14fd8c31ee08df1d2574d81b0d1`; install pinned to that commit).

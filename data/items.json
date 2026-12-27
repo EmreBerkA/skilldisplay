@@ -1107,5 +1107,19 @@
     "installCommand": "git clone https://github.com/Nyxera0x/cutaway.git ~/.claude/skills/cutaway && cd ~/.claude/skills/cutaway && git checkout 5d8f1c6efe0e && npm ci && npx playwright install chromium",
     "previewStatus": "none",
     "reviewedCommit": "5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a"
+  },
+  {
+    "id": "rossark-motion",
+    "title": "Rossark Motion",
+    "repo": "rossark0/rossark-motion-skill",
+    "description": "Brings a still drawing to life: characters blink, breathe and act, plants sway, flames flicker, nothing jumps.",
+    "about": "You give Claude a drawing, a mascot, an icon or a whole scene and ask for it to feel alive. Claude splits it into parts that turn around their real joints, picks one main action and a few quiet loops, and moves them with small, calm motion. A character looks around, blinks, shifts its weight, lands and waves without ever freezing or jumping. If you have a video you like, it measures that motion frame by frame. You get animation code for iPhone apps (SwiftUI), React Native or the web, and it stands still for people who turn motion off. No key needed.",
+    "category": "motion",
+    "tags": ["animation", "ui"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/rossark0/rossark-motion-skill.git ~/skills-src/rossark-motion-skill && git -C ~/skills-src/rossark-motion-skill checkout a64ec1782915 && mkdir -p ~/.claude/skills/rossark-motion-skill && git -C ~/skills-src/rossark-motion-skill archive HEAD | tar -x -C ~/.claude/skills/rossark-motion-skill",
+    "previewStatus": "none",
+    "reviewedCommit": "a64ec1782915f14fd8c31ee08df1d2574d81b0d1"
   }
 ]
