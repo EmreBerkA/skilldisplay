@@ -2171,3 +2171,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Take One, Animate, Anidoodle, Cinematic Skill and Make the Film also make story films in code, without this problem.
 - **Options for Emre:** (a) leave it out (recommended); (b) look again if the author removes the frames, from the history too.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #92 Pixel2Motion: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #174).
+- **Commit:** `ac0077c429d44b415ad16fe8ab463f892d00d413` (nolangz/pixel2motion, main, 2026-12-24, "Route Pixel2Motion audio through Sound in Codex and preserve local scoring elsewhere"); 2.8k stars (longlist, not re-checked). Pushed within the last 3 months (4 days). 37 commits since 2026-06-11, nearly all by the author. Two other branches, not reviewed.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, seven guides, 18 Python scripts plus one Node and one browser script, 66 short sound files, five example sound sheets. `docs/` is the author's demo page. 125 files, 8.4 MB. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `references/codex-sound.md`, `assets/sounds/CREDITS.md`, the README from the examples down. In part (every process call and file write): `render_overlay.py`, `p2m_page.py`, `add_sound.py`, `p2m_sound.py`, `export_video.py`, `export_claude_videos.mjs`. Searched only (network, processes, eval, environment, file access, agent-directed text): the other scripts, guides, test and demo page. No hidden Unicode, no HTML comments.
+- **License:** MIT (root `LICENSE`). The sounds are listed one by one with author and source, all stated as CC0. The source pages were not opened. No legal doubt.
+- **Install:** a git clone into the skills folder; ours is pinned to the reviewed commit and leaves out the git data. No hooks, MCP server or install scripts. No npm or PyPI package is used.
+- **Dependencies:** Python 3.10+ with Pillow, NumPy and Playwright (no versions given), Chrome or Chromium, and optionally `ffmpeg` for MP4 and sound.
+- **API key:** none. In Claude Code the sound is made on the computer from the bundled recordings. Only in Codex does it use an online sound plugin. `previewStatus` `none`.
+- **Red flags:** none.
+  - **Network:** the Python scripts open no connections. The Node script talks only to its own headless Chrome on 127.0.0.1. No telemetry or uploads.
+  - **Files and processes:** the scripts start Chrome, `ffmpeg` and `ffprobe` with argument lists and write only to the output paths they are given and temp folders. The only deletes are the Node script's own frames and temporary browser profile. No reads of credentials, SSH or git config; the environment is read only for `CHROME_BIN`.
+- **Points of attention (minor):**
+  - **(1) Any logo works.** Nothing in the skill asks whether the user may use the logo they bring. Our text says "your logo".
+  - **(2) One script is the author's own.** `export_claude_videos.mjs` only renders the five demo logos on a Mac. Users do not need it.
+  - **(3) README promotion.** The README, not the skill, points to the author's coming paid service, a WeChat group and a partner app. None of it reaches the agent.
+- **Agent text:** clean: asks for evidence instead of claims, sets a limit of ten tries, adds sound only when asked, keeps pages silent until the listener turns sound on, and respects the reduced-motion setting.
+- **Compared with listed skills:** Logo Design makes a new logo but does not animate it; GSAP Skills and Motion Design Skill teach animation in general. This one starts from a finished logo picture, redraws it as clean shapes and animates it.
+- **Notes:** for a preview: use an invented logo, never a real brand. The step from blurry pixels to clean shapes to motion is easy to see.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `branding`, `conversion`; path root; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `ac0077c429d44b415ad16fe8ab463f892d00d413`; install pinned to that commit).

@@ -1064,5 +1064,19 @@
     "installCommand": "npm install -g draw-your-font@0.2.0 && mkdir -p ~/.claude/skills && cp -R \"$(npm root -g)/draw-your-font/skills/draw-your-font\" ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "a5f6a02e681124b6bdec370f3ec93cfb3a8aae53"
+  },
+  {
+    "id": "pixel2motion",
+    "title": "Pixel2Motion",
+    "repo": "nolangz/pixel2motion",
+    "description": "Turns a flat picture of your logo into a clean vector, then animates it as a finished logo reveal.",
+    "about": "You give Claude a picture of your logo, even a small or blurry one. Claude redraws it as a few smooth shapes and lays them over the original until they match. Then it picks a character for the motion, such as calm or playful, and animates the parts one after another so the last frame is exactly your logo. It checks single frames for jumps and stutters. You get an SVG, a web page with replay and speed controls, and an MP4 if you want one. On request it adds matching sounds and a short sound logo from free recordings. No key needed.",
+    "category": "motion",
+    "tags": ["animation", "branding", "conversion"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/nolangz/pixel2motion.git ~/skills-src/pixel2motion && git -C ~/skills-src/pixel2motion checkout ac0077c429d4 && mkdir -p ~/.claude/skills/pixel2motion && git -C ~/skills-src/pixel2motion archive HEAD | tar -x -C ~/.claude/skills/pixel2motion",
+    "previewStatus": "none",
+    "reviewedCommit": "ac0077c429d44b415ad16fe8ab463f892d00d413"
   }
 ]
