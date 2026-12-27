@@ -974,7 +974,7 @@
     "requiresApiKey": false,
     "dependencies": ["python", "ffmpeg"],
     "installCommand": "git clone --filter=blob:none --no-checkout https://github.com/DozenTwelve/Papermorph.git ~/skills-src/papermorph && git -C ~/skills-src/papermorph sparse-checkout set .claude/skills/papermorph && git -C ~/skills-src/papermorph checkout f1fb0c74c6de && mkdir -p ~/.claude/skills && cp -R ~/skills-src/papermorph/.claude/skills/papermorph ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "f1fb0c74c6de7851170e971033db18fed3a95fcc"
   },
   {

@@ -1,0 +1,21 @@
+{
+  "skill": "PaperMorph",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "Turn my four-line bedtime story into an animated paper-puppet book: the Moon takes a night off.",
+  "process": {
+    "files": ["art/sets.js", "lib/night.js", "ch01/scene1.js", "ch01/scene2.js", "ch01/scene3.js"],
+    "codeTitle": "scene1.js",
+    "code": [
+      "// the Moon hangs up a sign and climbs down with its suitcase …",
+      "const cam = paperCam(p, 'town', { x: 990, y: SKYY + 30, z: 1.16 });",
+      "ladder(cam.stage, LADX, SKYY - 60, 806);",
+      "const sign = hookSign(cam.stage, LADX, SKYY - 40), …",
+      "stopClock(D, (q0, f) => { …"
+    ],
+    "renderTitle": "Bake the paper sets",
+    "command": "$ python bake_sets.py books/moon-night-off/art/sets.js site/moon-night-off",
+    "done": "town/houses.webp 366 KB"
+  },
+  "timing": { "typeCps": 45, "hold": 1.6, "workFor": 2.2 }
+}
