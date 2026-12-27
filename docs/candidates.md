@@ -2545,3 +2545,27 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Machine (#108) goes for a realistic studio look and calculated power; Anatomy explains by layers. This one is a moving engineering drawing: step through one phase at a time, drag along the cycle chart, follow one part.
 - **Notes:** for a preview: a machine that is not one of its two examples (engine, bike pump), for example a pin lock or a sewing machine.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `animation`, `web`; path `skills/inkworks`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `8769b7d4191088a94448294d7bd28ae84d34906c`; install pinned to that commit).
+
+
+### #110 Riso Window Seat: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #200).
+- **Commit:** `765630967e495c3fce8a5e3ce2175bb8069c79da` (sevenevesai/riso-windowseat, 2026-10-28, "Standby: note its MP4 on the v1.0 release"); 328 stars (longlist, not re-checked). Pushed within the last 3 months (61 days). 15 commits since 2026-09-22, one author. One tag, `v1.0`.
+- **Folder:** not a loose skill but a small workshop: three skills in `.claude/skills` (`riso-film`, `riso-still`, `riso-score`) that work only inside the repo folder, with craft documents, export tools, and finished films and prints as examples. 107 files, 60 MB, mostly films with recorded music. No executables, archives or symlinks.
+- **Files read:** In full: `.claude/settings.json`, the hook `check-film-invariants.py`, `CLAUDE.md`, the `riso-film` and `riso-score` skills, `THIRD_PARTY_NOTICES.md`, `tools/package.json`, `browser.mjs`. In part: `riso-still`, the README's making, licence and content sections, `nonpareil/AUDIO-SOURCES.md`, and names, versions and install scripts in `package-lock.json`. Searched only (network, processes, eval, environment, file access, agent-directed text): the other tools, films, prints, studies, documents and sample builders. Twelve film previews were looked at. No hidden Unicode or HTML comments.
+- **License:** MIT for code, films and prints, with two marked exceptions: the piano recordings in the film Window Seat (CC BY 3.0, credit needed) and the butterfly wing outlines in Eclosion (CC BY-SA 4.0). The other recordings are CC0. All sources are named.
+- **Install:** README: a git clone, then `npm install && npm run setup`. Our command checks out the reviewed commit and uses `npm ci`, so the lock file decides the versions. `ffmpeg-static` 5.3.0 downloads an `ffmpeg` program when it installs; `npm run setup` downloads Playwright's Chromium and Firefox. No MCP server. Not on npm or PyPI.
+- **Dependencies:** Node.js 18+; Python for the hook. `ffmpeg` and the browsers come with the install.
+- **API key:** none.
+- **Red flags:** none.
+  - **Hook:** one, after each file edit made in this folder. It reads the edited file if it is an HTML file under `films/`, looks for two known mistakes and reports them. It writes nothing, starts nothing and sends nothing.
+  - **Network:** the render tools block every outside request a film tries to make. Only the sample builders download, from GitHub and Freesound, and only if someone runs them to rebuild the example music. No telemetry.
+  - **Files and processes:** `ffmpeg` is started with argument lists; deletes are limited to its own temporary files. No reads of SSH, git config or other credentials.
+- **Points of attention (minor):**
+  - **(1) It works in its own folder.** Start the agent inside the cloned folder. The agent asks once to trust it, because of the hook.
+  - **(2) Heavy install.** The clone is about 60 MB, plus two browsers.
+  - **(3) Reusing the examples.** The skill encourages copying drawing routines from the finished films. That is fine under MIT; the piano recordings and the wing outlines need their credit.
+- **Agent text:** clean, and honest: "technical checks do not certify artistic quality; say what was and was not looked at or heard". No vendor promotion.
+- **Compared with listed skills:** none has this look. Algorithmic Art makes abstract pictures from rules; this one makes printed-looking scenes and short films with a story, and writes the music for them.
+- **Notes:** for a preview: a very strong candidate. A new short scene of our own (a lighthouse at night, a heron at dusk), rendered in Firefox, silent. Do not show the author's films as ours.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `rendering`; no `path`, because the whole repo is needed; dependencies `nodejs`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `765630967e495c3fce8a5e3ce2175bb8069c79da`; install pinned to that commit).

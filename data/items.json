@@ -1238,5 +1238,19 @@
     "installCommand": "git clone https://github.com/Moh4696/inkworks-skill.git ~/skills-src/inkworks-skill && git -C ~/skills-src/inkworks-skill checkout 8769b7d41910 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/inkworks-skill/skills/inkworks ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "8769b7d4191088a94448294d7bd28ae84d34906c"
+  },
+  {
+    "id": "riso-window-seat",
+    "title": "Riso Window Seat",
+    "repo": "sevenevesai/riso-windowseat",
+    "description": "Makes short films and posters that look printed in a few bright inks, with grain, dots and original music.",
+    "about": "You describe a scene, such as a lighthouse keeper's night or a heron at dusk. Claude plans the shots, proves the hardest frame first, then draws every dot in code, in the look of risograph printing: a few inks, visible grain, colours that overlap. It can also write a score timed to the picture. You get a video or a large poster image, plus a page that plays it. It works inside its own project folder, so you start Claude there. The install also downloads two browsers. No API key needed.",
+    "category": "motion",
+    "tags": ["animation", "generation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "python"],
+    "installCommand": "git clone https://github.com/sevenevesai/riso-windowseat.git && cd riso-windowseat && git checkout 765630967e49 && cd tools && npm ci && npm run setup",
+    "previewStatus": "none",
+    "reviewedCommit": "765630967e495c3fce8a5e3ce2175bb8069c79da"
   }
 ]
