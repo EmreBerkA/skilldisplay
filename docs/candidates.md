@@ -2678,3 +2678,27 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (b) list it with a clear note: Chinese interface, compiled page;
   - (c) ask the author to publish the source and replace the example plan.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+
+### #116 Opus Video Skills: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #193).
+- **Concern in one line:** one of its two skills is built around Clawd, Anthropic's mascot, with nothing said about permission.
+- **Commit:** `dafed5bd55eb8bca01baeff2b059cab2446cf042` (tuzhechen2005/opus-video-skills, 2026-11-16); 609 stars (longlist, not re-checked). Pushed within the last 3 months. 9 commits since 2026-09-25, three authors.
+- **Folder:** two skills: `skills/painted-animation` (watercolour cartoons) and `skills/kinetic-reel` (bold type reels). Each has a template project, examples and a setup script. 73 files, 14 MB. No executables, archives or symlinks.
+- **Files read:** In full: both `new_project.sh` scripts. In part: both `SKILL.md` files, the lyric video storyboard, `music-video.md`, the start of `clawd.js`, READMEs. Searched only (network, processes, eval, environment, file access, agent-directed text): both `render.mjs`, templates and examples. Four picture sheets were looked at. No hidden Unicode or HTML comments.
+- **License:** MIT, also for the bundled animation kit ClaudeAnimationBase. The longlist said "unclear".
+- **Install:** README: a git clone and two links into the skills folder. The setup scripts copy the template to a new folder and run `npm install`; they stop if a project is already there. No hooks or MCP server.
+- **Dependencies:** Node.js, `ffmpeg`, Chrome. **API key:** none.
+- **Red flags (security):** none found. `ffmpeg` and Chrome are started with argument lists. No telemetry.
+- **The concern:**
+  - **(1) The mascot.** `painted-animation` is made for videos "starring Clawd or any character". The engine, the model sheets and the examples are all Clawd, which the guide itself calls "the Claude Code mascot". The MIT licence of the kit cannot give rights to it. Our site also may not look connected to Anthropic.
+  - **(2) A song by a known singer.** The example is a lyric video for a David Tao song, with a verse of the lyrics in the repo. No permission is mentioned.
+- **Points of attention:** `kinetic-reel` comes from one person's portfolio reel and shows real names such as Microsoft and a university in its example.
+- **Agent text:** clean. `kinetic-reel` has good rules: only figures from the user's source, and anything invented is labelled.
+- **Compared with listed skills:** the watercolour look is special; nothing listed paints like this. `kinetic-reel` overlaps with Motionmaxxing, Cinetic and Kinetograph.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) list only `kinetic-reel`, though similar skills are already listed;
+  - (c) list both, and say in `about` to use your own character and music.
+- **Verdict:** concern. Not listed; waiting for Emre.
