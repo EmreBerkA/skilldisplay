@@ -931,5 +931,20 @@
     "installCommand": "git clone https://github.com/nicobailon/visual-explainer.git ~/skills-src/visual-explainer && git -C ~/skills-src/visual-explainer checkout 916b21212eac && cp -R ~/skills-src/visual-explainer/plugins/visual-explainer ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "916b21212eac7ed002d00ef5dd12695099775521"
+  },
+  {
+    "id": "kinetograph",
+    "title": "Kinetograph",
+    "repo": "0xs4n4tg/kinetograph",
+    "path": "packages/cli/skills",
+    "description": "Writes videos and motion graphics as code and renders them to MP4 with its own engine, no browser needed.",
+    "about": "You describe the video you want, such as a title card, an animated chart or a short promo. Claude writes each scene as code, looks at single frames and a contact sheet, checks for cut-off text and missing fonts, then renders the film. Kinetograph draws every frame with its own graphics engine instead of a browser, and it can also render many existing Remotion and HyperFrames projects. You get an MP4 (or MOV, WebM or GIF) with sound, plus a project you can change in a local editor. No key needed; it is still in beta and runs on Apple Silicon Macs, Linux x64 and Windows x64.",
+    "category": "video",
+    "tags": ["generation", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "npm install kinetograph@0.4.4 && mkdir -p ~/.claude/skills && cp -R node_modules/kinetograph/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "6c7c8882a7b6948d25c88a2c81fd9322bbb31147"
   }
 ]
