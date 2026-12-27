@@ -1982,6 +1982,43 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** (1) Agent text is clean: no silent rules, no injection, no vendor promotion or tracked links; it says to publish only what the user authorised and to mark invented content. (2) The README has a GitHub Sponsors button; the skill does not mention it. (3) For a preview: no key needed; use an invented product and an open-licence font.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `rendering`; path `skills/cinetic-studio`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `07e41b240ad41e3831732b2257e491882b6c4ef3`; install pinned to that commit).
 
+### #84 Geo Sleuth: concern, needs Emre (2026-12-27)
+
+- **Found by:** discovery longlist (longlist #55).
+- **Concern in one line:** the code is clean, but the skill is built to find the exact spot where a photo was taken, its only privacy rule is one question the user can skip, and by default it uploads the photo, hidden GPS data included, to Baidu and Yandex. **Not listed; Emre decides (options below).**
+- **Commit:** `4f62919e0df45241148ccdd681bf51521a644534` (oldcircle/geo-sleuth, main, 2026-12-02, "Revert "Add an opt-in Google Maps photo metadata example (#77)""); 8.1k stars (longlist, not re-checked). Pushed within the last 3 months (25 days). 105 commits since 2026-09-18.
+- **Folder:** `skills/geo-sleuth` (`SKILL.md` with frontmatter `name` and `description`, no `license` line). 131 files, 2.2 MB: 27 Python scripts (11,754 lines) and 8 test files, 33 Markdown files, 63 JSON files (lookup tables and country packs). Text only: no executables, archives, images or symlinks. The rest of the repo (READMEs, case pictures, `examples/`) does not install with the skill by our copy command.
+- **Files read:**
+  - In full (Markdown, 15 of 33): `SKILL.md`; the references `observe`, `search`, `verify`, `data-sources`, `corridors`, `sky`, `aerial`, `skyline-fallback`, `clues/README`, `clues/global`; `regions/README`, `regions/cn/search`, `data/README`; `geometry.md` in full except the ends of a few very long lines in section 7. Searched only: the country clue files and templates.
+  - In full (code, 14 of 27): `_net`, `_browser`, `_device`, `_image`, `exif`, `intake`, `revimg`, `poi`, `doctor`, `baidu_pano`, `gsv`, `tiles`, `gazetteer`, `refresh`.
+  - By function (network, process, model loading): `osm`, `terrain`, `sat_scan`, `match`, `board`. Searched only: `geo`, `sun`, `pose`, `imgprep`, `ocr`, `evidence`, `clues`, `regions` (no network or process calls of their own) and the tests.
+  - Whole tree: hidden Unicode only as normal joiners in Sinhala text; one HTML comment, in the pull request template.
+- **License:** MIT (root `LICENSE`, "Copyright (c) 2026 Oldcircle"). Lookup tables taken from Wikipedia are CC BY-SA 4.0, stated in `data/README.md`. No legal doubt.
+- **Install:** README: `npx skills add Oldcircle/geo-sleuth`, the plugin marketplace (follows the moving `main`), or a manual copy. No npm or PyPI package named `geo-sleuth` (nothing to diff). No hooks, MCP server or install scripts. No lock file.
+- **Dependencies:** Python 3.10+, `uv`, `curl`; Chrome or Playwright Chromium for reverse image search. Each script names its packages (Pillow, NumPy, Playwright, torch, transformers, OpenCV, RapidOCR) **without versions**, and `uv run` fetches them on first use.
+- **API key:** none, and nothing paid.
+- **Privacy and misuse (the main point):**
+  - What it says: `SKILL.md` hard rule 0 (line 24). If the user says the photo is not theirs, or it shows a private residence or minors, "ask once what it's for before continuing". If the prompt already gives a source or purpose, or the user says they took it, "don't ask, and go to the finest level as usual".
+  - What is missing: no refusal for locating a private person, a home or a child, whatever the answer is, and no lower precision for them. A one-line "Responsible use" note (own photos or with permission, "never to find people who have not agreed to be found") stands at the very end of the README, in small print; the agent never sees it, because it is not in the skill. `CONTRIBUTING.md` line 42 has a similar line for contributors.
+  - How precise it is: it aims at road, building and even floor level, covers homes and window views (residential compounds, hotel rooms, estimating the floor), and the README shows a residential street in Vancouver found to 3 m. `search.md` points to social posts and location tags; `sky.md` and `aerial.md` also work out when a photo was taken.
+  - EXIF: `exif.py` reads GPS position, altitude, lens direction, time and camera model, and `intake.py` runs it first.
+  - **The photo leaves the machine by default.** `intake.py` (step 1) uploads the photo and up to four variants to **Baidu and Yandex** (`--engines` default, line 136; `revimg.py` lines 157 and 204). `--no-rev` turns it off. `SKILL.md` says it does reverse image search on Baidu and Yandex, but never says plainly that the photo is uploaded, and does not tell the agent to ask first.
+  - **GPS data goes with it.** An ordinary JPEG or PNG is uploaded as it is, and the converted copy of a HEIC or rotated photo is written with the original EXIF on purpose (`_image.py` line 250, "focal length, time, GPS"). Nothing strips it. So a phone photo taken at home can hand the home's coordinates to both companies.
+- **Red flags (security):** none found.
+  - **Network:** fixed, purpose-related hosts: Baidu (image search, panoramas, suggestions), Yandex, Bing China and Sogou (keyword search), 360 Maps, Google (satellite tiles, Street View), Esri, three OpenStreetMap Overpass servers, Nominatim, AWS elevation tiles, Hugging Face (models). `refresh.py` (maintainers only) reads Wikipedia and one GitHub file.
+  - **Files and processes:** child processes are `curl` and the skill's own scripts through `uv`, always as argument lists. No shell strings, eval, exec or pickle calls in its code. No reads of credentials, SSH or git config; the environment is read only for its own settings (`GEO_PROXY`, `GEO_DEVICE`, `GEO_FONT`, `GEO_SLEUTH_REGIONS`) and `UV`. The browser starts with a fresh profile, so it does not use the user's logins. Writes go to the output paths, `.geo-cache/` and `board.json` in the working folder; the only deletes are its own broken cache files. No servers, telemetry or update checks.
+- **Points of attention:**
+  - **(1) Undocumented map endpoints.** It uses the internal web endpoints of Google Street View and satellite tiles, Baidu panoramas and 360 Maps with a normal-browser User-Agent, and starts the search browser with the automation flag hidden (`_browser.py` line 10). This may break those services' terms and can stop working. It says not to get around captchas.
+  - **(2) Google Lens in the user's own browser.** `search.md` line 40 tells the agent to upload the photo there when it has a browser tool, which uses the user's signed-in session.
+  - **(3) Unpinned downloads.** Python packages have no versions, and the CLIP and DINOv2 models load from Hugging Face without a fixed revision. Only the optional skyline model is pinned.
+- **Agent text:** no injection and no hiding things from the user. No vendor promotion or tracked links; the last commit removed a paid-API example (Monid). The case photos in the README are not part of the skill.
+- **Compared with listed skills:** none does this job, so dropping it leaves a gap, not a duplicate.
+- **Options for Emre:**
+  - **(a) Do not list it (recommended).** The site would send people to a tool that can find where a private person lives, with no real limit, and that by default gives the photo's GPS position to two outside companies.
+  - **(b) Ask the author first.** Request two changes: strip EXIF before uploads and ask before uploading; refuse private homes, children and people who have not agreed. Then review the new commit.
+  - **(c) List it with a clear frame.** Landscapes and landmarks only, in the text and the preview (a mountain skyline, a bridge; no homes, streets or people). `about` would say: "Use it only on your own photos or with permission, never to find a person. By default it uploads the photo, with any GPS data in it, to Baidu and Yandex; ask for `--no-rev` to keep it local." This informs people but does not stop misuse.
+- **Verdict:** concern. Not added to `data/items.json`.
+
 ### #85 Make the Film: passed (2026-12-27)
 
 - **Found by:** discovery longlist (longlist #47).
