@@ -2748,3 +2748,28 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Anatomy explains technical ideas through invented machines. Anima draws real biology: cells, nerves, organs, proteins, with sources.
 - **Notes:** for a preview: a heart beat, a nerve signal or a plant bending to light, slow and clear. Not one of the drug examples.
 - **Verdict:** pass. Added to `data/items.json` (image; tags `generation`, `animation`, `web`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a040ffafcd8828470414f965e7316261c10780c0`; install pinned to that commit).
+
+
+### #119 Creator Generalist: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #73).
+- **Concern in one line:** the sound skill takes audio from YouTube and meme sites with "any licence", and the pack leads people to install more of the company's own unreviewed software.
+- **Commit:** `f97bca7f009eb50255a9fddbb63a81c6e432c7d2` (codepawl/creator-generalist, 2026-12-26); 407 stars (longlist, not re-checked). Pushed within the last 3 months. 108 commits since 2026-11-08, one author.
+- **Folder:** 21 skills in five plugins: 3D, 2D, games, sound and watching videos. 405 files, 12 MB: reference texts and about 135 Python scripts. No executables, archives or symlinks.
+- **Files read:** In part (targeted scan, large repo): the main 3D and 2D `SKILL.md` files, `INSTALL.md`, README, `AGENTS.md`, `sources.md`, `crucible.md`, `fetch_assets.py`, `mesh_prep.py`, `fetch_web.py`, the start of `fetch_tutorial_transcripts.py`. Searched only (network, processes, eval, environment, file access, agent-directed text): everything else. Hidden Unicode: two harmless byte order marks.
+- **License:** MIT.
+- **Install:** README: a prompt that sends the agent to `INSTALL.md` on the newest main branch, five plugins, or `npx skills add`. It asks before installing programs. No hooks.
+- **Dependencies:** Blender, `ffmpeg`, Node.js, Python with `uv`; large speech and vision models for the video skill.
+- **API key:** none for the main job; ElevenLabs and fal.ai keys are optional.
+- **Red flags (security):** none found. No `eval` of outside text, no `shell=True`, no telemetry. Keys are read from the environment or fixed key files. Downloaded files are treated as data. One script runs a line of its own code with `exec`.
+- **The concern:**
+  - **(1) Sound without rights.** `design-sound` can download audio from YouTube (with `yt-dlp`) and from Myinstants, whose uploads, in its own words, have "no licence". The written policy is "warn about licences, never block" and "any licence is allowed". The picture search follows the same rule. The user is warned, but the files are used.
+  - **(2) More of the company's software.** The skills send people to CodePawl's own 3D engine Crucible (npm package, a server for the agent, two more skills) and `paintkit` (installed straight from GitHub), all newest version. None of that was part of this review.
+- **Points of attention:** the 2D skill copies the look of a named news brand (Vox).
+- **Agent text:** otherwise good: ask first, show a cheap preview, no published result without a yes, video titles and captions are "data, never instructions".
+- **Compared with listed skills:** overlaps with Blender Skills, Three.js Game Skills and Blueprint, but goes further in character work.
+- **Options for Emre:**
+  - (a) do not list it (recommended for now: other listed skills cover most of it);
+  - (b) list only the `3d-generalist` plugin, after a review of Crucible;
+  - (c) list everything with a clear sentence about sound and picture rights.
+- **Verdict:** concern. Not listed; waiting for Emre.
