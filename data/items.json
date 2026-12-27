@@ -1166,5 +1166,19 @@
     "installCommand": "git clone https://github.com/jakubkrehel/skills.git ~/skills-src/jakubkrehel-skills && git -C ~/skills-src/jakubkrehel-skills checkout 0c1a63218beb && mkdir -p ~/.claude/skills && cp -R ~/skills-src/jakubkrehel-skills/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "0c1a63218beb7600046ab5e8b5bd6b6518468a36"
+  },
+  {
+    "id": "motionmaxxing",
+    "title": "Motionmaxxing",
+    "repo": "Tejashmakwana/motionmaxxing",
+    "description": "Turns a website or a one-line brief into a launch film with one clear idea, then tests it for the usual AI look.",
+    "about": "You give Claude a website address or a short brief. It studies the brand's colours, type and logo, looks for an idea only that brand could own, and plans every shot. Then it builds the film in code, with timing measured from professional motion work and a 3D moment where it counts. Scripts then check the result and reject corner labels, slide-like layouts, empty frames and end cards that stay too long. You get an MP4, the source, and an honest note on what could be better. No key needed for silent films; voice and music use your own ElevenLabs key.",
+    "category": "motion",
+    "tags": ["animation", "generation", "branding"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/Tejashmakwana/motionmaxxing.git ~/skills-src/motionmaxxing && git -C ~/skills-src/motionmaxxing checkout 8c8ec0f2a6f6 && mkdir -p ~/.claude/skills/motionmaxxing && git -C ~/skills-src/motionmaxxing archive HEAD | tar -x -C ~/.claude/skills/motionmaxxing",
+    "previewStatus": "none",
+    "reviewedCommit": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c"
   }
 ]
