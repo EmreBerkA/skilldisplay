@@ -2654,3 +2654,27 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (b) ask the author to tell users about the mark, then review again;
   - (c) list it with a clear sentence about the mark and how to turn it off (`data-ps-identity="off"`).
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+
+### #115 House Plan Designer: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #227).
+- **Concern in one line:** the heart of the skill is a large compiled program whose source is not in the repo, so it cannot be reviewed properly.
+- **Commit:** `dd5a61070ea0a251fb13a141cd9a282be36fd292` (zwd11/house-plan-designer, 2026-11-13); 924 stars (longlist, not re-checked). Pushed within the last 3 months. 15 commits since 2026-10-07, one author.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, 46 reference files and pictures, about 50 Python and Node scripts, and `assets/template.html`. 103 files, 6.5 MB. No executables, archives or symlinks.
+- **Files read:** In part: `SKILL.md`, README (source, install and use sections). Searched only (network, processes, eval, environment, file access, agent-directed text): the scripts and `template.html`. Twenty pictures were looked at. No hidden Unicode or HTML comments.
+- **License:** MIT. The compiled page carries the three.js licence line; no notice was found for the other libraries built into it (`three-gpu-pathtracer` and `three-bvh-csg`).
+- **Install:** README: a git clone, `pip install` without versions, and `npm install` in `scripts/`. No hooks, install script or MCP server.
+- **Dependencies:** Python, Node.js, Chrome or Edge. **API key:** none.
+- **Red flags (security):** none found. `template.html` has no `eval`, WebSocket, XMLHttpRequest or tracking calls; its few `fetch` calls look like the page loader and three.js. It saves plans in the browser's own storage. The scripts start only their own helpers. Three test scripts delete the output folder they are given before writing, so a wrong path would lose files.
+- **The concern:**
+  - **(1) Compiled code without source.** Every result is this 2.2 MB page with the user's plan inside. The README says the TypeScript source is "not in this repo", while `SKILL.md` says it is. A search found nothing bad, but a search is not a review, and each update replaces the whole file.
+  - **(2) Someone else's floor plan.** `reference/example-input.jpg` carries the logo of a Chinese home design service. No permission is mentioned.
+- **Points of attention:** `SKILL.md`, the references and the designer's screens are in Chinese only. It also draws wiring and guesses which walls carry load; nobody should build from that without a professional.
+- **Agent text:** clean and careful: unknown symbols are asked about, estimates are marked.
+- **Compared with listed skills:** Blueprint (#111) makes a film of a house from a sketch. This one makes a working room planner from a floor plan; nothing listed does that.
+- **Options for Emre:**
+  - (a) do not list it for now (recommended), and look again if the source is published;
+  - (b) list it with a clear note: Chinese interface, compiled page;
+  - (c) ask the author to publish the source and replace the example plan.
+- **Verdict:** concern. Not listed; waiting for Emre.
