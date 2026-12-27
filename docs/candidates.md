@@ -2376,3 +2376,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Rossark Motion and Animate also bring drawings to life in code. None starts from a finished photo or painting in quite this way.
 - **Options for Emre:** (a) leave it out (recommended); (b) finish the review and list it with a clear "noncommercial only" note; (c) ask the author for an open licence.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #102 Pixel Path: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #62).
+- **Concern in one line:** clean and original (a pixel-art flight along a real road), but the skill makes the agent send users to a paid art service through the author's own affiliate link, and without that service the pictures are only placeholders. **Not listed; Emre decides (options below).**
+- **Commit:** `74341a96bb81e95aa62137b435512c91d7355301` (jonwheatley/pixel-path, main, 2026-10-12, "Pixel Path 1.0"); 350 stars (longlist, not re-checked). Pushed within the last 3 months (77 days). A single commit, one author.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, ten Node scripts, the page template. 23 files, 7.2 MB, mostly one demo picture. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `LICENSE`. In part: `lib.mjs` (web requests, key handling), the README's setup and credits. Searched only (network, processes, eval, environment, agent-directed text): the other scripts and the page code. Not a full code review.
+- **License:** MIT, with a clear note that map data (ODbL), elevation, routing and generated art keep their own terms.
+- **API key:** yes for the real result. `RETRODIFFUSION_API_KEY`, a paid art service: $0.72 to $11.16 per trip by the author's table. Free placeholder art drawn in code also works. If listed: `needs-api-key`.
+- **Vendor promotion (the main point):** `SKILL.md` tells the agent to send people without an account to `retrodiffusion.ai?ref=...` and to say that it is an affiliate link and the author earns from it. The tracked link stands twice in `SKILL.md` and three times in the README. It is open and honest, but the agent becomes a sales channel. Digital Human Koubo (#72) was removed for vendor promotion.
+- **Privacy:** the two places are sent to public map services (Nominatim, OSRM, Overpass, AWS elevation tiles, Wikidata). If one of them is the user's home address, those services see it, and the finished page shows the route. `SKILL.md` does not mention this. It also suggests putting the user's e-mail address in the requests.
+- **Red flags (security):** none found in what was read. The key comes from the environment or, on a Mac, from one named Keychain entry, goes only to the art service, and is never printed. Spending is capped by a budget and needs the user's yes. The local viewer listens on 127.0.0.1. No telemetry.
+- **Compared with listed skills:** MapStage makes maps for history videos. None makes a first-person drive.
+- **Options for Emre:**
+  - **(a) Leave it out (recommended)**, in line with #72.
+  - **(b) List it as `needs-api-key`** after a full review, with `about` naming the affiliate link and advising against home addresses.
+  - **(c) Ask the author** to use a plain link in `SKILL.md`; then review again.
+- **Verdict:** concern. Not added to `data/items.json`.
