@@ -1049,5 +1049,20 @@
     "installCommand": "git clone https://github.com/cth9191/animate.git ~/skills-src/animate && git -C ~/skills-src/animate checkout 7e5eb56feb2d && mkdir -p ~/.claude/skills && cp -R ~/skills-src/animate/plugins/animate/skills/animate ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "7e5eb56feb2dd573f890e1b7b34748af43d58263"
+  },
+  {
+    "id": "draw-your-font",
+    "title": "Draw Your Font",
+    "repo": "danilo-znamerovszkij/draw-your-font",
+    "path": "skills/draw-your-font",
+    "description": "Turns a photo of your own handwriting into a real font you can install and type with.",
+    "about": "You write the alphabet on paper, on a printed template or any plain sheet, and take a photo. Claude finds each letter, works out which one it is, and the tool traces it into a clean shape with the right size and spacing. Claude then looks at a sample text and fixes weak letters; you can ask for smoother, bolder or thinner. You get a font file for your computer, plus web versions if you want them. Spanish, French and Ukrainian letters work too. No key needed, and everything runs on your own computer: the photo is not uploaded by the tool.",
+    "category": "image",
+    "tags": ["generation", "conversion"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "npm install -g draw-your-font@0.2.0 && mkdir -p ~/.claude/skills && cp -R \"$(npm root -g)/draw-your-font/skills/draw-your-font\" ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "a5f6a02e681124b6bdec370f3ec93cfb3a8aae53"
   }
 ]

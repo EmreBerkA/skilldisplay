@@ -2130,3 +2130,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Agent text:** clean. Three approval steps before animating, facts checked with sources, no voice cloning without consent, no music from sites the user did not name, and an open list of what is not proven yet. No vendor promotion.
 - **Compared with listed skills:** close to Anidoodle, Take One and Stickman Video Director, which also draw films in code. Its own strengths: scenes that change shape into one another, seven quite different looks (cut paper, crosshatch, riso print, pixel, isometric and more), one piece in several screen shapes, and cuts placed on the user's own song.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `rendering`; path `plugins/animate/skills/animate`; dependencies `nodejs`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `7e5eb56feb2dd573f890e1b7b34748af43d58263`; install pinned to that commit).
+
+### #90 Draw Your Font: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #59).
+- **Commit:** `a5f6a02e681124b6bdec370f3ec93cfb3a8aae53` (danilo-znamerovszkij/draw-your-font, main, 2026-12-22, "Release 0.2.0 (#14)"); 897 stars (longlist, not re-checked). Pushed within the last 3 months (6 days). 25 commits since 2026-07-22, one main author. One other branch, not reviewed.
+- **Folder:** `skills/draw-your-font/` is the Agent Skill: `SKILL.md`, one troubleshooting guide and a small script that finds the command-line tool. The tool itself is in `src/` (12 files). The rest is a website, a test and a demo clip, not installed. 33 files, 4.2 MB. One symlink, inside the repo, pointing at the skill folder. No executables or archives.
+- **Files read:** In full: `SKILL.md`, `troubleshooting.md`, `resolve-cli.js`, `package.json`, and from `src/`: `cli`, `index`, `capture`, `segment`, `template`, `assemble`, `trace`, `preview`, `charsets`. Searched only: `blob-core`, `metrics`, `winding` (maths only, no file access), the test, the website and the lock file. No hidden Unicode, no HTML comments.
+- **License:** MIT (root `LICENSE`, `package.json`). One dependency, `potrace`, is GPL-2.0; it is a tool that npm installs separately, and it does not affect the fonts people make. No legal doubt.
+- **Install:** README: `npx skills add`, or `npx draw-your-font`. Our command installs the tool from npm at the reviewed version and copies the skill out of that same package. No hooks, MCP server or install scripts.
+- **Published package:** `draw-your-font` 0.2.0 downloaded as data; the tarball matches the registry's sha512, and all its files (`src/`, `skills/`, README, licence, `package.json`) are byte-identical to the reviewed commit, which the registry also names. No npm provenance record.
+- **Dependencies:** Node.js 20.9+. Seven direct packages (`sharp`, `potrace`, `pdfkit`, `svg2ttf`, `svgpath`, `ttf2woff`, `wawoff2`) with `^` ranges. In the repo's lock file every package comes from registry.npmjs.org with an integrity hash, and the only install scripts are in developer packages that users do not get.
+- **API key:** none, no account. `previewStatus` `none`.
+- **Red flags:** none.
+  - **Network:** none. The tool opens no connection, so the claim that nothing is uploaded holds.
+  - **Files and processes:** it reads the photos it is given and writes crops, previews and fonts to the chosen working folder. The only child process is a fixed `draw-your-font --help` check. No reads of the home folder, environment variables, credentials or tokens. No deletes outside the test.
+- **Points of attention (minor):**
+  - **(1) Fallback to the newest version.** If the tool is not installed, the skill runs `npx -y draw-your-font`, which takes whatever is newest on npm. Our install avoids that.
+  - **(2) Someone else's handwriting.** Nothing in the skill mentions making a font from another person's writing. It says "the user's own handwriting" in its description, and our text says the same.
+- **Agent text:** clean: asks at most one short question, does not pester the user, no vendor promotion. Each font carries a small "Made with draw-your-font" note and link in its hidden details.
+- **Compared with listed skills:** none makes fonts; it fills a gap.
+- **Notes:** for a preview: the letters must be real ink on paper to be honest. Draw the sheet ourselves and say so, or use an openly licensed handwriting picture.
+- **Verdict:** pass. Added to `data/items.json` (image; tags `generation`, `conversion`; path `skills/draw-your-font`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a5f6a02e681124b6bdec370f3ec93cfb3a8aae53`; install pinned to npm 0.2.0).
