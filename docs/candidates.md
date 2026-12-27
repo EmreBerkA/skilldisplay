@@ -2256,3 +2256,26 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Emil Kowalski Skills and Motion Design Skill are about interfaces, timing and mood; pixelfx is about game effects. This one is about making a drawn character or scene feel alive: blinking, breathing, shifting weight, plants and flames that move.
 - **Notes:** for a preview: one still drawing that comes to life, on the web with the skill's method, with our own character design.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `ui`; path root; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a64ec1782915f14fd8c31ee08df1d2574d81b0d1`; install pinned to that commit).
+
+### #96 Scroll Craft: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #170).
+- **Commit:** `75d81f74e83692add18cd7a8a8e078b8a887a579` (nateherkai/scroll-craft, main, 2026-09-30, "Security and Windows fixes, engine teardown (0.3.1)"); 5.7k stars (longlist, not re-checked). Pushed within the last 3 months, but only just (89 days). 16 commits since 2026-08-22, one author. No other branches.
+- **Folder:** `plugins/nateherk-design/skills/scroll-craft/` is the Agent Skill: `SKILL.md`, 11 reference files, a scroll engine (one JavaScript and one CSS file), seven scripts and a start page. 34 files, 6.9 MB, mostly README pictures. No executables, archives or symlinks.
+- **Files read:** In full: `kie.mjs`, `serve.mjs`, `workspace.mjs`, `doctor.mjs`, `encode.sh`, `.env.example`; `SKILL.md` in full. In part: the README's first half. Searched only (network, processes, eval, environment, file access, agent-directed text): `shoot.mjs`, `worldflight-assert.mjs`, the engine, the references, `EXAMPLES.md` and the changelog. No hidden Unicode; one HTML comment, a code example.
+- **License:** MIT (root `LICENSE`). No legal doubt.
+- **Install:** README: the plugin marketplace or a manual copy. Our command checks out the reviewed commit and copies the skill folder. No hooks, MCP server or install scripts. No npm or PyPI package is used.
+- **Dependencies:** Node.js 18+, a full `ffmpeg` build, and Chrome with `playwright-core` for the checks (`npm i playwright-core` in the build folder, no version given). The engine has no dependencies.
+- **API key:** optional. A page from the user's own photos and footage needs none, and the skill calls this "a first-class route, not a fallback". Only generated pictures and clips use a paid kie.ai key (the author gives about 520 credits for a six-part page). `requiresApiKey` false; `previewStatus` `none`.
+- **Red flags:** none.
+  - **Network:** only `kie.mjs`, when the user generates pictures: `api.kie.ai` for jobs, and `kieai.redpandaai.co`, kie.ai's upload address, for the user's reference pictures. The key goes only to those two. The engine loads the page's own clips. No telemetry.
+  - **Local server:** `serve.mjs` listens on 127.0.0.1, blocks paths outside its folder, and opens to the network only with `--lan`; the skill warns that everyone on the Wi-Fi can then read the folder.
+  - **Files and processes:** `ffmpeg` and Chrome are started with argument lists. Writes go to a `scrollcraft` folder in the project and the paths given. No deletes. The home folder is looked at only for a Windows install of `ffmpeg`.
+- **Points of attention (minor):**
+  - **(1) Searches for `.env` upwards.** `kie.mjs` and `doctor.mjs` read the nearest `.env` in the working folder or up to seven folders above it. They use only the `KIE_AI_API_KEY` line.
+  - **(2) Picture filter switched off.** Requests to kie.ai are sent with `nsfw_checker: false`. The skill gives no reason. It does not matter for a page made from own photos.
+  - **(3) Uploads.** With a paid key, reference pictures (logos, product shots) leave the computer. `SKILL.md` does not say this in plain words.
+- **Agent text:** clean: asks before inventing a brand, forbids made-up numbers, and requires the agent to say what it could not test, such as a real phone. The author's own sites are named as examples, mostly in the README; nothing tells the agent to promote them.
+- **Compared with listed skills:** Award Site Builder, Taste Skill and Frontend Design build strong pages in general; GSAP Skills teaches an animation library. This one is only about pages where scrolling is the timeline: film that moves under the wheel, layered scenes, one planned high point, and checks at every scroll position.
+- **Notes:** for a preview: an invented brand with open-licence photos or footage (Poly Haven, or made in Blender), and no kie.ai pictures.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `web`, `animation`, `generation`; path `plugins/nateherk-design/skills/scroll-craft`; dependencies `nodejs`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `75d81f74e83692add18cd7a8a8e078b8a887a579`; install pinned to that commit).

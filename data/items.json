@@ -1121,5 +1121,20 @@
     "installCommand": "git clone https://github.com/rossark0/rossark-motion-skill.git ~/skills-src/rossark-motion-skill && git -C ~/skills-src/rossark-motion-skill checkout a64ec1782915 && mkdir -p ~/.claude/skills/rossark-motion-skill && git -C ~/skills-src/rossark-motion-skill archive HEAD | tar -x -C ~/.claude/skills/rossark-motion-skill",
     "previewStatus": "none",
     "reviewedCommit": "a64ec1782915f14fd8c31ee08df1d2574d81b0d1"
+  },
+  {
+    "id": "scroll-craft",
+    "title": "Scroll Craft",
+    "repo": "nateherkai/scroll-craft",
+    "path": "plugins/nateherk-design/skills/scroll-craft",
+    "description": "Builds websites that play like a film as you scroll, with layered scenes and one planned big moment.",
+    "about": "You tell Claude about your brand, how each part of the page should feel and the one moment people should remember. Claude plans the page like a film: footage that moves under the scroll wheel, scenes with real depth, headlines that build line by line, and one effect made only for you. It then scrolls the finished page in a real browser and looks for dead spots, faded text and weak contrast, on desktop and phone sizes. You get plain HTML, CSS and JavaScript. No key needed with your own photos and clips; making new ones uses a paid kie.ai key.",
+    "category": "motion",
+    "tags": ["web", "animation", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg"],
+    "installCommand": "git clone https://github.com/nateherkai/scroll-craft.git ~/skills-src/scroll-craft && git -C ~/skills-src/scroll-craft checkout 75d81f74e836 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/scroll-craft/plugins/nateherk-design/skills/scroll-craft ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "75d81f74e83692add18cd7a8a8e078b8a887a579"
   }
 ]
