@@ -1,0 +1,21 @@
+{
+  "skill": "Sprite Stacking",
+  "meta": "Claude skill · Image",
+  "color": "#4fae7b",
+  "request": "Make a snowplough tram for our winter town game. Pixel art, but I want to spin it.",
+  "process": {
+    "files": ["tram.py", "sheets/tram.png", "strips/tram.png", "check/tram.png", "check/tram.html"],
+    "codeTitle": "tram.py",
+    "code": [
+      "# headlamp in a brass ring",
+      "if d < 5.3: c.p(x, z, BRASS[1] if d > 4.5 else … LAMP)",
+      "# plough: a leaning blade with hazard chevrons …",
+      "c.p(u, z, YEL[2] if ((u+z)//4) % 2 else STEEL[1])",
+      "sheet(…, top(), side(), end(True), end(False))"
+    ],
+    "renderTitle": "Carve",
+    "command": "$ python views_to_slices.py sheets/tram.png strips/tram.png --slices 62 … --html check/tram.html",
+    "done": "62 slices of 36 x 108 px -> strips/tram.png"
+  },
+  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.2 }
+}

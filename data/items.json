@@ -870,7 +870,7 @@
       "python"
     ],
     "installCommand": "git clone https://github.com/danielwh2/sprite-stacking.git ~/skills-src/sprite-stacking && git -C ~/skills-src/sprite-stacking checkout d375859b6950 && cp -R ~/skills-src/sprite-stacking/skills/sprite-stacking ~/.claude/skills/ && pip install pillow numpy",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "d375859b6950fd9b33c91dbf69a991bbf1e4a784"
   },
   {
