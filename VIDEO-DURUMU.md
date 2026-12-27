@@ -1,20 +1,18 @@
 # Video durumu
 
-Son güncelleme: 26 Aralık 2026. `nightly` dalındaki `data/items.json` ve `docs/candidates.md` dosyalarına göre hazırlandı. 19–26 Aralık işleri `nightly` dalında, `main` dalına merge bekliyor.
+Son güncelleme: 27 Aralık 2026. `nightly` dalındaki `data/items.json` ve `docs/candidates.md` dosyalarına göre hazırlandı. 19–27 Aralık işleri `nightly` dalında, `main` dalına merge bekliyor.
 
 ## 1. Düzeltme bekleyen videolar
 
 | Skill | Durum |
 |---|---|
-| Music Skill (#65) | Videoyu beğendin ama arka plandaki Blender'da yapılmış aurora kalitesiz duruyor. Kararın: v2'de notaların arkasında gerçek bir Poly Haven fotoğrafı (BACKLOG görev 26). |
+| Music Skill (#65) | Videoyu beğendin ama arka plandaki Blender'da yapılmış aurora kalitesiz duruyor. Kararın: v2'de notaların arkasında gerçek bir Poly Haven fotoğrafı (BACKLOG görev 26). Merge öncesi gizlendi (`previewStatus: "none"`, dosyalar duruyor); v2 gelince açılacak. |
 | Shuohao Short-drama (#67) | Onaylı. Ekrandaki Çince kalıyor (senin kararın). |
 | Drama Skills (#68) | Beğendin. Onaylı. Çince klasör adları ve panel kalıyor (senin kararın). |
-| Papercraft (#74) | Çok beğendin. Tek düzeltme: kaplumbağanın kafası çıkarken duvarın içinden geçiyor (BACKLOG 27). |
-| Award Site Builder (#77) | Site güzel ama org atölyesi konusu ilgi çekmiyor; yeni konu: uydurma bir sneaker lansmanı (BACKLOG 28). |
 
 ## 2. Onaylandı (merge bekliyor)
 
-Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" etiketi kaldırıldı (21 Aralık). Cinematic Skill ve Sprite Stacking (27 Aralık).
+Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" etiketi kaldırıldı (21 Aralık). Cinematic Skill ve Sprite Stacking (27 Aralık). Papercraft v3 (boyun düzeltildi; en sevdiğin videolardan) ve Award Site Builder v2 (Undo by Bight sneaker) (27 Aralık).
 
 ## 3. Karar sende
 
@@ -26,7 +24,7 @@ Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" e
 
 ## 4. Güvenlikten geçti, video bekliyor
 
-Visual Explainer (#78), Kinetograph (#80), Floorplan (#81): 27 Aralık incelemesinden geçti.
+Visual Explainer (#78), Kinetograph (#80), Floorplan (#81): 27 Aralık incelemesinden geçti. PaperMorph (#82), Cinetic (#83): 27 Aralık öğleden sonra geçti.
 
 ## 5. API anahtarı isteyenler (ayrı yol)
 
