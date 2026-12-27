@@ -1236,7 +1236,7 @@
     "requiresApiKey": false,
     "dependencies": ["python", "ffmpeg"],
     "installCommand": "git clone https://github.com/Moh4696/inkworks-skill.git ~/skills-src/inkworks-skill && git -C ~/skills-src/inkworks-skill checkout 8769b7d41910 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/inkworks-skill/skills/inkworks ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "8769b7d4191088a94448294d7bd28ae84d34906c"
   },
   {

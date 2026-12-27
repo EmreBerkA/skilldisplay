@@ -1,0 +1,21 @@
+{
+  "skill": "Inkworks",
+  "meta": "Claude skill · 3D",
+  "color": "#e5482f",
+  "request": "How does a cuckoo clock know it's three o'clock? Draw it so my daughter can look inside.",
+  "process": {
+    "files": ["index.html", "js/mechanisms/cuckoo.js", "css/sheet.css"],
+    "codeTitle": "js/mechanisms/cuckoo.js",
+    "code": [
+      "phases: [",
+      "  { name: 'The hour trips it', nick: 'trip' },",
+      "  { name: 'Out comes the bird', nick: 'out' },",
+      "  { name: 'Cuckoo, three times', nick: 'sing' },",
+      "  { name: 'The notch stops it', nick: 'stop' } ]"
+    ],
+    "renderTitle": "Start the page",
+    "command": "$ python3 scripts/new_project.py cuckoo-clock --name cuckoo --from starter",
+    "done": "mechanism: js/mechanisms/cuckoo.js   layout: figure"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}
