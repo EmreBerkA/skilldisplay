@@ -2062,3 +2062,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** none is only about charts, but Remotion, HyperFrames and Kinetograph make animated charts, and Kami and Visual Explainer make report and data pages. OneTake was dropped for the same licence.
 - **Options for Emre:** (a) leave it out (recommended); (b) finish the review and list it with a clear "noncommercial only" note, if a dedicated chart skill matters more than the licence.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #87 Guizang PPT: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #83, ★★).
+- **Commit:** `93d21bf4a73a851907a6eb00acbf30618236667a` (op7418/guizang-ppt-skill, main, 2026-10-30, "Sync design system: --accent-on-text, accent-ink checked against paper-2"); 30.8k stars (longlist, not re-checked). Pushed within the last 3 months (59 days). 43 commits since 2026-04-23. One other branch, not reviewed.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md` (frontmatter `name`, `description`; in Chinese), two HTML deck templates (magazine and Swiss style), 11 reference files, four small Node scripts, a local copy of the Motion library, nine background textures. 43 files, 6.1 MB (3.6 MB is the README picture). No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `SPONSORS.md`, `check-presenter-runtime-sync.mjs`. In part: `gz-theme.mjs` (most of it), `validate-swiss-deck.mjs` (file reading, Playwright loading, browser start), `template.html` (window sync code, every script tag and storage call), `image-prompts.md` and `swiss-map-component.md` (first part). Searched only (network, processes, file access, eval, hosts, agent-directed text): `template-swiss.html`, `validate-presenter-mode.mjs`, `motion.min.js`, the other references and both READMEs. Whole tree: no hidden Unicode; one HTML comment with content for the agent (the sponsor line, below).
+- **License:** AGPL-3.0 (root `LICENSE`). Open source, commercial use allowed. A deck is a changed copy of the skill's template, so someone who publishes or sells decks should read the AGPL's sharing terms first.
+- **Install:** README: `npx skills add` or a git clone. Our command checks out the reviewed commit and copies the folder without its git data. No hooks, MCP server, install scripts or dependencies; no npm or PyPI package is used.
+- **Dependencies:** a browser. Node.js for the checks and the brand-colour tool; Playwright only if the user already has it.
+- **API key:** none. Generated pictures are an optional extra in Codex only, after asking. `previewStatus` `none`.
+- **Red flags:** none.
+  - **Network:** the scripts make no network calls. A finished deck loads Google Fonts and the Lucide icons (unpkg); Motion comes from the local copy first, then jsDelivr at a fixed version. The optional map page loads MapLibre (fixed version) and OpenStreetMap tiles.
+  - **Files and processes:** the scripts read the deck and print results; they write nothing and start no process except the optional headless browser. No reads of credentials, SSH, git config or environment variables. No telemetry or servers.
+  - **In the browser:** speaker notes and rehearsal times stay in the browser's local storage. The two windows talk through `BroadcastChannel` and `postMessage`; messages must carry the session name.
+- **Points of attention:**
+  - **(1) Unpinned script in every deck.** Both templates load `lucide@latest` from unpkg with no hash, so a later bad release would run inside existing decks. Asking for a fixed version fixes it.
+  - **(2) Update check on each start.** Step 0 runs `git fetch` in the skill folder and offers `git pull` when something is new. It never updates without a yes, but a yes moves the user past the reviewed commit. With our install there is no git data, so the step is skipped, unless `~/.claude` is itself a git repo; then the check looks at that repo instead.
+  - **(3) Sponsors named in `SKILL.md`.** The agent reads the sponsors' names (360, Kimi, Cola Skill, ZhenFund) as background, with a clear rule never to put them in decks. No links or instructions to recommend them.
+- **Compared with Frontend Slides (listed):** both make one-file HTML decks. Frontend Slides offers many looks and PowerPoint conversion; this one has two strict, finished looks with WebGL backgrounds, locked page layouts, and a real speaker mode (notes, timer, laser pointer, second window for the audience). Against it: the instructions are in Chinese.
+- **Notes:** agent text is clean: no injection, no silent rules. For a preview: the Swiss style with one strong colour, or the magazine style with the moving ink background, both without real brands.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `web`, `animation`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `93d21bf4a73a851907a6eb00acbf30618236667a`; install pinned to that commit).

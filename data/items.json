@@ -1006,5 +1006,19 @@
     "installCommand": "git clone https://github.com/JamesDimachkie/make-the-film.git ~/skills-src/make-the-film && git -C ~/skills-src/make-the-film checkout 04f6df495234 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/make-the-film/skills/make-the-film ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "04f6df4952349a4f6a3abfb4e542f7e1d3817f78"
+  },
+  {
+    "id": "guizang-ppt",
+    "title": "Guizang PPT",
+    "repo": "op7418/guizang-ppt-skill",
+    "description": "Makes slide decks for the browser in two strict looks, print magazine or Swiss poster, with a full speaker mode.",
+    "about": "You give Claude an outline, notes or just a topic, and answer a few questions about the audience, the length and the look. Claude plans the pages and speaker notes, fills one of two finished designs (a warm print magazine with a moving ink background, or a Swiss grid with one strong colour), then checks the layout. You get one HTML file to present in any browser, with a speaker window: notes, timer, next slide and laser pointer. No key needed. The instructions are in Chinese, and the AGPL licence has sharing terms to read before you publish or sell decks.",
+    "category": "design",
+    "tags": ["generation", "web", "animation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/op7418/guizang-ppt-skill.git ~/skills-src/guizang-ppt-skill && git -C ~/skills-src/guizang-ppt-skill checkout 93d21bf4a73a && mkdir -p ~/.claude/skills/guizang-ppt-skill && git -C ~/skills-src/guizang-ppt-skill archive HEAD | tar -x -C ~/.claude/skills/guizang-ppt-skill",
+    "previewStatus": "none",
+    "reviewedCommit": "93d21bf4a73a851907a6eb00acbf30618236667a"
   }
 ]
