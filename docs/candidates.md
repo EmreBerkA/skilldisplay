@@ -2152,3 +2152,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** none makes fonts; it fills a gap.
 - **Notes:** for a preview: the letters must be real ink on paper to be honest. Draw the sheet ourselves and say so, or use an openly licensed handwriting picture.
 - **Verdict:** pass. Added to `data/items.json` (image; tags `generation`, `conversion`; path `skills/draw-your-font`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a5f6a02e681124b6bdec370f3ec93cfb3a8aae53`; install pinned to npm 0.2.0).
+
+### #91 Animated Story Shorts: concern, not listed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #209).
+- **Concern in one line:** the code is clean, but the repo contains about 1,200 video frames taken from another creator's 20 shorts, published without permission, and the skill is built to copy that creator's look while hiding the source. **Not listed; Emre can overrule (options below).**
+- **Commit:** `e3b817b6afc6cd413466d43f11ba31209e034bbf` (mromidev/claude-animated-shorts, main, 2026-11-01, "Add 20 reference contact sheets (1,200 frames)"); 6.0k stars (longlist, not re-checked). Pushed within the last 3 months (57 days). Only 2 commits, six minutes apart, and nothing since.
+- **Folder:** the repo root is the Agent Skill (`SKILL.md`, frontmatter name `cartoon-3d-short`), with a Three.js and Remotion film source, Python sound scripts, seven measuring reports, 38 single frames and 20 contact sheets. 98 files, 19 MB. No executables, archives or symlinks.
+- **Files read:** In full: `README.md`, `references/reports/CONTEXT.md`, `bridge_merge.py`, `bridge-stills.mjs`. In part: `SKILL.md` (nearly all) and `STYLE_BIBLE.md`; long lines were cut. One contact sheet was looked at. The other code and the seven reports were searched only (network, processes, eval, environment, agent-directed text). No hidden Unicode, no HTML comments.
+- **License:** MIT for code and text. The README says the frames are "included for style study only"; no permission from their owner is given.
+- **The main problem:**
+  - **Someone else's film frames.** `references/frames/` and `references/sheets/` hold frames from a real channel's shorts, captions included. The skill's own text calls those videos "private study material. Never upload, publish or send them", and the second commit then published 1,200 frames of them. Everyone who installs the skill gets a copy. This is the "bundled assets that may not be redistributed" case.
+  - **Hidden source.** `SKILL.md` tells the agent never to say the channel's name in a voice-over or description. The goal in `CONTEXT.md` is to be "as close as possible in QUALITY and STYLE" to it. It does forbid copying scripts, characters and shots.
+- **Red flags (security):** none found. The scripts call `ffmpeg` with argument lists and work on local project files. No network calls, credential reads, telemetry or hooks. No API key; the user supplies the voice.
+- **Points of attention:**
+  - **(1) Written for one computer.** It contains the author's own rules ("Opus max verifies every check", "Just do it"), a fixed Windows path to Chrome and unfinished placeholders ("your Remotion project"), so it does not run as it is.
+  - **(2) Remotion licence.** Companies with more than 3 people need a paid Remotion licence.
+- **Compared with listed skills:** Take One, Animate, Anidoodle, Cinematic Skill and Make the Film also make story films in code, without this problem.
+- **Options for Emre:** (a) leave it out (recommended); (b) look again if the author removes the frames, from the history too.
+- **Verdict:** concern. Not added to `data/items.json`.
