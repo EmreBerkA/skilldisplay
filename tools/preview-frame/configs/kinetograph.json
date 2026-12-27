@@ -1,0 +1,22 @@
+{
+  "skill": "Kinetograph",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "A sports-broadcast graphic for the world's slowest race: one metre, bamboo against hair, a continent and a stalactite.",
+  "process": {
+    "files": ["src/index.tsx", "src/scenes/Race.tsx", "src/lib/pace.ts"],
+    "codeTitle": "src/index.tsx",
+    "code": [
+      "<Race distance=\"1 metre\">",
+      "  <Runner name=\"Bamboo\" pace=\"91 cm/day\" />",
+      "  <Runner name=\"Hair\" pace=\"15 cm/year\" />",
+      "  <Runner name=\"Continent\" pace=\"2.5 cm/year\" />",
+      "  <Runner name=\"Stalactite\" pace=\"0.1 mm/year\" />",
+      "</Race>"
+    ],
+    "renderTitle": "Render",
+    "command": "$ kinetograph render src/index.tsx --crf 6 -o out/renders/Final.mp4",
+    "done": "wrote out/renders/Final.mp4 (1920x1080, 366 frames … at 30 fps, h264 by libx264 …)"
+  },
+  "timing": { "typeCps": 50, "hold": 1.6, "workFor": 2.2 }
+}
