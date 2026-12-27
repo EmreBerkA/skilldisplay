@@ -2524,3 +2524,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Anatomy and Diorama explain things as drawn or miniature scenes, and Cutaway takes an object apart from a picture. This one calculates how the machine runs: thrust, torque and flow drive the motion, and "break it" shows what fails.
 - **Notes:** for a preview: one machine people know but never see inside, such as a mechanical watch or a steam engine: it runs, opens, comes apart. No real brand on it.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `animation`, `rendering`, `web`; path root; dependencies `nodejs`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `e0bd066ac5beaf48512935de2fc0f0e55636853a`; install pinned to that commit).
+
+
+### #109 Inkworks: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #228).
+- **Commit:** `8769b7d4191088a94448294d7bd28ae84d34906c` (moh4696/inkworks-skill, 2026-11-25, "Rename to Inkworks (1.1.0)"); 826 stars (longlist, not re-checked). Pushed within the last 3 months. 2 commits on one day, one author, who also made the listed Cinematic Skill and Open 3D Skills.
+- **Folder:** `skills/inkworks` is the Agent Skill: `SKILL.md`, 4 reference files, a page kit with two finished examples, and Python tools. 44 files, 4.8 MB. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `install.sh`, `new_project.py`, `shoot.py`, `lessons.md`, `PROMPT.md`, README. In part: `record.py`, `look.md`. Searched only (network, processes, eval, environment, file access, agent-directed text): the kit's own JavaScript, `smoke.py`, `engine_sound.py`, other references, tests. The four example pictures were looked at. No hidden Unicode or HTML comments.
+- **Bundled library, compared with npm:** `three.module.js` and `OrbitControls.js` are identical to `three` 0.169.0; its MIT licence is included.
+- **License:** MIT.
+- **Install:** README: `npx skills add`, plugin commands, or `curl … | bash` for people without Node; all take the newest version. Our command checks out the reviewed commit and copies the skill folder. The install script was read: it clones the repo, links the skill into the agents it finds, and removes only its own links and copies. No hooks or MCP server. Not on npm or PyPI.
+- **Dependencies:** Python 3 and a browser. Playwright (not pinned) for checks and pictures, `ffmpeg` for clips, `numpy` and `scipy` only for sound.
+- **API key:** none (the longlist said "optional Gemini"; that is only Gemini CLI as a host).
+- **Red flags:** none. No outside network calls except Google Fonts on the page. The web server listens on 127.0.0.1 only. `ffmpeg` is started with an argument list. No reads of SSH, environment, git config or other credentials. No telemetry.
+- **Points of attention (minor):**
+  - **(1) `new_project.py --force`** writes into a folder that is not empty and can replace files of the same name. Without the flag it stops.
+  - **(2) `record.py` runs the plan file it is given** as Python. Use only plans you or your agent wrote.
+- **Agent text:** clean: "simplify numbers, never the logic", and say so when you round. No vendor promotion.
+- **Compared with listed skills:** Machine (#108) goes for a realistic studio look and calculated power; Anatomy explains by layers. This one is a moving engineering drawing: step through one phase at a time, drag along the cycle chart, follow one part.
+- **Notes:** for a preview: a machine that is not one of its two examples (engine, bike pump), for example a pin lock or a sewing machine.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `animation`, `web`; path `skills/inkworks`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `8769b7d4191088a94448294d7bd28ae84d34906c`; install pinned to that commit).
