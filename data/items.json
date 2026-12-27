@@ -976,5 +976,20 @@
     "installCommand": "git clone --filter=blob:none --no-checkout https://github.com/DozenTwelve/Papermorph.git ~/skills-src/papermorph && git -C ~/skills-src/papermorph sparse-checkout set .claude/skills/papermorph && git -C ~/skills-src/papermorph checkout f1fb0c74c6de && mkdir -p ~/.claude/skills && cp -R ~/skills-src/papermorph/.claude/skills/papermorph ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "f1fb0c74c6de7851170e971033db18fed3a95fcc"
+  },
+  {
+    "id": "cinetic",
+    "title": "Cinetic",
+    "repo": "Leonxlnx/cinetic",
+    "path": "skills/cinetic-studio",
+    "description": "Directs launch films and motion graphics in code, where the words on screen turn into the picture.",
+    "about": "You describe a launch, a feature or a question to explain, with a reference film if you have one. Claude picks one visual idea, writes the script, then draws the type and artwork in code so a word can open into a picture or a button. It suggests music with open licences, places sounds on the frame, and checks its own cut for slow passages, hard-to-read lines and export faults. You get an MP4 with sound, credits and source you can change. No key needed; you supply a font and the music files, and the tools run on your own computer.",
+    "category": "motion",
+    "tags": ["animation", "generation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone --filter=blob:none --no-checkout https://github.com/Leonxlnx/cinetic.git ~/skills-src/cinetic && git -C ~/skills-src/cinetic sparse-checkout set skills/cinetic-studio && git -C ~/skills-src/cinetic checkout 07e41b240ad4 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/cinetic/skills/cinetic-studio ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "07e41b240ad41e3831732b2257e491882b6c4ef3"
   }
 ]
