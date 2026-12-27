@@ -961,5 +961,20 @@
     "installCommand": "git clone https://github.com/haydenschmitty/floorplan.git ~/skills-src/floorplan && git -C ~/skills-src/floorplan checkout 94f81b463b76 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/floorplan/skills/floorplan ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "94f81b463b7617e06d873ac71323ce71644c8399"
+  },
+  {
+    "id": "papermorph",
+    "title": "PaperMorph",
+    "repo": "DozenTwelve/Papermorph",
+    "path": ".claude/skills/papermorph",
+    "description": "Turns a textbook, story or idea into an animated, narrated web book with quizzes, paper puppets or maps to explore.",
+    "about": "You give Claude a textbook PDF, a story or an idea and answer a few questions about the look and voice. Claude writes the script and storyboard, records the narration, and animates each scene in time with the words. It then watches its own pages and fixes what looks wrong. You get a web book that runs in any browser: lessons with quick checks, paper-puppet picture books, documentaries, phone shorts, scroll stories or maps to explore. Chapters also export to MP4 with subtitles. No key needed: the standard voices are free. Acted voices and painted pictures are optional and use your own key.",
+    "category": "motion",
+    "tags": ["animation", "generation", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone --filter=blob:none --no-checkout https://github.com/DozenTwelve/Papermorph.git ~/skills-src/papermorph && git -C ~/skills-src/papermorph sparse-checkout set .claude/skills/papermorph && git -C ~/skills-src/papermorph checkout f1fb0c74c6de && mkdir -p ~/.claude/skills && cp -R ~/skills-src/papermorph/.claude/skills/papermorph ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "f1fb0c74c6de7851170e971033db18fed3a95fcc"
   }
 ]
