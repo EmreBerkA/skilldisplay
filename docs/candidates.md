@@ -2193,3 +2193,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Logo Design makes a new logo but does not animate it; GSAP Skills and Motion Design Skill teach animation in general. This one starts from a finished logo picture, redraws it as clean shapes and animates it.
 - **Notes:** for a preview: use an invented logo, never a real brand. The step from blurry pixels to clean shapes to motion is easy to see.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `branding`, `conversion`; path root; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `ac0077c429d44b415ad16fe8ab463f892d00d413`; install pinned to that commit).
+
+### #93 Motion Graphics Skill Pack: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #183, "Motion Graphics Skills").
+- **Commit:** `66e3609353f41b34b22ddf40c68698ad04cc4d4b` (charlie947/motion-graphics-skills, main, 2026-12-28 08:07 +11:00, "Link to the Claude skills library"); 891 stars (longlist, not re-checked). Pushed hours before this review. 29 commits since 2026-09-26, one author. No tags or other branches.
+- **Folder:** `skills/` holds 15 Agent Skills, each a `SKILL.md`: a brand setup step, two brief writers, launch film, Mac-style launch film, documentary explainer, 3D title sequence, animated chart, 16 motion effects, milestone number, looping cover, newsletter promo, model comparison, reference breakdown and vertical export. One has a recipe file, one a short text file of check phrases. **No scripts are installed.** 35 files, 13 MB, mostly README pictures. No executables or symlinks.
+- **Files read:** In full: all 15 `SKILL.md`, `CANON-FACTS.txt`. In part: `effects.md` (the first four recipes and the start of the fifth), the README's first half, `validate-skills.sh` (the author's own checker, not installed). Searched only: the rest of those and the `prompts/` folder. The two zip files in `downloads/` were opened as data: each holds one `SKILL.md`, byte-identical to the one in `skills/`. No hidden Unicode, no HTML comments.
+- **License:** MIT (root `LICENSE`). No legal doubt.
+- **Install:** README: `npx skills add` or a copy loop. Our command checks out the reviewed commit and copies the 15 folders. No hooks, MCP server, install scripts or packages.
+- **Dependencies:** a browser for the HTML files the agent builds; `ffmpeg` for video and GIF files. For export the skills suggest HyperFrames, which is already listed.
+- **API key:** none. `model-showdown` uses the user's own accounts with other AI models. `previewStatus` `none`.
+- **Red flags:** none. The skills contain only text: no network calls, telemetry, credential reads or deletes. The few ready-made commands are `ffmpeg` and `ffprobe` calls and one short Python check on local files.
+- **Points of attention (minor):**
+  - **(1) Unpinned companions.** Several skills give `npx skills add heygen-com/hyperframes` and one gives `npx skills add emilkowalski/skills`, both without a version. Most tell the agent to ask before installing. Both projects are listed here.
+  - **(2) Writes to the project's `CLAUDE.md`.** `brand-intake` adds a short rule there ("read MOTION.md before animating") that stays active for later sessions. It tells the user so at the end.
+  - **(3) Known looks.** The launch-film skill copies the look of a Mac desktop, and the explainer copies the look of Vox videos. Fine for learning, but a public video should not look like it comes from Apple or Vox.
+  - **(4) Two skills only write prompts** for the Claude Motion chat feature; they do not make a video by themselves.
+- **Agent text:** clean and careful: never invent numbers, dates, quotes or testimonials; sources for facts; real logo files only; sample data labelled as such. The skills carry no links to the author; newsletter and profile links are only in the README.
+- **Compared with listed skills:** HyperFrames and Remotion are engines, Motion Design Skill is theory, and Cinetic directs one kind of film with its own tools. This pack is a set of ready recipes for common small jobs, each with the author's list of what went wrong before.
+- **Notes:** for a preview: one or two of the 16 effects with an invented brand, for example bars turning into a line, or points gathering into a number. Avoid the Mac-style film and real logos.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `branding`; path `skills`; dependencies `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `66e3609353f41b34b22ddf40c68698ad04cc4d4b`; install pinned to that commit).

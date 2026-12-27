@@ -1078,5 +1078,20 @@
     "installCommand": "git clone https://github.com/nolangz/pixel2motion.git ~/skills-src/pixel2motion && git -C ~/skills-src/pixel2motion checkout ac0077c429d4 && mkdir -p ~/.claude/skills/pixel2motion && git -C ~/skills-src/pixel2motion archive HEAD | tar -x -C ~/.claude/skills/pixel2motion",
     "previewStatus": "none",
     "reviewedCommit": "ac0077c429d44b415ad16fe8ab463f892d00d413"
+  },
+  {
+    "id": "motion-graphics-pack",
+    "title": "Motion Graphics Skill Pack",
+    "repo": "charlie947/motion-graphics-skills",
+    "path": "skills",
+    "description": "15 ready recipes for short motion graphics in your brand: launch films, moving charts, title sequences, looping covers.",
+    "about": "You first show Claude your brand: colours, fonts, logo and a few pictures of motion you like. Then you ask for a job, such as a 30-second launch film, a chart whose bars turn into a line, a 3D opening title or a follower count made of thousands of points. Claude asks for the exact words and numbers, shows a plan, builds the animation as code, and checks single frames for cut-off text. You get a web page that plays the animation, and an MP4 or GIF through HyperFrames or FFmpeg. It never makes up figures. No key needed; the skills are text only.",
+    "category": "motion",
+    "tags": ["animation", "generation", "branding"],
+    "requiresApiKey": false,
+    "dependencies": ["ffmpeg"],
+    "installCommand": "git clone https://github.com/charlie947/motion-graphics-skills.git ~/skills-src/motion-graphics-skills && git -C ~/skills-src/motion-graphics-skills checkout 66e3609353f4 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motion-graphics-skills/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "66e3609353f41b34b22ddf40c68698ad04cc4d4b"
   }
 ]
