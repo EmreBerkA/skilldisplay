@@ -2298,3 +2298,19 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(a) Leave it out (recommended)**, under the licence rule in `CLAUDE.md`: legal doubt, and listed skills cover the job.
   - **(b) Ask the author** to remove the unlicensed sources or get permission, then do a full review of the new commit, including the npm package.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #98 Mono Color: concern, not listed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #57).
+- **Concern in one line:** the skill is harmless text, but the repo bundles 12 posters by other designers without permission, and in Claude Code it cannot make a picture by itself. **Not listed; Emre decides (options below).**
+- **Commit:** `c8ff70597ddedcd65f21a0b528f6a70c35690b0a` (yanliudesign/mono-color-skill, main, 2026-09-02, "Add verified poster reference sources"); 3.8k stars (longlist, not re-checked). Last push 117 days before this review, so it is also **outside the 3-month activity rule**.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, design catalogues (JSON), example pictures, four Python scripts for the author's own checks. 68 files, 63 MB, nearly all pictures.
+- **Files read:** In full or nearly: `ASSET-LICENSE.md`, `REFERENCES.md` (the 12 reference posters were looked at). In part: `SKILL.md`, `README.md`. Searched only: the scripts, catalogues and tests. The review stopped at the licence and activity points.
+- **License:** MIT for text and scripts. `ASSET-LICENSE.md` excludes the pictures: the author's own examples may not be copied or used commercially, and the 12 reference files are "third-party visual references" that need permission from their owners.
+- **The main problems:**
+  - **Bundled posters.** `examples/reference-01` to `-12` are real event and exhibition posters collected from Pinterest. For three of them the source is marked as lost. The README's install copies the whole repo, so every user receives them.
+  - **No picture without another tool.** The result comes from an image generator. Claude Code has none built in, so there the skill returns only a prompt, unless the user adds a paid image tool. It would be `needs-api-key`.
+- **Red flags (security):** none found. No network calls, hooks or telemetry; two scripts start a local program to draw the author's boards. By default it saves into `~/Desktop/Claude skills/mono-color/`.
+- **Compared with listed skills:** Canvas Design, Drawing Skill and Anidoodle make print-like posters in code, with no key.
+- **Options for Emre:** (a) leave it out (recommended); (b) look again if the author removes the 12 posters and the repo becomes active, then list it as `needs-api-key`.
+- **Verdict:** concern. Not added to `data/items.json`.
