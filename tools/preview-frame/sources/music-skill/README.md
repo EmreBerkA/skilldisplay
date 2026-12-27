@@ -7,8 +7,9 @@ No renders, fonts, audio, images or downloaded assets are kept here; everything 
   performed on sampled instruments, mixed and mastered to a finished track, all locally (no audio model, no key).
 - **Brief given to the skill:** "Write an original main title theme for Northlight, a film about a night train under
   the aurora." (Northlight is invented.)
-- **Subject:** a film main title, a night train under the northern lights (no aurora, train or film-music subject
-  before on the site).
+- **Subject:** a film main title for a night journey.
+- **v2 (2026-12-27):** the self-made Blender background (snow plain, train, aurora) is gone. The notes now stand in a
+  real night sky, a Poly Haven photo. The piece, the brief and the part-by-part writing are unchanged.
 
 ## The piece (the skill's run)
 
@@ -40,35 +41,33 @@ MS Basic (MIT, MuseScore), VCSL (CC0, Versilian Studios), VSCO 2 Community Editi
 
 ## The film
 
-1. `scene.py`: the plate, rendered in Blender 4.5.17 LTS (download.blender.org, SHA-256
-   `b7d09d1a…ca0b8d` checked against `blender-4.5.17.sha256`), only as
-   `blender -b --disable-autoexec --factory-startup --python scene.py -- <assets> plate.png 96 2400 1350`.
-   Snow plain, three procedural mountain ranges, a five-car train with lit windows, two aurora curtains (emission
-   shaders). Cycles, 96 samples, denoised.
+1. `plate.py`: the background, one real photo: the "Aarfontein Night" HDRI (CC0) seen through a virtual 16:9 camera
+   that pans 5 degrees and pushes in slowly inside the panorama (a true reprojection for every frame), then graded:
+   black point, cooler sky, the town lights kept amber, lens bloom, vignette. Nothing is drawn or added.
+   `python -I plate.py aarfontein_night_8k.hdr plates 0 479` (numpy 2.1.2, opencv-python-headless 4.10.0.84).
 2. `dump_roll.py` and `roll_frames.py`: read the skill's own roll (`musiclib.roll.Roll`, the class `studio.py video`
    draws with) for `final2`: the notes as played and the layout, at 2824x1080. `roll_frames.py` draws the roll's
-   frames (Roll.frame, t = 23.6 s to 32.35 s) and recolours them into the film's palette (lead amber, harmony aurora
-   green at lower opacity, bass ice blue; ground, grid and labels cleared). Notes, timing and positions are the
-   skill's, unchanged.
-3. `film.html`: 16 s, every frame a function of its number. 0–6 s: the five groups of parts are written one after
-   another over the darkened sky (Melody, Chords, Bass, Wheels, Colour), from the same notes; 6–7.25 s: the score
-   folds into the roll's scale at 23.6 s; 7.25–16 s: the skill's roll plays, with a glow and the playhead as a ray of
-   light, the title and tempo, key, instruments and length. Fonts: `@fontsource/cormorant-garamond@5.3.0`,
-   `@fontsource/ibm-plex-mono@5.3.0` (OFL, npm, `--ignore-scripts --save-exact`) in `node_modules/`.
+   frames (Roll.frame, 8.75 s from t = 23.6 s) and recolours them into the film's palette (lead amber like the lights
+   on the horizon, harmony pale teal at lower opacity, bass blue; ground, grid and labels cleared). Notes, timing and
+   positions are the skill's, unchanged.
+3. `film.html`: 16 s, every frame a function of its number. 0-6 s: the five groups of parts are written one after
+   another in the sky (Melody, Chords, Bass, Wheels, Colour), from the same notes, while the sky is stopped down;
+   6-7.25 s: the score folds into the roll's scale at 23.6 s; 7.25-16 s: the skill's roll plays, with a glow and the
+   playhead as a ray of light, the title and tempo, key, instruments and length. Reads `roll.json`, `rolls/` and
+   `plates/`. Fonts: `@fontsource/cormorant-garamond@5.3.0`, `@fontsource/ibm-plex-mono@5.3.0` (OFL, npm,
+   `--ignore-scripts --save-exact`) in `node_modules/`.
 4. `record.mjs`: screenshots each frame with Playwright's Chromium from a local server (`python -m http.server
    --bind 127.0.0.1`); the frames go to a lossless FFV1 master. The Playwright path is the sandbox's
    (`/opt/node-tools/node_modules/playwright`).
 
-Encodes: card = master 0–12 s, 1280x720, VP9 CRF 20 two-pass, fade at the end; poster = 9.6 s; explainer =
-`tools/preview-frame/record.mjs` with `configs/music-skill.json`, the master as `--result`, `--size 1920x1080`.
+Encodes: card = master 0-12 s, 1280x720, VP9 CRF 20 two-pass, fade at the end; poster = 10.0 s; explainer =
+`tools/preview-frame/record.mjs` with `configs/music-skill.json`, the first 12.5 s of the master as `--result`,
+`--size 1920x1080 --crf 20`.
 
 ## Assets (CC0, Poly Haven; fetched with curl into a folder outside the repo, MD5 and file header checked; not committed)
 
 | Asset | Author | File | MD5 |
 |---|---|---|---|
-| Kloppenheim 02 (Pure Sky) HDRI, https://polyhaven.com/a/kloppenheim_02_puresky | Greg Zaal, Jarod Guest | `kloppenheim_02_puresky_8k.hdr` | `88b330e7e6260491cfb645f0282a1427` |
-| Snow 02, https://polyhaven.com/a/snow_02 | Poly Haven | `snow_02_diff_2k.jpg` | `5541e5601951b071691238ddc70632c0` |
-| | | `snow_02_nor_gl_2k.jpg` | `ef128fbdf1b31932c792eb6472c84574` |
-| | | `snow_02_rough_2k.jpg` | `8b9787b4c7b1d7390a4b4a1ae67728b1` |
+| Aarfontein Night HDRI, https://polyhaven.com/a/aarfontein_night | Greg Zaal | `aarfontein_night_8k.hdr` | `456fb8a00170b821fa767182a8345380` |
 
-The mountains, train and aurora are made in `scene.py` (no photo; nothing is credited as one). No AI images.
+The background is a real photo, graded; no scenery is drawn and no AI images are used.
