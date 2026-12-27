@@ -2799,3 +2799,26 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** OpenMontage is closest, but works with many paid services. This one does everything on the user's computer: voice, music, captions, cutting real footage, and a check of every finished file.
 - **Notes:** for a preview: one sentence becomes a finished short film with captions, or our own sample clip gets cut and captioned. The demo app Tidepool is the author's invention; make our own.
 - **Verdict:** pass. Added to `data/items.json` (video; tags `generation`, `editing`, `captions`; path `skills/showtime`; dependencies `python`, `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `2efdb115bec3c8024b766dd93044619cd7ee00f7`; install pinned to that commit).
+
+
+### #121 RuiC Holo Card: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #232).
+- **Commit:** `8f31e323ccab637671ee5553772873d448868dd4` (hruiccc/ruic-card-skill, 2026-11-01); 717 stars (longlist, not re-checked). Pushed within the last 3 months (57 days). 16 commits since 2026-09-07, one author.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, 3 reference files, Python and Node scripts, and a web page template. 34 files, 5.5 MB, mostly demo clips. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `ensure_blender.py`, `server.mjs`, `bundle.sh`. In part: README, `run_pipeline.py`, the template's style file. Searched only (network, processes, eval, environment, file access, agent-directed text): the other scripts, references, `app.js` and `app.bundle.js`. The demo clips were looked at. No hidden Unicode or HTML comments.
+- **License:** MIT. The longlist said "unclear"; the licence file is there. The page template also contains three.js (MIT), Lucide icons (ISC, noted) and the font Cormorant Garamond (OFL), renamed and without its notice.
+- **Bundled code:** `app.bundle.js` is three.js 0.180.0 and the skill's own `app.js` in one file. Its parts are named, the source is in the repo, and it has no `eval`, tracking or storage. It was not rebuilt to compare.
+- **Install:** README: copy the folder into the skills folder. Our command checks out the reviewed commit and leaves out the demo clips and a donation code. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** Python 3.9+ with `pillow`, Node.js with npm. Blender 4.5: it uses the installed one, or downloads the official one into the project. A Chromium browser for the check.
+- **API key:** none. The four picture layers come from an image tool the agent already has, from code, or from the user. It must never quietly switch to a paid service.
+- **Red flags:** none.
+  - **Blender download:** from download.blender.org, newest 4.5 version, checked against Blender's own SHA-256 list, and unpacked with protection against unsafe paths. A setting can name another download address; then that address also supplies the checksum, and the skill warns about it.
+  - **Processes and network:** started with argument lists; `npm install` runs without install scripts and only for three.js. The web server listens on 127.0.0.1 only. No telemetry, no reads of SSH, git config or other credentials.
+- **Points of attention (minor):**
+  - **(1) Rights to the picture.** The author's demo card shows Reze, a character from the manga Chainsaw Man. The skill says nothing about such rights. Our text asks for your own picture.
+  - **(2) Chinese in places.** The page's sliders and the README are in Chinese; `SKILL.md` is in English.
+- **Agent text:** clean: say plainly that the web version is close to the Blender version but not identical, publish only when asked.
+- **Compared with listed skills:** none makes cards like this. PaperMorph and the 3D skills work with other objects.
+- **Notes:** for a preview: a very strong candidate: our own animal or hero on a shiny card that turns and catches light. Never the author's demo character.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `rendering`, `web`; path root; dependencies `blender`, `python`, `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `8f31e323ccab637671ee5553772873d448868dd4`; install pinned to that commit).
