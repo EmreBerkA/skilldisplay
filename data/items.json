@@ -929,7 +929,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/nicobailon/visual-explainer.git ~/skills-src/visual-explainer && git -C ~/skills-src/visual-explainer checkout 916b21212eac && cp -R ~/skills-src/visual-explainer/plugins/visual-explainer ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "916b21212eac7ed002d00ef5dd12695099775521"
   },
   {

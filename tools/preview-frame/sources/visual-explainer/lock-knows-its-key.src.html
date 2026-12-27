@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-register="editorial">
+<head>
+<title>Only the right key opens</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<link href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0c1f19; --surface: #132b23; --border: #21423a; --border-bright: #6d8d80;
+  --text: #f3ecda; --text-dim: #a9bcb0; --accent: #ffd98a; --accent-dim: rgba(255,217,138,.14);
+  --font-display: 'Rokkitt', Georgia, serif; --display-weight: 600;
+}
+body { overflow-x: hidden; }
+main { max-width: none; padding: 0; margin: 0; display: block; }
+.gate { position: relative; height: 100vh; min-height: 640px; overflow: hidden; background: var(--bg); z-index: 2; }
+.gate.is-open { background: none; pointer-events: none; }
+.gate > .half { position: absolute; inset: 0; background: var(--bg); will-change: transform; }
+.gate > .top { clip-path: inset(0 0 calc(100% - var(--cut)) 0); }
+.gate > .low { clip-path: inset(var(--cut) 0 0 0); visibility: hidden; }
+.gate.is-split > .low { visibility: visible; }
+.gate:not(.is-split) > .top { clip-path: none; }
+.half h1 { position: absolute; left: 64px; top: 46px; margin: 0; max-width: none; font-size: 72px; letter-spacing: -.02em; z-index: 2; }
+.half h1 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.half figure { position: absolute; inset: 0; margin: 0; max-width: none; }
+.half svg.lock { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.half .ve-player { position: absolute; left: 64px; right: 64px; bottom: 34px; margin: 0; grid-template-columns: auto auto 150px auto 1fr auto; }
+.half .ve-cap { margin: 0; grid-column: 5; min-height: 0; font-size: 21px; line-height: 1.2; padding-left: 20px; }
+.half .ve-cap li { max-width: none; margin: 0; }
+.half .ve-cap li::before { font-size: 14px; }
+.half .ve-player > * { grid-row: 1; }
+.half figcaption { position: absolute; right: 76px; top: 62px; margin: 0; max-width: 36ch; font-size: 16px; z-index: 2; line-height: 1.35; }
+button.turn { border-color: var(--accent); color: var(--accent); }
+.turn[disabled] { opacity: .35; }
+.field { position: relative; margin: -100vh 0 0; height: 100vh; min-height: 640px; overflow: hidden; z-index: 1; padding: 0; max-width: none; }
+.field figure { margin: 0; position: absolute; inset: 0; max-width: none; }
+.field canvas { width: 100%; height: 100%; display: block; }
+.field h2 { position: absolute; left: 64px; top: 52px; margin: 0; font-size: 68px; line-height: .98; letter-spacing: -.02em; z-index: 2; max-width: none; font-weight: 600; }
+.field h2 b { color: var(--accent); font-weight: 600; }
+.field figcaption { position: absolute; left: 64px; bottom: 40px; margin: 0; z-index: 2; max-width: 60ch; font-size: 19px; }
+.field button { position: absolute; right: 64px; bottom: 36px; z-index: 2; }
+.sources { padding: 48px 64px !important; }
+@media (max-width: 760px) {
+  .half h1, .field h2 { left: 22px; font-size: 42px; top: 30px; }
+  .half figcaption { left: 22px; top: 84px; right: auto; }
+  .half .ve-player { left: 22px; right: 22px; bottom: 20px; grid-template-columns: auto auto 1fr auto auto; }
+  .half .ve-cap { grid-row: 2; grid-column: 1 / -1; padding: 0; min-height: 3.6em; }
+  .field figcaption { left: 22px; right: 22px; bottom: 84px; }
+  .field button { right: auto; left: 22px; bottom: 26px; }
+}
+</style>
+</head>
+<body><main>
+  <div class="gate"><div class="half top">
+    <h1>Only the right key <span>opens</span></h1>
+    <figure class="ve-steps" id="lock">
+      <svg class="lock" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A lock cut in half. Five spring-loaded pins carry the letters O P E N S. With the right key every pin splits exactly on one line and the word reads straight."></svg>
+      <div class="ve-player">
+        <button data-go="-1" aria-label="Previous step">‹</button><button data-play>Play</button>
+        <input type="range" aria-label="Step"><button data-go="1" aria-label="Next step">›</button>
+        <ol class="ve-cap">
+          <li data-n="1/3">No key. Springs push every pin across the line.</li>
+          <li data-n="2/3">Wrong key. The pins stop at the wrong heights.</li>
+          <li data-n="3/3">Right key. Every pin splits on the line.</li>
+        </ol>
+        <button class="turn">Turn the key</button>
+      </div>
+      <figcaption>A door lock, cut in half. It turns when all five pins split on one line.</figcaption>
+    </figure>
+  </div></div>
+  <section class="field">
+    <figure>
+      <canvas role="img" aria-label="All 100,000 possible keys drawn as a field. One is lit."></canvas>
+      <h2><b>1</b> of 100,000<br>keys fits</h2>
+      <figcaption>Five cuts, ten depths each. Every key here is different.</figcaption>
+    </figure>
+    <button class="again">Close the lock</button>
+  </section>
+  <section class="sources" aria-label="Sources"><p class="ve-label caps">Sources</p><p>General knowledge of pin tumbler locks. The drawing is not to scale. Lock makers leave out some combinations, so real locks use fewer than 100,000 keys.</p></section>
+</main>
+<script src="lock.js"></script>
+</body>
+</html>

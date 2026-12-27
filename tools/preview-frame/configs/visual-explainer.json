@@ -1,0 +1,22 @@
+{
+  "skill": "Visual Explainer",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Explain how a lock knows the right key.",
+  "process": {
+    "files": [
+      "lock-knows-its-key.src.html",
+      "lock-knows-its-key.html"
+    ],
+    "codeTitle": "lock-knows-its-key.src.html, the steps",
+    "code": [
+      "<li data-n=\"1/3\">No key. Springs push every pin …</li>",
+      "<li data-n=\"2/3\">Wrong key. The pins stop at the …</li>",
+      "<li data-n=\"3/3\">Right key. Every pin splits on the line.</li>"
+    ],
+    "renderTitle": "Render",
+    "command": "$ node kit/render.mjs lock-knows-its-key.src.html",
+    "done": "✓ Visual check: no problems"
+  },
+  "timing": { "typeCps": 40, "hold": 1.6, "workFor": 2.2 }
+}
