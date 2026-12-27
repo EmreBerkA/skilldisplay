@@ -1353,5 +1353,20 @@
     "installCommand": "git clone https://github.com/HRuiCcc/ruic-card-skill.git ~/skills-src/ruic-card-skill && git -C ~/skills-src/ruic-card-skill checkout 8f31e323ccab && mkdir -p ~/.claude/skills/RuiC-card-skill && git -C ~/skills-src/ruic-card-skill archive HEAD SKILL.md LICENSE references scripts agents assets/web-template | tar -x -C ~/.claude/skills/RuiC-card-skill",
     "previewStatus": "none",
     "reviewedCommit": "8f31e323ccab637671ee5553772873d448868dd4"
+  },
+  {
+    "id": "genjutsu",
+    "title": "Genjutsu",
+    "repo": "athevon/genjutsu",
+    "path": "skills",
+    "description": "Shows you how your page could move, in versions you can play side by side, before it writes any code.",
+    "about": "You point Claude at a page or an app screen that feels flat. It studies your product, thinks of several ideas and drops the obvious one. Then a page opens in your browser where the versions play next to each other: slow them down, leave a note, pick one. Only then does it write the code, for the web, Android or Apple. Other skills in the set design a whole look, build a full website with many agents, which can cost a lot of tokens, or open a finished page and measure where its motion fails. No API key needed.",
+    "category": "motion",
+    "tags": ["animation", "web", "ui"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "python"],
+    "installCommand": "git clone https://github.com/AThevon/genjutsu.git ~/skills-src/genjutsu && git -C ~/skills-src/genjutsu checkout 49f988cbb1a8 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/genjutsu/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "49f988cbb1a81b83ce9637debc15b025e660a179"
   }
 ]

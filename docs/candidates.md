@@ -2822,3 +2822,26 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** none makes cards like this. PaperMorph and the 3D skills work with other objects.
 - **Notes:** for a preview: a very strong candidate: our own animal or hero on a shiny card that turns and catches light. Never the author's demo character.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `rendering`, `web`; path root; dependencies `blender`, `python`, `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `8f31e323ccab637671ee5553772873d448868dd4`; install pinned to that commit).
+
+
+### #122 Genjutsu: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #182).
+- **Commit:** `49f988cbb1a81b83ce9637debc15b025e660a179` (athevon/genjutsu, 2026-12-23, "v4.5.0: kai, and theses that are drawn (#68)"); 932 stars (longlist, not re-checked). Pushed within the last 3 months. 125 commits since 2026-03-28, one main author. Newest tag `v4.5.0`.
+- **Folder:** four skills in `skills/` (`cast`, `paint`, `bunshin`, `kai`) that share 20 inner modules in `skills/_jutsu`. The repo is also a plugin. 296 files, 6.6 MB. No executables, archives or symlinks.
+- **Files read:** In part: README with its privacy section, `bunshin/SKILL.md` (rules), `kai/SKILL.md` (rules and first steps), `kai.mjs` (browser start). Searched only (network, processes, eval, environment, file access, agent-directed text): the other skills, modules and scripts. The picture of the "room" was looked at. No hidden Unicode; the HTML comments are section markers and code examples.
+- **License:** MIT. The design data comes from UI UX Pro Max (listed), also MIT, with its licence file.
+- **Install:** README: `npx skills add` from the author's own website, or a plugin; both newest version. Our command checks out the reviewed commit from GitHub and copies the four skills with their modules. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** Node.js (22+ for `kai`), Python 3, and Chrome for the checks. No packages to install.
+- **API key:** none.
+- **Red flags:** none.
+  - **Network:** the scripts send nothing out. The "room", a page where the user picks between versions, runs on 127.0.0.1 with a random token in its address, and loads Google Fonts. No telemetry. A setting can open the room to other computers; it is off unless the user sets it.
+  - **Processes:** Chrome and Node are started with argument lists, Chrome with a fresh temporary profile. No reads of SSH, git config or other credentials.
+- **Points of attention (minor):**
+  - **(1) `bunshin` starts many agents.** Its own example used about 10.5 million tokens for one website. It asks first, but the cost can surprise. `cast` and `kai` are the small ones.
+  - **(2) It works with another skill.** If Impeccable is installed, `bunshin` uses it. That skill sends an anonymous usage ping of its own; Genjutsu passes on the notice, and it can be switched off. Impeccable was not part of this review.
+  - **(3) A feedback link** to a public GitHub discussion comes at the end of a run. It is not opened or filled with project data.
+- **Agent text:** clean and strict: no code before the user approves the idea, never install without asking, "nothing leaves the machine unasked", and a page that is not the user's is only looked at.
+- **Compared with listed skills:** Emil Kowalski Skills and Jakub Krehel's Interface Skills teach good motion. This one shows playable versions side by side before writing code, and `kai` measures how a finished page really moves. It overlaps with UI UX Pro Max on style data.
+- **Notes:** for a preview: `cast`: three takes of one movement playing side by side, one picked, then the result on an invented page with character. Avoid a plain SaaS screen.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `web`, `ui`; path `skills`; dependencies `nodejs`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `49f988cbb1a81b83ce9637debc15b025e660a179`; install pinned to that commit).
