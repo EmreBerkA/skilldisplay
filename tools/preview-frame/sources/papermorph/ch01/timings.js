@@ -1,45 +1,5 @@
 window.TIMINGS = {
- "scene1": {
-  "dur": 4.4,
-  "cues": [
-   [
-    0,
-    "",
-    1.9
-   ],
-   [
-    2.0,
-    "One night, the Moon took the night off.",
-    4.4
-   ]
-  ],
-  "marks": {}
- },
- "scene2": {
-  "dur": 3.2,
-  "cues": [
-   [
-    0.1,
-    "The smallest street lamp looked up.",
-    3.2
-   ]
-  ],
-  "marks": {}
- },
- "scene3": {
-  "dur": 4.4,
-  "cues": [
-   [
-    0.1,
-    "So it filled in.",
-    2.0
-   ],
-   [
-    2.3,
-    "Nobody noticed. Except the moths.",
-    4.4
-   ]
-  ],
-  "marks": {}
- }
+  scene1: { dur: 4.0, cues: [[0, '', .3], [.3, 'Icarus flew too close to the sun.', 3.6]], marks: {} },
+  scene2: { dur: 3.8, cues: [[.1, 'Everyone saw the feathers fall.', 2.6], [2.6, '', 3.8]], marks: {} },
+  scene3: { dur: 4.4, cues: [[0, '', .5], [.5, 'Nobody saw him leave.', 1.95], [1.95, '', 4.4]], marks: {} },
 };
