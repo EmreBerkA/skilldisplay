@@ -2029,6 +2029,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(b) Ask the author first.** Request two changes: strip EXIF before uploads and ask before uploading; refuse private homes, children and people who have not agreed. Then review the new commit.
   - **(c) List it with a clear frame.** Landscapes and landmarks only, in the text and the preview (a mountain skyline, a bridge; no homes, streets or people). `about` would say: "Use it only on your own photos or with permission, never to find a person. By default it uploads the photo, with any GPS data in it, to Baidu and Yandex; ask for `--no-rev` to keep it local." This informs people but does not stop misuse.
 - **Verdict:** concern. Not added to `data/items.json`.
+- **Emre's decision (2026-12-27):** option (a), do not list.
 
 ### #85 Make the Film: passed (2026-12-27)
 

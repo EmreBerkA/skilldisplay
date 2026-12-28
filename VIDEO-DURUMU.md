@@ -6,13 +6,16 @@ Son güncelleme: 27 Aralık 2026. `nightly` dalındaki `data/items.json` ve `doc
 
 | Skill | Durum |
 |---|---|
-| Music Skill (#65) | Videoyu beğendin ama arka plandaki Blender'da yapılmış aurora kalitesiz duruyor. Kararın: v2'de notaların arkasında gerçek bir Poly Haven fotoğrafı (BACKLOG görev 26). Merge öncesi gizlendi (`previewStatus: "none"`, dosyalar duruyor); v2 gelince açılacak. |
 | Shuohao Short-drama (#67) | Onaylı. Ekrandaki Çince kalıyor (senin kararın). |
 | Drama Skills (#68) | Beğendin. Onaylı. Çince klasör adları ve panel kalıyor (senin kararın). |
+| Make the Film (#85) | Plot çok basit, yeni detaylı ve yaratıcı hikâye (BACKLOG 32). Önce yeni commit yeniden taranacak. |
+| Kinetograph (#80) | Fena değil; 15. saniyede zoom bitmeden sahne değişiyor, geçiş düzeltilecek (BACKLOG 33). |
+| PaperMorph (#82) | Çocuk filmi gibi; profesyonel, yaratıcı yeni konu (BACKLOG 34). |
+| Cinetic (#83) | En az beğendiğin: skill anlaşılmıyor, ilgi çekmiyor; baştan yapılacak (BACKLOG 35). |
 
 ## 2. Onaylandı (merge bekliyor)
 
-Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" etiketi kaldırıldı (21 Aralık). Cinematic Skill ve Sprite Stacking (27 Aralık). Papercraft v3 (boyun düzeltildi; en sevdiğin videolardan) ve Award Site Builder v2 (Undo by Bight sneaker) (27 Aralık).
+Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" etiketi kaldırıldı (21 Aralık). Cinematic Skill ve Sprite Stacking (27 Aralık). Papercraft v3 (boyun düzeltildi; en sevdiğin videolardan) ve Award Site Builder v2 (Undo by Bight sneaker) (27 Aralık). Music Skill v3 (Samanyolu fotoğrafı, yıldız timelapse için "Long Exposure"; 27 Aralık). Visual Explainer v2 ve Floorplan (28 Aralık).
 
 ## 3. Karar sende
 
@@ -44,7 +47,7 @@ Bu skill'lerin videosunu gece çalışan job'lar yapmıyor, sen ayrıca ele alı
 
 **Reddedildi:** Chengfeng Videocut (#58). Claude Code için kurulum yolu yok (bir Codex plugin'i). Ayrıca açılışta, incelenmemiş bir runtime yükleyicisini sormadan indirip çalıştırıyor ve kalıcı bir arka plan servisi kuruyor.
 
-**Senin kararınla listelenmedi:** OpenMotion (#66, 21 Aralık). Ajanın ne yapacağını incelenen kod değil şirketin sunucusu belirliyor; kurulum metni bazı adımları kullanıcıya söylememesini istiyor; OpenDesign hesabı istiyor. Vox Director (#70, 21 Aralık): ünlü yüzü ve markayı engelleyen model filtrelerini aşmayı özellik olarak anlatıyor, gerçek kişinin yüzünü ve sesini izin kuralı olmadan kopyalıyor. OpenStoryline (#69, 21 Aralık): 3 aydır güncellenmemiş, aslında bir web uygulaması, LLM ve VLM anahtarı istiyor. CapCut CLI (#73, 23 Aralık): plugin kurulumu sabitlenmemiş sürümü kendiliğinden kuruyor; cloud modu CapCut uygulamasını taklit ederek ByteDance'in özel API'sine ses yüklüyor. Digital Human Koubo (#72, 23 Aralık): listeden çıkarıldı; ajana Renoise reklam linkini takip koduyla verdiriyor. App Store Screenshots (#79, 27 Aralık): Apple'ın dağıtılmasını yasakladığı cihaz çerçevesi görsellerini repoda dağıtıyor.
+**Senin kararınla listelenmedi:** Geo Sleuth (#84, 27 Aralık): fotoğrafın çekildiği yeri buluyor, özel kişileri bulmaya karşı gerçek bir sınır yok, fotoğrafı GPS bilgisiyle Baidu ve Yandex'e yüklüyor. OpenMotion (#66, 21 Aralık). Ajanın ne yapacağını incelenen kod değil şirketin sunucusu belirliyor; kurulum metni bazı adımları kullanıcıya söylememesini istiyor; OpenDesign hesabı istiyor. Vox Director (#70, 21 Aralık): ünlü yüzü ve markayı engelleyen model filtrelerini aşmayı özellik olarak anlatıyor, gerçek kişinin yüzünü ve sesini izin kuralı olmadan kopyalıyor. OpenStoryline (#69, 21 Aralık): 3 aydır güncellenmemiş, aslında bir web uygulaması, LLM ve VLM anahtarı istiyor. CapCut CLI (#73, 23 Aralık): plugin kurulumu sabitlenmemiş sürümü kendiliğinden kuruyor; cloud modu CapCut uygulamasını taklit ederek ByteDance'in özel API'sine ses yüklüyor. Digital Human Koubo (#72, 23 Aralık): listeden çıkarıldı; ajana Renoise reklam linkini takip koduyla verdiriyor. App Store Screenshots (#79, 27 Aralık): Apple'ın dağıtılmasını yasakladığı cihaz çerçevesi görsellerini repoda dağıtıyor.
 
 **Senin kararını bekleyen 7 büyük koleksiyon:** Meng To, Scientific Agent Skills, Trail of Bits, Claude Code Game Studios, gstack, Marketing Skills, Compound Engineering.
 
