@@ -2570,6 +2570,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: a machine that is not one of its two examples (engine, bike pump), for example a pin lock or a sewing machine.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `animation`, `web`; path `skills/inkworks`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `8769b7d4191088a94448294d7bd28ae84d34906c`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`; `new_project.py` without `--force`, server on this machine only. Signature feature: an engineering drawing that moves and explains a machine step by step. Brief: "How does a cuckoo clock know it's three o'clock? Draw it so my daughter can look inside." Idea: a neat clock, shut; its front turns to dashed lines and shows the rush behind the door: a lever trips, wheels run, two bellows sing "cuc" and "koo" three times, a notch stops it, the front closes again. The mechanism file is ours, the kit is the skill's; the working order is real (count wheel with notches after 1 to 12 calls, pins, bellows, fan), the gear ratios are not, and the README says so. The skill's `smoke.py --browser chromium`: all checks passed. The film uses the kit with its own camera, title and counter instead of the page's buttons. Three refine passes: dial ring and count wheel redrawn (broken shapes), levers moved so the pins really touch them, bird put on a longer slide, labels and "koo" moved clear of the parts. No outside images; fonts Instrument Serif, Geist, Geist Mono (OFL, local). Card 12.2 s, 2.37 MB; explainer 18.5 s, 5.66 MB; poster 143 KB. No audio. Source in `tools/preview-frame/sources/inkworks/`.
+- **Deep re-review (2026-12-29):** see #160, passed.
 
 ### #110 Riso Window Seat: passed (2026-12-28)
 
@@ -3641,4 +3642,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Points of attention (minor):**
   - **(1) Python packages** (`pillow`, `numpy`, `playwright`) have no fixed versions; the agent installs them.
   - **(2) Any logo works**, as in #92: the skill does not ask whether the user may use it.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #160 Inkworks: deep re-review of #109, passed (2026-12-29)
+
+- **Why:** #109 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `8769b7d4191088a94448294d7bd28ae84d34906c`, the same as in `items.json`.
+- **Files read:** In full or nearly in full: `SKILL.md`, `new_project.py`, `serve.py`, `main.js`, `shoot.py`, `smoke.py`, `index.html`, `clips.md`, `lessons.md`, `PROMPT.md`. In part: `install.sh`, `record.py`, `engine_sound.py`, `look.md`, `mechanism-api.md`, the GitHub workflow. Searched (network, web addresses, processes, eval, deletes, credentials, agent-directed text): the kit's JavaScript, the plugin manifests and the tests. No hidden Unicode, HTML comments, archives, programs or links; the long lines are in the bundled three.js.
+- **Bundled library, compared with npm again:** `three.module.js` and `OrbitControls.js` are identical to `three` 0.169.0.
+- **Runs automatically:** nothing. The manifests hold only names and descriptions: no hooks, monitors or MCP server.
+- **Install script:** the same tool as in Open 3D Skills (#157): it clones or updates the repo, links the skill into the agent folders it finds, and removes only its own links and copies. Our command does not use it.
+- **Network:** the finished page loads its fonts from Google. Nothing else goes out: no telemetry, no uploads. The page server listens on 127.0.0.1 only.
+- **Processes and files:** `ffmpeg` with argument lists, WebKit or Chromium through Playwright. `new_project.py` copies the kit into a new folder, cleans the name it is given and stops when the folder is not empty (unless `--force`). It deletes only its own copies of the example files.
+- **Page code:** the `?m=` part of the page address chooses which local file to load. It accepts only plain names, so a link cannot make the page load outside code.
+- **Agent text:** clean: "simplify numbers, never the logic, and say so", check both ends of the movement, sound only when asked. No promotion, tracking links or permission tricks.
+- **License:** MIT, three.js included with its licence. Commercial use is fine.
+- **Our install command:** correct: pinned to the commit, copies only `skills/inkworks`. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Google Fonts on published pages (new detail).** `kit/index.html:10`: every visitor's browser contacts Google. For a public page in the EU it is safer to host the fonts yourself.
+  - **(2) Plan files are code**, as in #109: `record.py` runs the Python plan it is given.
+  - **(3) Python packages** (`playwright`, `numpy`, `scipy`) have no fixed versions.
 - **Verdict:** pass. No change to `data/items.json`.
