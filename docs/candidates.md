@@ -2207,6 +2207,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: use an invented logo, never a real brand. The step from blurry pixels to clean shapes to motion is easy to see.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `branding`, `conversion`; path root; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `ac0077c429d44b415ad16fe8ab463f892d00d413`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, at the reviewed commit, cloned into a scratch folder (not `~/.claude`); nothing installed (Pillow, NumPy and Chromium were already there), no sound made. Signature feature: a small flat picture of a logo redrawn as clean curves, then animated. Brief: "The only copy of our logo is this tiny, blurry picture. Make it sharp, and make it move." Idea: an invented tea importer, Slow Boat Tea, whose logo is a cup; the motion shows it is also a boat: it sails in, the wind drops, the sails turn into steam, a handle appears and the sea becomes the saucer. The tiny picture (128 x 96 pixels) is our own drawing made small, which the source README says. The skill's `render_overlay.py` compared the redrawn logo with that picture: IoU 0.94 (both inverted first, because the script expects a logo on white). Three refine passes: a whole sea that shrinks into the saucer, a handle that joins the cup cleanly, looser letter spacing. Font Young Serif (OFL); no downloaded pictures, no Blender, no key. Card 12.2 s, 0.50 MB; explainer 18.6 s, 2.59 MB; poster 29 KB. No audio. Source in `tools/preview-frame/sources/pixel2motion/`.
+- **Deep re-review (2026-12-29):** see #159, passed.
 
 ### #93 Motion Graphics Skill Pack: passed (2026-12-28)
 
@@ -3622,4 +3623,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) Windows shell (from #112, now exact).** `scripts/render.mjs:52` starts Remotion through the Windows shell. Film names are checked, but the values of `--out`, `--crf` and `--still` are not. Only the person or agent running the command sets them.
   - **(2) Film projects use `npm install`,** not `npm ci`. The lock file is copied along, so the versions stay the same.
   - **(3) The README's own install** takes the newest version and pulls updates; our command does not.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #159 Pixel2Motion: deep re-review of #92, passed (2026-12-29)
+
+- **Why:** #92 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `ac0077c429d44b415ad16fe8ab463f892d00d413`, the same as in `items.json`.
+- **Files read:** In full: `agents/openai.yaml` (one long line cut), `references/codex-sound.md`, the browser sound player, `CREDITS.md`. Large parts: `SKILL.md` (from motion checks to the end), `render_overlay.py`, `p2m_page.py`, `export_video.py`, `add_sound.py`, `p2m_sound.py` (audio reading), `export_claude_videos.mjs`. Searched (network, web addresses, processes, eval, deletes, credentials, agent-directed text): all other scripts, guides, tests and the demo page. No hidden Unicode, HTML comments, archives, programs or links.
+- **Hidden data checked:** the long lines are embedded pictures in the author's demo page: five JPEGs and small SVGs. The page has no network calls, trackers or `eval`. All 66 sound files end where their format says.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP config, settings file, CI or install script.
+- **Network:** the Python scripts open no connection. The one Node script talks only to its own headless Chrome on 127.0.0.1; it renders the author's demo logos and users do not need it. No telemetry or uploads. Finished pages work offline.
+- **Processes and files:** Chrome, `ffmpeg` and `ffprobe` with argument lists, browser sandbox left on. Deletes: only that Node script's own frames and temporary browser profile. The only environment setting read is `CHROME_BIN`.
+- **Codex route:** in Codex the skill sends short sound descriptions to OpenAI's Sound plugin, and says to keep private information out of them. It is only used when sound was asked for. In Claude Code all sound is made on the computer.
+- **Agent text:** clean: sound only when asked, a limit of ten tries, report what was checked, no hidden steps or permission tricks. No promotion in the skill files.
+- **License:** MIT; all sounds stated as CC0, each with its source (pages not opened). Commercial use is fine.
+- **Our install command:** correct: pinned to the commit, without git data. It also copies the author's demo page and a WeChat group picture in `docs/`, which the skill never uses. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Python packages** (`pillow`, `numpy`, `playwright`) have no fixed versions; the agent installs them.
+  - **(2) Any logo works**, as in #92: the skill does not ask whether the user may use it.
 - **Verdict:** pass. No change to `data/items.json`.
