@@ -2923,3 +2923,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Cinetic and Motionmaxxing make launch films for software. This one is for everyday businesses, and the builder never judges its own work.
 - **Notes:** for a preview: an invented small business with character, a visible storyboard, one harsh critic note, and the improved film.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `generation`, `animation`, `branding`; path `business-motion-film`; dependencies `ffmpeg`, `nodejs`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `e4b1c0004080fe6a0deb883631bad5eba1e5f339`; install pinned to that commit).
+
+### #126 Howseen Motion Design: concern, not listed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #190, "Claude Motion Design").
+- **Concern in one line:** one of its modes makes a frame-by-frame copy of another company's launch film with the brand swapped, and the skill is the private work notes of one company, pointing to files other people do not have.
+- **Commit:** `3d90d349ef3fdde9b7e89de4df4a2159c9e8697f` (howseen-ai/claude-motion-design, 2026-10-02); 922 stars (longlist, not re-checked). Pushed within the last 3 months. 32 commits since 2026-09-27, one author.
+- **Folder:** `skill/motion-design`: `SKILL.md`, 14 script files, one of them a brief template, and an example film. 24 files, 4.2 MB. No executables, archives or symlinks.
+- **Files read:** In full: `mcp21_client.py`, `svgl_logos.py`, `mixkit_sfx_search.py`. In part: `SKILL.md` (all lines about sources, copying, keys and agents), README, the start of the eight `remake/` files. Searched only: the render scripts and the example. No hidden Unicode or HTML comments.
+- **License:** MIT. Music, sounds and logos are downloaded, not included.
+- **Install:** README: copy the folder; Python packages without fixed versions. No hooks. Not on npm or PyPI.
+- **API key:** none for the main job; 21st.dev is optional and its key is read from the environment or `~/.config/21st.key`.
+- **Red flags (security):** none found. Network calls go to Mixkit, svgl, 21st.dev and jsDelivr. No `eval`, no shell strings, no telemetry.
+- **The concern:**
+  - **(1) Copying other people's films.** "Remake mode" downloads a named launch video and rebuilds it "1:1", with layout, camera, cuts and timing at most 1–2% off; it was used on another company's film. It does forbid reusing the music, voice and faces, and inventing partners. The result is still a copy of someone's work. The meme part takes film and TV clips from YouTube.
+  - **(2) Not made for others.** The text tells the agent to start from the author's own film library on the author's Desktop (`howseen-video/INDEX.md`), names the author as the user, and uses Howseen's colours and facts. None of those folders are in the repo.
+- **Compared with listed skills:** HyperFrames, Cinetic, Motionmaxxing and Kinetograph do the same job without these problems.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) look again if the author publishes a general version.
+- **Verdict:** concern. Not listed.
