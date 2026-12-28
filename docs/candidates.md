@@ -3060,3 +3060,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) look again if the author publishes a general version; the "one shape, never cut" idea itself is strong.
 - **Verdict:** concern. Not listed.
+
+### #133 Shorts Studio Skills: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #43, "Claude Shorts Skills"; the repo now calls itself `shorts-studio-skills`).
+- **Concern in one line:** the cartoon look was measured from 20 videos of one YouTube channel, and the skill tells the agent never to say which channel that is.
+- **Commit:** `63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee` (fahniazz/claude-shorts-skills, 2026-12-22); 512 stars (longlist, not re-checked). Pushed within the last 3 months. 62 commits since 2026-11-18, one main author. Newest tag `v0.1.0`.
+- **Folder:** four skills in `skills/` (`cartoon-3d-short`, `captions`, `minecraft-shorts`, `minecraft-story`) and a block-world renderer in `engines/minecraft`. 431 files, 26 MB. No executables, archives or symlinks.
+- **Files read:** In full: `cartoon-3d-short/SKILL.md`, `dump_shots.mjs`, `bundle.mjs`. In part (targeted scan, large repo): README, `install.mjs`, `captions/SKILL.md`, `eleven_voice.py`, the study notes (`CONTEXT.md`). Searched only: everything else. Two demo clips were looked at. No hidden Unicode; HTML comments only in GitHub templates.
+- **License:** MIT. It contains no Minecraft textures: the user extracts them from their own copy of the game.
+- **Install:** README: clone, then `node install.mjs claude`, which only copies folders and stops if one exists. No hooks are installed.
+- **API key:** none if the user records the voice; ElevenLabs is optional, and it first shows the price and waits for a yes.
+- **Red flags (security):** none found. No telemetry, no uploads apart from ElevenLabs. Some render scripts build shell commands from file paths, so a strange file name could cause trouble; the names come from the user's own project.
+- **The concern:**
+  - **(1) One channel's look, kept quiet.** "The style reference is a channel studied privately", its videos were downloaded and measured, and the goal was to be "as close as possible in quality and style". The skill forbids copying scripts, characters and shots, which is good. It also says: "Never say the channel's name in a voice-over or description."
+  - **(2) A private studio.** Texts point to the author's own project, notes and asset folders ("Use the scripts in the production project"), and some lines are in Indonesian. A new user would have to build a Remotion project around it first.
+  - **(3) Minecraft.** Two of the four skills use the look and textures of a game owned by Microsoft, for published videos.
+- **Compared with listed skills:** Diorama makes tiny 3D worlds, Animate makes 2D stories. None makes 2D characters in a 3D world like this one.
+- **Options for Emre:**
+  - (a) do not list it (recommended for now);
+  - (b) list only `cartoon-3d-short` with its own paper "diorama" look, and say openly that the painted look follows an existing channel.
+- **Verdict:** concern. Not listed; waiting for Emre.
