@@ -4191,3 +4191,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(3) Chinese instructions.** The agent understands them; the user cannot easily check them.
 - **Notes:** for a preview: one invented small app with odd functions, eight to twelve icons, and the cursor passing over them so each one does its own little thing.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `ui`, `animation`, `generation`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `aab144421deda11fe035eeaaa28620b86e5b87af`; install pinned to that commit).
+
+### #188 HTML Explainer: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #49).
+- **Concern in one line:** the code looks careful and safe, but the author publishes it as MIT while its own notes say that parts were ported from Anything2Explainer, whose licence is noncommercial.
+- **Commit:** `005afb964e6a2ab707e10d6c602cfb62aff7438e` (onemoh/html-explainer, 2026-11-17); 335 stars (longlist, not re-checked). Pushed within the last 3 months.
+- **Folder:** the repo root is the Agent Skill (Chinese): `SKILL.md`, 14 reference files, Python and Node scripts, page templates. 71 files, 1.4 MB. No executables, archives or symlinks. The one minified file, `assets/gsap.min.js`, is identical to `gsap` 3.13.0 on npm.
+- **Files read:** In part: `SKILL.md` (first 200 lines), `setup_env.sh`, `tts_volcano.py` (keys and requests), `make_theme.py`, `tts_build.py` (head), `THIRD_PARTY_NOTICES.md`. Searched only: the rest. Nothing was installed or run.
+- **Red flags (security):** none found.
+  - **Network:** the narration text goes to Microsoft (`edge-tts`, free, no key, an unofficial way in) or, if the user picks it, to Volcano Engine with the user's own key. The user is asked first which voice to use. No telemetry.
+  - **Keys:** `tts.env` is read only by the script, never by the agent, and keys are hidden in error messages.
+  - **Install:** `setup_env.sh` installs only with `--install`; `edge-tts` has a fixed version, `numpy`, `pillow` and `imageio-ffmpeg` do not. `playwright-core` comes from the Chinese npm mirror first; its lock file has a checksum. No hooks.
+- **Agent text:** clean, with six points where the user must agree before it goes on.
+- **The concern (licence):**
+  - `scripts/make_theme.py:6` and `:119`, `scripts/subs.py:6` and `scripts/tts_build.py:18` say "移植自 anything2explainer" (ported from it). That project is under PolyForm Noncommercial 1.0.0, by another author.
+  - A comparison of both repos: the Python code was mostly written anew (only a few common lines are the same in `tts_build.py`), but the colour sets were copied: 14 of the 43 colours in `make_theme.py` are the same, including nearly the whole "violet" set.
+  - `THIRD_PARTY_NOTICES.md`, section 4, calls it only a "source of ideas" and does not name that licence. So it is not clear that MIT holds for all of it.
+- **Compared with listed skills:** Motion Video Kit, Cinematic Skill, Video Shotcraft and Video Director already make explainers with clear licences.
+- **Options for Emre:**
+  - (a) do not list it (recommended, under the licence rule in `CLAUDE.md`);
+  - (b) ask the author whether the other author agreed.
+- **Verdict:** concern. Not listed; waiting for Emre.
