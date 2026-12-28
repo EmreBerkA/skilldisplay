@@ -4305,3 +4305,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) ask the author for fixed versions and checksums, then review again.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #194 MiniMax Skills, only Shader Dev: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #96, "MiniMax Skills", 23 skills). Only `shader-dev` was reviewed: it is visual and needs no key. The other visual ones (`gif-sticker-maker`, `frontend-dev`, music) use MiniMax's paid service; the rest is app development and office files.
+- **Concern in one line:** harmless text and code samples, but at least one sample is copied from a known shader with a noncommercial licence, without a word about it, and more may be.
+- **Commit:** `02853d885acb1abc157477ce00c4d98a8ed14a71` (minimax-ai/skills, 2026-11-10); 13.9k stars (longlist, not re-checked). Pushed within the last 3 months.
+- **Folder:** `skills/shader-dev`: `SKILL.md` and 74 text files with GLSL samples, 1.6 MB. No scripts, binaries, archives or symlinks.
+- **Files read:** In part: `SKILL.md`, `CREDITS.md`, `reference/procedural-noise.md`, `reference/water-ocean.md`. Searched only: the other 72 files. Nothing was run.
+- **Red flags (security):** none found. No hooks, scripts, packages, network addresses, telemetry or hidden Unicode in this skill.
+- **License:** the repo and the skill say MIT.
+- **The concern (where the code comes from):**
+  - `reference/procedural-noise.md:437` to `:447` is the wave function of "Seascape" by TDM on Shadertoy, line by line, with the same names (`sea_octave`, `SEA_TIME`, `choppy`). From memory, that shader is under CC BY-NC-SA 3.0, so no commercial use; Shadertoy itself could not be checked here.
+  - `reference/water-ocean.md:62` and `:80` (`wavedx`, `getwaves`, `DRAG_MULT 0.38`) match another well-known ocean shader, also unnamed.
+  - The texts speak of "all analyzed shaders", so other samples probably come from Shadertoy too, where the usual licence is noncommercial. `CREDITS.md` names sources for other skills, but none for `shader-dev`.
+- **Compared with listed skills:** Shader Skills does the same job.
+- **Options for Emre:**
+  - (a) do not list it (recommended, under the licence rule in `CLAUDE.md`);
+  - (b) ask MiniMax for the sources first.
+- **Verdict:** concern. Not listed; waiting for Emre.
