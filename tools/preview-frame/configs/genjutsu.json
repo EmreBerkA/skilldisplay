@@ -1,0 +1,20 @@
+{
+  "skill": "Genjutsu",
+  "meta": "Claude skill · Motion",
+  "color": "#e8372c",
+  "request": "We bake one cookie a day. When someone takes it, it just vanishes from the page. Make that moment count.",
+  "process": {
+    "files": ["sheet.json", "room.html", "film.html"],
+    "codeTitle": "sheet.json",
+    "code": [
+      "\"title\": \"How the last cookie goes\",",
+      "\"Drop\": \"It hops up and falls into a paper bag.\"",
+      "\"Roll\": \"It tips onto its edge and rolls out of the shop.\"",
+      "\"Bite\": \"Four bites, some crumbs, gone.\""
+    ],
+    "renderTitle": "Show three takes before any code",
+    "command": "$ node room.mjs render sheet.json --out room.html",
+    "done": "room.html (267 KB, 1 sheet, self-contained)"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}

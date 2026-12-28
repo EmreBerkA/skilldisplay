@@ -1366,7 +1366,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "python"],
     "installCommand": "git clone https://github.com/AThevon/genjutsu.git ~/skills-src/genjutsu && git -C ~/skills-src/genjutsu checkout 49f988cbb1a8 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/genjutsu/skills/* ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "49f988cbb1a81b83ce9637debc15b025e660a179"
   }
 ]

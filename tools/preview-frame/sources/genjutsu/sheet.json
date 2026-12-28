@@ -1,0 +1,10 @@
+{ "id": "cookie", "kind": "variants", "lang": "en", "skill": "cast", "title": "How the last cookie goes",
+  "thesis": "The last cookie is eaten where it lies, four bites and some crumbs, and the headline turns from one left into none left, because this bakery bakes one cookie a day and somebody just took it.",
+  "allowed": "a bite mark, crumbs that fall and stay, one letter that drops into the headline; no confetti, no loop.",
+  "question": "Three takes of the same moment. Which one would you tell a friend about?",
+  "stage": { "preset": "button", "label": "take it", "height": 300 },
+  "options": [
+    { "id": "a", "name": "Drop", "summary": "The cookie hops up and falls into a paper bag.", "tracks": [{ "name": "into the bag", "trigger": "press", "target": ".btn", "from": { "transform": "translateY(0)" }, "to": { "transform": "translateY(120px)" }, "duration": 520, "easing": "power2.in", "reduced": "instant" }] },
+    { "id": "b", "name": "Roll", "summary": "It tips onto its edge and rolls out of the shop.", "tracks": [{ "name": "out of the door", "trigger": "press", "target": ".btn", "from": { "transform": "translateX(0) rotate(0deg)" }, "to": { "transform": "translateX(320px) rotate(220deg)" }, "duration": 900, "easing": "power2.in", "reduced": "instant" }] },
+    { "id": "c", "name": "Bite", "summary": "Four bites, some crumbs, gone.", "tracks": [{ "name": "each bite", "trigger": "press", "target": ".btn", "from": { "transform": "scale(1)" }, "to": { "transform": "scale(0.96)" }, "duration": 120, "easing": "power3.out", "reduced": "instant" }] }
+  ] }
