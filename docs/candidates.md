@@ -3039,3 +3039,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** HyperFrames and Remotion are the tools; this is the director on top, and works with either. Cinetic and Motionmaxxing make launch films; this one covers every short form and measures the finished file.
 - **Notes:** for a preview: one line in, a visible time plan, one still, one caught fault ("frame 0 is black"), and the fixed film.
 - **Verdict:** pass. Added to `data/items.json` (video; tags `generation`, `animation`, `captions`; path `video-director`; dependencies `ffmpeg`, `python`, `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4ea7a14f5ef164587c39447387d270cd56a5c88b`; install pinned to that commit).
+
+### #132 Product Launch Motion: concern, not listed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #194).
+- **Concern in one line:** `SKILL.md` is one person's private working notes: it tells the agent to use "the database" and to serve the result on the author's network, and the README sells the author's paid service.
+- **Commit:** `edbfb105382f21507bad895d8b5f6e0faa67487c` (abubakrchan/product-launch-motion, 2026-10-21); 574 stars (longlist, not re-checked). Pushed within the last 3 months. 55 commits since 2026-07-27, one author. Newest tag `v2.0.0`.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, 2 reference files, three demo pictures, and the older version 1 in `legacy/` with 8 scripts. 42 files, 25 MB. The eight executables are readable scripts; no archives or symlinks.
+- **Files read:** In full: `SKILL.md`. In part: README, `legacy/SKILL.md`. Searched only: references and scripts. No hidden Unicode; the HTML comments are code examples.
+- **License:** MIT.
+- **Install:** README: `npx skills add`, newest version. No hooks. Not on npm or PyPI.
+- **API key:** none.
+- **Red flags (security):** no harmful code found: no network calls, telemetry, `eval` or reads of credentials in the scripts. The text is the problem, see below.
+- **The concern:**
+  - **(1) Instructions that fit only the author.** "This is how Chan wants launch films made." The agent is told that it has "access to the database" and should pull real numbers from it (read-only), and to serve the finished files over a private network, "tailnet URL, never localhost". For anybody else that means looking for a database nobody mentioned, or opening a file server to other computers.
+  - **(2) No asking.** "Do not ask permission for creative choices", "do not wait for approval". That is a style, but together with (1) it is not what we want to hand to strangers.
+  - **(3) Vendor promotion.** The README offers the same job as a paid service ("from $20") above the first example.
+- **Compared with listed skills:** Motionmaxxing, Cinetic, Brag and Video Shotcraft make launch films without these points.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) look again if the author publishes a general version; the "one shape, never cut" idea itself is strong.
+- **Verdict:** concern. Not listed.
