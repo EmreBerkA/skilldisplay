@@ -4213,3 +4213,15 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended, under the licence rule in `CLAUDE.md`);
   - (b) ask the author whether the other author agreed.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #189 Blueprint Animation: concern, not listed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #197).
+- **Concern in one line:** its licence is noncommercial (CC BY-NC 4.0: "Commercial use requires written permission from the author"). **Not listed, under the licence rule in `CLAUDE.md`; the review stopped at the licence.**
+- **Commit:** `81d1c211a59595876ce10617bf5a3643207859aa` (moguzbulbul/blueprint-animation, 2026-12-25); 449 stars (longlist, not re-checked). Pushed this week.
+- **Folder:** one `SKILL.md`, one example scene as code and two demo files. 6 files, 19 MB. No scripts to run, hooks or packages.
+- **Files read:** `LICENSE` (head), `SKILL.md` (first 90 lines). No red flags in them. Not a full review.
+- **What it does:** turns one app screen into a blueprint drawing and explains it part by part, or shows a redesign step by step. It needs the design as a Figma file. A nice idea that no listed skill has.
+- **Options for Emre:** (a) leave it out (recommended); (b) ask the author for a free commercial licence, then review in full.
+- **Verdict:** concern. Not listed.
+- **Also looked at tonight and skipped without a review,** because in Claude Code they cannot work without a paid key: IP as Logo (longlist #103) and Oil Icon (#76), which need an image model, and What If Animation (#198), which needs ElevenLabs. They belong with the API-key skills.
