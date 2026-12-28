@@ -2381,6 +2381,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: `threejs-scene` or `render-reel` with an invented machine or building, not the author's motor or pavilion. No key needed.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `web`, `animation`, `rendering`; path `skills`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `abb53d2322de84e18c644c4fb43bbddd2cb6ca7e`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with `render-reel` at the reviewed commit in a scratch folder, not `~/.claude`; `three` 0.169.0 from npm (`--ignore-scripts`) instead of jsDelivr; `install.sh` not used. Signature feature: one 3D object cut like a car commercial through four render looks. Brief: "Give my wind-up duck the full car-commercial treatment. Studio, new colours, and a look at the engine." Idea: a serious car launch for a toy: "One duckpower", five paint colours, a wireframe look at its one spring, then the key winds up and it drives off: "0 to bath in 3 seconds." The duck is our own model in code; the looks and transitions are the skill's kit. The skills for 3D places, exploded views and scroll films are not shown. Four refine passes: surfaces that were inside out, wings that fit the body, a wireframe that no longer burns white, captions clear of the duck. No graphics card; no outside assets; font Archivo (OFL). Card 12.2 s, 2.61 MB; explainer 18.8 s, 5.61 MB; poster 73 KB. No audio. Source in `tools/preview-frame/sources/open-3d-skills/`.
+- **Deep re-review (2026-12-29):** see #157, passed.
 
 ### #101 Lemo Wake: concern, not listed (2026-12-28)
 
@@ -3582,4 +3583,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(2) Python packages without versions** (`kit/setup.sh:115`), voice option only.
   - **(3) Windows** (`setup.ps1`): PowerShell's script check is skipped (`-ExecutionPolicy Bypass`) for its own setup file only.
   - **(4) Brand names as style names**, as in #123. Do not use the owners' names or logos in published clips.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #157 Open 3D Skills: deep re-review of #100, passed (2026-12-29)
+
+- **Why:** #100 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `abb53d2322de84e18c644c4fb43bbddd2cb6ca7e`, the same as in `items.json`.
+- **Files read:** In full or nearly in full (very long lines cut): `install.sh`, all plugin manifests, the GitHub workflow, `requirements.txt`, the agent files, `check.py`, `reading-a-reference.md`, and the `SKILL.md` of `site-check`, `cursor-rig`, `motion-assets`, `scroll-film` and `frame-capture`. In part: `record.py` (browser start and recording), `serve.py` (address and file sending; both copies are the same), `alpha-cutout/SKILL.md`. Searched (network, web addresses, processes, eval, file writes, credentials, agent-directed text): the other scripts, the browser code, the references, the other three `SKILL.md` and the tests. No hidden Unicode, HTML comments, long lines, archives, programs or links.
+- **Runs automatically:** nothing. The manifests hold only names and descriptions: no hooks, monitors or MCP server.
+- **Install script:** `install.sh` clones or updates the repo, links the skills into every agent folder it finds, and removes only links or copies it made itself. It installs no other software. Our command does not use it.
+- **Network:** no telemetry, no uploads, no outside service called. The scripts open only the page address they are given. The demo pages and the starter scene load three.js 0.169.0 from jsDelivr: fixed version, no hash.
+- **Processes and files:** `ffmpeg` and `ffprobe` with argument lists; Chromium and WebKit through Playwright with their sandbox. The scripts contain no delete commands and write only to the output paths given.
+- **Agent text:** clean and careful: show the plan and cost and get a yes before paying, never quote a price from memory, log what was AI-made, say what was not checked. No promotion or tracking links.
+- **License:** MIT, commercial use allowed. No bundled models, fonts or music.
+- **Our install command:** correct: pinned to the commit, copies only `skills/*`. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Open test server (new).** `skills/threejs-scene/SKILL.md:16` starts `python3 -m http.server 8000`, which other devices on the same network can reach while it runs. The kit's own `serve.py` stays on 127.0.0.1 and is the better choice.
+  - **(2) Same folder names (new detail).** Our `cp -R` copies into an existing folder with the same name and overwrites files in it. `site-check` or `frame-capture` could already exist on someone's computer.
+  - **(3) Videos from other sites (new).** `reading-a-reference.md` explains how to read the best version of a clip that only plays on Pinterest, Dribbble or Instagram. It says to ask before downloading and not to republish, but the sites' terms may still not allow it.
+  - **(4) Python packages** have only minimum versions (`requirements.txt`), so newer ones are installed over time.
 - **Verdict:** pass. No change to `data/items.json`.
