@@ -2880,6 +2880,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: `cast`: three takes of one movement playing side by side, one picked, then the result on an invented page with character. Avoid a plain SaaS screen.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `web`, `ui`; path `skills`; dependencies `nodejs`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `49f988cbb1a81b83ce9637debc15b025e660a179`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`; only `cast` (never `bunshin`, which starts many agents). Signature feature: several versions of one movement playing side by side before any code. Brief: "We bake one cookie a day. When someone takes it, it just vanishes from the page. Make that moment count." Idea: three takes, Drop (into a bag), Roll (out of the shop) and Bite; Bite is picked, the cookie is eaten in four bites, and an n falls into the headline, so "one left." becomes "none left." The three takes were written for the skill's own page and rendered with its `room.mjs render`; the film is our own drawing of the shop and the takes, not a working shop, and the source README says so. Three refine passes: crumbs that scatter on the plate as seen from above, one more bite before it is gone, more air between the headline and the plate. The cookie is made in code; no outside images; font Bagel Fat One (OFL). Card 12.2 s, 0.80 MB; explainer 18.8 s, 4.36 MB; poster 120 KB. No audio. Source in `tools/preview-frame/sources/genjutsu/`.
+- **Deep re-review (2026-12-29):** see #167, passed.
 
 ### #123 Novitckii Animation Skills: passed (2026-12-28)
 
@@ -3778,4 +3779,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) Work files stay behind (new).** Sound, transcript and cut clips stay in `/tmp/clipify` until the system clears it ("leave artifacts for debugging", `SKILL.md`). On a shared computer other users may be able to read them. Delete the folder after private recordings.
   - **(2) A search for a cleaner copy**, as in #137: only use videos you have the rights to.
   - **(3) No fixed versions** for Whisper and `numpy`; the user installs them.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #167 Genjutsu: deep re-review of #122, passed (2026-12-29)
+
+- **Why:** #122 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `49f988cbb1a81b83ce9637debc15b025e660a179`, the same as in `items.json`.
+- **Files read:** Large parts (long lines cut): `room.mjs` (where it lives, start, browser opening, files it serves, the server's checks), `shoot.mjs`, `kai.mjs` (browser start), `impeccable.mjs`, `bunshin/SKILL.md` (rules, host needs), `cast/SKILL.md` (rules, the move to `bunshin`, feedback link), `kai/SKILL.md`, the README's privacy section, both plugin files. Searched (network, web addresses, processes, eval, deletes, credentials, agent-directed text): the rest of the four skills and their 20 modules. The project's own tests and evals are not installed and were only searched. No hidden Unicode, archives, programs or links; the HTML comments are section markers.
+- **Runs automatically:** nothing. The plugin files hold only names and descriptions: no hooks, monitors or MCP server.
+- **Network:** the scripts send nothing out. The "room" page loads Google Fonts and pictures from `https` addresses named in a proposal. No telemetry.
+- **The room (local page):** well protected. It listens on 127.0.0.1 with a random token in the address, refuses other host names, and only the command line can post to it. It serves only picture and video files named in a proposal. Its folder can be opened only by the same user. It closes by itself after six hours without use. It is reachable from other computers only if the user sets `GENJUTSU_ROOM_HOST`.
+- **Processes and files:** Chrome and Node with argument lists, Chrome with a throwaway profile; sandbox on, except as root or on a Linux CI machine. Deletes are limited to temporary profiles and its own lock files. No reads of credentials.
+- **Agent text:** clean and strict: no code before the idea is approved, never install without asking, nothing leaves the machine unasked, never write permission rules into settings, a page that is not the user's is only looked at.
+- **License:** MIT; the design data keeps UI UX Pro Max's MIT licence. Commercial use is fine.
+- **Our install command:** correct: pinned to the commit; copies the four skills and the shared `_jutsu` modules they need. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Offers an unpinned install (new detail).** When Impeccable is missing, `bunshin` offers once to run `npx impeccable install --project -y` (`bunshin/SKILL.md:161`). That is the newest version, and Impeccable then downloads a program of its own and sends an anonymous usage ping. It runs only after a yes.
+  - **(2) `bunshin` is very expensive**, as in #122: about 6 to 13 million tokens. It asks first.
+  - **(3) A feedback link** at the end of a run, as in #122: with skill, version, host and model name, nothing from the project; never opened by the agent.
+  - **(4) It looks for other skills.** To find its modules and Impeccable it searches the agents' skill folders in the project and the home folder, by folder name only.
 - **Verdict:** pass. No change to `data/items.json`.
