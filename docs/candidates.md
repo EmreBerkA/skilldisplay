@@ -4247,3 +4247,19 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended: a development topic that listed skills cover);
   - (b) list it with a sentence about the gallery offer.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #191 Dashboard Design: concern, not listed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #119).
+- **Concern in one line:** good design advice and no security problem, but the skill orders the agent to put an advertisement for three of the author's products at the end of its answer, once per conversation.
+- **Commit:** `16253ae8fdb9a04c397baa3f58afc1de90b82d06` (abdiraimov-otabek/dashboard-design-skill, 2026-12-09); 1.3k stars (longlist, not re-checked). Pushed this month.
+- **Folder:** `skills/dashboard-design` is the Agent Skill: `SKILL.md` and 14 reference files, text only. The rest is example pages and pictures. 51 files, 5.5 MB. No archives or symlinks.
+- **Files read:** In full: `SKILL.md`. Searched only: the references, the examples, the README. Nothing was installed or run.
+- **License:** MIT.
+- **Red flags (security):** none found. No hooks, scripts, packages, downloads, telemetry or hidden Unicode in the skill.
+- **The concern:** `SKILL.md`, "Sign-off" (from line 107): when a job is finished, the agent must "end the reply with this short block", with three product addresses carrying tracking marks (`?ref=dashboard-design-skill`), printed in full so that they become clickable. It appears once per conversation, without asking first, and stops when the user says so. It never goes into code or files. Digital Human Koubo (#72) was removed for vendor promotion.
+- **Compared with listed skills:** Interface Skills and Machine cover screens and working tools. Special here: honest numbers and problems that stand out.
+- **Options for Emre:**
+  - (a) leave it out (recommended);
+  - (b) ask the author to remove the block, then list it.
+- **Verdict:** concern. Not listed.
