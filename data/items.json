@@ -1499,7 +1499,7 @@
     "requiresApiKey": false,
     "dependencies": ["ffmpeg"],
     "installCommand": "git clone https://github.com/motionsites-ai/claude-skill.git ~/skills-src/motionsites && git -C ~/skills-src/motionsites checkout 4640d533afb8 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motionsites/plugins/motionsites-web-builder/skills/walk-in ~/skills-src/motionsites/plugins/motionsites-web-builder/skills/cinematic-scroll-websites ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "4640d533afb890373df94e8e8f7f39c62174ecd7"
   },
   {

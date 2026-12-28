@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Museum of It Might Come in Handy</title>
+<style>
+@font-face{font-family:Disp;src:url(assets/d.woff2)}@font-face{font-family:Text;src:url(assets/t.woff2)}@font-face{font-family:Text;font-style:italic;src:url(assets/ti.woff2)}
+:root{--u:min(calc(100vw/1440),calc(100vh/810));--ink:#f5ecdb;--gold:#dcb36a}
+*{margin:0;box-sizing:border-box}html{background:#0d1016}body{height:900vh;color:var(--ink);font-family:Text,Georgia,serif;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;background:#0d1016;overflow:hidden}canvas{display:block;width:100%;height:100%}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,9,12,.78),rgba(8,9,12,.3) 34%,transparent 56%),linear-gradient(0deg,rgba(8,9,12,.5),transparent 30%)}
+.top{position:absolute;inset:0 0 auto;height:17%;background:linear-gradient(180deg,rgba(8,9,12,.62),transparent);pointer-events:none}
+nav{position:fixed;left:0;right:0;top:0;padding:calc(26*var(--u)) calc(48*var(--u));display:flex;align-items:baseline;gap:calc(34*var(--u));font-size:calc(17*var(--u));z-index:3;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+nav b{font:400 calc(23*var(--u)) Disp;margin-right:auto}nav a{color:inherit;text-decoration:none}
+.stop{position:absolute;left:calc(76*var(--u));bottom:calc(84*var(--u));width:calc(620*var(--u));opacity:0;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+h1{font:400 calc(104*var(--u))/.96 Disp;letter-spacing:-.015em}h2{font:400 calc(86*var(--u))/.98 Disp;letter-spacing:-.012em}
+.stop p{font-size:calc(27*var(--u));line-height:1.4;margin-top:calc(22*var(--u))}.stop i{color:var(--gold)}
+.btn{display:inline-block;margin-top:calc(30*var(--u));padding:calc(15*var(--u)) calc(30*var(--u));border:1.5px solid var(--gold);color:var(--ink);font-size:calc(24*var(--u));text-decoration:none}.btn:hover{background:var(--gold);color:#16130c}
+#rail{position:fixed;right:calc(30*var(--u));top:24%;bottom:24%;width:2px;background:rgba(245,236,219,.28);z-index:3}#dot{position:absolute;left:50%;width:calc(13*var(--u));height:calc(13*var(--u));margin:calc(-6.5*var(--u));border-radius:50%;background:var(--gold)}
+@media(max-width:700px){:root{--u:.62px}.stop{width:86vw}nav a{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/three.module.js"}}</script>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas><div class="shade"></div><div class="top"></div>
+<div class="stop" data-in="-1,0,.075,.12"><h1>The Museum of It Might Come in Handy</h1><p>Scroll to walk in.</p></div>
+<div class="stop" data-in=".325,.355,.435,.465"><h2>Cable</h2><p>2004. Fits nothing in this house.<br><i>Kept, just in case.</i></p></div>
+<div class="stop" data-in=".485,.515,.595,.625"><h2>Chair, three legs</h2><p>To be repaired on Sunday.<br><i>Which Sunday is not known.</i></p></div>
+<div class="stop" data-in=".645,.675,.75,.78"><h2>Jars, empty</h2><p>Forty-two of them.<br><i>The lids are in another museum.</i></p></div>
+<div class="stop" data-in=".87,.915,2,3"><h2>Box of boxes</h2><p>The heart of the collection.</p><a class="btn" href="mailto:dad@example.com?subject=Please%20may%20I%20throw%20one%20away">Take one home. Please.</a></div>
+</div>
+<nav><b>It Might Come in Handy</b><a href="#visit">Visit</a><a href="#collection">Collection</a><a href="#donate">Donate (please don’t)</a></nav>
+<div id="rail"><div id="dot"></div></div>
+<script type="module" src="museum.js"></script>
+</body></html>

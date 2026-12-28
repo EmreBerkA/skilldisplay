@@ -1,0 +1,22 @@
+{
+  "skill": "Walk-In & Scroll Websites",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "My dad throws nothing away. Turn his garage into a museum website. Visitors walk in by scrolling.",
+  "process": {
+    "files": ["index.html", "museum.js"],
+    "codeTitle": "One value drives the walk: the scroll",
+    "code": [
+      "const KEY = [ // scroll, position, target, lens",
+      "  [0, 0.6, 1.6, 12.6, -2.75, 2.2, 0, 40], …",
+      "",
+      "const k = ss(.075, .2, p); setDoor(k); …",
+      "",
+      "<h2>Box of boxes</h2><p>The heart of the collection.</p>"
+    ],
+    "renderTitle": "Pick a design",
+    "command": "walk-in/references/prompts/ghost-gallery.md",
+    "done": "A real 3D room, walked by scroll. No film needed."
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}
