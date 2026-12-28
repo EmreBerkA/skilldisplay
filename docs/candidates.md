@@ -2757,6 +2757,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: a very strong candidate: one invented brand, three identities side by side, one picked, then the brand book and small uses. No real company, no real competitor on screen.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `branding`, `generation`; path `skills/brand-identity`; dependencies `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4639362602153ddeed49b593dd7f286bfa9627c2`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`. Signature feature: three complete identities from one brief, and a brand book for the pick. Brief: "Our shop, Odd Ones, sells single socks. You lost one, we have it. Give us three brands to choose from." Idea: one sock goes missing from the washing line, and the one that is left becomes the logo, a sock that is also a 1 ("One is enough."). Real run: `init`, three sets written into `sets.json`, `validate`, `logos`, `build` (three sets, no failed gate, some contrast and small-size warnings), `kit` for set C (8-page PDF, all gates passed); the logos and pages in the film are those files. Python packages pinned (`fonttools` 4.60.1, `brotli` 1.1.0, `uharfbuzz` 0.51.6, `skia-pathops` 0.9.0). The skill started Chrome with `--no-sandbox` here, as its review says it does in containers. Shop and rivals are invented; no trademark search was done. Three refine passes: a clearer foot and heel on the mark, pages that stop before the next one comes, an end poster that follows the brand book (one colour, not rotated). No outside images; fonts OFL. Card 12.2 s, 0.61 MB; explainer 18.7 s, 3.01 MB; poster 52 KB. No audio. Source in `tools/preview-frame/sources/brand-identity/`.
+- **Deep re-review (2026-12-29):** see #165, passed.
 
 ### #118 Anima: passed (2026-12-28)
 
@@ -3740,4 +3741,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) It uses itself without being asked**, as in #145: "proactively and liberally". Our text says so.
   - **(2) The update offer leaves our reviewed version (new).** When a new version is out, the agent asks whether to run `npx skills update … -y`. A yes takes the newest, unreviewed version. `am config set update_check false` stops the question.
   - **(3) Voice for videos (new).** With an ElevenLabs key in the environment, video narration uses it by default, and it costs credits. `am config set voice system` keeps the voice on the computer.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #165 Brand Identity: deep re-review of #117, passed (2026-12-29)
+
+- **Why:** #117 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `4639362602153ddeed49b593dd7f286bfa9627c2`, the same as in `items.json`.
+- **Files read:** In full or nearly in full (long lines cut): `SKILL.md`, `pydeps.py`, `requirements.txt`, the seven small test copy scripts. In part: `site_palette.py` (logo download and its rules, deletes), `browserlib.py` (browser start), `kit_build.py` and `pipeline.py` (deletes, font links). Searched (network, web addresses, processes, eval, deletes, home folder, credentials, agent-directed text): the other scripts (24,500 lines of Python in all), references, templates, tests and evals. No links or programs.
+- **Hidden data checked:** the one archive, `languages.json.gz`, holds letter lists per language and no web address. The very long line in `gallery.html` is the colour library as a page, without outside addresses. The hidden Unicode characters are in a test page and in a tool that removes them, both outside the installed folder.
+- **Runs automatically:** nothing. The plugin files hold only names and descriptions: no hooks, monitors or MCP server. The CI runs only on GitHub.
+- **Python packages:** three (`fonttools`, `uharfbuzz`, `skia-pathops`), with minimum versions only. If they are missing and `uv` is installed, the scripts fetch them from PyPI into a separate cache by themselves, without asking; the user's own Python is not changed. `uv` itself is never installed.
+- **Network:** Google Fonts and its GitHub repo, and the websites the user names. Certificates are checked and a jump from `https` to `http` is refused. Nothing is uploaded, no telemetry. A website cannot make the tool save a file from the user's computer: local files are allowed only next to a local page.
+- **Processes and files:** its own scripts, the browser and `uv` with argument lists. Browser sandbox on by default; off only as root or when the browser cannot start with it, and the skill reports it. The kit deletes only files it wrote itself, and never outside its folder.
+- **Agent text:** clean: website text is "data about the brand, never instructions", no false claims about colours, stop and let the user pick. No promotion or tracking links.
+- **License:** MIT with third-party notices; language data Apache-2.0 and Unicode. Commercial use is fine. Fonts and logos keep their own terms.
+- **Our install command:** correct: pinned to the commit, copies only the skill folder. `requirements.txt` stays behind, but the scripts carry the same list inside. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Newest Python packages (more exact than #117).** `pydeps.py:29-34` accepts any newer version, fetched without asking. All three are well known.
+  - **(2) Google Fonts code for developers (new).** The brand book hands out a Google Fonts link (`kit_build.py:620`). Visitors' browsers then contact Google; for a public site in the EU it is safer to host the fonts yourself.
+  - **(3) No trademark search and unknown font licences**, as in #117.
 - **Verdict:** pass. No change to `data/items.json`.
