@@ -3232,3 +3232,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) list it with an install command that leaves out `assets/fallback/`, after testing that the "repo" style works without it.
 - **Verdict:** concern. Not listed.
+
+### #141 Design Extract: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #90).
+- **Concern in one line:** the skill is a thin wrapper around a big tool that is always fetched in its newest version, its purpose is to take over the look of other companies' websites, and the README is full of paid promotion.
+- **Commit:** `a6e441460743aa0db478f01363b2c6876bbd761e` (manavarya09/design-extract, 2026-12-09); 5.3k stars (longlist, not re-checked). Pushed within the last 3 months. 1,169 commits since 2026-04-15, one main author. Newest tag `v13.4.1`.
+- **Folder:** the tool `designlang` (Node), a very large website with a library, a Raycast extension, and one Agent Skill: `skills/extract-design/SKILL.md`. 5,609 files, 110 MB.
+- **Files read:** In part only (very large repo): `skills/extract-design/SKILL.md`, README, two of the 24 generated skills in the website folder. Searched only: `src/` and `bin/` for telemetry and network calls. The npm package was not compared, because the review stopped at the points below.
+- **License:** MIT for the tool.
+- **Install:** plugin, or `npx designlang <url>`; the skill tells the agent to run `npm install -g designlang` or `npx designlang`, without a version.
+- **API key:** none for the main job; the "smart" mode can use an Anthropic key or another provider.
+- **Red flags (security):** no telemetry found in the tool. It opens the named website in a browser and measures it. It has protections for the login data a user passes in.
+- **The concern:**
+  - **(1) We cannot fix the version.** What a user runs is whatever is on npm that day, not what we reviewed. A pinned `designlang@13.4.1` would need our own text instead of the author's `SKILL.md`.
+  - **(2) Other companies' design.** The main example is `npx designlang stripe.com`, and the repo holds extracted colours, fonts and pictures of dozens of brands. Reading your own site is fine; dressing your product as somebody else's is not, and the skill text has no word about it.
+  - **(3) Promotion.** The README opens with four paid links, among them a proxy network for collecting data and a seller of AI access "up to 99% off".
+- **Compared with listed skills:** Awesome DESIGN.md already offers ready style guides, Brand Identity makes a style of your own. Reading the design of your own old website would be new.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) list it for "read your own website" with a fixed npm version, after a full comparison of that package.
+- **Verdict:** concern. Not listed; waiting for Emre.
