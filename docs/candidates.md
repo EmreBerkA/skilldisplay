@@ -2553,6 +2553,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: one machine people know but never see inside, such as a mechanical watch or a steam engine: it runs, opens, comes apart. No real brand on it.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `animation`, `rendering`, `web`; path root; dependencies `nodejs`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `e0bd066ac5beaf48512935de2fc0f0e55636853a`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`; `three` 0.170.0 from npm (`--ignore-scripts`) and local fonts instead of jsDelivr and Google Fonts; no music download. Signature feature: one line becomes a realistic 3D machine that runs, opens up and can be broken. Brief: "Build the gumball machine from the corner shop. I want to see inside it, and then I want to break it." Idea: one coin, one ball; the red base turns to glass and shows the works; then a baseball, and 188 gumballs on the counter. "Sorry." The machine file is ours (264 parts, 190 simulated gumballs), the studio, materials and modes are the kit's. Simplified, and said in the source README: the glass pieces do not touch the gumballs, the ball follows a fixed path in the chute. Filmed without a graphics card, so the soft corner shading is off (`cap.cjs` instead of the skill's `record.mjs`). Three refine passes: the globe really disappears when it breaks, balls that come to rest, one number and one caption instead of the full side panel. No brand, no outside images; fonts Instrument Serif, Inter, JetBrains Mono (OFL). Card 12.2 s, 2.39 MB; explainer 18.8 s, 5.76 MB; poster 77 KB. No audio. Source in `tools/preview-frame/sources/machine/`.
+- **Deep re-review (2026-12-29):** see #169, passed.
 
 ### #109 Inkworks: passed (2026-12-28)
 
@@ -3819,3 +3820,21 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(2) Online by default.** Without internet the fonts and icons are missing; every viewer's browser contacts Google and unpkg.
   - **(3) The update step** (`SKILL.md`, Step 0), as in #87: a yes moves a git install past the reviewed commit.
 - **Verdict:** pass. Point 1 is worth telling the author about. No change to `data/items.json`.
+
+### #169 Machine: deep re-review of #108, passed (2026-12-29)
+
+- **Why:** #108 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `e0bd066ac5beaf48512935de2fc0f0e55636853a`, the same as in `items.json`.
+- **Files read:** In full (very long lines cut): all eight script files (`record`, `shot`, `pinkscan`, `inline` and the four in `lib/`), `package.json`, `SKILL.md`. Searched (network, web addresses, processes, eval, page storage, agent-directed text): `lab-kit.js`, the template, solver recipes, examples, film pages and the author's own planning files. Checked by script: all four example pages contain exactly the repo's own `lab-kit.js`. No hidden Unicode, HTML comments in the documents, long lines, archives, programs or links.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP config, settings file, CI or install script; `package.json` has no `postinstall`.
+- **Network:** a finished page loads three.js 0.170.0 from jsDelivr (fixed version, no hash), fonts from Google, and a light picture from Poly Haven. `record.mjs` downloads a music track only when `--music freepd:…` is given, from archive.org, into `~/.cache/machine-skill/music`. No telemetry or uploads.
+- **Processes and files:** `ffmpeg` and `ffprobe` with argument lists; Chromium through Playwright with its sandbox. The only delete is the silent film the tool just made. The page server listens on 127.0.0.1 and serves the folder above the page while a picture or film is made.
+- **`eval`:** only in `shot.mjs`: code from the agent's own command line, run inside the test page, not on the computer.
+- **Agent text:** clean: numbers must come from the calculation, name what is simplified, review the pictures at least four times. No promotion of the company, no tracking links or permission tricks.
+- **License:** MIT. three.js MIT, fonts OFL, light pictures CC0, music from FreePD stated as CC0. Commercial use is fine.
+- **Our install command:** correct: pinned to the commit, copies only what the skill uses. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Published pages contact three outside hosts (more exact than #108):** jsDelivr, Google and Poly Haven. The page calls itself "self contained", but without internet it stays empty, because three.js is missing. For a public page, save three.js and the fonts next to it.
+  - **(2) Music rights.** The FreePD tracks come from a collection on archive.org; check the track's own page before using it in an advert.
+  - **(3) Not engineering proof**, as in #108. Our text says so.
+- **Verdict:** pass. No change to `data/items.json`.
