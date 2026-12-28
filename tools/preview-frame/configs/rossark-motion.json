@@ -1,0 +1,20 @@
+{
+  "skill": "Rossark Motion",
+  "meta": "Claude skill · Motion",
+  "color": "#e7b64c",
+  "request": "Here is our pub sign, The Sleeping Lion. It's just a drawing. Make it feel alive.",
+  "process": {
+    "files": ["film.html", "sheet.png"],
+    "codeTitle": "film.html",
+    "code": [
+      "const jaw  = [[4900, 0], [5350, .55], [5650, 1], …  // the yawn",
+      "const lidL = [[3000, 1], [3500, .45], [4400, .08], …",
+      "head = flow(t, tilt) + 1.1 * wave(t, 4300)",
+      "mane = 3.2 * wave(t, 3300, -i * .11)   // each lock a beat later"
+    ],
+    "renderTitle": "Check the sneeze, frame by frame",
+    "command": "$ tools/sheet.sh film.mp4 9.1 1.4 900:900:560:90 14 30 sheet.png",
+    "done": "sheet.png: 42 frames at 30 fps, 14 per row"
+  },
+  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.2 }
+}

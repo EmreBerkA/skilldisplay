@@ -1119,7 +1119,7 @@
     "requiresApiKey": false,
     "dependencies": ["python", "ffmpeg"],
     "installCommand": "git clone https://github.com/rossark0/rossark-motion-skill.git ~/skills-src/rossark-motion-skill && git -C ~/skills-src/rossark-motion-skill checkout a64ec1782915 && mkdir -p ~/.claude/skills/rossark-motion-skill && git -C ~/skills-src/rossark-motion-skill archive HEAD | tar -x -C ~/.claude/skills/rossark-motion-skill",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "a64ec1782915f14fd8c31ee08df1d2574d81b0d1"
   },
   {
