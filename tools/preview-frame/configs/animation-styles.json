@@ -1,0 +1,20 @@
+{
+  "skill": "Animation Styles",
+  "meta": "Claude skill · Motion",
+  "color": "#c6452c",
+  "request": "A flying saucer steals our cow, Betty. Tell it as a woodblock print, a church window, a silent film…",
+  "process": {
+    "files": ["src/story.ts", "cut.json", "frames.mjs", "film.html"],
+    "codeTitle": "src/story.ts",
+    "code": [
+      "// frames 0-24 it arrives · 24-42 it stops above the cow",
+      "// 42-96 the beam, up she goes · 96-126 it leaves",
+      "kettleBody: \"M-250,-8 C-214,-50 …\"    // now a saucer",
+      "get kulhadBody() { return cow(…) }   // now Betty"
+    ],
+    "renderTitle": "Render each style",
+    "command": "$ node frames.mjs out",
+    "done": "33 · 35 · 28 · 34 · 70 · 64 · 24 · 39 · 29 · 23 · 08"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}

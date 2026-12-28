@@ -1278,7 +1278,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/deenukhan/animation-styles.git ~/.claude/skills/animation-styles && git -C ~/.claude/skills/animation-styles checkout 7f7afbd4c5a2 && npm --prefix ~/.claude/skills/animation-styles ci",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "7f7afbd4c5a216135e51be354cb245dcfabedb3a"
   },
   {

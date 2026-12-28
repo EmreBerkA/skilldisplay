@@ -1,0 +1,6 @@
+// node frames.mjs <out> : the pieces of each style the film needs, as JPEG frames (big ones for the solo shots, small ones for the wall)
+import { bundle } from '@remotion/bundler'; import { getCompositions, renderFrames, openBrowser } from '@remotion/renderer'; import fs from 'fs';
+const out = process.argv[2], opt = { browserExecutable: '/opt/pw-browsers/chromium', chromiumOptions: { gl: 'swiftshader' }, chromeMode: 'chrome-for-testing' };
+const u = await bundle({ entryPoint: './src/index.ts' }), L = await getCompositions(u, opt), { SOLO, WALL } = JSON.parse(fs.readFileSync('cut.json'));
+const jobs = [...SOLO.map(([id, a, b]) => [id, a, b - 1, .8, 'solo']), ...WALL.map((id) => [id, 24, 149, .4, 'wall'])];
+for (const [id, a, b, scale, kind] of jobs) { const c = L.find((x) => x.id.startsWith(id)), d = `${out}/${kind}_${id}`; if (fs.existsSync(d + '/ok')) continue; fs.mkdirSync(d, { recursive: true }); await renderFrames({ composition: c, serveUrl: u, inputProps: {}, outputDir: d, frameRange: [a, b], imageFormat: 'jpeg', jpegQuality: 95, scale, concurrency: 2, onStart() {}, onFrameUpdate() {}, timeoutInMilliseconds: 60000, ...opt }); fs.writeFileSync(d + '/ok', ''); console.log(kind, id); }

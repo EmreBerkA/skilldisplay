@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:T;src:url(t.woff2)}html,body{margin:0;overflow:hidden}#a{position:absolute;inset:0;width:1920px;height:1080px}#p{position:absolute;left:984px;top:0;width:864px;height:1080px}
+.s,.n{position:absolute;left:96px;font-family:T;white-space:pre}.s{top:372px;font-size:60px;opacity:.72}.n{top:440px;font-size:148px;line-height:1.0;letter-spacing:-2px}#w{position:absolute;inset:0;background:#16130f}#w img{position:absolute;width:320px;height:400px}#c{position:absolute;left:112px;top:914px;font:104px/1 T;color:#f4ead5;white-space:pre}</style>
+<div id="a"><div class="s" id="s">One story in</div><div class="n" id="n"></div><img id="p"></div><div id="w"></div>
+<script>
+const LOOK = { 33: ['Ukiyo-e', '#c6452c', '#fbf0d9'], 35: ['Stained\nglass', '#101a3c', '#f8cf5f'], 28: ['Woodcut', '#e8e0cc', '#17130f'], 34: ['Art deco', '#0a0d12', '#d7ae57'], 70: ['Silent\nfilm', '#1b1b1b', '#ece8dd'], 64: ['Pixel\nart', '#2a1f4a', '#8fd6f0'], 24: ['Papercut', '#f2c270', '#a80f1c'], 39: ['Memphis', '#ff3f98', '#ffe04a'], 29: ['Engraving', '#dfe9dc', '#1f4a40'], 23: ['Collage', '#d99f2e', '#3a1c12'], '08': ['Pencil\nsketch', '#e4dcca', '#3a342c'] };
+const $ = (i) => document.getElementById(i), cl = (x) => Math.max(0, Math.min(1, x)), out = (x) => 1 - (1 - cl(x)) ** 4; let cut, seq = [], cur = [];
+const url = async (kind, id, f, end) => `${kind}_${id}/element-${String(f).padStart(String(end).length, '0')}.jpeg`;
+(async () => {
+  cut = await (await fetch('cut.json')).json(); let n = 0; for (const [id, a, b] of cut.SOLO) { seq.push([id, a, b, n]); n += b - a; } window.WALLAT = n; await document.fonts.load('100px T');
+  cut.WALL.forEach((id, i) => { const im = new Image(); im.style.left = 112 + (i % 5) * 344 + 'px'; im.style.top = 56 + Math.floor(i / 5) * 424 + 'px'; $('w').append(im); cur.push(im); }); const c = document.createElement('div'); c.id = 'c'; c.textContent = 'One story, any style.'; $('w').append(c); window.ready = 1;
+})();
+window.frameAt = async (f) => {
+  const wall = f >= WALLAT; $('w').style.display = wall ? '' : 'none'; $('a').style.display = wall ? 'none' : '';
+  if (!wall) { const s = seq.findLast((q) => f >= q[3]), k = f - s[3], [nm, bg, fg] = LOOK[s[0]]; $('a').style.background = bg; $('a').style.color = fg; $('n').textContent = nm; $('n').style.transform = `translateY(${18 * (1 - out((k + 2) / 8))}px)`; $('p').src = await url('solo', s[0], s[1] + k, s[2] - 1); await $('p').decode(); return; }
+  const g = f - WALLAT; for (const [i, im] of cur.entries()) { im.src = await url('wall', cut.WALL[i], Math.min(149, 24 + g), 149); await im.decode(); const q = out((g - i * 1.3 + 4) / 11); im.style.transform = `scale(${.86 + .14 * q})`; im.style.opacity = cl((g - i * 1.3 + 4) / 5); } $('c').style.opacity = cl((g - 12) / 10); $('c').style.transform = `translateY(${22 * (1 - out((g - 12) / 14))}px)`;
+};
+</script>
