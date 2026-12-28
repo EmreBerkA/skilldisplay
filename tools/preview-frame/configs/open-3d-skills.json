@@ -1,0 +1,21 @@
+{
+  "skill": "Open 3D Skills",
+  "meta": "Claude skill · 3D",
+  "color": "#ffc20e",
+  "request": "Give my wind-up duck the full car-commercial treatment. Studio, new colours, and a look at the engine.",
+  "process": {
+    "files": ["duck.js", "film.js", "film.html"],
+    "codeTitle": "film.js",
+    "code": [
+      "const { duck, paint } = buildDuck();",
+      "if (t < 2.5) look('coral');",
+      "else if (t < 6.9) { look('mono'); fin.sweep(...) }",
+      "else if (t < 9.6) look('wire');",
+      "// 0 to bath in 3 seconds"
+    ],
+    "renderTitle": "Draw every frame",
+    "command": "$ node cap.cjs . out 0 366",
+    "done": "One duck · four looks · 366 frames"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}
