@@ -1,0 +1,21 @@
+{
+  "skill": "Riso Window Seat",
+  "meta": "Claude skill · Motion",
+  "color": "#ff48b0",
+  "request": "A cloud gets a haircut. Down below, the town thinks it is snowing. Make it look like a riso print.",
+  "process": {
+    "files": ["films/haircut/index.html", "film.html", "kit.js"],
+    "codeTitle": "film.html",
+    "code": [
+      "const INKS = ['yellow', 'pink', 'blue'];",
+      "",
+      "// one shape owns its place on every plate",
+      "put(cape,    YEL);           put(flamingo, PINK);",
+      "put(floor,   [0, .85, 1]);   put(cloud,    WHITE);  // bare paper"
+    ],
+    "renderTitle": "Start a print",
+    "command": "$ node new-riso.mjs --kind film --duration 12.2 --out ../films/haircut/index.html",
+    "done": "Created blank film source. No inherited scenes, cues, score or ending."
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}

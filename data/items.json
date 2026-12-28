@@ -1250,7 +1250,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "python"],
     "installCommand": "git clone https://github.com/sevenevesai/riso-windowseat.git && cd riso-windowseat && git checkout 765630967e49 && cd tools && npm ci && npm run setup",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "765630967e495c3fce8a5e3ce2175bb8069c79da"
   },
   {

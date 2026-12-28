@@ -1,0 +1,85 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff;overflow:hidden}canvas{display:block}</style><canvas id="f" width="1920" height="1080"></canvas>
+<script src="kit.js"></script>
+<script>
+{ // its own scope: the kit has names of its own
+// "Just a trim": three plates (yellow, pink, blue), drawn in full every frame, screened with the kit's own dot screens and printed on its paper.
+const X = 1920, Y = 1080, cx = document.getElementById('f').getContext('2d'), INKS = ['yellow', 'pink', 'blue'], TAU = Math.PI * 2;
+const plate = Object.fromEntries(INKS.map((n) => { const c = cv(X, Y); return [n, { c, g: c.getContext('2d', { willReadFrequently: true }) }]; })), sheet = bakePaper();
+const cl = (x) => clamp(x, 0, 1), seg = (f, a, b) => cl((f - a) / (b - a)), io = (x) => { x = cl(x); return x * x * x * (x * (6 * x - 15) + 10); }, out = (x) => 1 - (1 - cl(x)) ** 3, R = (() => { const r = rngFor('trim'); return Array.from({ length: 900 }, () => r()); })();
+let g, ink; const P = (d) => new Path2D(d);
+// one shape owns its place on every plate: clear it, then print each ink at its own tone [yellow, pink, blue]
+const col = (v) => v[INKS.indexOf(ink)] || 0;
+const put = (p, v, w) => { g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; w ? (g.lineWidth = w, g.stroke(p)) : g.fill(p); const a = col(v); if (a) { g.globalCompositeOperation = 'source-over'; g.globalAlpha = a; w ? g.stroke(p) : g.fill(p); } g.globalAlpha = 1; };
+const over = (p, v, w) => { const a = col(v); if (!a) return; g.globalCompositeOperation = 'source-over'; g.globalAlpha = a; w ? (g.lineWidth = w, g.stroke(p)) : g.fill(p); g.globalAlpha = 1; };
+const blob = (x, y, r, s = 0, k = .05) => { const p = new Path2D(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, q = r * (1 + k * Math.sin(3 * a + s) + k * .6 * Math.sin(5 * a + s * 2.3)); i ? p.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q) : p.moveTo(x + q, y); } p.closePath(); return p; };
+const group = (tr, fn) => { g.save(); g.translate(tr[0], tr[1]); if (tr[2]) g.rotate(tr[2]); if (tr[3]) g.scale(tr[3], tr[4] || tr[3]); fn(); g.restore(); };
+const DARK = [0, .85, 1], WHITE = [0, 0, 0], PINK = [0, 1, 0], YEL = [1, 0, 0], ORA = [1, .55, 0];
+
+// ---------- the haircut ----------
+const HAIR = [[655, 430, 92], [705, 320, 100], [800, 246, 112], [905, 268, 104], [985, 350, 96], [1010, 455, 84], [612, 530, 70], [850, 340, 90], [745, 400, 84]], CUTS = [[4, 52], [2, 76], [1, 98], [3, 118], [0, 138], [5, 154]];
+const cutAt = Object.fromEntries(CUTS);
+const fall = (i, f) => { const a = f - cutAt[i]; if (a < 0) return null; const t = a / 30, [x, y] = HAIR[i]; return { x: x + (x < 830 ? -210 : 40) * out(t * 1.4) + 34 * Math.sin(t * 2.6 + i) * cl(t), y: y - 30 * Math.sin(cl(t * 2.5) * Math.PI) + 60 * t + 250 * t * t * (t < 1.6 ? 1 : 0) + (t >= 1.6 ? 640 + 800 * (t - 1.6) : 0), r: HAIR[i][2] * .82, a: t }; };
+const beakTo = (f) => { const K = [[0, 1080, 300], ...CUTS.map(([i, t]) => [t, HAIR[i][0] + 62, HAIR[i][1] + 26]), [176, 1130, 330]]; let i = 0; while (i < K.length - 2 && f >= K[i + 1][0]) i++; const [a, x, y] = K[i], [b, u, v] = K[i + 1], k = io((f - a) / (b - a)); return [lerp(x, u, k), lerp(y, v, k) - 46 * Math.sin(k * Math.PI)]; };
+const open = (f) => { let o = .10; for (const [, t] of CUTS) { const d = f - t; if (d > -12 && d < 5) o = d < -4 ? lerp(.10, .5, io((d + 12) / 8)) : lerp(.5, 0, io((d + 4) / 5)); } return o; };
+function sky(cam) { const G = (st) => { const q = g.createLinearGradient(0, -cam, 0, 3240 - cam); st.forEach(([o, a]) => q.addColorStop(o, `rgba(0,0,0,${a})`)); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = q; g.fillRect(0, 0, X, Y); g.fillStyle = '#000'; };
+  if (ink === 'blue') G([[0, .55], [.18, .42], [.32, .12], [.4, 0], [.52, 0], [.62, .5], [.7, .92], [1, 1]]); if (ink === 'pink') G([[0, 0], [.2, .05], [.34, .34], [.5, .72], [.62, .6], [.72, .4], [1, .3]]); if (ink === 'yellow') G([[0, 0], [.26, 0], [.36, .4], [.46, .8], [.56, .25], [.62, 0], [1, 0]]); }
+function shop(f) {
+  // far clouds
+  for (const [x, y, s] of [[230, 190, 1], [1640, 300, 1.25], [1500, 1180, 1], [330, 1330, 1.3], [1180, 1560, .9]]) for (const [a, b, r] of [[0, 0, 60], [70, 12, 46], [-68, 14, 42], [18, -34, 44]]) put(blob(x + (a + 4 * Math.sin(f / 60)) * s, y + b * s, r * s, a), WHITE);
+  // floor
+  put(P('M330 930 L1590 930 L1700 1010 L220 1010 Z'), WHITE); for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) if ((i + j) % 2) { const a = 330 + i * 105, b = 275 + i * 114.2, c = 220 + i * 123.3, [u, v, w, z] = j ? [b, b + 114.2, c + 123.3, c] : [a, a + 105, b + 114.2, b]; put(P(`M${u} ${j ? 970 : 930} H${v} L${w} ${j ? 1010 : 970} H${z} Z`), DARK); } put(P('M220 1010 H1700 V1038 H220 Z'), [0, 1, .5]);
+  // pole
+  const pole = P('M430 430 H510 V820 H430 Z'); put(P('M462 820 H478 V930 H462 Z'), DARK); put(pole, WHITE); g.save(); g.clip(pole); for (let i = -2; i < 9; i++) { const y = 430 + i * 78 + (f * 1.6) % 156 - 78; put(P(`M420 ${y + 60} L520 ${y} V${y + 38} L420 ${y + 98} Z`), i % 2 ? PINK : [0, 0, 1]); } g.restore(); put(pole, DARK, 7); put(P('M414 408 H526 V436 H414 Z M414 814 H526 V842 H414 Z'), DARK); put(blob(470, 378, 34, 1, .01), ORA); put(blob(470, 378, 34, 1, .01), DARK, 6);
+  // chair
+  put(P('M800 800 H848 V900 H800 Z'), DARK); put(P('M700 930 C700 892 760 884 824 884 C888 884 948 892 948 930 Z'), DARK); put(P('M640 500 C640 440 1008 440 1008 500 L990 790 H658 Z'), [0, 1, .28]); put(P('M600 770 H1048 V818 C1048 832 1040 838 1026 838 H622 C608 838 600 832 600 818 Z'), DARK); 
+  // the client
+  const nod = 3 * Math.sin(f / 14), hum = Math.sin(f / 9) * 1.5; group([0, nod], () => {
+    for (let i = 0; i < HAIR.length; i++) { const [x, y, r] = HAIR[i], a = cutAt[i], q = a === undefined ? .8 - .28 * io(seg(f, 60, 160)) : f < a ? 1 : .46, k = a === undefined ? 0 : f < a ? 0 : .42 + .16 * Math.exp(-(f - a) / 5) * Math.sin(f - a); const px = lerp(x, 826, k), py = lerp(y, 470, k); put(blob(px, py + hum * (i % 2 ? 1 : -1), r * q, i + f / 50), WHITE); }
+    for (const [x, y, r] of [[838, 418, 104 - 30 * io(seg(f, 60, 160))], [826, 520, 138], [716, 566, 92], [938, 566, 92], [826, 596, 130]]) put(blob(x, y, r, x), WHITE);
+    over(blob(748, 566, 30, 2), [0, .42, 0]); over(blob(904, 566, 30, 2), [0, .42, 0]);
+    const peek = seg(f, 140, 150) * (1 - seg(f, 168, 172)); if (peek > .5) { put(blob(778, 520, 13, 0, 0), DARK); put(blob(874, 520, 13, 0, 0), DARK); } else { put(P('M756 518 Q778 538 800 518'), DARK, 8); put(P('M852 518 Q874 538 896 518'), DARK, 8); } put(P(`M800 566 Q826 ${590 + 3 * hum} 852 566`), DARK, 8);
+    put(P('M690 640 C760 664 892 664 962 640 C1030 690 1062 760 1072 838 C1000 862 960 838 910 858 C860 876 800 838 750 858 C690 876 640 838 580 846 C590 760 624 690 690 640 Z'), YEL); g.save(); g.clip(P('M690 640 C760 664 892 664 962 640 C1030 690 1062 760 1072 838 C1000 862 960 838 910 858 C860 876 800 838 750 858 C690 876 640 838 580 846 C590 760 624 690 690 640 Z')); for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) put(blob(600 + i * 60 + (j % 2) * 30, 676 + j * 52, 11, i, 0), [0, 1, 0]); g.restore(); put(P('M690 640 C760 664 892 664 962 640'), [0, 1, .4], 18);
+  });
+  hair(f, false);   // locks fall behind the barber, then in front of the floor
+  // the barber
+  const [bx, by] = beakTo(f), hx = bx + 104, hy = by - 34, br = 3 * Math.sin(f / 13); put(P(`M1370 ${700 + br} L1366 930 M1430 ${700 + br} L1450 800 L1420 930`), [0, 1, .35], 15); put(P('M1366 926 h-48 M1366 926 h30 M1420 926 h-48 M1420 926 h34'), [0, 1, .35], 13);
+  const neck = P(`M1330 ${600 + br} C1190 ${560 + br} 1290 ${hy + 150} ${hx + 46} ${hy + 10}`); put(P(`M1290 ${600 + br} C1300 ${500 + br} 1440 ${490 + br} 1520 ${560 + br} C1580 ${600 + br} 1600 ${650 + br} 1640 ${668 + br} C1560 ${740 + br} 1310 ${760 + br} 1290 ${600 + br} Z`), PINK); put(neck, PINK, 58); put(blob(hx + 22, hy, 50, 1, .02), PINK);
+  put(P(`M1380 ${590 + br} C1440 ${560 + br} 1540 ${590 + br} 1590 ${660 + br} C1520 ${700 + br} 1420 ${700 + br} 1380 ${590 + br} Z`), [0, 1, .3]); for (const i of [0, 1, 2]) put(P(`M${1430 + i * 44} ${640 + i * 8 + br} q26 26 58 22`), [0, 1, .9], 6);
+  const o = open(f); for (const s of [-1, 1]) group([hx - 14, hy + 12, Math.atan2(by + 6 - hy, bx - hx) + s * o], () => { put(P(s < 0 ? 'M-8 -20 C40 -30 108 -14 146 6 C104 10 50 12 -8 8 Z' : 'M-8 -4 C40 -8 104 0 146 8 C104 26 44 30 -8 18 Z'), s < 0 ? DARK : [0, .4, 1]); put(P(s < 0 ? 'M8 -10 C40 -16 70 -10 96 -4' : 'M10 10 C40 14 70 14 92 10'), WHITE, 5); });
+  put(blob(hx + 14, hy - 12, 13, 0, 0), YEL); put(blob(hx + 12, hy - 12, 6.5, 0, 0), DARK); put(P(`M${hx + 40} ${hy - 46} q18 -34 46 -30 M${hx + 50} ${hy - 38} q30 -20 52 -6`), PINK, 11);
+}
+function flake(x, y, r, i) { put(blob(x, y, r, i, .09), WHITE); }
+function hair(f, low) { for (const i of Object.keys(cutAt)) { const q = fall(+i, f); if (!q || (q.y > 900) !== low) continue; const b = io(seg(q.y, 900, 1700)); if (b < 1) for (const [a, c, r] of [[0, 0, 1], [.55, .1, .7], [-.55, .14, .66], [.1, -.4, .66]]) put(blob(q.x + a * q.r, q.y + c * q.r, q.r * r * .72 * (1 - b), i * 3 + f / 40), WHITE);
+    if (b > .02) for (let k = 0; k < 16; k++) { const n = +i * 16 + k, an = R[n] * TAU, d = (40 + 420 * R[n + 100]) * b; flake(q.x + Math.cos(an) * d + 16 * Math.sin(f / 16 + n), q.y + Math.sin(an) * d * .8, (9 + 17 * R[n + 200]) * Math.min(1, b * 2), n); } } }
+// ---------- the town ----------
+const HOUSES = [[-40, 330, 560, [0, .55, .45]], [250, 270, 700, [.9, .5, 0]], [500, 300, 470, [0, .95, .15]], [1320, 280, 520, [0, .7, .4]], [1570, 250, 740, [.95, .35, .1]], [1790, 260, 500, [0, .95, .3]]];
+function town(f) {
+  const s = io(seg(f, 214, 356)), G0 = 3110; put(P(`M0 ${2790} C300 2660 560 2700 820 2776 C1080 2850 1300 2690 1600 2700 C1760 2706 1860 2740 1920 2760 V3240 H0 Z`), [0, .55, .85]); put(P(`M0 ${2790 - 26 * s} C300 ${2660 - 26 * s} 560 ${2700 - 26 * s} 820 ${2776 - 26 * s} C1080 ${2850 - 26 * s} 1300 ${2690 - 26 * s} 1600 ${2700 - 26 * s} C1760 ${2706 - 26 * s} 1860 ${2740 - 26 * s} 1920 ${2760 - 26 * s} V2768 C1860 2748 1760 2716 1600 2712 C1300 2704 1080 2862 820 2790 C560 2716 300 2676 0 2802 Z`), WHITE);
+  HOUSES.forEach(([x, w, h, c], i) => { const t = G0 - h, p = w * .52; put(P(`M${x} ${t} H${x + w} V${G0 + 20} H${x} Z M${x} ${t} L${x + w / 2} ${t - p} L${x + w} ${t} Z`), c); if (i % 2) put(P(`M${x + w * .7} ${t - p * .3} V${t - p * .95} h34 V${t - p * .2} Z`), DARK);
+    put(P(`M${x - 26} ${t + 14} L${x + w / 2} ${t - p - 14} L${x + w + 26} ${t + 14}`), DARK, 24); if (s > 0) { const d = 34 * s; put(P(`M${x - 30} ${t - 2} L${x + w / 2} ${t - p - 28} L${x + w + 30} ${t - 2} L${x + w + 24} ${t - 6 - d} Q${x + w * .72} ${t - p * .5 - 32 - d} ${x + w / 2} ${t - p - 34 - d} Q${x + w * .28} ${t - p * .5 - 32 - d} ${x - 24} ${t - 6 - d} Z`), WHITE); if (i % 2) put(P(`M${x + w * .7 - 6} ${t - p * .95} h46 v${-26 * s} q-23 -12 -46 0 Z`), WHITE); }
+    for (let r = 0; r < Math.floor((h - 90) / 130); r++) for (let k = 0; k < 2; k++) { const u = x + w * (.2 + k * .38), v = t + 46 + r * 130, on = R[i * 12 + r * 2 + k] > .3; put(P(`M${u} ${v} h${w * .2} v72 h${-w * .2} Z`), on ? YEL : [0, .8, 1]); put(P(`M${u + w * .1} ${v} v72 M${u} ${v + 36} h${w * .2}`), DARK, 6); if (s > 0) put(P(`M${u - 6} ${v + 74} h${w * .2 + 12} v${-13 * s} q${-w * .1} -8 ${-w * .2 - 12} 0 Z`), WHITE); } });
+  // lamp
+  put(P(`M880 ${G0 + 10} V2640`), DARK, 18); put(P('M842 2640 H918 L902 2556 H858 Z'), YEL); put(P('M842 2640 H918 L902 2556 H858 Z'), DARK, 9); put(P('M838 2556 H922 L880 2516 Z'), DARK); if (s > 0) put(P(`M836 2550 L880 2508 L924 2550 Q880 ${2510 - 34 * s} 836 2550 Z`), WHITE);
+  // street and snow
+  put(P(`M0 ${G0} H1920 V3240 H0 Z`), DARK); put(P(`M0 ${G0 + 16 - 40 * s} Q420 ${G0 - 4 - 62 * s} 900 ${G0 + 10 - 40 * s} T1920 ${G0 + 14 - 44 * s} V${G0 + 40 + 100 * s} Q1200 ${G0 + 30 + 100 * s} 800 ${G0 + 44 + 96 * s} T0 ${G0 + 34 + 100 * s} Z`), WHITE);
+  // the child
+  const j = Math.abs(Math.sin(Math.max(0, f - 262) / 9)) * 26 * seg(f, 262, 274) * (1 - seg(f, 326, 334)), up = io(seg(f, 246, 262)), sw = Math.sin(f / 7) * .1; group([1130, G0 + 18 - 10 * s - j, 0, 1.12], () => {
+    put(P('M-30 -8 V-60 M30 -8 V-60'), [0, .2, 1], 26); put(P('M-52 6 h42 v-24 h-34 q-10 8 -8 24 Z M10 6 h42 q0 -18 -10 -24 h-32 Z'), YEL); put(P('M-52 6 h42 v-24 h-34 q-10 8 -8 24 Z M10 6 h42 q0 -18 -10 -24 h-32 Z'), DARK, 5);
+    for (const d of [-1, 1]) group([d * 46, -166, d * (.5 + (1.9 + sw * d) * up) * -1], () => { put(P('M0 0 V66'), [.7, 1, 0], 34); put(blob(0, 88, 19, d, .03), [0, .1, 1]); });
+    put(P('M-46 -196 C-20 -212 20 -212 46 -196 L74 -48 C30 -34 -30 -34 -74 -48 Z'), [.7, 1, 0]); put(P('M0 -190 V-44'), DARK, 5); for (const b of [-150, -110, -74]) put(blob(12, b, 6, 0, 0), YEL);
+    group([0, -200, -.26 * up], () => { put(blob(0, -52, 58, 2, .015), [.35, .28, 0]); put(P('M-60 -62 C-66 -140 66 -140 60 -62 C30 -84 -30 -84 -60 -62 Z'), [0, .1, 1]); put(blob(0, -130, 20, 1, .06), WHITE); put(P('M-62 -66 C-30 -92 30 -92 62 -66'), YEL, 17); put(blob(-22, -48, 6, 0, 0), DARK); put(blob(22, -48, 6, 0, 0), DARK); over(blob(-36, -28, 11, 0), [0, .7, 0]); over(blob(36, -28, 11, 0), [0, .7, 0]); up > .5 ? (put(blob(0, -22, 14, 0, 0), DARK), put(blob(0, -12, 9, 0, 0), PINK)) : put(P('M-12 -24 Q0 -14 12 -24'), DARK, 6); put(P('M-52 -2 C-20 14 20 14 52 -2 L46 22 C20 32 -20 32 -46 22 Z'), YEL); });
+  });
+}
+function snow(f, cam) { for (let k = 0; k < 150; k++) { const st = 196 + 60 * R[k + 300], a = f - st; if (a < 0) continue; const sp = 5 + 4 * R[k + 400], y = 1500 + ((a * sp + R[k + 500] * 1600 * seg(f, 230, 300)) % 1660), big = k % 7 === 0; if (y > 3080 && !big) continue; flake(R[k + 600] * 1980 - 30 + 26 * Math.sin(f / 22 + k), y, big ? 17 : 6 + 7 * R[k + 700], k); } }
+const TH = {}; function screen(name) { const p = plate[name], sc = screenOf(name), im = p.g.getImageData(0, 0, X, Y), s = im.data, S = sc.S, c = INK[name].match(/\w\w/g).map((h) => parseInt(h, 16)); for (let y = 0; y < Y; y++) { const row = (y % S) * S; for (let x = 0; x < X; x++) { const i = (y * X + x) * 4, a = s[i + 3] / 255, on = cl((a - sc.th[row + x % S]) * 7 + .5) * (a > .012 ? 1 : 0); s[i] = c[0]; s[i + 1] = c[1]; s[i + 2] = c[2]; s[i + 3] = 246 * (.5 * on + .5 * (a > .012 ? a : 0));   /* half dots, half flat tone: ink soaked into soft paper, and a video that stays small */ } } const o = cv(X, Y); o.getContext('2d').putImageData(im, 0, 0); return o; }
+window.frameAt = (f) => {
+  const cam = 2160 * io(seg(f, 146, 236)); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.drawImage(sheet, 0, 0, X, X); cx.globalCompositeOperation = 'multiply';
+  INKS.forEach((n, i) => { ink = n; g = plate[n].g; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, X, Y); g.fillStyle = g.strokeStyle = '#000'; g.lineCap = g.lineJoin = 'round'; sky(cam); g.translate(0, -cam); if (cam < 1100) shop(f); if (cam > 700) town(f); if (cam > 200) snow(f, cam); hair(f, true); g.setTransform(1, 0, 0, 1, 0, 0);
+    // the plates land one after another at the start
+    const a = i * 11, k = f < 40 ? out(seg(f, a, a + 9)) : 1; if (k <= 0) return; const [rx, ry] = REG[n]; cx.globalAlpha = cl(k * 1.6); cx.drawImage(screen(n), rx * 1.2 + (1 - k) * [70, -70, 60][i], ry * 1.2 + (1 - k) * [-40, 30, 50][i]); cx.globalAlpha = 1; });
+  // a paper edge, like an untrimmed print
+  cx.globalCompositeOperation = 'source-over'; cx.save(); cx.beginPath(); cx.rect(0, 0, X, Y); cx.rect(38, 38, X - 76, Y - 76); cx.clip('evenodd'); cx.drawImage(sheet, 0, 0, X, X); cx.restore();
+};
+window.ready = 1;
+}
+</script>
