@@ -1516,5 +1516,19 @@
     "installCommand": "git clone https://github.com/Kubai087/kubai-icons.git ~/skills-src/kubai-icons && git -C ~/skills-src/kubai-icons checkout aab144421deda11fe035eeaaa28620b86e5b87af && mkdir -p ~/.claude/skills/kubai-icons && git -C ~/skills-src/kubai-icons archive HEAD SKILL.md PROMPT.md LICENSE index.html src scripts styles licenses | tar -x -C ~/.claude/skills/kubai-icons",
     "previewStatus": "none",
     "reviewedCommit": "aab144421deda11fe035eeaaa28620b86e5b87af"
+  },
+  {
+    "id": "live-panel",
+    "title": "Live Panel",
+    "repo": "ythx-101/live-panel-skill",
+    "description": "Turns a system or a process into a picture that never stops running, with lights, counters and a scrolling log.",
+    "about": "You describe how something works: a kitchen on a busy night, a delivery round, a team of agents. Claude lists the parts and who talks to whom, and a script draws one fixed picture that stays alive: small dots travel along the lines, bars fill up, a log scrolls and counters tick. It can look like a control screen, a pale infographic or a hand-drawn sketch, and it can bring your own Excalidraw drawing to life. You get a looping video or a web page. Made-up numbers are marked as examples. Works on Mac and Linux; on Windows it needs WSL. No API key needed.",
+    "category": "motion",
+    "tags": ["animation", "generation", "rendering", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/ythx-101/live-panel-skill.git ~/skills-src/live-panel-skill && git -C ~/skills-src/live-panel-skill checkout d5aa86d8a5729cea2c78f083df672977f168a147 && mkdir -p ~/.claude/skills/live-panel && git -C ~/skills-src/live-panel-skill archive HEAD SKILL.md LICENSE NOTICE assets references scripts examples/minimal/config.json examples/ring/config.json examples/funnel/config.json examples/excalidraw-import/config.json | tar -x -C ~/.claude/skills/live-panel",
+    "previewStatus": "none",
+    "reviewedCommit": "d5aa86d8a5729cea2c78f083df672977f168a147"
   }
 ]

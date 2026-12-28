@@ -4263,3 +4263,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) leave it out (recommended);
   - (b) ask the author to remove the block, then list it.
 - **Verdict:** concern. Not listed.
+
+### #192 Live Panel: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #141).
+- **Commit:** `d5aa86d8a5729cea2c78f083df672977f168a147` (ythx-101/live-panel-skill, 2026-11-12, "docs: improve README for discoverability (GEO) and upgrade project"); 882 stars (longlist, not re-checked). Pushed within the last 3 months (46 days).
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, one page template, five picture types as scripts, 5 reference files, Python tools, fonts, and examples. 71 files, 22 MB, almost all example films. No archives or symlinks.
+- **Files read:** In full: `livepanel.py`, `fetch_fonts.sh`, `NOTICE`. In part: `SKILL.md` (all but the last lines), `render.py`, `template.html` (loading and text output). Searched only: the other scripts, the picture types, the references, the examples, the tests. Nothing was run.
+- **Embedded code checked:** `assets/views/excalidraw.js` contains a minified `rough.js`. It is identical to `roughjs` 4.6.6 on npm, except that its random numbers were replaced with fixed ones.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP server, settings or install script.
+- **Install and packages:** none; Python's standard library only. `fontTools` is used if it happens to be there.
+- **Network:** none, with one exception: `scripts/fetch_fonts.sh` downloads one free font (22 MB) from GitHub for hand-drawn Chinese, Japanese or Korean text. The version is fixed, but there is no checksum. No telemetry or uploads.
+- **Processes and files:** Chrome starts with a new temporary profile, deleted afterwards, and a private pipe instead of an open port. The one shell line only connects that pipe; no user text gets into it. `ffmpeg` gets an argument list. Text from the plan is escaped before it goes into the page. No eval in the tools, no binary programs or hidden Unicode.
+- **Agent text:** clean and honest: a source for every number, or "illustrative" on the screen; name and link of the maker when somebody's picture is brought to life. No promotion.
+- **License:** MIT for the code; fonts under the Open Font License, `rough.js` MIT, icons ISC, all with their texts.
+- **Our install command:** full commit number, and only the skill with four neutral example plans. The others stay out: they remake pictures by other people or use figures about real companies (`NOTICE` names them). Tested in an empty throwaway home folder.
+- **Points of attention (minor):**
+  - **(1) Missing examples.** `SKILL.md` names some of the examples we leave out as a starting point. The agent can use the four included ones or `scaffold.py --example`.
+  - **(2) Other people's pictures.** It can remake a picture someone else made. It credits the maker, but a credit is not a permission; that stays with the user.
+  - **(3) The font download** (above) has no checksum.
+- **Compared with listed skills:** SeeCode and Archify draw diagrams that explain step by step. This one runs all the time, like a control room.
+- **Notes:** for a preview: not a software system. For example the night shift of a bakery or a cat's day, as a serious control screen with a log.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `rendering`, `web`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `d5aa86d8a5729cea2c78f083df672977f168a147`; install pinned to that commit).
