@@ -2300,6 +2300,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: an invented brand with open-licence photos or footage (Poly Haven, or made in Blender), and no kie.ai pictures.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `web`, `animation`, `generation`; path `plugins/nateherk-design/skills/scroll-craft`; dependencies `nodejs`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `75d81f74e83692add18cd7a8a8e078b8a887a579`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill's engine at the reviewed commit in a scratch folder, not `~/.claude`; no kie.ai pictures, no key, served only on 127.0.0.1. Signature feature: a web page where scrolling is the timeline, built around one moment. Brief: "A website for our noodle bar. We serve one very long noodle, and scrolling should slurp it." Idea: a face at the top of the window slurps the noodle that runs down the whole page, 12.0 m to 0.0 m, cheeks filling up. A real page: scenes, colours, layers and timed headlines run on the skill's engine, the noodle is our own script. Checked only at the film's size, not on a phone. Five refine passes: the noodle goes into the mouth instead of behind the chin, headlines clear of the face, no loops that smear, a readable counter on yellow, pauses where each scene is complete. All drawings ours; no outside images; font Dela Gothic One (OFL). Card 12.2 s, 0.59 MB; explainer 18.6 s, 3.36 MB; poster 85 KB. No audio. Source in `tools/preview-frame/sources/scroll-craft/`.
+- **Deep re-review (2026-12-29):** see #163, passed.
 
 ### #97 Three.js Awesome Graphics: concern, not listed (2026-12-28)
 
@@ -3699,4 +3700,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) Style code from folders above (from #89, now exact).** `tools/build.mjs:32-36` looks for `styles/<name>/kit.js` in the piece's folder and in every folder above it, up to the top of the disk, before the skill's own. That code runs only in a local, sandboxed browser page. In a stranger's project, check its `styles/` folder first.
   - **(2) Playwright is installed globally and without a version** (`npm i -g playwright`), but the skill only shows this command.
   - **(3) Screenshots of websites.** `capture.mjs` takes any address; the skill says to ask before capturing something the user does not own.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #163 Scroll Craft: deep re-review of #96, passed (2026-12-29)
+
+- **Why:** #96 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `75d81f74e83692add18cd7a8a8e078b8a887a579`, the same as in `items.json`.
+- **Files read:** In full or nearly in full: `kie.mjs`, `serve.mjs`, `workspace.mjs`, `encode.sh`, the plugin file, and most of `SKILL.md` (long lines cut). In part: `shoot.mjs` (browser and `ffmpeg` start), `scrollcraft.js` (clip loading), `device-diag.html`. Searched (network, web addresses, processes, eval, environment, agent-directed text): `doctor.mjs`, `worldflight-assert.mjs`, the rest of the engine, all references, `EXAMPLES.md` and the changelog. No hidden Unicode, archives, programs or links; the one HTML comment is a code example and the long lines are tables.
+- **Runs automatically:** nothing. The plugin file holds only a name and description: no hooks, monitors or MCP server. No install script.
+- **Network:** only `kie.mjs`, and only when the user generates pictures with their own key: `api.kie.ai` for jobs, `kieai.redpandaai.co` for uploads. The key goes only to those two; finished files are fetched from the address in kie.ai's answer, without the key. The engine contains no outside address and loads only the page's own clips. No telemetry.
+- **Local server:** `serve.mjs` listens on 127.0.0.1 and refuses paths outside its folder. `--lan` opens it to the Wi-Fi and says so clearly.
+- **Processes and files:** `ffmpeg` and Chrome with argument lists, browser sandbox left on. No deletes. Work goes into a `scrollcraft` folder in the project, or where the nearest `.scrollcraft.json` above the working folder points.
+- **Agent text:** clean: asks for the brief, no invented quotes or numbers, says what was not tested. The author's own sites are examples only. No tracking links or permission tricks.
+- **License:** MIT, commercial use allowed.
+- **Our install command:** correct: pinned to the commit, copies only the skill folder. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Uploads with a paid key (from #96, now exact).** `kie.mjs:63-80` turns every local picture it is given into a file on kie.ai's servers, reachable by a web address. That covers `--ref` pictures and the start and end frames of clips. `SKILL.md` does not say this. Do not use unreleased product pictures or pictures of people. A page from own photos uploads nothing.
+  - **(2) Picture filter switched off** (`kie.mjs:157`, `nsfw_checker: false`), as in #96.
+  - **(3) Reads the nearest `.env`** in up to eight folders, working folder included, and takes only the `KIE_AI_API_KEY` line.
+  - **(4) `npm i playwright-core`** has no fixed version.
 - **Verdict:** pass. No change to `data/items.json`.
