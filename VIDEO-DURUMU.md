@@ -11,11 +11,14 @@ Son güncelleme: 27 Aralık 2026. `nightly` dalındaki `data/items.json` ve `doc
 | Make the Film (#85) | Plot çok basit, yeni detaylı ve yaratıcı hikâye (BACKLOG 32). Önce yeni commit yeniden taranacak. |
 | Kinetograph (#80) | Fena değil; 15. saniyede zoom bitmeden sahne değişiyor, geçiş düzeltilecek (BACKLOG 33). |
 | PaperMorph (#82) | Çocuk filmi gibi; profesyonel, yaratıcı yeni konu (BACKLOG 34). |
+| motlab (#129) | Çocuk videosu gibi; profesyonel, ilgi çekici yeni konu (BACKLOG 36). |
+| Riso Window Seat (#110) | Çocuksu; aynı riso görünümünde yeni konu (BACKLOG 37). |
+| Showtime (#120) | Konu ilgi çekmedi; daha yaratıcı, örn. ortaçağ/şövalye/ejderha fragmanı (BACKLOG 38). |
 | Cinetic (#83) | En az beğendiğin: skill anlaşılmıyor, ilgi çekmiyor; baştan yapılacak (BACKLOG 35). |
 
 ## 2. Onaylandı (merge bekliyor)
 
-Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" etiketi kaldırıldı (21 Aralık). Cinematic Skill ve Sprite Stacking (27 Aralık). Papercraft v3 (boyun düzeltildi; en sevdiğin videolardan) ve Award Site Builder v2 (Undo by Bight sneaker) (27 Aralık). Music Skill v3 (Samanyolu fotoğrafı, yıldız timelapse için "Long Exposure"; 27 Aralık). Visual Explainer v2 ve Floorplan (28 Aralık).
+Ghost Editor v2, Take One v2 (21 Aralık). MapStage v3: sondaki eğik "Trebia" etiketi kaldırıldı (21 Aralık). Cinematic Skill ve Sprite Stacking (27 Aralık). Papercraft v3 (boyun düzeltildi; en sevdiğin videolardan) ve Award Site Builder v2 (Undo by Bight sneaker) (27 Aralık). Music Skill v3 (Samanyolu fotoğrafı, yıldız timelapse için "Long Exposure"; 27 Aralık). Visual Explainer v2, Floorplan ve Draw Your Font (28 Aralık). RuiC Holo Card siteden kaldırıldı, dosyaları `docs/removed/` altında (28 Aralık).
 
 ## 3. Karar sende
 

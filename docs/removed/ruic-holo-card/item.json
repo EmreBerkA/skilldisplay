@@ -1,0 +1,14 @@
+{
+"id": "ruic-holo-card",
+"title": "RuiC Holo Card",
+"repo": "hruiccc/ruic-card-skill",
+"description": "Turns a picture or an idea into a shiny 3D trading card you can turn, flip and tilt in the browser.",
+"about": "You describe a card, or hand over a picture of your cat, your game hero or your team. Claude makes four layers: the subject, the background, the ink lines and the text. Blender stacks them at different depths and adds the holographic foil. You get a web page where the card turns with your mouse, catches the light, flips over and changes between foil, gold, silver and pearl. You also get the Blender file, so you can change everything later. Use your own pictures. Some buttons on the page are in Chinese. No API key needed.",
+"category": "3d",
+"tags": ["generation", "rendering", "web"],
+"requiresApiKey": false,
+"dependencies": ["blender", "python", "nodejs"],
+"installCommand": "git clone https://github.com/HRuiCcc/ruic-card-skill.git ~/skills-src/ruic-card-skill && git -C ~/skills-src/ruic-card-skill checkout 8f31e323ccab && mkdir -p ~/.claude/skills/RuiC-card-skill && git -C ~/skills-src/ruic-card-skill archive HEAD SKILL.md LICENSE references scripts agents assets/web-template | tar -x -C ~/.claude/skills/RuiC-card-skill",
+"previewStatus": "done",
+"reviewedCommit": "8f31e323ccab637671ee5553772873d448868dd4"
+  }

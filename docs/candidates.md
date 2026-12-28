@@ -3398,6 +3398,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (c) hide it until the author fixes it.
   - In any case, tell the author: one line to remove.
 - **Verdict:** concern, needs Emre. Not malicious. It stays listed for now and `data/items.json` was not changed.
+- **Emre's decision (2026-12-28):** removed from the site (he did not like the preview either). Entry and preview files kept in `docs/removed/ruic-holo-card/`.
 
 ### #148 Riso Window Seat: deep re-review of #110, passed (2026-12-28)
 
