@@ -1,0 +1,20 @@
+{
+  "skill": "motlab",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "Make a short film of a snail race, the last few metres. I will tell you what to change.",
+  "process": {
+    "files": ["project.json", "scenes/01-race.html"],
+    "codeTitle": "The scene, in code",
+    "code": [
+      "const WINNER = 1;   // who wins the race",
+      "const TOTAL = 6, …",
+      "",
+      "window.renderAt = renderAt; …"
+    ],
+    "renderTitle": "Open it in the viewer",
+    "command": "$ motlab edit race",
+    "done": "Viewer: http://127.0.0.1:4173/p/race/"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}
