@@ -3191,3 +3191,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (b) list the pinned zip of one release, after comparing that file with the repo, with a note that it is for the chat app;
   - (c) list it as a tool server with a fixed version (`@ddkbs/sketchy@0.3.0`), if the site should show tool servers at all.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #139 Vork: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #223).
+- **Concern in one line:** `SKILL.md` tells the agent to install the engine with `curl … | sh` from the company's website, always the newest version, and the engine is a ready-built program we cannot check.
+- **Commit:** `f264eac8c3bb3f51ec2c4409c350988f55dfc5b4` (voyager-so/vork, 2026-12-27, "vork 0.9.7"); 2.2k stars (longlist, not re-checked). Pushed yesterday. 35 commits since 2026-11-06, one main author, a company (Voyager / Nullframe).
+- **Folder:** a 3D, effects and motion graphics engine in Rust with many included libraries; the Agent Skill is `skills/vork`: `SKILL.md`, reference files and a script that joins video parts. 3,299 files, 126 MB.
+- **Files read:** In part only (very large repo): `SKILL.md`, README, the first part of `install.sh`, the start of `update_notice.rs`. Searched only: scripts, command line tool and packages for telemetry, network and processes. The Rust engine and the included libraries were not reviewed.
+- **License:** MIT or Apache-2.0, your choice; included parts have their own licences (`NOTICE`).
+- **Install:** `curl -fsSL https://vork.world/install | sh`, or npm (`@voyager-so/vork`) or PyPI (`vork`). The packages were not compared with the repo. The installer checks the download against a checksum list from the same release page, needs no administrator rights and adds the program to the PATH.
+- **API key:** none on the user's own graphics card.
+- **Red flags (security):** no telemetry found in the command line tool. It asks npm for a newer version now and then (`VORK_NO_UPDATE_NOTIFIER=1` stops it). The update notice can carry a short text written by the company, which the agent then reads.
+- **The concern:**
+  - **(1) Remote script into a shell.** This is on our own list of warning signs. The agent does it by itself when the program is missing, and the script behind the address can change at any time.
+  - **(2) A big native program.** What runs is the built file from the release page. A review of the source says little about that file.
+  - **(3) Needs a strong graphics card** (Apple Silicon, or a recent NVIDIA or AMD card). Without one the README leads to the company's paid cloud. The cloud machine for our previews has no such card, so no honest preview is possible.
+- **Agent text:** otherwise good: never silently drop a requested effect, say what was not checked, use assets with a clear licence.
+- **Compared with listed skills:** Blender Skills, Three.js Skills and HyperFrames together cover the same ground with well-known tools.
+- **Options for Emre:**
+  - (a) do not list it for now (recommended);
+  - (b) list it with a fixed install (npm package with a version number) after comparing that package with the repo, and preview it on a computer with a graphics card.
+- **Verdict:** concern. Not listed; waiting for Emre.
