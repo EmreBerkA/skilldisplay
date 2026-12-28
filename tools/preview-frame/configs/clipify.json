@@ -1,0 +1,20 @@
+{
+  "skill": "Clipify",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "This take is mostly mumbling. Find the good moments and cut them into short clips with captions.",
+  "process": {
+    "files": ["clip_1.mp4", "clip_2.mp4", "captions_1.ass", "captions_2.ass"],
+    "codeTitle": "What it picks, and why",
+    "code": [
+      "clip 1   2.7 s – 5.6 s   \"Be honest! Eh- … be tender.\"",
+      "         he changes his mind",
+      "clip 2   6.7 s – 9.1 s   \"Remind her what love is.\"",
+      "         a line that stands alone"
+    ],
+    "renderTitle": "Captions, word by word",
+    "command": "$ python build_ass.py clip_1.json captions_1.ass opus",
+    "done": "wrote captions_1.ass: 2 chunks, 5 events"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.6 }
+}

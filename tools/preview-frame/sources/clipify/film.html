@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:AB;src:url(node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2)}@font-face{font-family:P;src:url(node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2)}body{margin:0;background:#141413}canvas{display:block}</style><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// The whole take as one strip with its sound; the two moments worth keeping lift out and play as finished clips
+const g = c.getContext('2d'), cl = (x) => Math.min(1, Math.max(0, x)), ss = (a, b, t) => { t = cl((t - a) / (b - a)); return t * t * t * (t * (6 * t - 15) + 10); }, mix = (a, b, k) => a + (b - a) * k;
+const LEN = 13.75, X0 = 60, X1 = 1860, W = X1 - X0, NS = 15, PICK = [{ a: 2.68, d: 2.97, n: 91, dir: 'a', name: 'He changes his mind', x: 548 }, { a: 6.68, d: 2.45, n: 75, dir: 'b', name: 'The good line', x: 1012 }], RED = '#ff4a3d', INK = '#ecebe8';
+const cache = {}; const img = async (d, i) => { const k = `im/${d}/${String(i).padStart(4, '0')}.jpg`; if (!cache[k]) { const m = new Image(); m.src = k; await m.decode(); cache[k] = m; } return cache[k]; };
+let wave, strip = []; window.ready = (async () => { await document.fonts.load('40px AB'); await document.fonts.load('30px P'); wave = window.WAVE; for (let i = 0; i < NS; i++) strip.push(await img('r', 1 + Math.round((i + .5) / NS * 411))); })();
+const X = (s) => X0 + s / LEN * W, P1 = [4.3, 7.5]; // when each clip starts to play
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+async function frame(t) {
+  g.globalAlpha = 1; g.fillStyle = '#141413'; g.fillRect(0, 0, 1920, 1080);
+  const down = ss(3.2, 4.0, t), SY = mix(400, 884, down), SH = mix(214, 92, down), WY = mix(770, 1016, down), WH = mix(120, 30, down), scan = cl((t - .35) / 2.25), dim = ss(2.55, 3.0, t);
+  // the strip
+  for (let i = 0; i < NS; i++) { const w = W / NS, m = strip[i], sh = m.width * SH / w; g.drawImage(m, 0, (m.height - sh) * .22, m.width, sh, X0 + i * w, SY, w + .5, SH); }
+  g.fillStyle = `rgba(20,20,19,${.70 * dim})`; g.fillRect(X0, SY, W, SH);
+  PICK.forEach((p, k) => { const on = ss(k ? 1.42 : .95, k ? 1.72 : 1.25, t); g.save(); g.beginPath(); g.rect(X(p.a), SY, p.d / LEN * W * on, SH); g.clip(); for (let i = 0; i < NS; i++) { const w = W / NS, m = strip[i], sh = m.width * SH / w; g.drawImage(m, 0, (m.height - sh) * .22, m.width, sh, X0 + i * w, SY, w + .5, SH); } g.restore(); if (on > 0) { g.strokeStyle = RED; g.lineWidth = 6; g.strokeRect(X(p.a), SY, p.d / LEN * W * on, SH); } });
+  // its sound
+  const mx = Math.max(...wave); wave.forEach((v, i) => { const s = (i + .5) / wave.length * LEN, h = 3 + v / mx * WH, inP = PICK.some((p) => s >= p.a && s <= p.a + p.d), past = scan * LEN > s; g.fillStyle = inP && past ? RED : past ? '#8b8880' : '#45433f'; g.fillRect(X(s) - 2, WY - h / 2, 4, h); });
+  if (scan > 0 && scan < 1) { g.fillStyle = INK; g.fillRect(X(scan * LEN) - 2, SY - 26, 4, WY + WH / 2 - SY + 40); }
+  g.globalAlpha = 1 - down; g.fillStyle = INK; g.font = '54px AB'; g.fillText('One long take', X0, 316); g.globalAlpha = 1;
+  // the two clips
+  for (const [k, p] of PICK.entries()) {
+    const u = ss(3.2 + k * .18, 4.15 + k * .18, t); if (u <= 0) continue; const CW = 440, CH = 782, x = mix(X(p.a), p.x + (k ? 0 : -80), u) + (k ? 30 : 0) * u, w = mix(p.d / LEN * W, CW, u), y = mix(SY, 52, u), h = mix(SH, CH, u), ps = P1[k], solo = t >= ps && t < ps + p.d, end = t >= 10.05;
+    let f = 1; if (solo) f = 1 + Math.min(p.n - 1, Math.floor((t - ps) * 30)); else if (t >= ps + p.d) f = end ? p.n - 6 : p.n; if (end) f = 1 + Math.floor(((t - 10.05) * 30 + (k ? 48 : 6)) % (p.n - 1));
+    const m = await img(p.dir, f), sh = m.width * h / w, sy = Math.max(0, (m.height - Math.min(m.height, sh)) * .22); g.save(); rr(x, y, w, h, 14 * u); g.clip(); g.drawImage(m, 0, sy, m.width, Math.min(m.height, sh), x, y, w, h); const off = u >= 1 && !solo && !end ? ss(ps + p.d, ps + p.d + .3, t) + (t < ps ? 1 : 0) : 0; g.fillStyle = `rgba(20,20,19,${.52 * cl(off) * ss(4.1, 4.4, t)})`; g.fillRect(x, y, w, h); g.restore();
+    const la = ss(4.0 + k * .18, 4.4 + k * .18, t); g.globalAlpha = la; const lx = k ? x + CW + 44 : x - 44; g.textAlign = k ? 'left' : 'right'; g.fillStyle = RED; g.font = '34px AB'; g.fillText(`Clip ${k + 1}`, lx, 400); g.fillStyle = INK; g.font = '38px P'; const ws = k ? ['The good line'] : ['He changes', 'his mind']; ws.forEach((l, i) => g.fillText(l, lx, 452 + i * 46)); g.textAlign = 'left'; g.globalAlpha = 1;
+  }
+  g.globalAlpha = 1; g.fillStyle = '#7d7a74'; g.font = '19px P'; g.textAlign = 'right'; g.fillText('Footage: Tears of Steel, (c) Blender Foundation, CC BY 3.0', X1, 1064); g.textAlign = 'left';
+}
+</script>

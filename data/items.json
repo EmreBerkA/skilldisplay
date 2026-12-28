@@ -1470,7 +1470,7 @@
     "requiresApiKey": false,
     "dependencies": ["ffmpeg", "python"],
     "installCommand": "git clone https://github.com/louisedesadeleer/clipify.git ~/skills-src/clipify && git -C ~/skills-src/clipify checkout 4cf39e798693 && mkdir -p ~/.claude/skills/clipify && git -C ~/skills-src/clipify archive HEAD SKILL.md LICENSE scripts | tar -x -C ~/.claude/skills/clipify",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "4cf39e798693c1e4c810f942ad7d2d6d019c4bd7"
   },
   {
