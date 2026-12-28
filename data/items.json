@@ -1134,7 +1134,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "git clone https://github.com/nateherkai/scroll-craft.git ~/skills-src/scroll-craft && git -C ~/skills-src/scroll-craft checkout 75d81f74e836 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/scroll-craft/plugins/nateherk-design/skills/scroll-craft ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "75d81f74e83692add18cd7a8a8e078b8a887a579"
   },
   {

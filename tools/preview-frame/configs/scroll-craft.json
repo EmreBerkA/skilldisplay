@@ -1,0 +1,21 @@
+{
+  "skill": "Scroll Craft",
+  "meta": "Claude skill · Motion",
+  "color": "#e8462c",
+  "request": "A website for our noodle bar. We serve one very long noodle, and scrolling should slurp it.",
+  "process": {
+    "files": ["index.html", "scrollcraft.js", "scrollcraft.css"],
+    "codeTitle": "index.html",
+    "code": [
+      "<section data-sc-act=\"flow\" data-sc-drift=\"#1f7a6c\">",
+      "  <h2 data-sc-cue=\".2 .95\">There is an egg.</h2>",
+      "  <svg data-sc-parallax=\"-0.16\"> ... </svg>",
+      "</section>",
+      "// the one thing people will remember: the noodle"
+    ],
+    "renderTitle": "Scroll the page, save every frame",
+    "command": "$ node cap.cjs . out 0 366",
+    "done": "5 scenes · 12.0 m of noodle · 0.0 m left"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}

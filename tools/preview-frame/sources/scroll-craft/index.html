@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Long Noodle Bar</title><link rel=icon href="data:,"><link rel=stylesheet href=scrollcraft.css>
+<style>
+@font-face{font-family:D;src:url(d.woff2)}
+:root{--sc-canvas:#e8462c;--sc-ink:#fff3d9;--sc-accent:#ffd23c;--sc-font-display:D;--sc-font-text:D}
+body{margin:0;font-family:D;color:#fff3d9;overflow-x:hidden}html{scrollbar-width:none}
+.s{position:relative;height:1240px}.s h1,.s h2,.end h2{position:absolute;margin:0;font:400 108px/1.04 D;letter-spacing:-.02em;z-index:2}
+.s p,.end p{position:absolute;margin:0;font:400 40px/1.3 D;z-index:2}.i{position:absolute;overflow:visible}
+#noodle{position:fixed;inset:0;z-index:20;pointer-events:none}#face{position:fixed;left:50%;top:0;margin-left:-430px;transform:scale(.86);transform-origin:50% 0;z-index:15;pointer-events:none;overflow:visible}
+.end [data-sc-stage]{position:sticky;top:0;height:100vh;overflow:hidden}#bowl{position:absolute;left:50%;margin-left:-640px;bottom:-40px;z-index:30;overflow:visible}
+#left{position:fixed;right:64px;top:48px;z-index:41;font:400 64px/1 D;font-variant-numeric:tabular-nums;text-align:right}
+</style></head><body>
+<canvas id=noodle></canvas><svg id=face width=860 height=430 viewBox="0 0 860 430" aria-hidden=true></svg><div id=left aria-live=off></div>
+<main>
+<section class=s data-sc-act=flow data-sc-drift="#e8462c"><h1 style="left:110px;top:560px">One<br>very long<br>noodle.</h1><p style="right:150px;top:640px">Scroll to slurp.</p></section>
+<section class=s data-sc-act=flow data-sc-drift="#1f7a6c"><h2 style="left:110px;top:520px" data-sc-cue=".2 .95">There is<br>an egg.</h2>
+<svg class=i data-sc-parallax="-0.16" style="right:90px;top:470px" width=720 height=620 viewBox="0 0 720 620" aria-hidden=true><ellipse cx=372 cy=352 rx=318 ry=250 fill="#0f5a4f" opacity=.55 /><path d="M40 330C40 150 190 50 370 50S690 160 690 320 540 570 360 570 40 500 40 330Z" fill="#fffaf0"/><path d="M40 330C40 500 180 570 360 570S690 480 690 320C670 460 530 520 365 520S60 460 40 330Z" fill="#eadfc6"/><ellipse cx=350 cy=300 rx=178 ry=158 fill="#ff9417"/><ellipse cx=350 cy=290 rx=160 ry=138 fill="#ffb02e"/><path d="M232 262C250 206 306 178 360 180" stroke="#ffe7a6" stroke-width=26 stroke-linecap=round fill=none /></svg></section>
+<section class=s data-sc-act=flow data-sc-drift="#f2b21b"><h2 style="right:120px;top:560px;color:#3a1509;text-align:right" data-sc-cue=".2 .95">Don’t<br>stop now.</h2>
+<svg class=i data-sc-parallax="0.1" style="left:-60px;top:380px" width=1080 height=700 viewBox="0 0 1080 700" aria-hidden=true><path d="M-40 120L1010 372" stroke="#7d1f12" stroke-width=46 stroke-linecap=round /><path d="M-40 112L1006 362" stroke="#b5321f" stroke-width=18 stroke-linecap=round /><path d="M-40 560L1010 412" stroke="#7d1f12" stroke-width=46 stroke-linecap=round /><path d="M-40 551L1006 402" stroke="#b5321f" stroke-width=18 stroke-linecap=round /></svg></section>
+<section class=s data-sc-act=flow data-sc-drift="#2b2f77"><h2 style="left:110px;top:560px" data-sc-cue=".2 .95">Breathe<br>through<br>the nose.</h2>
+<svg class=i id=naruto data-sc-parallax="-0.12" style="right:110px;top:480px" width=600 height=600 viewBox="-300 -300 600 600" aria-hidden=true></svg></section>
+<section class=end data-sc-act=pin data-sc-span=2.1 data-sc-drift="#2b2f77"><div data-sc-stage><h2 style="left:110px;top:420px" data-sc-cue=".66">All gone.</h2><p style="right:110px;top:426px;text-align:right" data-sc-cue=".74">Long Noodle Bar<br>14 seats,<br>one noodle each.</p>
+<svg id=bowl width=1280 height=420 viewBox="0 0 1280 420" aria-hidden=true><ellipse cx=640 cy=70 rx=620 ry=66 fill="#7d1f12"/><ellipse cx=640 cy=78 rx=572 ry=50 fill="#c9702a"/><g id=soup></g><path d="M20 70C20 104 298 136 640 136S1260 104 1260 70C1260 300 1010 460 640 460S20 300 20 70Z" fill="#e8462c"/><path d="M42 170C200 226 420 240 640 240S1080 226 1238 170" stroke="#fff3d9" stroke-width=16 fill=none /><path d="M84 238C240 290 440 304 640 304S1040 290 1196 238" stroke="#fff3d9" stroke-width=7 fill=none /></svg></div></section>
+</main>
+<script src=scrollcraft.js></script><script>window.ScrollCraft.instances.length||window.ScrollCraft.mount(document)</script>
+<script>
+// The signature move: one noodle runs down the whole page, and scrolling pulls it into the mouth.
+const cv=document.getElementById('noodle'),g=cv.getContext('2d'),F=document.getElementById('face'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(x,a,b)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+{let s='<path d="';for(let i=0;i<=200;i++){const a=i/200*6.2832,r=262+20*Math.cos(a*14);s+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}s+='Z" fill="#fffaf0"/><path d="';for(let i=0;i<=150;i++){const a=i/150*13.4,r=24+a*12.6;s+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}s+='" stroke="#ff6f91" stroke-width=40 stroke-linecap=round fill=none />';document.getElementById('naruto').innerHTML=s}
+// the noodle, in page pixels: a wandering line with a loop beside every headline
+const PTS=[[960,250],[1010,520],[1150,720],[1090,930],[840,1060],[760,1240],[960,1400],[1180,1580],[1200,1790],[1000,1960],[790,2110],[830,2300],[1010,2480],[1040,2700],[985,2900],[960,2985],[930,3080],[1050,3230],[900,3390],[740,3540],[880,3720],[1180,3880],[1240,4080],[1050,4270],[820,4420],[840,4620],[1060,4790],[1080,4980],[930,5180],[900,5380],[1000,5620],[940,5860],[960,6130]];
+const N=[];for(let i=0;i<PTS.length-1;i++){const p=k=>PTS[cl(k,0,PTS.length-1)],[a,b,c,d]=[p(i-1),p(i),p(i+1),p(i+2)];for(let t=0;t<1;t+=.025)N.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t)))}
+const MX=960,MY=268,END=N[N.length-1][1];let last=0,v=0;
+function face(p,open,done){const k=ss(p,.1,.9)*(1-done),ch=k*34,red=`rgba(232,70,44,${.25+.5*k})`,look=done?0:10;
+ F.innerHTML=`<path d="M40 -20C40 260 190 ${404+ch*.3} 430 ${404+ch*.3}S820 260 820 -20Z" fill="#f0b98c"/><path d="M430 ${404+ch*.3}C190 ${404+ch*.3} 40 260 40 -20H84C90 230 230 366 430 366S770 230 776 -20H820C820 260 670 ${404+ch*.3} 430 ${404+ch*.3}Z" fill="#d99a6c" opacity=.55 />
+ <ellipse cx=${196-ch*.7} cy=232 rx=${84+ch} ry=${66+ch*.9} fill="#f0b98c"/><ellipse cx=${664+ch*.7} cy=232 rx=${84+ch} ry=${66+ch*.9} fill="#f0b98c"/><ellipse cx=${190-ch*.6} cy=236 rx=${56+ch*.7} ry=${40+ch*.6} fill="${red}"/><ellipse cx=${670+ch*.6} cy=236 rx=${56+ch*.7} ry=${40+ch*.6} fill="${red}"/>
+ <path d="M20 -20H840C842 60 836 92 826 128C806 70 770 44 742 40C640 62 540 66 430 66S220 62 118 40C90 44 54 70 34 128C24 92 18 60 20 -20Z" fill="#241a1c"/>`
+ +(done>.5?`<path d="M250 158Q292 122 334 158M526 158Q568 122 610 158" stroke="#241a1c" stroke-width=14 stroke-linecap=round fill=none />`:[292,568].map(x=>`<ellipse cx=${x} cy=150 rx=${44+k*7} ry=${46+k*12} fill="#fffaf0"/><circle cx=${x+(430-x)*.07} cy=${166+look*.6} r=22 fill="#241a1c"/><circle cx=${x+(430-x)*.07+7} cy=${158+look*.6} r=6 fill="#fffaf0"/>`).join('')+`<path d="M238 ${96-k*16}Q292 ${76-k*22} 340 ${100-k*8}M522 ${100-k*8}Q568 ${76-k*22} 622 ${96-k*16}" stroke="#241a1c" stroke-width=14 stroke-linecap=round fill=none />`)
+ +`<path d="M404 206Q430 236 456 206" stroke="#c98458" stroke-width=12 stroke-linecap=round fill=none />`
+ +(done>.5?`<path d="M340 286Q430 366 520 286" stroke="#7d1f12" stroke-width=16 stroke-linecap=round fill=none />`:`<ellipse cx=430 cy=310 rx=${58-open*8} ry=${40+open*4} fill="#d6402f"/><ellipse cx=430 cy=312 rx=${34-open*4} ry=${22+open*2} fill="#5c120c"/>`)}
+function draw(){const w=innerWidth,h=innerHeight,y0=scrollY,max=document.documentElement.scrollHeight-h,p=y0/max;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}g.clearRect(0,0,w,h);v=window.__v??Math.abs(y0-last);last=y0;
+ const wig=Math.min(1,v/40),rim=document.getElementById('bowl').getBoundingClientRect().top+92,tail=END-y0,Q=[];
+ for(let i=0;i<N.length;i++){let[x,y]=N[i];y-=y0;if(y<MY-60||y>h+80)continue;const f=ss(y,MY,MY+430),near=ss(tail-y,0,520);x=MX+(x-MX)*f+Math.sin(y*.021+y0*.05)*(6+22*wig)*f+(1-near)*Math.sin(y*.018+y0*.031)*70*f;if(y>rim)break;Q.push([x,Math.max(y,MY-10)])}
+ if(Q.length>1){g.lineJoin=g.lineCap='round';for(const[c,l,dx]of[['#8a3a12',58,0],['#ffdf94',46,0],['#fff3cf',15,-9]]){g.strokeStyle=c;g.lineWidth=l;g.beginPath();Q.forEach(([x,y],i)=>i?g.lineTo(x+dx,y):g.moveTo(x+dx,y));g.stroke()}}
+ if(tail>MY){g.fillStyle='#d6402f';g.beginPath();g.ellipse(MX,MY-3,46,34,0,Math.PI,0);g.ellipse(MX,MY-3,28,13,0,0,Math.PI,true);g.fill()}
+ const left=Math.max(0,12*(END-y0-MY)/(END-MY)),done=ss(-(tail-MY),0,30);face(p,wig,done);document.getElementById('left').textContent=left.toFixed(1)+' m';document.getElementById('left').style.color=p>.36&&p<.56?'#3a1509':'';
+ document.getElementById('soup').innerHTML=left>0&&rim<h?`<ellipse cx=${640} cy=80 rx=${70+10*Math.sin(y0*.05)} ry=12 fill="none" stroke="#f0a050" stroke-width=5 />`:''}
+window.__draw=draw;document.fonts.ready.then(()=>{const l=()=>{if(!window.__hold)draw();requestAnimationFrame(l)};l()});
+</script></body></html>

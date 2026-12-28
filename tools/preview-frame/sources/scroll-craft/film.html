@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#17130f;overflow:hidden}iframe{position:absolute;left:0;top:58px;width:1920px;height:1022px;border:0}
+#bar{position:absolute;left:0;top:0;width:1920px;height:58px;background:#241d18}#bar i{position:absolute;top:21px;width:16px;height:16px;border-radius:9px;background:#5d5047}#u{position:absolute;left:660px;width:600px;top:11px;height:36px;border-radius:9px;background:#362c25;color:#cdbfae;font:22px/36px D;text-align:center}@font-face{font-family:D;src:url(d.woff2)}
+#m{position:absolute;right:44px;bottom:36px;width:104px}</style><div id=bar><i style="left:24px"></i><i style="left:52px"></i><i style="left:80px"></i><div id=u>longnoodle.example</div></div><iframe id=f src=index.html></iframe>
+<svg id=m width=130 height=196 viewBox="0 0 130 196"><rect x=5 y=5 width=120 height=186 rx=60 fill="#17130f" stroke="#fff3d9" stroke-width=9 /><clipPath id=c><rect x=49 y=34 width=32 height=66 rx=16 /></clipPath><rect x=49 y=34 width=32 height=66 rx=16 fill="#fff3d9"/><g id=w clip-path=url(#c)></g></svg>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),W=()=>document.getElementById('f').contentWindow,B=[[16,58,1290],[84,126,2740],[150,192,3800],[212,256,5150],[272,318,6500]];
+function sc(f,max){let y=0;for(const[a,b,t]of B){const x=cl((f-a)/(b-a)),e=x<.5?2*x*x:1-2*(1-x)*(1-x);if(f<a)break;y=y+(Math.min(t,max)-y)*e}return y}
+window.frameAt=async f=>{const w=W();const max=w.document.documentElement.scrollHeight-w.innerHeight,y=sc(f,max);w.__hold=1;w.scrollTo({top:y,behavior:'instant'});w.__v=Math.abs(sc(f+1,max)-y);await new Promise(r=>w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>w.requestAnimationFrame(r))));w.__draw();
+let s='';for(let i=-1;i<8;i++)s+=`<rect x=49 y=${34+((i*13+y*.09)%104+104)%104-13} width=32 height=5 fill="#e8462c"/>`;document.getElementById('w').innerHTML=s;window.dbg={y,max}};
+document.getElementById('f').onload=async()=>{await W().document.fonts.load('40px D');await document.fonts.load('22px D');await W().document.fonts.ready;await frameAt(0);window.ready=1};
+</script>
