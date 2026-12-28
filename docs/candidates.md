@@ -2527,6 +2527,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: our own flat clip on the left, the rebuilt code version on the right, then one colour and one word changed.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `conversion`, `animation`, `web`; path `skills/motion2code`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `0f003288997604487df04c1b7a0586900d3e36bb`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`. Signature feature: a flat clip rebuilt as code you can change. Brief: "This weather clip promises sun, and the forecast just changed. Rebuild the video as code, so I can fix it." Idea: a video is finished, code is not. A TV weather clip says SUNNY; a line sweeps over it and shows the outlines and points; then one word in the code changes to `"rain"`, the sun sinks, and the man and his dachshund each put up an umbrella. **The clip is ours** (drawn by a separate Python program), so the scores are flattering, and the README says so. The skill's own scripts were run: `study_video.py` (no cuts, 12 colours), `frame_diff.py` (first 4.2 everywhere: our clip was encoded with the wrong colour matrix; then 1.8), `check_anim.py --runtime` ok for both weathers. GSAP 3.12.5 from npm, local (cdnjs is not reachable here); Playwright for Python 1.63.0. Three refine passes: smaller word clear of the sun, cloud moved off "TOMORROW", caption outlined during the outline view. No outside images; fonts Jost and IBM Plex Mono (OFL). Card 12.2 s, 1.84 MB; explainer 18.9 s, 5.52 MB; poster 89 KB. No audio. Source in `tools/preview-frame/sources/motion2code/`.
+- **Deep re-review (2026-12-29):** see #161, passed.
 
 ### #108 Machine: passed (2026-12-28)
 
@@ -3662,4 +3663,21 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) Google Fonts on published pages (new detail).** `kit/index.html:10`: every visitor's browser contacts Google. For a public page in the EU it is safer to host the fonts yourself.
   - **(2) Plan files are code**, as in #109: `record.py` runs the Python plan it is given.
   - **(3) Python packages** (`playwright`, `numpy`, `scipy`) have no fixed versions.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #161 Motion2Code: deep re-review of #107, passed (2026-12-29)
+
+- **Why:** #107 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `0f003288997604487df04c1b7a0586900d3e36bb`, the same as in `items.json`.
+- **Files read:** In full or nearly in full: `SKILL.md`, `_m2c.py`, `check_anim.py`, `study_video.py`, both plugin files, `AGENTS.md`, `openai.yaml`, the GitHub workflow, `study-the-source.md`, `interfaces-and-sites.md`. In part: `render_anim.py`, `side_by_side.py`, `compare.html`. Searched (network, web addresses, processes, eval, deletes, credentials, agent-directed text): the other scripts, references, templates, adapters and the gallery. No hidden Unicode, HTML comments in the documents, archives, programs or links; the few very long lines are drawing data in the gallery, which is not installed.
+- **Runs automatically:** nothing. The plugin files hold only names and descriptions: no hooks, monitors or MCP server. No install script.
+- **Network:** the scripts send nothing out. Their page server listens on 127.0.0.1 on a free port, and `verification.md:33` also tells the agent to bind to 127.0.0.1. `check_anim.py --runtime` fails a page that contacts any host outside four known ones (cdnjs, jsDelivr, two Google Fonts addresses). No telemetry.
+- **Processes and files:** `ffmpeg` and `ffprobe` with argument lists; Chrome or Playwright's Chromium with its sandbox. The only deletes are old `t*.png` frames in the tool's own `study/frames` folder. No reads of credentials or environment settings.
+- **Agent text:** clean: use only the given video, never fetch "a better version", list honestly what differs, never "pixel perfect". No promotion, tracking links or permission tricks.
+- **License:** MIT. GSAP is free to use, also commercially, but not to build a competing animation tool.
+- **Our install command:** correct: pinned to the commit, copies only `skills/motion2code`. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Scripts from outside addresses, without a hash (more exact than #107).** The templates load GSAP 3.12.5 from cdnjs, and flubber 0.4.2 from jsDelivr when shapes morph. The versions are fixed, but there is no `integrity` check, so the page trusts those two hosts. For a published page, save the two files next to it.
+  - **(2) Text in the video or its prompt file.** The skill copies those words into the page. They are treated as words to show, not as instructions; still, use only your own clips.
+  - **(3) Playwright** has no fixed version.
 - **Verdict:** pass. No change to `data/items.json`.
