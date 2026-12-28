@@ -1,0 +1,20 @@
+{
+  "skill": "Anima",
+  "meta": "Claude skill · Image",
+  "color": "#e5484d",
+  "request": "Why does a stubbed toe hurt twice, once right away and again a second later? Show me what the nerve does.",
+  "process": {
+    "files": ["nerve.mjs", "nerve.js", "film.html"],
+    "codeTitle": "film.html",
+    "code": [
+      "// metres a second, inside the published ranges",
+      "const V = { touch: 50, sharp: 15, ache: .7 };",
+      "",
+      "touch   35–75     sharp pain   5–30     ache   0.4–1.4"
+    ],
+    "renderTitle": "Build the nerve with the skill's tube kit",
+    "command": "$ node nerve.mjs anima > nerve.js",
+    "done": "3 kinds of fibre: thick, thin, bare"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}

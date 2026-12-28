@@ -1322,7 +1322,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/Garinmckayl/anima.git ~/skills-src/anima && git -C ~/skills-src/anima checkout a040ffafcd88 && mkdir -p ~/.claude/skills/anima && git -C ~/skills-src/anima archive HEAD SKILL.md LICENSE kit references scripts examples ani | tar -x -C ~/.claude/skills/anima",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "a040ffafcd8828470414f965e7316261c10780c0"
   },
   {
