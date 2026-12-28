@@ -1368,5 +1368,20 @@
     "installCommand": "git clone https://github.com/AThevon/genjutsu.git ~/skills-src/genjutsu && git -C ~/skills-src/genjutsu checkout 49f988cbb1a8 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/genjutsu/skills/* ~/.claude/skills/",
     "previewStatus": "done",
     "reviewedCommit": "49f988cbb1a81b83ce9637debc15b025e660a179"
+  },
+  {
+    "id": "novitckii-animation-skills",
+    "title": "Novitckii Animation Skills",
+    "repo": "artemnovitckii/claude-animation-skills",
+    "path": "skills",
+    "description": "Sixteen vertical animation styles, from old console games to paper collage, made from one line of text.",
+    "about": "You type a style and an idea, like a PS2-era chase with a grandma, and get a finished vertical clip. The styles include old console games, a cut-away dollhouse, blocks that build a cottage, paper collage, flat space, line art and a map route that draws itself. Most make a short silent clip from a ready scene: changing the words is quick, your own story takes a few rounds. Two make longer explainers with a voice, music and captions, and need about 1 GB of extra downloads once. The styles are named after famous looks but are not made by those companies. No API key needed.",
+    "category": "motion",
+    "tags": ["animation", "generation", "captions"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/artemnovitckii/claude-animation-skills.git ~/skills-src/claude-animation-skills && git -C ~/skills-src/claude-animation-skills checkout e225238a715e && mkdir -p ~/.claude/skills && ln -s ~/skills-src/claude-animation-skills/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "e225238a715e5533c0c8f1579eb159a2b849760a"
   }
 ]
