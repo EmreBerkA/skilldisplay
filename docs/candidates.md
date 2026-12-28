@@ -2587,6 +2587,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: a very strong candidate. A new short scene of our own (a lighthouse at night, a heron at dusk), rendered in Firefox, silent. Do not show the author's films as ours.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `rendering`; no `path`, because the whole repo is needed; dependencies `nodejs`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `765630967e495c3fce8a5e3ce2175bb8069c79da`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder; `npm ci --ignore-scripts`, so its `ffmpeg` and browser downloads never ran, and its edit hook was not active. Signature feature: short films that look printed in a few bright inks. Brief: "A cloud gets a haircut. Down below, the town thinks it is snowing. Make it look like a riso print." Idea: three inks land on the paper one after another; a flamingo with a scissor beak trims a very fluffy client, the locks fall through the sunset, and a child in a red coat gets the first snow. Made from the skill's blank film (`new-riso.mjs`): its paper, inks, dot screens and plate offsets; the drawing and the three moving plates are ours, in a wide frame instead of its square. Its own render and check tools were not used (they expect the square player), and its music part was not needed. Three refine passes: cleaner sunset inks, no pinhole in the cloud, locks that fall behind the barber. Nothing from its example films, recordings or wing outlines was used. No fonts or outside images. Card 12.2 s, 2.57 MB; explainer 18.7 s, 5.77 MB; poster 127 KB. No audio. Source in `tools/preview-frame/sources/riso-window-seat/`.
+- **Deep re-review (2026-12-28):** see #148 (passed).
 
 ### #111 Blueprint: passed (2026-12-28)
 
@@ -3394,3 +3395,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (c) hide it until the author fixes it.
   - In any case, tell the author: one line to remove.
 - **Verdict:** concern, needs Emre. Not malicious. It stays listed for now and `data/items.json` was not changed.
+
+### #148 Riso Window Seat: deep re-review of #110, passed (2026-12-28)
+
+- **Why:** #110 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `765630967e495c3fce8a5e3ce2175bb8069c79da`, the same as in `items.json`.
+- **Files read:** In full: `.claude/settings.json`, the hook, the rules file, `CLAUDE.md`, all three `SKILL.md` files, `package.json`, `browser.mjs`, `ffmpeg.mjs`, `render.mjs`, `new-riso.mjs`, `shoot.mjs`, `still.mjs`, `verify.mjs`, `review.mjs`, `jitter.mjs`, `THIRD_PARTY_NOTICES.md`. In part: README, `package-lock.json` (every package's address, checksum and install script), the sample builders. Searched: `audio.mjs`, all films, prints and studies, the craft documents and the examples files. No hidden Unicode, HTML comments, links or executables.
+- **Hook:** one, after each file edit, only when Claude runs in this folder. It reads the edited file if it is an HTML file under a `films` folder, looks for two mistakes and reports them to the agent. It writes, starts and sends nothing. `settings.json` holds only this hook: no permissions, no MCP server.
+- **Install:** `npm ci` takes 21 packages, all from the npm registry with checksums. One has an install script: `ffmpeg-static` 5.3.0. The npm package matches its checksum, and its script was read: it downloads `ffmpeg` (release `b6.1.1`) from the package's own GitHub page, **without a checksum**. `npm run setup` then takes the Chromium and Firefox builds fixed by `playwright-core` 1.60.0.
+- **Network:** the shared page opener used by all render tools blocks every request that is not local, and a self-test covers this. Only the sample builders and `measure-wings.py` download: from fixed commits on GitHub, from Freesound and from Wikimedia, and only when someone runs them. No telemetry, no uploads.
+- **Large data in the films:** the long text blocks in six films were decoded and their type checked: 189 blocks, all sound files (Ogg or FLAC). No hidden code in them. The films use no storage, tracking or outside addresses; the addresses in them are only source notes.
+- **Processes and files:** `ffmpeg` and Node are started with argument lists. Deletes are limited to the tools' own temporary files, and the generator refuses to overwrite. No `eval`, no reads of credentials.
+- **Points of attention (minor):**
+  - **(1) `ffmpeg` without a checksum**, as above. To avoid it: `npm ci --ignore-scripts` and `FFMPEG=<path>` to an own copy.
+  - **(2) The hook calls `python`.** Where only `python3` exists it cannot run and shows an error after edits; the films still work.
+  - **(3) The README's `npm install`** may take newer versions; our `npm ci` does not.
+- **Agent text:** clean: no hidden steps, no promotion or tracking links, outside pictures only for study. It says clearly what was not looked at or heard.
+- **License:** MIT, commercial use allowed. As in #110, the piano recordings in Window Seat (CC BY 3.0) and the wing outlines in Eclosion (CC BY-SA 4.0) need their credit. The downloaded `ffmpeg` is GPL-3.0, which does not affect the films.
+- **Our install command:** correct. It is pinned to the commit and uses the lock file. It takes the whole repo, because the skills only work inside it; nothing goes into `~/.claude`.
+- **Verdict:** pass. No change to `data/items.json`.
