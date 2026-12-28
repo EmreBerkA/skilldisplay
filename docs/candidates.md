@@ -3003,3 +3003,20 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** close to HyperFrames, Kinetograph and Showtime. Special here: notes drawn on the frame, graphics behind objects in real footage, and only changed scenes are rendered again.
 - **Notes:** for a preview: the note loop: a frame, a circle drawn on it with "slower here", and the changed film. Our own subject, no real logo.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `editing`, `captions`; path `skills`; dependencies `nodejs`, `ffmpeg`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `6e1c55447983fa5e28b507ad3a221f005b8ed493`; install pinned to that commit).
+
+### #130 Code Video Showcase: concern, not listed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #39).
+- **Concern in one line:** it is built to remake one existing film that somebody else made, and it includes frames, measurements and the original prompt of that film.
+- **Commit:** `decd75d0aaaf19f81a50b52d0d02e605178916e0` (moessif/code-video-showcase, 2026-10-28); 606 stars (longlist, not re-checked). Pushed within the last 3 months (61 days). 9 commits since 2026-10-24, one author. Newest tag `v1.1.0`.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md` (in Chinese), 8 reference files, templates in HTML, JavaScript and Python, and 4 scripts. 50 files, 9 MB. Three readable shell scripts are executable; no archives or symlinks.
+- **Files read:** In part: `SKILL.md` (sections 0 to 4), README, `render-segment.mjs` (its local server), `analyze-reference.sh`, `concat-and-encode.sh`, `reference-film-analysis.md`. Searched only: the rest. The frame overview of the film was looked at. No hidden Unicode or HTML comments.
+- **License:** MIT for the author's work.
+- **API key:** none.
+- **Red flags (security):** none found. The render server listens on 127.0.0.1 and stays inside its folder; no uploads or telemetry. Chrome always runs without its sandbox on Mac and Linux.
+- **The concern:**
+  - **(1) One film, remade.** The skill was "reverse-engineered" (README) from a 61-second showcase film with DeepSeek's name in it: the same order, the same eleven styles, the same timing, "copy the structure, replace brand and text". Sheets with frames of that film are in `assets/`. The film is not said to be the author's own, and no permission is mentioned. The starting prompt is by another creator, who is credited by name.
+  - **(2) Narrow.** The output is always this format, and `SKILL.md` and most texts are only in Chinese.
+- **Compared with listed skills:** Animation Styles, Anidoodle, Animate and Cinetic cover many styles in code without copying a film.
+- **Options for Emre:** (a) do not list it (recommended); (b) list it with a clear sentence about where the format comes from.
+- **Verdict:** concern. Not listed.
