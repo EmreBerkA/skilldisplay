@@ -1,0 +1,21 @@
+{
+  "skill": "Animate",
+  "meta": "Claude skill · Motion",
+  "color": "#e2553c",
+  "request": "Tell my whole Monday with one circle. Cut paper, twelve seconds, no speech.",
+  "process": {
+    "files": ["piece.json", "src/scenes.js", "src/bridges.js"],
+    "codeTitle": "src/bridges.js",
+    "code": [
+      "// the circle of one scene becomes the circle of the next",
+      "7:00  alarm clock      9:30  coffee",
+      "7:10  egg yolk        18:30  washing machine",
+      "8:05  bus wheel       23:00  moon",
+      "Tuesday, 7:00.  The alarm clock again."
+    ],
+    "renderTitle": "Build the film as one page",
+    "command": "$ node tools/build.mjs pieces/monday",
+    "done": "style: cut-paper · syntax ok · no external assets"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}

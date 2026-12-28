@@ -1047,7 +1047,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "git clone https://github.com/cth9191/animate.git ~/skills-src/animate && git -C ~/skills-src/animate checkout 7e5eb56feb2d && mkdir -p ~/.claude/skills && cp -R ~/skills-src/animate/plugins/animate/skills/animate ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "7e5eb56feb2dd573f890e1b7b34748af43d58263"
   },
   {

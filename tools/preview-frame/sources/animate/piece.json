@@ -1,0 +1,22 @@
+{
+ "name": "monday",
+ "title": "Monday, told by one circle",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "bpm": 120,
+  "duration": 12.2,
+  "frames": 366
+ },
+ "storyFormat": "F2 morph chain",
+ "style": "cut-paper",
+ "review": {
+  "safe": {
+   "top": 40,
+   "bottom": 40,
+   "right": 60
+  },
+  "refs": {}
+ }
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Monday, told by one circle</title>
+<style>html,body{margin:0;background:#1b1714;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+const FPS = 30, W = 1920, H = 1080, BPM = 120, BEAT = .5, E8 = .25, E16 = .125, DURATION = 12.2, NFRAMES = 366, LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 20, bottom: 30, right: 60 }, HAND = '"Patrick Hand"', CX = 960;
+// one circle, seven scenes: [from, to, scene]
+const T = [0, 1.9, 3.5, 5.2, 6.8, 8.6, 10.4, 12.2];
+const ERA_LIST = [() => alarm('Monday', 0), egg, bus, coffee, wash, moon, () => alarm('Tuesday', 1)].map((f, i) => [T[i], T[i + 1], f]);
+const TITLES = ['alarm clock', 'egg', 'bus wheel', 'coffee', 'washing machine', 'moon', 'alarm clock again'];
+const TIMELINE = { width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE, format: 'morph-chain',
+  shots: TITLES.map((title, i) => ({ id: i + 1, key: 's' + i, era: i, t0: T[i], t1: T[i + 1], title })), cuts: [], morphs: T.slice(1, 7), cues: {},
+  acts: [{ name: 'Monday', role: 'build', t0: 0, t1: 10.4 }, { name: 'Tuesday', role: 'gift', t0: 10.4, t1: 12.2 }], board: TITLES.map((title, i) => ({ t: T[i] + 1, title, sound: '', next: '' })), narration: [] };
+window.TIMELINE = TIMELINE;
