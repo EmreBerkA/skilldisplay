@@ -2252,6 +2252,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: a new creature with many joints, such as a robot mantis or crab, not one of the three examples. Start from our own drawn or described reference, and say so.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `rendering`; path root; dependencies `nodejs`, `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill's part shop and studio at the reviewed commit in a scratch folder, not `~/.claude`; `three` 0.186.1 as pinned, installed with `--ignore-scripts`. Signature feature: a robot creature, built in code, that takes itself apart on camera and closes again. Brief: "Build a robot dachshund and take it apart on camera. I want to see what is in the middle." Idea: opened up, a dachshund just gets longer ("Middle. More middle."), and in its belly is a sock, missing since March; the dog keeps it. The body is our own, none of the three examples. The reference was our own description, not a picture, and there was no one to approve the still first, as the skill asks. Its page with buttons, its green look and its sound were not used. Three refine passes: plates that really show the works, a sock that no longer flies through a plate, no stray guide dots. No graphics card, no outside images; font Inter (OFL). Card 12.2 s, 2.07 MB; explainer 18.5 s, 5.72 MB; poster 109 KB. No audio. Source in `tools/preview-frame/sources/cutaway/`.
+- **Deep re-review (2026-12-29):** see #155, passed.
 
 ### #95 Rossark Motion: passed (2026-12-28)
 
@@ -3540,4 +3541,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) The apartment example comes from a sales brochure.** Its walls were traced from a real developer's floor plan. The plan picture is not included, only the numbers. Do not show that house as your own design.
   - **(2) Downloaded material lists can get lost (new).** The apartment's downloader rewrites `assets.json` instead of adding to it, so a villa or courtyard fetched earlier has to be fetched again. A nuisance, not a danger.
   - **(3) Python packages** (`pillow`, `opencv-python`, `numpy`, `requests`) have no fixed versions; the agent installs them.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #155 Cutaway: deep re-review of #94, passed (2026-12-29)
+
+- **Why:** #94 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a`, the same as in `items.json`.
+- **Files read:** In full or nearly in full: `SKILL.md`, the four guides in `docs/`, `package.json`, `paths.mjs`, `build.mjs`, `capture.mjs`, `sheet.mjs`. In part: `beats.py` (its child process), `runtime.js` (settings from the page address), `probe_warm.mjs`. Searched (network, web addresses, processes, eval, deletes, credentials, agent-directed text): the kit, the three example objects and all sound files. The lock file was checked by script. No hidden Unicode, HTML comments, long lines, archives, programs or links.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP config, settings file or CI. The package has no install scripts of its own.
+- **Install:** five npm packages with exact versions; the lock file lists 33 packages, all from the npm registry with checksums. Only `esbuild` and `fsevents` have install scripts (both well known). `npm audit`: no known problems today. `npx playwright install chromium` uses the version from the lock file and downloads the browser that belongs to it.
+- **Network:** none in the skill's code: not one web address in the scripts, kit or examples. Finished pages are one offline file. No telemetry (the word means the invented meters on screen).
+- **Processes:** `ffmpeg`, `ffprobe`, Python and headless Chromium, all with argument lists; Chromium keeps its sandbox and opens only local files.
+- **Hidden code:** none. The finished page reads optional settings from its own address (`?config=`), as data only, not as code.
+- **Agent text:** clean: stop after round 2 and wait for the user's yes, never report an object as done without looking. No promotion or tracking links.
+- **License:** MIT, sounds CC0. Commercial use is fine. The build removes licence comments from the finished page (`build.mjs`, `legalComments: 'none'`), so someone who publishes such a page should name three.js (MIT) and the two OFL fonts somewhere.
+- **Our install command:** correct: pinned to the commit, `npm ci` with the lock file. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) `sheet.mjs --name` is not checked (new).** The tool empties the folder `<video>_sheets/<name>` before it writes (`sheet.mjs:85`). A name such as `../..` would empty a folder outside it. Only the person or agent running the command chooses that name; the normal commands do not set it.
+  - **(2) Cue sheets and objects are code**, as in #94: do not build a stranger's object folder.
+  - **(3) It uses many tokens**, as in #94.
 - **Verdict:** pass. No change to `data/items.json`.
