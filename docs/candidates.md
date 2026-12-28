@@ -3355,6 +3355,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: a code design, for example the walk through a 3D gallery, with an invented and slightly odd shop. Do not use the company's own films.
 - **Verdict:** pass for the two skills. Added to `data/items.json` (motion; tags `web`, `animation`, `generation`; path `plugins/motionsites-web-builder/skills`; dependencies `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4640d533afb890373df94e8e8f7f39c62174ecd7`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the two listed skills at the reviewed commit in a scratch folder, not `~/.claude`; built with `walk-in` from its Ghost Gallery design (a real 3D room, no film needed). Signature feature: a website you walk into by scrolling. Brief: "My dad throws nothing away. Turn his garage into a museum website. Visitors walk in by scrolling." Idea: the garage door rolls up on a marble hall much bigger than the garage, with a cable that fits nothing, a chair with three legs, forty-two jars without lids and a box of boxes; the button says "Take one home. Please." The page is real and works with a mouse wheel; the film scrolls that page. None of the company's pictures, films or live examples were opened. The button opens an e-mail to a placeholder address. three.js 0.160.0 from npm, surfaces from Poly Haven (CC0). Refine passes: a night sky in front of the hall, whiter marble, glass that reads as glass, captions clear of the pieces, then stops at each piece and real motion blur in between (the first explainer was far over the size limit).
+- **Deep re-review (2026-12-29):** see #180, passed. It corrects point 1: `walk-in` always copies its scroll engine from the company's newest pages.
 
 ### #145 Answer me with HTML: passed (2026-12-28)
 
@@ -4035,3 +4036,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(2) It reads saved memory about animation** to find the user's own rules. This stays local.
   - **(3) The demo character looks close to a known brand's style** (see #95, point 1). Our preview must not use it.
 - **Verdict:** pass. No change to `data/items.json`.
+
+### #180 Walk-In & Scroll Websites: deep re-review of #144, passed, two of three skills (2026-12-29)
+
+- **Why:** #144 was a quick review. This one is a targeted risk scan of every place trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `4640d533afb890373df94e8e8f7f39c62174ecd7`, the same as in `items.json`.
+- **Files read:** In full: `SKILL.md` of both listed skills, `scrub.js`, both `media.md`, `scrub.md`, `plugin.json`. In part: `craft.md`, `LICENSE`. Searched only: the 17 design prompts. The third skill, which our command leaves out, was only covered by the general scan.
+- **Runs automatically:** nothing. No hooks, MCP server, settings or install script.
+- **Install and packages:** none.
+- **Outside code: this is the main point, and it corrects #144.** #144 said `walk-in` looks at the company's finished pages "when a prompt leaves a doubt". In fact it always tells the agent to **copy the scroll engine** from there: `walk-in/SKILL.md:52` and `walk-in/references/scrub.md:3`, from `raw.githubusercontent.com/Motionsites-AI/<reference>/main/index.html` (`SKILL.md:39`). That is the newest version, not part of any reviewed commit, so it can change later.
+  - **What is there today:** all seven pages were fetched and searched. They hold plain page code: no hidden text, no instructions to an agent, no eval, cookies, storage, forms or data sending. They load only `mp4box` 0.5.2, `lenis` 1.1.13 and three.js from unpkg or jsDelivr. Commits seen: barbershop `1453e922a260`, gym `5dfeeb98fbf4`, alpine `7283a400bfe7`, tea house `527fb53b3a0a`, ghost gallery `80219801b83e`, bakery `4aadc87bd9a5`, climbing gym `1922eca48237`.
+  - **Why this still passes:** same company, same MIT licence, the code runs only in the finished web page in a browser, not on the user's computer, and today it is clean. `cinematic-scroll-websites` does not do this: its engine `scrub.js` is in the reviewed folder.
+- **Network:** otherwise only stand-in films and pictures from the company's GitHub pages, fonts, and the libraries above. `scrub.js:14` loads `mp4box` 0.5.2 with an exact version but no checksum. No telemetry or uploads in the two skills.
+- **Processes and files:** the agent uses `ffmpeg`, `curl` and a local test server. No scripts of its own to run, no eval, binary, archive, symlink or hidden Unicode.
+- **Agent text:** clean: asks before it spends video credits, never invents facts about a real business, never shows a false booking.
+- **License:** MIT for the two listed skills and their prompts (`LICENSE`, point 1).
+- **Our install command:** correct: pinned to the commit, and copies only the two listed skills. It uses the short commit number (see #151, point 6). The pin does not cover the seven outside pages.
+- **Points of attention (minor):**
+  - **(1) The unpinned engine** (above). Worth checking again in any later re-review.
+  - **(2) A badge with a tracking link.** The outside climbing gym page ends with "Made with MotionSites" and a link with tracking marks. It is marked as removable, but it could end up in the user's site if the agent copies the whole page.
+  - **(3) Open test server.** `python3 -m http.server 8000` (`walk-in/SKILL.md:68`) can be reached by others on the same network while it runs. It shows only the website folder.
+- **Verdict:** pass for the two skills. No change to `data/items.json`.
