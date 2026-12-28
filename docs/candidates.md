@@ -3364,6 +3364,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: the comic or manga look with a funny everyday question, for example why toast lands on the buttered side. Not a network diagram.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `web`, `animation`; path `skills/answer-me-with-html`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `0cb929d89232ab64a70c96620410f026a43b087a`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`; update check off, nothing downloaded from the skill's website (the comic look was copied by hand from the repo's own `marketplace/themes/comic.json`). Signature feature: a question comes back as one page of pictures. Brief: "Why does toast always land butter side down? Show me. As a comic, please." Idea: the same slice falls through the comic panel by panel; a kitchen table only gives it half a turn, so the cure is a 3 m table, and the dog is disappointed. The skill made the page (layout, comic look, chart, buttons); the four drawings are ours, put in as `svg` blocks and moved by CSS, and the source README says so. Facts checked: about 62 % of 21,000 school drops landed butter down (R. Matthews). Three refine passes: from five loose panels to a four-panel strip with a tall fourth panel, one toast that falls on from panel to panel, faces and captions in front of each other in the right order.
+- **Deep re-review (2026-12-29):** see #164, passed (program rebuilt from source, identical).
 
 ### #146 Showtime: deep re-review of #120, passed (2026-12-28)
 
@@ -3719,4 +3720,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(2) Picture filter switched off** (`kie.mjs:157`, `nsfw_checker: false`), as in #96.
   - **(3) Reads the nearest `.env`** in up to eight folders, working folder included, and takes only the `KIE_AI_API_KEY` line.
   - **(4) `npm i playwright-core`** has no fixed version.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #164 Answer me with HTML: deep re-review of #145, passed (2026-12-29)
+
+- **Why:** #145 was a quick review, and the bundled program was not checked against its source. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was run.
+- **Commit:** `0cb929d89232ab64a70c96620410f026a43b087a`, the same as in `items.json`.
+- **Bundled program, rebuilt (the main new result):** `am.mjs` (1.3 MB) is the only program that is installed. It was rebuilt here from `src/` with a build script of our own, `esbuild` 0.28.2 and the packages from the lock file. The result is **identical, byte for byte**. The texts packed inside it (styles and page scripts) were compared line by line with the source files: every line is there, apart from the version number, fonts and small drawn icons. So there is no hidden code.
+- **Files read:** In full or nearly in full: `update.js`, `themes/catalog.js`, `csp.js`, `sys.js`, `inline-assets.mjs`, `build.mjs`, `settings.md`, both command files, the plugin files. Large parts: `SKILL.md` (sections 0 to 4, long lines cut), `serve.js`, `video/tts.js`, `chrome.js`, `codebase.md`. In part: `raw-html.js`, `images.js`, `refs.js`. Searched: the rest of `src/`. The three invisible characters found are in the project's own tests, not in the installed folder.
+- **Runs automatically:** no hooks, monitors or MCP server. When a page is made, the program starts one background check a day (next point).
+- **Network:** at most once a day it reads two small files from the project's GitHub page: the version and up to three lines of news. It sends nothing about the user and installs nothing. Only a plain version number reaches the agent; the news is shown on the page only. Extra looks come from the project's website over `https` with a checksum, only on request. No telemetry. ElevenLabs gets the spoken text of a video if `ELEVENLABS_API_KEY` is set.
+- **Pages are locked down:** each page carries a rule that allows only its own scripts and no outside pictures, fonts or connections. Text from a draft cannot run as code or send data out.
+- **Local server:** optional and started only by the user. 127.0.0.1, a secret in every link, other host names refused. `--lan` and Tailscale must be chosen and come with a warning.
+- **Packages:** 33 in the lock file, all from the npm registry with checksums; `npm audit`: no known problems. Users install none of them.
+- **Agent text:** never update or clean up without a yes, ask before installing Node.js, never start the server itself, warn before sharing a page that quotes private code. Files outside the current folder are refused as code quotes.
+- **License:** MIT, included parts named; font Bangers OFL. Commercial use is fine.
+- **Our install command:** correct: pinned to the commit, copies only the skill folder. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) It uses itself without being asked**, as in #145: "proactively and liberally". Our text says so.
+  - **(2) The update offer leaves our reviewed version (new).** When a new version is out, the agent asks whether to run `npx skills update … -y`. A yes takes the newest, unreviewed version. `am config set update_check false` stops the question.
+  - **(3) Voice for videos (new).** With an ElevenLabs key in the environment, video narration uses it by default, and it costs credits. `am config set voice system` keeps the voice on the computer.
 - **Verdict:** pass. No change to `data/items.json`.
