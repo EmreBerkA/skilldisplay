@@ -1,0 +1,21 @@
+{
+  "skill": "Interface Skills",
+  "meta": "Claude skill · Design",
+  "color": "#e4472b",
+  "request": "Our microwave has 24 buttons and everyone only presses +30 seconds. Show me three versions of the panel.",
+  "process": {
+    "files": ["film.html"],
+    "codeTitle": "Three versions, one question: what do you decide?",
+    "code": [
+      "time      a dial. You decide how long.",
+      "food      four words. You decide what it is.",
+      "nothing   one button. You decide nothing.",
+      "",
+      "Reply `keep <name>` to use that version."
+    ],
+    "renderTitle": "Flip through them on the real page",
+    "command": "?__variant=time   ?__variant=food   ?__variant=nothing",
+    "done": "3 versions open, no errors on the page"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}

@@ -1,0 +1,110 @@
+<!doctype html><meta charset=utf-8><title>Microwave</title>
+<style>
+@font-face{font-family:B;src:url(fonts/b.woff2);font-weight:200 800}
+@font-face{font-family:I;src:url(fonts/i.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#6f8f84;font-family:B}
+#cam{position:absolute;inset:0;transform-origin:0 0}
+#room{position:absolute;left:-400px;top:-300px;width:2800px;height:1750px}
+#body{position:absolute;left:250px;top:150px;width:1420px;height:740px;border-radius:46px;background:linear-gradient(#f4ead7,#e9dcc4 70%,#dccdb2);box-shadow:inset 0 3px 0 #fffaf0,inset 0 -8px 0 #c9b898}
+#win{position:absolute;left:44px;top:44px;width:880px;height:652px;border-radius:30px;background:#221d1a;box-shadow:0 0 0 5px #cdbd9f,inset 0 0 0 14px #15110f;overflow:hidden}
+#panel{position:absolute;left:968px;top:44px;width:408px;height:652px}
+.v{position:absolute;inset:0;border:0;padding:0;color:#2b231d}
+.disp{position:absolute;left:0;top:0;width:408px;height:104px;border-radius:20px;background:#221d1a;color:#ffb35c;display:flex;align-items:center;justify-content:center;font-weight:500;font-variant-numeric:tabular-nums;text-align:center;line-height:1.02}
+button{font-family:B;border:0;color:#2b231d}
+.k{position:absolute;border-radius:9px;background:#f9f1e1;box-shadow:0 0 0 1.5px #c5b494,0 3px 0 #c5b494;font-size:14.5px;font-weight:600;line-height:1.05;display:flex;align-items:center;justify-content:center;text-align:center}
+.row{position:absolute;left:0;width:408px;height:122px;display:flex;align-items:center;font-size:58px;font-weight:600;letter-spacing:-1.6px;border-top:2.5px solid #2b231d;background:none;padding:0 0 0 2px}
+#big{position:absolute;left:14px;top:192px;width:380px;height:380px;border-radius:50%;background:#e4472b;color:#fff6e8;font-size:150px;font-weight:700;letter-spacing:-8px;display:flex;align-items:center;justify-content:center}
+#pick{position:absolute;left:84px;top:372px;width:388px;padding:12px;border-radius:26px;background:rgb(20 20 20/.92);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.12);font:500 36px/1 I;color:#fff}
+#pick span{display:block;padding:14px 20px 16px;color:rgb(255 255 255/.6);font-weight:400;font-size:29px}
+#pick button{display:block;width:100%;text-align:left;font:400 38px/1 I;padding:19px 20px;border-radius:15px;background:none;color:rgb(255 255 255/.66);margin-bottom:3px}
+#pick button[aria-pressed=true]{background:rgb(255 255 255/.16);color:#fff;font-weight:560}
+#cap{position:absolute;left:84px;top:96px;width:560px;font-size:84px;line-height:.94;font-weight:650;letter-spacing:-3px;color:#fff6e8}
+#say{position:absolute;left:84px;top:790px;font:500 38px/1 I;color:#fff;padding:24px 28px;border-radius:22px 22px 22px 6px;background:#e4472b}
+#hand{overflow:visible;position:absolute;left:0;top:0;width:900px;height:900px;transform-origin:0 0}
+</style>
+<div id=cam>
+<svg id=room viewBox="-400 -300 2800 1750"></svg>
+<div id=body><div id=win><svg id=in width=880 height=652 viewBox="0 0 880 652"></svg></div><div id=panel>
+<div class=v id=v0><div class=disp style="font-size:66px" id=clock>12:00</div></div>
+<div class=v id=v1><div class=disp style="font-size:76px" id=d1></div><svg id=dial style="position:absolute;left:0;top:176px" width=408 height=440 viewBox="0 0 408 440"></svg></div>
+<div class=v id=v2><div class=disp style="font-size:66px" id=d2></div></div>
+<div class=v id=v3><div class=disp id=d3></div><button id=big>+30</button></div>
+</div></div>
+<svg id=hand viewBox="0 0 900 900"><defs><linearGradient id=sk x1=0 x2=1 y1=0 y2=1><stop offset=0 stop-color="#c98a62"/><stop offset=1 stop-color="#a9683f"/></linearGradient></defs>
+<path d="M-42 6 C-52 -34 -4 -58 32 -30 L330 236 C420 208 560 250 640 350 L900 640 L640 900 L352 640 C250 560 214 440 236 330 Z" fill="url(#sk)"/>
+<path d="M-30 -2 C-38 -30 -4 -45 21 -24 L52 5 C60 15 30 48 18 40 L-16 18 C-24 12 -28 6 -30 -2Z" fill="#f0c4a4"/>
+<path d="M322 240 C372 290 372 330 330 372 M352 640 C300 560 300 500 330 460" stroke="#8b5230" stroke-width=7 fill=none stroke-linecap=round />
+<path d="M330 372 C300 350 262 340 236 330" stroke="#8b5230" stroke-width=7 fill=none stroke-linecap=round />
+<path d="M560 560 L760 360 L1100 700 L900 1000Z" fill="#23395b"/><path d="M556 566 L766 356 L800 390 L590 600Z" fill="#fff6e8"/></svg>
+</div>
+<div id=cap>Three versions,<br>one panel.</div>
+<nav id=pick aria-label=Variants><span>You decide</span><button>The time</button><button>The food</button><button>Nothing</button></nav>
+<div id=say>keep Nothing</div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(f,a,b)=>{let x=cl((f-a)/(b-a));return x*x*(3-2*x)},eo=(f,a,b)=>1-Math.pow(1-cl((f-a)/(b-a)),3),mix=(a,b,t)=>a+(b-a)*t;
+// room: tiles, worktop
+{let s='<rect x=-400 y=-300 width=2800 height=1750 fill="#5d7d72"/>';for(let r=-3;r<9;r++)for(let c=-4;c<18;c++){const x=c*150+(r&1?75:0),y=r*100+40,h=Math.abs(Math.sin(r*12.98+c*78.2)*43758.5)%1;s+=`<rect x=${x} y=${y} width=143 height=93 rx=5 fill="hsl(${157+h*5} ${15+h*3}% ${47+h*4.5}%)"/><rect x=${x+5} y=${y+4} width=133 height=3 rx=1.5 fill="#fff" opacity=.13 />`}
+s+='<rect x=-400 y=912 width=2800 height=600 fill="#b98a5b"/><rect x=-400 y=912 width=2800 height=12 fill="#d5a878"/>';for(let i=0;i<46;i++){const y=940+i*11.5,h=Math.abs(Math.sin(i*91.7)*4758.5)%1;s+=`<path d="M-400 ${y} C ${200+h*400} ${y+h*14-7} ${1000+h*300} ${y-h*12+6} 2400 ${y+h*6}" stroke="#8d6238" stroke-width=${1+h*2} opacity=${.12+h*.22} fill=none />`}
+s+='<ellipse cx=960 cy=936 rx=760 ry=22 fill="#4a2f18" opacity=.42 /><rect x=330 y=880 width=90 height=40 rx=8 fill="#3b332c"/><rect x=1500 y=880 width=90 height=40 rx=8 fill="#3b332c"/>';$('room').innerHTML=s}
+// today's 24 buttons
+const L='Popcorn|Potato|Pizza|Fish|Soup|Rice|Porridge|Beverage|Defrost|Defrost by weight|Defrost by time|Sensor reheat|Power level|Timer|Clock|Memory|Keep warm|Child lock|Turntable|Eco|Auto cook|Stop|Start|+30 sec'.split('|');
+L.forEach((t,i)=>{const e=document.createElement('button');e.className='k';e.textContent=t;e.style.cssText=`left:${i%4*104}px;top:${124+Math.floor(i/4)*89}px;width:96px;height:79px`;if(i==23){e.id='p30';e.style.background='radial-gradient(#d9c39a 10%,#ecdfc4 62%,#f9f1e1)';e.style.color='#2b231d88'}$('v0').append(e)});
+['Soup','Leftovers','Popcorn','No idea'].forEach((t,i)=>{const e=document.createElement('button');e.className='row';e.style.top=134+i*130+'px';e.innerHTML=t;$('v2').append(e)});
+const rows=[...document.querySelectorAll('.row')],pb=[...document.querySelectorAll('#pick button')];
+// lasagne on the turntable: a layered block, projected
+function food(a,lit,hot){const cx=440,cy=486,k=.3,P=(x,y,z)=>{const c=Math.cos(a),s=Math.sin(a),X=x*c-z*s,Z=x*s+z*c;return[cx+X,cy-y+Z*k,Z]};
+const w=176,d=112,b=(n)=>lit?n:n;let s='';
+s+=`<defs><radialGradient id=g cx=.5 cy=.32 r=.8><stop offset=0 stop-color="${mixc('#3a312a','#ffd58a',lit)}"/><stop offset=1 stop-color="${mixc('#1d1815','#a8662c',lit)}"/></radialGradient></defs><rect width=880 height=652 fill="url(#g)"/>`;
+s+=`<path d="M120 100H760V400H120Z M0 0L120 100M880 0L760 100M120 400L0 560M760 400L880 560" fill="none" stroke="${mixc('#4a3f36','#8a5324',lit)}" stroke-width=4 opacity=.55 />`;
+s+=`<ellipse cx=440 cy=524 rx=330 ry=98 fill="#000" opacity=.25 /><ellipse cx=440 cy=508 rx=322 ry=94 fill="${mixc('#5a5650','#f6e4bd',lit)}" opacity=.5 stroke="${mixc('#8d877d','#fff3d6',lit)}" stroke-width=4 />`;
+for(let i=0;i<12;i++){const t=a+i*Math.PI/6;s+=`<path d="M${440+Math.cos(t)*286} ${508+Math.sin(t)*83}L${440+Math.cos(t)*312} ${508+Math.sin(t)*91}" stroke="${mixc('#8d877d','#fff3d6',lit)}" stroke-width=4 opacity=.8 />`}
+s+=`<ellipse cx=440 cy=498 rx=256 ry=76 fill="${mixc('#8f8a80','#fffaf0',lit)}"/><ellipse cx=440 cy=494 rx=206 ry=58 fill="${mixc('#7d786f','#efe3cb',lit)}"/>`;
+const co=[[-w,-d],[w,-d],[w,d],[-w,d]],lay=[['#b4381f',26],['#f2cf86',15],['#a8301b',28],['#f2cf86',15],['#b4381f',26],['#f2cf86',15],['#c4502a',14]];
+const faces=co.map((p,i)=>{const q=co[(i+1)%4],m=P((p[0]+q[0])/2,0,(p[1]+q[1])/2);return{p,q,z:m[2],i}}).filter(o=>o.z>0).sort((x,y)=>x.z-y.z);
+const H=lay.reduce((n,l)=>n+l[1],0);
+for(const o of faces){let y=0;const sh=(o.i%2?.86:1);lay.forEach(([c,h],j)=>{const seg=10,top=[],bot=[];for(let n=0;n<=seg;n++){const u=n/seg,x=mix(o.p[0],o.q[0],u),z=mix(o.p[1],o.q[1],u),w1=j?Math.sin(u*9+j*2+o.i)*3:0,w2=Math.sin(u*9+(j+1)*2+o.i)*3;bot.push(P(x,y+w1,z).slice(0,2));top.unshift(P(x,y+h+w2,z).slice(0,2))}
+s+=`<path d="M${bot.concat(top).map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="${mixc(mixc('#241c18',c,.42*sh),mixc('#5a2410',c,sh),lit)}"/>`;y+=h})}
+const tp=[];for(let e=0;e<4;e++)for(let n=0;n<8;n++){const u=n/8,p=co[e],q=co[(e+1)%4];const r=1.03+.03*Math.sin(n*2.3+e*3);tp.push(P(mix(p[0],q[0],u)*r,H+4,mix(p[1],q[1],u)*r).slice(0,2))}
+s+=`<path d="M${tp.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="${mixc('#77603a','#f7c75e',lit)}" stroke="${mixc('#77603a','#f7c75e',lit)}" stroke-width=16 stroke-linejoin=round />`;
+for(let i=0;i<17;i++){const h=n=>Math.abs(Math.sin(i*n)*4375.5)%1,q=P((h(12.9)-.5)*w*1.7,H+6,(h(78.2)-.5)*d*1.7);s+=`<ellipse cx=${q[0]} cy=${q[1]} rx=${9+h(3.3)*17} ry=${4+h(3.3)*6} fill="${mixc('#5b4122',h(5)>.5?'#d98a2e':'#e8a63f',lit)}"/>`}
+for(const o of faces)for(let n=0;n<3;n++){const u=.2+n*.3,x=mix(o.p[0],o.q[0],u),z=mix(o.p[1],o.q[1],u),h=22+((n*37+o.i*23)%30),t=P(x,H+4,z),b=P(x,H-h,z);s+=`<path d="M${t[0]} ${t[1]}L${b[0]} ${b[1]}" stroke="${mixc('#77603a','#f7c75e',lit)}" stroke-width=20 stroke-linecap=round />`}
+if(hot>0)for(let i=0;i<3;i++){const x=350+i*90,o=hot*.55;s+=`<path d="M${x} 300 C ${x-40} 250 ${x+44} 215 ${x+Math.sin(F*.09+i)*16} 150" stroke="#fff6e8" stroke-width=13 stroke-linecap=round fill=none opacity=${o} />`}
+// door mesh and reflection
+s+='<defs><pattern id=m width=11 height=11 patternUnits=userSpaceOnUse><circle cx=5.5 cy=5.5 r=2.1 fill="#0c0908" opacity=.5 /></pattern></defs><rect width=880 height=652 fill="url(#m)"/><path d="M80 652L420 0H560L220 652Z" fill="#fff" opacity=.05 /><path d="M270 652L610 0H650L310 652Z" fill="#fff" opacity=.05 /><rect x=7 y=7 width=866 height=638 rx=24 fill=none stroke="#15110f" stroke-width=22 />';$('in').innerHTML=s}
+function mixc(a,b,t){const p=h=>h[0]=='#'?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):h.match(/\d+/g).map(Number),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(mix(v,y[i],cl(t))).toString(16).padStart(2,'0')).join('')}
+const mm=s=>Math.floor(s/60)+':'+String(Math.round(s)%60).padStart(2,'0');
+function dial(sec){let s='';const a0=-Math.PI*1.25,sp=Math.PI*1.5,C=[204,212];for(let i=0;i<=30;i++){const a=a0+sp*i/30,on=i*10<=sec,r=i%6?178:172;s+=`<path d="M${C[0]+Math.cos(a)*r} ${C[1]+Math.sin(a)*r}L${C[0]+Math.cos(a)*200} ${C[1]+Math.sin(a)*200}" stroke="${on?'#e4472b':'#bba987'}" stroke-width=${on?8:5} stroke-linecap=round />`}
+const a=a0+sp*sec/300;s+=`<circle cx=204 cy=222 r=148 fill="#a8956f" opacity=.55 /><circle cx=204 cy=212 r=148 fill="#2b231d"/><circle cx=204 cy=210 r=128 fill="#3b312a"/><path d="M${204+Math.cos(a)*62} ${212+Math.sin(a)*62}L${204+Math.cos(a)*118} ${212+Math.sin(a)*118}" stroke="#fff6e8" stroke-width=16 stroke-linecap=round /><text x=72 y=430 text-anchor=middle font-size=32 font-weight=600 fill="#2b231d" font-family=B>0</text><text x=336 y=430 text-anchor=middle font-size=32 font-weight=600 fill="#2b231d" font-family=B>5 min</text>`;$('dial').innerHTML=s}
+const PR=[272,284,296];let F=0;
+window.frameAt=f=>{F=f;
+ const z=ss(f,30,66)*(1-ss(f,238,266));const sc=mix(1,1.42,z),tx=mix(0,-770,z),ty=mix(0,-186,z);$('cam').style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
+ const v=f<78?0:f<138?1:f<200?2:3;for(let i=0;i<4;i++)$('v'+i).style.display=i==v?'block':'none';
+ const pk=eo(f,60,70)*(1-eo(f,240,248));$('pick').style.opacity=$('cap').style.opacity=pk;$('pick').style.translate=$('cap').style.translate=`${(1-eo(f,60,72))*-24}px 0`;
+ pb.forEach((b,i)=>b.setAttribute('aria-pressed',i==v-1));
+ $('say').style.opacity=eo(f,218,224)*(1-eo(f,240,248));$('say').textContent='keep Nothing'.slice(0,Math.ceil(cl((f-218)/12)*12))||'k';
+ $('clock').textContent=f<41?'12:00':'0:30';
+ // variant 1
+ const sec=Math.round(ss(f,86,120)*150/5)*5;$('d1').textContent=mm(sec);dial(sec);
+ // variant 2
+ const r=f<150?-1:f<162?0:f<174?1:3;rows.forEach((e,i)=>{e.style.color=i==r?'#e4472b':'#2b231d';e.style.paddingLeft=i==r?'16px':'2px'});$('d2').textContent=['','3:00','2:30','','1:30, stir'][r+1]||'What is it?';$('d2').style.fontSize=r<0?'54px':'66px';
+ // variant 3 and the cook
+ let n=PR.filter(p=>f>=p).length,t=n*30;if(f>=302)t=Math.max(0,90*(1-(f-302)/20));const run=f>=PR[0]&&f<322,done=f>=322;
+ $('d3').style.fontSize=done?'44px':'76px';$('d3').innerHTML=done?'Still cold<br>in the middle.':f<200||!n?'0:00':mm(Math.ceil(t));
+ const hit=PR.concat([362]).reduce((m,p)=>Math.max(m,cl(1-Math.abs(f-p-1)/4)),0);$('big').style.transform=`translateY(${hit*9}px) scale(${1-.03*hit})`;$('big').style.boxShadow=`0 ${14-hit*9}px 0 #9d2a15, 0 0 0 6px #cdbd9f`;
+ const h0=[84,175,262][0];
+ // the light, the plate
+ const lit=run?1:done?1-.55*ss(f,322,330):.12;const a=.55+(f>=PR[0]?ss(f,PR[0],PR[0]+20)*0+cl(f-PR[0],0,50)*.052:0);food(a,lit,ss(f,316,332));
+ // the finger
+ const T={p30:[250+968+3*104+52,150+44+124+5*89+48],big:[250+968+204,150+44+430]};let x,y;
+ const W=[[0,1500,980],[10,1290,420],[18,1395,505],[26,1300,600],[36,...T.p30],[44,...T.p30],[56,1760,1150]],W2=[[252,1760,1150],[270,...T.big],[300,...T.big],[312,1700,1100],[348,1700,1100],[361,...T.big],[400,...T.big]];
+ const q=f<150?W:W2;let i=0;while(i<q.length-2&&f>q[i+1][0])i++;const u=ss(f,q[i][0],q[i+1][0]);x=mix(q[i][1],q[i+1][1],u);y=mix(q[i][2],q[i+1][2],u);
+ const lift=1-Math.max(hit,cl(1-Math.abs(f-40)/4));$('p30').style.transform=`translateY(${cl(1-Math.abs(f-41)/4)*3}px)`;
+ $('hand').style.transform=`translate(${x+lift*16}px,${y+lift*20}px) scale(.62)`;$('hand').style.display=f>=62&&f<252?'none':'block';
+};
+document.fonts.load('600 20px B').then(()=>document.fonts.load('500 20px I')).then(()=>{frameAt(0);window.ready=1;
+ // the page as the skill hands it over: ?__variant=time|food|nothing, arrow keys to flip, H to hide the picker
+ const N=['time','food','nothing'],A=[120,190,216];let c=N.indexOf(new URLSearchParams(location.search).get('__variant'));if(c<0)return;
+ const go=i=>{c=(i+3)%3;history.replaceState(null,'','?__variant='+N[c]);frameAt(A[c])};go(c);pb.forEach((b,i)=>b.onclick=()=>go(i));
+ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(/Down|Right/.test(e.key))go(c+1);if(/Up|Left/.test(e.key))go(c-1);if(e.key=='h')$('pick').hidden=!$('pick').hidden})});
+</script>

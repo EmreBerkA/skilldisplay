@@ -1164,7 +1164,7 @@
     "requiresApiKey": false,
     "dependencies": [],
     "installCommand": "git clone https://github.com/jakubkrehel/skills.git ~/skills-src/jakubkrehel-skills && git -C ~/skills-src/jakubkrehel-skills checkout 0c1a63218beb && mkdir -p ~/.claude/skills && cp -R ~/skills-src/jakubkrehel-skills/skills/* ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "0c1a63218beb7600046ab5e8b5bd6b6518468a36"
   },
   {
