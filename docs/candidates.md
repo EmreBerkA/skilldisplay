@@ -4085,7 +4085,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - AGPL-3.0 for the project.
   - **"Proprietary, all rights reserved"** for `project/packages/html-deck-to-pptx` (the export engine): use only inside this skill, no changes, no reverse engineering, no reuse. The README says so too. It comes only as two minified files (`dist/editable.min.mjs` 126 KB, `dist/screenshot.min.mjs` 20 KB); its `src/` files only point to them.
   - The animated backgrounds use the Unicorn Studio player (`assets/vendor/unicornstudio.umd.js`, minified) and four scenes named "(Remix)". The READMEs name no source or licence for them.
-- **Install and packages:** the first run installs npm packages by itself (`render_goal_deck.sh:36`) with `npm install`, not `npm ci`; the lock file has checksums for all 62. It also downloads a headless Chromium without asking. If npm's own server cannot be reached, it switches to the Chinese mirror npmmirror. `npm audit`: `image-size` (high, through `pptxgenjs`) and `esbuild` (low).
+- **Install and packages:** the first run installs npm packages by itself (`render_goal_deck.sh:33`) with `npm install`, not `npm ci`; the lock file has checksums for all 62. It also downloads a headless Chromium without asking. If npm's own server cannot be reached, it switches to the Chinese mirror npmmirror. `npm audit`: `image-size` (high, through `pptxgenjs`) and `esbuild` (low).
 - **Network:** at the end of every request it asks npmmirror, npm or GitHub for the newest version number, and adds an update notice to the answer when there is one (`check_latest_version.mjs`). It sends no user data. The "telemetry" file is only a local log next to the deck.
 - **Processes and files:** a preview server stays running in the background after the job, on 127.0.0.1 by default; the export address refuses requests from other sites. Opening it to the home network must be chosen. Chrome and `openssl` start with argument lists.
 - **Agent text:** otherwise clean. The page's editor shows links to the author's social media accounts.
@@ -4093,4 +4093,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Options for Emre:**
   - (a) do not list it (recommended);
   - (b) list it with a clear sentence that the export part is closed and may not be changed, after asking the author where the four backgrounds come from.
+- **Verdict:** concern. Not listed; waiting for Emre.
+
+### #183 Guizang Social Card: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #98). Same author as the listed Guizang PPT (#87, #168) and as Guizang Product Video (#140, not listed).
+- **Concern in one line:** the code is clean, but the skill tells the agent to take pictures from the web first and ask about the rights afterwards, and the author's price list names a fee for platforms that list the skill.
+- **Commit:** `64d02d435fb092d3b403455a875e842fc8f29b8b` (op7418/guizang-social-card-skill, 2026-10-30); 8.4k stars (longlist, not re-checked). Pushed within the last 3 months (60 days).
+- **Folder:** the repo root is the Agent Skill: `SKILL.md` (English), two card templates, 17 reference files, small scripts. 50 files, 2.5 MB. No executables, archives or symlinks.
+- **Files read:** In full: `COMMERCIAL_LICENSING.md`, `package.json`, `render.mjs`. In part: `SKILL.md` (scope, building, pictures, delivery), `gz-fonts.mjs` (downloads and font list). Searched only: the other scripts, templates and references. Nothing was installed or run.
+- **License:** AGPL-3.0, commercial use allowed (`package.json` says ISC by mistake). See (2).
+- **Install and packages:** `npm install` for Playwright and `subset-font`; lock file with checksums, `npm audit` finds nothing. The optional Live Photo step uses `uvx --from makelive`, with a fixed version in some places and without one in others (`references/live-photo-production.md:212` and `:220`).
+- **Network:** fonts from Google's own GitHub folder at a fixed commit, checked with SHA-256; the finished page loads Google Fonts and **`lucide@latest` from unpkg, without a fixed version** (`assets/template-swiss-card.html:12`). No telemetry or uploads.
+- **Processes and files:** a headless browser and `ffmpeg`, with argument lists. Own fonts are remembered in `~/.config/guizang-design/`. No hooks, eval or hidden Unicode.
+- **The concern:**
+  - **(1) Pictures of unclear rights.** `SKILL.md`, "Web-Sourced Images": "grab first, disclose after ... Do not pre-filter sources by guessed license". One of the named sources is Wallhaven, "rights are unverified", and Creative Commons pictures may go into the card without a credit if the user says so, although those licences usually require one. In its favour: it happens only when the user chose web pictures, the user gets a clear warning, and the sources are written down.
+  - **(2) A fee for listing.** `COMMERCIAL_LICENSING.md` offers platforms and plugin markets a paid deal (30,000 yuan) to list the Guizang skills, and names **Guizang PPT, which we already list**. The AGPL itself allows free use and passing on, and our site only links to the repo, so this looks like an offer, not a condition. It is a legal question for Emre, not a security one.
+- **Compared with listed skills:** no listed skill makes ready social media cards and moving Live Photos.
+- **Options for Emre:**
+  - (a) do not list it (recommended while (2) is open);
+  - (b) ask the author in one line whether a free gallery that only links is fine, for this skill and for Guizang PPT;
+  - (c) list it, with a sentence that web pictures need a rights check by the user.
 - **Verdict:** concern. Not listed; waiting for Emre.
