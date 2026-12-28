@@ -4285,3 +4285,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** SeeCode and Archify draw diagrams that explain step by step. This one runs all the time, like a control room.
 - **Notes:** for a preview: not a software system. For example the night shift of a bakery or a cat's day, as a serious control screen with a log.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `rendering`, `web`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `d5aa86d8a5729cea2c78f083df672977f168a147`; install pinned to that commit).
+
+### #193 Video Studio (DevRel): concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #45).
+- **Concern in one line:** nothing malicious, but its scripts download the newest versions of several programs without asking or checking them, run them at once, and switch off the browser's protection.
+- **Commit:** `d53f92991a1000ff3ca5e848bbf3fb7038e77325` (aaitor/skill-video-studio, 2026-11-27); 411 stars (longlist, not re-checked). Pushed within the last 3 months.
+- **Folder:** `.claude/skills/devrel-video` is the Agent Skill: `SKILL.md`, one reference file, 14 scripts, 7 templates. The rest is docs and examples. 99 files, 12 MB. No archives or symlinks.
+- **Files read:** In full: `capture-terminal.sh`, `capture.sh`, `thumbnail.sh`, `tts.sh`, `_env.sh`, `brand-extract.sh`, `stitch-envs.sh`. In part: `avatar.sh`, `SKILL.md`. Searched only: the rest. Nothing was installed or run.
+- **License:** MIT; the avatar part and the voice need the user's own servers.
+- **Agent text:** clean: no keys or personal data on screen, wallets and private pages are avoided.
+- **The concern (security):**
+  - **(1) A ready program from the internet, unchecked.** `scripts/capture-terminal.sh:26` to `:27` asks GitHub for the newest `ttyd` release, downloads the program, makes it executable and uses it. No fixed version, no checksum, no question.
+  - **(2) More newest versions:** `vhs@latest` through Go (`capture-terminal.sh:22`), `@playwright/cli@latest` (`capture.sh:19`, `thumbnail.sh:16`), `hyperframes@latest` (`render-qa.sh:11`, `brand-extract.sh:12`).
+  - **(3) Browser protection off.** `capture.sh` and `thumbnail.sh` set `PLAYWRIGHT_MCP_SANDBOX=false` for everyone, although only some Linux systems need it. The recorded website is opened that way.
+  - **(4) Small things:** the test server in `thumbnail.sh:21` is open to the local network while it runs; `_env.sh` runs the user's settings file as shell code, which is normal but worth knowing.
+- **Compared with listed skills:** Video Shotcraft and Brag also record real web apps and make product films.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) ask the author for fixed versions and checksums, then review again.
+- **Verdict:** concern. Not listed; waiting for Emre.
