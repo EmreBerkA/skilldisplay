@@ -71,16 +71,17 @@ export const Race = ({ distance, children }: { distance: string; children: React
   // floodlights: two banks strike one after the other
   const strike = (a: number) => interpolate(f, [a, a + 1, a + 3, a + 4, a + 16], [0, 0.55, 0.2, 0.7, 1], clamp);
   const L = strike(T.lights + 2), R = strike(T.lights + 9), dark = 0.86 * (1 - 0.5 * L - 0.5 * R);
-  // the overhead camera: drifts in, follows the leader a little, leans to lane 4 before the cut
-  const lean = tw(f, T.land + 4, T.cut + 6, 0, 1, Easing.in(Easing.cubic));
-  const zoom = 1.075 - 0.075 * tw(f, 0, T.gun + 8, 0, 1, io) + 0.012 * tw(f, T.gun, T.land, 0, 1, (t) => t) + 0.5 * lean, turn = -1.1 * (1 - tw(f, 0, T.gun + 8, 0, 1, io));
+  // the overhead camera: drifts in a little; at the end it dives to lane 4 in one move (rendered, images/fly)
+  const fly = tw(f, T.land + 6, T.cut, 0, 1, (t) => t);             // 0..1 over the flight down to lane 4
+  const zoom = 1.075 - 0.075 * tw(f, 0, T.gun + 8, 0, 1, io) + 0.012 * tw(f, T.gun, T.land, 0, 1, (t) => t) , turn = -1.1 * (1 - tw(f, 0, T.gun + 8, 0, 1, io));
+  const over = io(Math.min(1, fly * 1.7));                                             // the grade of the overhead shot lets go on the way down
   const sprites = ['bamboo', 'hair', 'continent'];
 
   return (
     <AbsoluteFill style={{ backgroundColor: C.night }}>
       {f < T.cut && (
         <Layer effects={[grain(0.009, { seed: 5 })]}>
-          <Layer x={960 - 820 * lean} y={540 + 330 * lean * 0} scale={zoom} rotation={turn} anchorX={960 - 820 * lean} anchorY={540 + 405 * lean}>
+          <Layer x={960} y={540} scale={zoom} rotation={turn} anchorX={960} anchorY={540}>
             <Image src={staticFile('images/plate.png')} x={-480} y={-270} width={2880} height={1620} />
             {sprites.map((s, i) => {
               const p = Math.min(1, now / need[i]);
@@ -88,7 +89,10 @@ export const Race = ({ distance, children }: { distance: string; children: React
                 <Image src={staticFile(`images/${s}.png`)} x={X0 + METRE * (p - 1) - 160 - (p <= 0 ? 30 : 0)} y={TOP + LANE * i - 200} width={1520} height={400} />
               </Layer>;
             })}
-            <Image src={staticFile('images/gate.png')} x={X0 - 250} y={80} width={400} height={1100} />
+            {/* the gate is taller than the runners: before the dive it eases into the 3D camera's perspective, so nothing doubles */}
+            <Layer x={960} y={540} anchorX={960} anchorY={540} scale={1 + 0.0292 * tw(f, T.third, T.land - 1, 0, 1, io)}>
+              <Image src={staticFile('images/gate.png')} x={X0 - 250} y={80} width={400} height={1100} />
+            </Layer>
             {/* the finish line lights up in the lane that has just been won */}
             {doneAt.slice(0, 3).map((d, i) => f >= d && (
               <React.Fragment key={i}>
@@ -97,13 +101,15 @@ export const Race = ({ distance, children }: { distance: string; children: React
                   fill={linearGradient(['#8a5a1000', '#8a5a10', '#8a5a1000'], { angle: 90 })} />
               </React.Fragment>))}
           </Layer>
+          {/* the dive: the same track and runners in 3D, one camera from above the stadium to the edge of lane 4 */}
+          {f >= T.land && <Image src={staticFile(`images/fly/f_${String(Math.min(FLY, Math.max(1, f - T.cut + FLY + 1))).padStart(4, '0')}.png`)} width={1920} height={1080} opacity={tw(f, T.land, T.land + 5, 0, 1, (t) => t)} />}
           {/* light: the bank on the left is the key, the right one fills; both fall off into the night */}
-          <Rect width={1920} height={1080} blendMode="screen" opacity={0.30 * L} fill={radialGradient(['#5d8fb8', '#1d3f5c', '#1d3f5c00'], { cx: 0.25, cy: 0.35, r: 0.7 })} />
-          <Rect width={1920} height={330} fill={linearGradient(['#030c16f0', '#030c16c0', '#030c1600'])} />
-          <Rect width={1920} height={1080} fill={linearGradient([[0, '#030c1600'], [0.70, '#030c1600'], [0.78, '#030c1699'], [1, '#030c16cc']], { angle: 90 })} />
+          <Rect width={1920} height={1080} blendMode="screen" opacity={0.30 * L * (1 - over)} fill={radialGradient(['#5d8fb8', '#1d3f5c', '#1d3f5c00'], { cx: 0.25, cy: 0.35, r: 0.7 })} />
+          <Rect width={1920} height={330} opacity={1 - over} fill={linearGradient(['#030c16f0', '#030c16c0', '#030c1600'])} />
+          <Rect width={1920} height={1080} opacity={1 - over} fill={linearGradient([[0, '#030c1600'], [0.70, '#030c1600'], [0.78, '#030c1699'], [1, '#030c16cc']], { angle: 90 })} />
           <Rect width={1920} height={1080} fill={C.night} opacity={dark} />
 
-          <Layer opacity={tw(f, T.land + 6, T.cut - 2, 1, 0)}>
+          <Layer opacity={tw(f, T.land + 9, T.land + 17, 1, 0)}>
             <Code x={140} y={92} at={T.code - 2} gone={gone} parts={[['<Race', C.tag], [' distance=', C.soft], ['"', C.soft], [distance, 'keep'], ['">', C.soft]]} />
             <Morph word={distance} title={`${distance.toUpperCase()} FINAL`} from={[140 + 16 * ADV, 92]} to={[136, 56]} size={116} at={T.lights} typed={T.code - 2 + 6} />
             {runners.map((r, i) => <React.Fragment key={r.name}>
@@ -121,18 +127,19 @@ export const Race = ({ distance, children }: { distance: string; children: React
       {/* ground level: the fourth lane, forty years in */}
       {f >= T.cut && (
         <Layer effects={[grain(0.009, { seed: 9 })]}>
-          <Layer x={620} y={600} anchorX={620} anchorY={600} scale={tw(f, T.cut, T.end, 1.0, 1.05, (t) => t)}>
+          <Layer x={620} y={600} anchorX={620} anchorY={600} scale={tw(f, T.cut, T.end, 1.0, 1.05, Easing.bezier(0.35, 0, 0.75, 0.9))}>
             <Image src={staticFile('images/macro.png')} width={1920} height={1080} />
             {/* the drop that builds it: swells, lets go, falls (rendered on twos) */}
-            {f >= T.cut + 24 && f < T.cut + 68 && (
-              <Image src={staticFile(`images/drop/d_${String(1 + ((f - T.cut - 24) >> 1)).padStart(4, '0')}.png`)} x={DROP.x} y={DROP.y} width={DROP.w} height={DROP.h}
+            {f >= T.cut + 14 && f < T.cut + 58 && (
+              <Image src={staticFile(`images/drop/d_${String(1 + ((f - T.cut - 14) >> 1)).padStart(4, '0')}.png`)} x={DROP.x} y={DROP.y} width={DROP.w} height={DROP.h}
                 mask={{ gradient: linearGradient([[0, '#fff0'], [0.12, '#fff'], [0.88, '#fff'], [1, '#fff0']], { angle: 90 }) }} />)}
           </Layer>
-          <Text font="Saira" weight={700} size={190} color={C.white} x={840 + 20 * (1 - tw(f, T.cut + 4, T.cut + 22))} y={300} opacity={tw(f, T.cut + 4, T.cut + 16)}>{runners[3].name.toUpperCase()}</Text>
-          <Text font="Saira" weight={600} size={84} color={C.amber} x={846 + 20 * (1 - tw(f, T.cut + 26, T.cut + 44))} y={514} opacity={tw(f, T.cut + 26, T.cut + 38)}>4 MM IN. 9,960 YEARS TO GO.</Text>
+          <Text font="Saira" weight={700} size={190} color={C.white} x={840 + 20 * (1 - tw(f, T.cut - 2, T.cut + 16))} y={300} opacity={tw(f, T.cut - 2, T.cut + 10)}>{runners[3].name.toUpperCase()}</Text>
+          <Text font="Saira" weight={600} size={84} color={C.amber} x={846 + 20 * (1 - tw(f, T.cut + 18, T.cut + 36))} y={514} opacity={tw(f, T.cut + 18, T.cut + 30)}>4 MM IN. 9,960 YEARS TO GO.</Text>
         </Layer>
       )}
     </AbsoluteFill>
   );
 };
+const FLY = 30;                                                          // frames of the dive
 const DROP = { x: 0.27 * 1920, y: 0.48 * 1080, w: 192, h: 497 };         // where the drop's strip sits in the macro plate

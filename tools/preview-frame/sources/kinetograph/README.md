@@ -29,6 +29,8 @@ kinetograph render src/index.tsx --crf 6 -o out/renders/Final.mp4
 
 Fonts in `public/fonts/` (npm `@fontsource`, OFL): Saira Extra Condensed 600 and 700, IBM Plex Mono 500.
 
+**v2 (2026-12-29):** the hard cut to the close-up is now one camera move (`fly`), so the zoom finishes instead of being cut.
+
 ## The plates
 
 The runners, the starting gate, the track and the close-up are our own Blender models (`plates/runners.py`), rendered as
@@ -38,6 +40,8 @@ download.blender.org, SHA-256 checked, `-b --disable-autoexec --factory-startup`
 ```sh
 blender -b --disable-autoexec --factory-startup -P plates/runners.py -- <assets> <out> <what> <samples> <scale>
 # gate 64 1.5 | bamboo 96 1.5 | hair 64 1.5 | continent 96 1.5 | plate 48 1.25 | macro 40 1.0 200 .3 | drop 24 1.0 200 .3
+# fly 12 1.0 200 .3 30      (v2: the dive from above the track to the close-up, 30 frames, into public/images/fly/;
+#                            frames 5 to 23 are the fast, blurred ones: 9 samples at 1280x720, scaled up)
 ```
 
 `<assets>/fonts/num.ttf` is Saira Extra Condensed 700 converted to TTF.

@@ -346,9 +346,50 @@ elif WHAT == 'gate':
     rig(); catcher(); topcam(-.5, PY(630), 4.0, 11.0); gate()
 elif WHAT in ('macro', 'drop'):
     macro()
+elif WHAT == 'fly':
+    # one camera move from the overhead shot down to the close-up: same scene, same 100 mm lens, light blends across
+    macro(); drop_state(0)
+    c.max_bounces = 4; F = int(a[7]) if len(a) > 7 else 30
+    near = [o for o in sc.objects if o.type == 'LIGHT']; old = set(sc.objects)
+    light((-3, 12, 19), (12, 0, 0), 2.4, 8200, (1, .95, .88)); light((28, -14, 12), (14, 0, 0), 3, 1900, (.80, .89, 1)); light((4.3, 0, 14), (7.3, -.8, 0), 6, 900, (1, .97, .92))
+    far = [o for o in sc.objects if o not in old]
+    p = paint('line'); quad(12.72, PY(1050)-.03, 12.88, PY(210)+.03, .002, p)
+    for i in range(1, 10):
+        for k in range(5): y = PY(210+210*k); quad(1.28*i-.014, y-.13, 1.28*i+.014, y+.13, .002, p)
+    am = bpy.data.materials.new('won'); am.use_nodes = True; n = am.node_tree.nodes; n['Principled BSDF'].inputs['Base Color'].default_value = (0, 0, 0, 1)
+    n['Principled BSDF'].inputs['Emission Color'].default_value = (1, .50, .05, 1); n['Principled BSDF'].inputs['Emission Strength'].default_value = 1.1
+    for k in range(3): quad(12.72, LANES[k]-1.02, 12.88, LANES[k]+1.02, .004, am)
+    grit = bpy.data.objects.new('grit', None); sc.collection.objects.link(grit)
+    for o in sc.objects:
+        if o.name.startswith('c') and o.type == 'MESH' and o.data.users > 5: o.parent = grit
+    cam = sc.camera; end = cam.matrix_world.copy(); bpy.context.view_layer.update(); end = cam.matrix_world.copy(); T1 = Vector((.235, LANES[3], .232)); T0 = Vector((8.3, 0, 0))
+    off = end.translation-T1; D1 = off.length; el1 = math.asin(off.z/D1); az1 = math.atan2(off.x, -off.y); D0 = 19.2/1.012/.36
+    cam.rotation_mode = 'QUATERNION'; fd1 = cam.data.dof.focus_distance; bg = sc.world.node_tree.nodes['Background'].inputs[1]
+    pw = {o: o.data.energy for o in near+far}
+    def ease(t): return t*t*t*(t*(6*t-15)+10)
+    last = None
+    for i in range(-1, F+1):
+        t = min(1, max(0, i/(F-1))); k = ease(t**.92); D = math.exp(math.log(D0)*(1-k)+math.log(D1)*k)
+        # the aim slides home as fast as the frame shrinks, so the target never leaves the picture
+        h = (D-D1)/(D0-D1); tg = T1+(T0-T1)*h; q = ease(min(1, max(0, (k-.30)/.70))); el = math.pi/2+(el1-math.pi/2)*q; az = az1*q
+        d_ = Vector((math.sin(az)*math.cos(el), -math.cos(az)*math.cos(el), math.sin(el))); up = Vector((-math.sin(az)*math.sin(el), math.cos(az)*math.sin(el), math.cos(el)))
+        cam.location = tg+d_*D; z = d_; x_ = up.cross(z).normalized(); y_ = z.cross(x_)
+        from mathutils import Matrix
+        r = Matrix((x_, y_, z)).transposed().to_quaternion()
+        if last and last.dot(r) < 0: r.negate()
+        last = r; cam.rotation_quaternion = r; f = i+1
+        for pth in ('location', 'rotation_quaternion'): cam.keyframe_insert(pth, frame=f)
+        cam.data.dof.focus_distance = D+(fd1-D1)*k; cam.data.dof.keyframe_insert('focus_distance', frame=f)
+        bg.default_value = .35+.20*k; bg.keyframe_insert('default_value', frame=f)
+        for o in near: o.data.energy = pw[o]*(k if o is near[-1] else max(0, (k-.55)/.45)**1.5); o.data.keyframe_insert('energy', frame=f)
+        for o in far: o.data.energy = pw[o]*(1-k)**1.0; o.data.keyframe_insert('energy', frame=f)
+        grit.location.z = -.06*(1-min(1, max(0, (k-.45)/.35))); grit.keyframe_insert('location', frame=f)
+    cam.data.clip_end = 500; r = sc.render; r.use_motion_blur = True; r.motion_blur_shutter = .4; r.use_persistent_data = True
+    for i in ([int(q) for q in a[8].split(',')] if len(a) > 8 and a[8] else range(1, F+1)):
+        sc.frame_set(i); r.filepath = f'{OUT}/fly/f_{i:04d}.png'; bpy.ops.render.render(write_still=True)
 sc.render.filepath = f'{OUT}/{WHAT}.png'
 if WHAT == 'macro': drop_state(0)
-if WHAT != 'drop': bpy.ops.render.render(write_still=True)
+if WHAT not in ('drop', 'fly'): bpy.ops.render.render(write_still=True)
 if WHAT == 'drop':   # the same picture, only the strip the drop moves in (x 27-37 %, y 48-94 % of the frame)
     r = sc.render; r.use_border = True; r.use_crop_to_border = True
     r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = .27, .37, .06, .52

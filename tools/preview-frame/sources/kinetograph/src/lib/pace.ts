@@ -11,7 +11,7 @@ export const daysToFinish = (pace: string) => {
   return (1000 / (Number(n) * MM[unit as keyof typeof MM])) * (per === 'day' ? 1 : YEAR);
 };
 
-export const T = { code: 2, lights: 62, gun: 86, first: 134, second: 150, hair: 198, third: 206, land: 256, cut: 272, end: 366 };
+export const T = { code: 2, lights: 62, gun: 86, first: 134, second: 150, hair: 198, third: 206, land: 256, cut: 291, end: 366 };
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 export const days = (f: number, d: number[]) => {
