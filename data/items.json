@@ -1486,5 +1486,20 @@
     "installCommand": "git clone https://github.com/dominikmartn/hue.git ~/skills-src/hue && git -C ~/skills-src/hue checkout 6bdb93791661 && mkdir -p ~/.claude/skills/hue && git -C ~/skills-src/hue archive HEAD | tar -x -C ~/.claude/skills/hue",
     "previewStatus": "none",
     "reviewedCommit": "6bdb9379166177db818a78f1e7a9688751600ecc"
+  },
+  {
+    "id": "walk-in-websites",
+    "title": "Walk-In & Scroll Websites",
+    "repo": "motionsites-ai/claude-skill",
+    "path": "plugins/motionsites-web-builder/skills",
+    "description": "Builds websites you walk into: through the shop door, down the aisle, up to the counter, just by scrolling.",
+    "about": "You run a cafe, a gym or a small shop, or you sell one good product. Claude picks one of seventeen finished designs and makes it yours. In one kind, scrolling walks the visitor from the street into your place. In the other, scrolling plays a short film: a burger comes apart, a mill grinds tea. Some designs are pure code, like a 3D gallery you can walk through. The film ones need your own video or an image and video tool; without one you get a list of shots to make. Everything it made up about your business is listed at the end. No API key needed for the code designs.",
+    "category": "motion",
+    "tags": ["web", "animation", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["ffmpeg"],
+    "installCommand": "git clone https://github.com/motionsites-ai/claude-skill.git ~/skills-src/motionsites && git -C ~/skills-src/motionsites checkout 4640d533afb8 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motionsites/plugins/motionsites-web-builder/skills/walk-in ~/skills-src/motionsites/plugins/motionsites-web-builder/skills/cinematic-scroll-websites ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "4640d533afb890373df94e8e8f7f39c62174ecd7"
   }
 ]

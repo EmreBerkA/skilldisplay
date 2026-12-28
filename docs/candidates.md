@@ -3293,3 +3293,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) list it with a clear sentence about the paid library and the second licence.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #144 Walk-In & Scroll Websites (MotionSites): passed, two of three skills (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #112, "MotionSites Web Builder").
+- **Commit:** `4640d533afb890373df94e8e8f7f39c62174ecd7` (motionsites-ai/claude-skill, 2026-12-26, "MotionSites Cinematic Web Builder 3.1: Climbing Gym added to walk-in"); 2.8k stars (longlist, not re-checked). Pushed this week. 6 commits since 2026-10-26, one company. Newest tag `v3.1.0`.
+- **Folder:** three skills in `plugins/motionsites-web-builder/skills`. **Listed:** `walk-in` (7 designs) and `cinematic-scroll-websites` (10 designs). **Not listed:** `motionsites-web-builder`. 92 files, 26 MB, mostly demo pictures. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md` of both listed skills, `media.md`, `LICENSE`. In part: `scrub.js`, README, the third `SKILL.md` (lines about links and copying). Searched only: the 17 design prompts and the other references. No hidden Unicode; HTML comments only in code examples.
+- **License:** MIT for the two listed skills with their design prompts. The third skill's example and media folders are the company's own, "you may not resell or redistribute", which is one reason to leave it out.
+- **Install:** README: a plugin with all three skills, newest version. Our command checks out the reviewed commit and copies only the two. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** none to install; `ffmpeg` to make web copies of films. The finished pages load `mp4box`, `lenis` or three.js from public servers.
+- **API key:** none for the skills. Film designs need the user's own video or an image and video tool, which may cost money. Without one the skill builds drawn or coded scenes and hands over a shot list.
+- **Red flags:** none. The only code file in the two skills is `scrub.js`, which draws film frames in the browser. No telemetry, no other programs started, no reads of credentials.
+- **Points of attention (minor):**
+  - **(1) It may read newer code.** When a prompt leaves a doubt, `walk-in` sends the agent to the finished example on the company's GitHub, newest version. That page is not part of our review.
+  - **(2) Stand-in films** come from the company's examples. The agent must say so plainly; replace them before publishing.
+  - **(3) A shop behind it.** The left-out third skill adds a credit link with tracking marks to the first answer. The two listed skills do not.
+- **Agent text:** clean and honest: never make up facts about a real business, never show a false "You're booked", list everything invented.
+- **Compared with listed skills:** Scroll Craft and Open 3D Skills make scroll websites too. Walking into a real place is new here.
+- **Notes:** for a preview: a code design, for example the walk through a 3D gallery, with an invented and slightly odd shop. Do not use the company's own films.
+- **Verdict:** pass for the two skills. Added to `data/items.json` (motion; tags `web`, `animation`, `generation`; path `plugins/motionsites-web-builder/skills`; dependencies `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4640d533afb890373df94e8e8f7f39c62174ecd7`; install pinned to that commit).
