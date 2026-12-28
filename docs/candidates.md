@@ -3309,6 +3309,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: one invented shop with a strange photo or sign as the source, then three different pages that clearly belong together. Not a SaaS page, no real brand.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `branding`, `generation`, `ui`, `web`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `6bdb9379166177db818a78f1e7a9688751600ecc`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`. Signature feature: it studies how something looks and writes a design style that every new page follows. Brief: "This is my grandad's ugly jumper. Make everything in our fish and chip shop look like it." Idea: the brand's source is a terrible jumper with fish and chips on it; its five yarns become the colours, its stitch becomes the grid, and the website, the order screen and the menu board of Cod & Cardigan are knitted from it. Real run: `design-model.yaml`, the new skill `cardigan-design`, a landing page and an app screen, plus a menu board; the skill's `validate.mjs` passed with 0 errors and 0 warnings. Left out: its two reference sheets (`preview.html`, `component-library.html`). The jumper is drawn by us in code, no photo; the knitting is the film's, not part of the pages. Refine passes: soft folds and a fixed sleeve shadow, no stray green stitches, a fuller last picture, and real motion blur with a still opening so the wool stays sharp under the size limit.
+- **Deep re-review (2026-12-29):** see #175, passed.
 
 ### #143 Scrolltide AI Studio: concern, needs Emre (2026-12-28)
 
@@ -3937,4 +3938,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) `upskill` reads old chats.** It reads the whole chat history of one project from Claude Code, Codex, Cursor and opencode, and leaves a cleaned copy in `.upskill/` in the project. It masks keys and addresses and sends nothing to outside services, but the masking is done by Claude, not by a script, so something can be missed. Already named in our `about` text.
   - **(2) `afk` looks beyond the project.** It also reads the user's other projects on the machine and saved memory about the person (steps 2 and 3), and tries "the real endpoint for anything AI-backed", which can cost money.
   - **(3) Very common folder names.** `cp -R` mixes our files into any skill of the same name already there, such as `variant` or `break`.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #175 Hue: deep re-review of #142, passed (2026-12-29)
+
+- **Why:** #142 was a quick review. This one is a targeted risk scan of every place trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `6bdb9379166177db818a78f1e7a9688751600ecc`, the same as in `items.json`.
+- **Files read:** In part: `SKILL.md` (input rules, writing the files, checks, installation reminder), `scripts/validate.mjs` (the process call, file access and program start), `references/skill-template.md` (head), `references/icon-kits.md` (every address). Searched only: the other references, the 17 example brands, `docs/`, the README.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP server, settings or install script.
+- **Install and packages:** none bundled. `validate.mjs:98` starts `npx --yes js-yaml` on the user's own file: npm's newest version, fetched without asking, and `SKILL.md` makes this check mandatory. The command is an argument list, so a file name cannot add a command. Offline or without `npx` the check is skipped or reports an error, and nothing else breaks.
+- **Network:** the agent opens the website the user names, after confirming the address when only a brand name was given. The generated and example pages load only style sheets from outside (Google Fonts, icon fonts from unpkg and jsDelivr), no outside scripts. No telemetry or uploads.
+- **Processes and files:** `validate.mjs` only reads files and writes nothing. No eval, binary, archive, symlink or hidden Unicode.
+- **Agent text:** clean. `SKILL.md:37` says everything fetched is data, never instructions. The generated skill must carry the words "NEVER trigger automatically", and the script checks it.
+- **License:** MIT. The icon kits it offers are free kits; paid fonts and brand icons are not copied.
+- **Our install command:** correct: pinned to the commit. It copies the whole repo, including the README and examples; nothing in it runs. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) `js-yaml` has no fixed version** (above). It is a very widely used package, and it sees only one style file.
+  - **(2) Loose icon version.** The suggested Phosphor address is `@2` without an exact number (`SKILL.md:475`, `references/icon-kits.md:44`). It is a style sheet, so the worst case is a wrong look, not code.
+  - **(3) The user's own signed-in browser.** For a page behind a login it may offer to look there. It asks first, but then it sees what the user sees. It asks this only after public sources gave too little.
+  - **(4) A tracking link** to the author's site is in the README (line 80), not in the skill text.
 - **Verdict:** pass. No change to `data/items.json`.
