@@ -1,0 +1,21 @@
+{
+  "skill": "Motion Video Kit",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "My brother Doug unblocks drains. Make his ad as if it were for a very expensive perfume.",
+  "process": {
+    "files": ["BRIEF.md", "film.html", "film.js"],
+    "codeTitle": "The storyboard, before anything is built",
+    "code": [
+      " 0.0   rubber, very close            \"Hold on.\"",
+      " 1.8   wood and gold                 \"Let go.\"",
+      " 3.3   the bottle on silk             DOUG",
+      " 5.8   three pushes. The water leaves.",
+      " 9.0   what he does, and his number"
+    ],
+    "renderTitle": "Does it ever stand still?",
+    "command": "$ scripts/frozen-time.sh film.mp4",
+    "done": "near-frozen samples: 0 (≈0.0s)"
+  },
+  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.6 }
+}

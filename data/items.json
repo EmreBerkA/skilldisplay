@@ -1396,7 +1396,7 @@
     "requiresApiKey": false,
     "dependencies": ["ffmpeg", "nodejs", "python"],
     "installCommand": "git clone https://github.com/echris6/motion-video-kit.git ~/skills-src/motion-video-kit && git -C ~/skills-src/motion-video-kit checkout e4b1c0004080 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motion-video-kit/business-motion-film ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "e4b1c0004080fe6a0deb883631bad5eba1e5f339"
   },
   {
