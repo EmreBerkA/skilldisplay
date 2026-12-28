@@ -2950,6 +2950,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: an invented small business with character, a visible storyboard, one harsh critic note, and the improved film.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `generation`, `animation`, `branding`; path `business-motion-film`; dependencies `ffmpeg`, `nodejs`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `e4b1c0004080fe6a0deb883631bad5eba1e5f339`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`. Signature feature: a short, premium ad for an ordinary business. Brief: "My brother Doug unblocks drains. Make his ad as if it were for a very expensive perfume." Idea: silk, gold light, "Hold on." "Let go.", a slow reveal of the bottle, which is a plunger; three pushes and the water spins away; "Doug unblocks drains. Call Doug." Made in code with three.js (no AI pictures or clips), oak from Poly Haven (CC0). Followed: brief, storyboard with the job of each beat, claims rule, the label "Fictional business. Concept film."; the skill's `frozen-time.sh` found 0 near-frozen samples. **Not done:** the skill's independent critic rounds, because this job may not start other agents; and sound. Refine passes: words clear of the rubber, silk out of the sink, deeper water, a bigger plunger in it, the end card with the whole plunger in frame.
+- **Deep re-review (2026-12-29):** see #177, passed.
 
 ### #126 Howseen Motion Design: concern, not listed (2026-12-28)
 
@@ -3977,4 +3978,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) The SeeCode logo is on by default,** and the skill tells Claude to remove it only when asked. Already in our `about` text.
   - **(2) A learned brand font can keep loading from that brand's website** each time a finished page is opened. `PRIVACY.md` says so.
   - **(3) Playwright** is used only if the user already has it and no Chrome is found; nothing is installed.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #177 Motion Video Kit: deep re-review of #125, passed (2026-12-29)
+
+- **Why:** #125 was a quick review. This one is a targeted risk scan of every place trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `e4b1c0004080fe6a0deb883631bad5eba1e5f339`, the same as in `items.json`.
+- **Files read:** In full: `SKILL.md`, all four shell scripts, `offline-mix.py`, `sfx-candidates.py`. In part: `backtime-music.py`, `solve-sfx-gains.py`, `references/audio.md`, `references/critic-prompts.md`, the Git and key rules in `case-study-home-display.md`, both templates. Searched only: the other references.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP server, settings or install script.
+- **Install and packages:** none bundled. `numpy` and `scipy` must already be there. `templates/component-lab.html:4` and `:5` name `npx hyperframes` without a version, and `:8` loads `gsap@3` from jsDelivr without an exact version or checksum. GSAP runs only in the user's own work page.
+- **Network:** no script goes online. `references/audio.md:41` tells the agent where Mixkit's stock music files are, and to check the licence and name the tracks. No telemetry or uploads.
+- **Processes and files:** only `ffmpeg` and `ffprobe`, with argument lists in Python and quoted values in the shell scripts. The scripts write sound files and reports where the user says, or in the project's `renders/` and `review/`; they delete nothing. No eval, binary, archive, symlink or hidden Unicode.
+- **Agent text:** clean. No invented reviews or results; keys are never written to files, and the user runs the command that needs one. No promotion or tracking links.
+- **License:** MIT. The 28 films are described and linked, not copied.
+- **Our install command:** correct: pinned to the commit, and copies only `business-motion-film`. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) No fixed versions** for HyperFrames and GSAP in the work page (above).
+  - **(2) Paid tools are named.** The worked examples used ElevenLabs and Replicate. The skill holds no code for them and does not need them, but a user with keys can run up costs. It says to track the spending.
+  - **(3) One script is made for one film.** `offline-mix.py` always works on 40 seconds and changes the volume at fixed times (14.0 to 17.1 s and after 37.2 s). Not a danger, but the sound of another film comes out wrong until those numbers are changed. The file says so at the top.
 - **Verdict:** pass. No change to `data/items.json`.
