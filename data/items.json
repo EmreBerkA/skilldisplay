@@ -1413,5 +1413,20 @@
     "installCommand": "git clone https://github.com/staryone/motlab.git ~/skills-src/motlab && git -C ~/skills-src/motlab checkout 6e1c55447983 && node ~/skills-src/motlab/install.js",
     "previewStatus": "none",
     "reviewedCommit": "6e1c55447983fa5e28b507ad3a221f005b8ed493"
+  },
+  {
+    "id": "video-director",
+    "title": "Video Director",
+    "repo": "win4r/video-director",
+    "path": "video-director",
+    "description": "Plans a short film like a director, builds it in code, then measures what it cannot see or hear.",
+    "about": "You ask for a video in one line, like a 20-second reel or a narrated explainer. Claude asks one round of questions at most, writes the idea in a sentence, sets every moment in seconds and shows still pictures before it builds. The film is made in code, frame by frame. Then a script checks the finished file: is the opening text big enough, does it flash or freeze, does the loop close, is the sound too loud. A second look by a fresh critic finds the weakest points. It holds no ready-made shots, so films do not all look alike. No API key needed.",
+    "category": "video",
+    "tags": ["generation", "animation", "captions"],
+    "requiresApiKey": false,
+    "dependencies": ["ffmpeg", "python", "nodejs"],
+    "installCommand": "git clone https://github.com/win4r/video-director.git ~/skills-src/video-director && git -C ~/skills-src/video-director checkout 4ea7a14f5ef1 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/video-director/video-director ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "4ea7a14f5ef164587c39447387d270cd56a5c88b"
   }
 ]

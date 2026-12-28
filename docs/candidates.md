@@ -3020,3 +3020,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Animation Styles, Anidoodle, Animate and Cinetic cover many styles in code without copying a film.
 - **Options for Emre:** (a) do not list it (recommended); (b) list it with a clear sentence about where the format comes from.
 - **Verdict:** concern. Not listed.
+
+### #131 Video Director: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #40).
+- **Commit:** `4ea7a14f5ef164587c39447387d270cd56a5c88b` (win4r/video-director, 2026-12-01); 580 stars (longlist, not re-checked). Pushed within the last 3 months. 21 commits since 2026-10-27, one main author. No tags.
+- **Folder:** `video-director` is the Agent Skill: `SKILL.md`, 5 reference files, 2 Python scripts and 3 test briefs with grading notes. 68 files, 34 MB, almost all of it two demo films outside the skill folder. Two executables, both a one-line file copy for the tests; no archives or symlinks.
+- **Files read:** In part: `SKILL.md` (the first half), README, `METHODOLOGY.md`, both `place-files.sh`. Searched only (network, processes, eval, environment, file access, agent-directed text): `check_timeline.py`, `qa_video.py`, the references and test briefs. Two frames of the demo films were looked at. No hidden Unicode or HTML comments.
+- **License:** MIT. It was distilled from eight public video skill repositories, which `METHODOLOGY.md` names.
+- **Install:** README: clone and copy the folder, newest version. Our command checks out the reviewed commit. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** `ffmpeg`, Python 3 with `numpy` and `Pillow`; Node.js with Playwright to render web pages.
+- **API key:** none.
+- **Red flags:** none. The two scripts read a plan or a video and write a report. They start only `ffmpeg` and `ffprobe`, with argument lists. No network, telemetry, deletes or reads of credentials anywhere in the skill.
+- **Points of attention (minor):**
+  - **(1) More tokens.** The author's own test says about twice the time and tokens of working without the skill.
+  - **(2) A promotion in the README:** it opens with the author's Bilibili contest. `SKILL.md` has none.
+- **Agent text:** clean and honest: no numbers on screen without a source, never draw a fake product, never report what was not measured. It left out two practices on purpose: removing watermarks and downloading other people's media.
+- **Compared with listed skills:** HyperFrames and Remotion are the tools; this is the director on top, and works with either. Cinetic and Motionmaxxing make launch films; this one covers every short form and measures the finished file.
+- **Notes:** for a preview: one line in, a visible time plan, one still, one caught fault ("frame 0 is black"), and the fixed film.
+- **Verdict:** pass. Added to `data/items.json` (video; tags `generation`, `animation`, `captions`; path `video-director`; dependencies `ffmpeg`, `python`, `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4ea7a14f5ef164587c39447387d270cd56a5c88b`; install pinned to that commit).
