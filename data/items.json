@@ -1398,5 +1398,20 @@
     "installCommand": "git clone https://github.com/echris6/motion-video-kit.git ~/skills-src/motion-video-kit && git -C ~/skills-src/motion-video-kit checkout e4b1c0004080 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motion-video-kit/business-motion-film ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "e4b1c0004080fe6a0deb883631bad5eba1e5f339"
+  },
+  {
+    "id": "motlab",
+    "title": "motlab",
+    "repo": "staryone/motlab",
+    "path": "skills",
+    "description": "Builds videos as code from your own logos, footage and music, then takes notes you draw on the frame.",
+    "about": "You give Claude a folder with your material, like logos, screenshots, clips and music, and say what the video is for. It plans the shots and builds every scene in code: ads, explainers, logo animations or edits of real footage, where graphics can even pass behind a person. A viewer opens in your browser. Click or draw on a frame, write what should change, and Claude works through your notes. You press Export yourself, up to 4K. Styles, free music and sound effects can be looked up when you have none. Needs Node.js 24 and Chrome. No API key needed.",
+    "category": "motion",
+    "tags": ["animation", "generation", "editing", "captions"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg", "python"],
+    "installCommand": "git clone https://github.com/staryone/motlab.git ~/skills-src/motlab && git -C ~/skills-src/motlab checkout 6e1c55447983 && node ~/skills-src/motlab/install.js",
+    "previewStatus": "none",
+    "reviewedCommit": "6e1c55447983fa5e28b507ad3a221f005b8ed493"
   }
 ]
