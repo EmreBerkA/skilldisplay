@@ -2092,6 +2092,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** agent text is clean: no injection, no silent rules. For a preview: the Swiss style with one strong colour, or the magazine style with the moving ink background, both without real brands.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `web`, `animation`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `93d21bf4a73a851907a6eb00acbf30618236667a`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`; outside links replaced by local, pinned files (Inter, JetBrains Mono, `lucide` 0.460.0). Signature feature: strict-looking slide decks for the browser, with a speaker window. Brief: "Our cat wants to present its annual review to the family. Five slides, very serious, Swiss style." Idea: the stricter the slides, the funnier the cat ("14 glasses pushed off the table. Target met."), with a look at its speaker notes ("Stare. Say nothing."). The film shows the real deck and the real speaker view; the skill's two checks passed (layout: two small notes; presenter: 0 errors). The speaker view's buttons are in Chinese, as its text on the site says for the instructions. The AGPL template code is not in this repo; only our slides script is. Three refine passes: text off the bottom line, bars that grow only once, larger notes. No outside images; fonts OFL. Card 12.2 s, 0.83 MB; explainer 18.7 s, 4.13 MB; poster 55 KB. No audio. Source in `tools/preview-frame/sources/guizang-ppt/`.
+- **Deep re-review (2026-12-29):** see #168, passed.
 
 ### #88 Diorama: passed (2026-12-28)
 
@@ -3799,3 +3800,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(3) A feedback link** at the end of a run, as in #122: with skill, version, host and model name, nothing from the project; never opened by the agent.
   - **(4) It looks for other skills.** To find its modules and Impeccable it searches the agents' skill folders in the project and the home folder, by folder name only.
 - **Verdict:** pass. No change to `data/items.json`.
+
+### #168 Guizang PPT: deep re-review of #87, passed (2026-12-29)
+
+- **Why:** #87 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `93d21bf4a73a851907a6eb00acbf30618236667a`, the same as in `items.json`.
+- **Files read:** In full: `validate-presenter-mode.mjs` (long lines cut), the GitHub workflow. Large parts: `SKILL.md` (start, update step, questions; the rest searched), `template.html` (every storage call, window message and outside address), `validate-swiss-deck.mjs` (first part), `swiss-map-component.md`. Searched (network, web addresses, processes, eval, credentials, agent-directed text): `template-swiss.html`, the other scripts, references and READMEs. No hidden Unicode, archives, programs or links. The one HTML comment for the agent is the sponsor line, as in #87.
+- **Bundled library, now checked:** `motion.min.js` is jsDelivr's packed version of Motion 11.11.17. It was packed again here from the npm package with the same two tools. The result is 68 characters longer out of 63,900, with the same texts; only a few shortened names and numbers are arranged differently. It contains no network call, `eval` or storage access. So no sign of hidden code; jsDelivr itself could not be reached for a direct comparison.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP config, settings file or install script.
+- **Network in a finished deck:** Google Fonts, Lucide icons from unpkg, and Motion from jsDelivr when the local copy cannot load. The optional map page loads MapLibre 5.14.0 and map tiles. No telemetry, no uploads.
+- **Speaker mode:** notes and times stay in the browser. The speaker window and audience window accept messages only with the right random session name, and a message can only turn pages or change the display, not run code.
+- **Scripts:** they read the deck and print results. They start nothing except an optional headless browser and write nothing. One reads the speaker notes in a separate, empty JavaScript context with a one-second limit.
+- **Agent text:** clean: never update without a yes, ask about audience and look first, generated pictures only in Codex and only after asking. Sponsors are named once, with the rule never to put them into decks.
+- **License:** AGPL-3.0: commercial use allowed, with sharing terms. Our text says so.
+- **Our install command:** correct: pinned to the commit, without git data, so the update step finds nothing to update. It uses the short commit number (see #151, point 6).
+- **Points of attention:**
+  - **(1) An unpinned script in every deck (still the main one).** `assets/template.html:2061` and `template-swiss.html:2827` load `lucide@latest` from unpkg, without a hash. A bad later release would run inside decks that were already made and shown. Ask Claude to put a fixed version there, or to save the file next to the deck.
+  - **(2) Online by default.** Without internet the fonts and icons are missing; every viewer's browser contacts Google and unpkg.
+  - **(3) The update step** (`SKILL.md`, Step 0), as in #87: a yes moves a git install past the reviewed commit.
+- **Verdict:** pass. Point 1 is worth telling the author about. No change to `data/items.json`.
