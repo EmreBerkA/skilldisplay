@@ -1,0 +1,21 @@
+{
+  "skill": "Showtime",
+  "meta": "Claude skill · Motion",
+  "color": "#e08a4a",
+  "request": "Make a movie trailer about the way my husband loads the dishwasher. As serious as possible.",
+  "process": {
+    "files": ["index.html", "film.js", "showtime.json"],
+    "codeTitle": "The trailer, on one line of time",
+    "code": [
+      "0:00  One kitchen",
+      "0:02  One machine",
+      "0:04  One husband",
+      "0:06  four mistakes, fast",
+      "0:08  LOADED WRONG"
+    ],
+    "renderTitle": "Check it, then render it on this computer",
+    "command": "$ showtime check trailer && showtime render trailer",
+    "done": "result: PASS (0 error(s), 0 warning(s))"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}

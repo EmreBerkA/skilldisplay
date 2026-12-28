@@ -1,0 +1,14 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 12.2,
+  "background": "#050607",
+  "title": "Loaded Wrong",
+  "poster": 8.6,
+  "render": {
+    "crf": 8,
+    "format": "png",
+    "poster": "none"
+  }
+}

@@ -1337,7 +1337,7 @@
     "requiresApiKey": false,
     "dependencies": ["python", "nodejs"],
     "installCommand": "git clone https://github.com/FavioVazquez/showtime.git ~/skills-src/showtime && git -C ~/skills-src/showtime checkout 2efdb115bec3 && mkdir -p ~/.claude/skills/showtime && git -C ~/skills-src/showtime archive HEAD:skills/showtime . ':(exclude)tests' | tar -x -C ~/.claude/skills/showtime",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "2efdb115bec3c8024b766dd93044619cd7ee00f7"
   },
   {
