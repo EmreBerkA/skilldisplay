@@ -1530,5 +1530,20 @@
     "installCommand": "git clone https://github.com/ythx-101/live-panel-skill.git ~/skills-src/live-panel-skill && git -C ~/skills-src/live-panel-skill checkout d5aa86d8a5729cea2c78f083df672977f168a147 && mkdir -p ~/.claude/skills/live-panel && git -C ~/skills-src/live-panel-skill archive HEAD SKILL.md LICENSE NOTICE assets references scripts examples/minimal/config.json examples/ring/config.json examples/funnel/config.json examples/excalidraw-import/config.json | tar -x -C ~/.claude/skills/live-panel",
     "previewStatus": "none",
     "reviewedCommit": "d5aa86d8a5729cea2c78f083df672977f168a147"
+  },
+  {
+    "id": "blender-skills-arjun988",
+    "title": "Blender Skills by arjun988",
+    "repo": "arjun988/blender-skills",
+    "path": ".claude/skills",
+    "description": "95 small Blender guides: props, creatures, cloth and light, plus looks from comic book to old console games.",
+    "about": "You ask for something in Blender, like a tiny ramen shop in the style of an old console game. One skill plans the job and calls in the others: shapes, materials, light, camera, animation, export to Unity, Unreal or Godot. More than fifty of them describe a look, a world or a kind of game, so the same shop can be cosy, spooky or made of blocks. Without a Blender connection you get Python scripts to run in Blender; with one, Claude works in your open file. All 95 names load in every session, which costs some tokens. One optional skill uses a paid service.",
+    "category": "3d",
+    "tags": ["generation", "rendering", "animation"],
+    "requiresApiKey": false,
+    "dependencies": ["blender"],
+    "installCommand": "git clone https://github.com/arjun988/blender-skills.git ~/skills-src/arjun988-blender-skills && git -C ~/skills-src/arjun988-blender-skills checkout 7738b6a02d974a4c6c40ae071ac9e5976b104f26 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/arjun988-blender-skills/.claude/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "7738b6a02d974a4c6c40ae071ac9e5976b104f26"
   }
 ]

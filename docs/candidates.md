@@ -4324,3 +4324,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended, under the licence rule in `CLAUDE.md`);
   - (b) ask MiniMax for the sources first.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #195 Blender Skills by arjun988: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #210).
+- **Commit:** `7738b6a02d974a4c6c40ae071ac9e5976b104f26` (arjun988/blender-skills, 2026-12-28, merge of pull request #28, "fix/mcp-viewport-preview-compatibility"); 5.8k stars (longlist, not re-checked). Pushed today. Version 2.2.0.
+- **Folder:** `.claude/skills` holds 95 Agent Skills and a shared `references` folder. Markdown only: not one script, binary or picture. The same files are repeated for Cursor; the rest is an installer, docs and the website. 610 files, 5.2 MB. No executables, archives or symlinks.
+- **Files read:** In full: `references/mcp-integration.md`, `.mcp.json`, `packs/lite.json`. In part: `blender-director`, `meshy-3d` (all of its code), `references/mcp-tools.md`. Searched only (network, processes, deletes, saving, keys, promotion, agent-directed text): the other 93 skills. The installer and the website are not used and were only searched. Nothing was run.
+- **Runs automatically:** in our install, nothing. The repo's `.mcp.json` would start `uvx blender-mcp` without a fixed version, and the plugin install brings it along. **Our command copies only the skills, so it does not start.**
+- **Network:** only `meshy-3d`, a paid 3D service, and only when the user chooses it: the skill first asks whether the prompt or picture may be sent and paid for. The key comes from the environment and is not sent to the download address; the file is checked before it is saved, and nothing is overwritten.
+- **Blender:** a few short Python samples for renaming, merging points and exporting. No change to Blender's own settings (the problem found in #147), no file deletes, no system commands.
+- **Agent text:** clean: copies before destructive steps, save first, never skip a failed step quietly. No promotion except the author's name in each file head.
+- **License:** MIT.
+- **Our install command:** full commit number. Tested in an empty throwaway home folder: 95 skills plus `references`.
+- **Points of attention (minor):**
+  - **(1) A Blender connection is up to the user.** Many steps are written for `blender-mcp`, a separate project. It lets Claude run any Python in the open Blender. It is not part of this review; without it the skills write scripts to run by hand.
+  - **(2) 95 skills at once.** Their names and descriptions (about 15,000 characters) load in every session. The author's "lite" pack has 19; a user can copy just those folders plus `references`.
+  - **(3) Very common folder names,** such as `animation`, `lighting`, `materials` and `references`. The command mixes files into folders of the same name that already exist.
+  - **(4) Guides, not tested tools.** The listed Blender Skills (EL4CTEO) brings tested scripts; this one brings know-how.
+- **Compared with listed skills:** Blender Skills (EL4CTEO) builds with ready scripts. Special here: 55 guides for looks, moods, worlds and kinds of games.
+- **Notes:** for a preview: the same small ramen shop in three looks, for example old console, cosy and haunted.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `rendering`, `animation`; path `.claude/skills`; dependencies `blender`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `7738b6a02d974a4c6c40ae071ac9e5976b104f26`; install pinned to that commit).
