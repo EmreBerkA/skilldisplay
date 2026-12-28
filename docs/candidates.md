@@ -4167,3 +4167,27 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) leave it out (recommended);
   - (b) ask the author, as with other noncommercial skills, and review in full if the answer is yes.
 - **Verdict:** concern. Not listed.
+
+### #187 Kubai Icons: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #178).
+- **Commit:** `aab144421deda11fe035eeaaa28620b86e5b87af` (kubai087/kubai-icons, 2026-12-28, "docs(site): remove the nsh-icons-kubai card from the NSH page (#394)"); 1.7k stars (longlist, not re-checked). Pushed today.
+- **Folder:** the repo root is the Agent Skill (Chinese): `SKILL.md`, `PROMPT.md` (the drawing rules), `src/`, `scripts/` and `styles/` with two more looks. The same repo holds a finished icon library, packages for many languages and the project website; our command leaves those out. 4,543 files, 60 MB; the installed part is 3.2 MB. No executables, archives or symlinks.
+- **Files read:** In full: `LICENSE`, `LICENSING.md`. In part (long lines cut): `SKILL.md`, `styles/line/SKILL.md`, `styles/duotone/SKILL.md`, `PROMPT.md`, `scripts/chrome.mjs` (browser search, start and clean-up; the two copies in `styles/` are identical), `scripts/export.mjs`, `scripts/check.mjs`. Searched only: the engine, the example icons, the other scripts. The library, packages and website were only counted, not reviewed. Nothing was run.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP server or install script in the installed part.
+- **Install and packages:** none for drawing and exporting. Optional, without fixed versions: `npm install esbuild` or `jsdom` in the work folder, and, when no browser is found, one try with `npx --yes playwright install chromium` (`SKILL.md:104`), which the agent runs without asking.
+- **Network:** the scripts make no calls; Chrome is started with its background traffic switched off. The preview page loads one Google font. No telemetry or uploads.
+- **Processes and files:** Chrome gets an argument list and a new temporary profile, deleted afterwards. Scripts write only into their output folder. The one `new Function` runs the skill's own measuring file. `jsdom` runs the skill's own page. No minified code, binary or hidden Unicode.
+- **Agent text:** clean and honest: when the self-check could not run, the agent must say so and may not call it passed. No promotion in the skill; the README has sponsor links with tracking marks.
+- **License:** source-available, not open source, but clear and friendly to commercial use:
+  - using the skill for paid work is allowed, and the icons made with it belong to the user;
+  - they may not be sold or published **as a general icon pack or library**; sets for one's own product, brand or client are fine;
+  - the skill itself may not be passed on in a changed form.
+  - The rule in `CLAUDE.md` is about licences that leave doubt when another skill does the same job. Here the terms are plain, our `about` text names the limit, and no listed skill makes icon sets. Emre can still decide otherwise.
+- **Our install command:** full commit number, and only the skill's own files with their licences. Tested in an empty throwaway home folder.
+- **Points of attention (minor):**
+  - **(1) The icon pack limit** (above).
+  - **(2) Unpinned optional tools** (above).
+  - **(3) Chinese instructions.** The agent understands them; the user cannot easily check them.
+- **Notes:** for a preview: one invented small app with odd functions, eight to twelve icons, and the cursor passing over them so each one does its own little thing.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `ui`, `animation`, `generation`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `aab144421deda11fe035eeaaa28620b86e5b87af`; install pinned to that commit).

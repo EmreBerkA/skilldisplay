@@ -1502,5 +1502,19 @@
     "installCommand": "git clone https://github.com/QingYunA/answer-me-with-html.git ~/skills-src/answer-me-with-html && git -C ~/skills-src/answer-me-with-html checkout 0cb929d89232 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/answer-me-with-html/skills/answer-me-with-html ~/.claude/skills/",
     "previewStatus": "done",
     "reviewedCommit": "0cb929d89232ab64a70c96620410f026a43b087a"
+  },
+  {
+    "id": "kubai-icons",
+    "title": "Kubai Icons",
+    "repo": "kubai087/kubai-icons",
+    "description": "Draws a matching set of icons for your app that move the way the real thing does: envelopes open, gears turn.",
+    "about": "You show Claude your app or list what it needs, like search, mail, lock and calendar. It picks a real object for each and draws the whole set in one of three looks: layered icons that move when you point at them, solid two-colour ones, or fine lines. A script then measures every icon for size, gaps and jumpy motion. You get plain picture files or moving icons for a web page. Your icons are yours, also for paid work, but you may not sell or publish them as a general icon pack. The instructions are in Chinese; you can ask in any language. No API key needed.",
+    "category": "motion",
+    "tags": ["ui", "animation", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/Kubai087/kubai-icons.git ~/skills-src/kubai-icons && git -C ~/skills-src/kubai-icons checkout aab144421deda11fe035eeaaa28620b86e5b87af && mkdir -p ~/.claude/skills/kubai-icons && git -C ~/skills-src/kubai-icons archive HEAD SKILL.md PROMPT.md LICENSE index.html src scripts styles licenses | tar -x -C ~/.claude/skills/kubai-icons",
+    "previewStatus": "none",
+    "reviewedCommit": "aab144421deda11fe035eeaaa28620b86e5b87af"
   }
 ]
