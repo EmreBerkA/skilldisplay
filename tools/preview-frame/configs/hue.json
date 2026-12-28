@@ -1,0 +1,21 @@
+{
+  "skill": "Hue",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "This is my grandad's ugly jumper. Make everything in our fish and chip shop look like it.",
+  "process": {
+    "files": ["cardigan-design/design-model.yaml", "cardigan-design/SKILL.md", "landing-page.html", "app-screen.html", "menu-board.html"],
+    "codeTitle": "The style it wrote down",
+    "code": [
+      "stitch: { width: 12, height: 10.5, shape: \"V\", … }",
+      "radii: { control: 0, card: 0 }",
+      "- Start and end every surface with a rib …",
+      "- Tomato is for the one thing to press.",
+      "- Never more than the five yarns."
+    ],
+    "renderTitle": "Check",
+    "command": "$ node scripts/validate.mjs cardigan-design",
+    "done": "Summary: 0 error(s), 0 warning(s), 0 skipped — PASS"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.6 }
+}

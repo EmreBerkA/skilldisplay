@@ -1,0 +1,28 @@
+name: "cardigan"
+description: "The look of one ugly knitted jumper, turned into a system for a fish and chip shop."
+philosophy: "Everything is knitted. Colour comes in whole bands, edges are stitches, pictures are charts of little Vs. Loud on purpose, tidy in its rows."
+primary_mode: "light"
+brand_source: "INVENTED: a drawing of a jumper"
+brand_domain: "fish and chip shop (fictional)"
+brand_type: "ui-rich"
+primitives:
+  colors:
+    light: { bg: "#EFE3C8", surface1: "#E4D4B0", surface2: "#D8C598", text1: "#17323F", text2: "#4A5A5C", border: "#17455C" }
+    dark: { bg: "#17455C", surface1: "#1F536C", surface2: "#28617C", text1: "#EFE3C8", text2: "#C9D3C6", border: "#EFE3C8" }
+    accent: { tomato: "#C9382B", chip: "#E9A82B", pea: "#6E8B3D", sea: "#17455C" }
+  spacing: [12, 24, 36, 48, 72, 96]
+  radii: [0]
+tokens:
+  colors:
+    light: { background: "{light.bg}", surface1: "{light.surface1}", surface2: "{light.surface2}", border: "{light.border}", text1: "{light.text1}", text2: "{light.text2}", accent: "{accent.tomato}" }
+    dark: { background: "{dark.bg}", surface1: "{dark.surface1}", surface2: "{dark.surface2}", border: "{dark.border}", text1: "{dark.text1}", text2: "{dark.text2}", accent: "{accent.chip}" }
+  radii: { control: 0, card: 0 }
+  typography:
+    display: { family: "Bowlby One", weight: 400, line_height: 0.98, letter_spacing: "-0.01em" }
+    body: { family: "Karla", size: "18px", weight: 400, line_height: 1.45 }
+  stitch: { width: 12, height: 10.5, shape: "V", rule: "every band, border and picture is made of whole stitches" }
+  motion: { duration: "row by row", easing: "linear", rule: "things are knitted in from the bottom, never faded" }
+components:
+  - { name: "band", source: "observed", spec: "Fair Isle strip, 3 to 10 stitches high, full width, never cropped by a margin" }
+  - { name: "button", source: "derived", spec: "tomato block, oat text, a 2-stitch rib in chip along the bottom edge" }
+  - { name: "price-row", source: "derived", spec: "name left, price right, a row of single stitches between" }

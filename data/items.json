@@ -1484,7 +1484,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/dominikmartn/hue.git ~/skills-src/hue && git -C ~/skills-src/hue checkout 6bdb93791661 && mkdir -p ~/.claude/skills/hue && git -C ~/skills-src/hue archive HEAD | tar -x -C ~/.claude/skills/hue",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "6bdb9379166177db818a78f1e7a9688751600ecc"
   },
   {
