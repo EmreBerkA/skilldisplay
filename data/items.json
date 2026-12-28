@@ -1221,7 +1221,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "ffmpeg"],
     "installCommand": "git clone https://github.com/AirsupHQ/machine-skill.git ~/skills-src/machine-skill && git -C ~/skills-src/machine-skill checkout e0bd066ac5be && mkdir -p ~/.claude/skills/machine && git -C ~/skills-src/machine-skill archive HEAD SKILL.md LICENSE package.json kit references scripts examples | tar -x -C ~/.claude/skills/machine",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "e0bd066ac5beaf48512935de2fc0f0e55636853a"
   },
   {

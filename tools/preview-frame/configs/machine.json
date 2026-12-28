@@ -1,0 +1,21 @@
+{
+  "skill": "Machine",
+  "meta": "Claude skill · 3D",
+  "color": "#e2231a",
+  "request": "Build the gumball machine from the corner shop. I want to see inside it, and then I want to break it.",
+  "process": {
+    "files": ["index.html", "gumball.js", "film.js"],
+    "codeTitle": "gumball.js",
+    "code": [
+      "// 0.47 m tall · 190 gumballs, 33 mm, 13.5 g each",
+      "// one turn of the crank: the wheel moves one pocket, one ball drops",
+      "",
+      "lab.breakIt({ label: 'Throw a baseball', run: () => lab.throwBall() })",
+      "// p = m v = 0.145 kg × 11 m/s, handed to the balls it reaches"
+    ],
+    "renderTitle": "Record the film, frame by frame",
+    "command": "$ node cap.cjs gumball out all",
+    "done": "264 parts · 373,436 triangles · 366 frames"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}
