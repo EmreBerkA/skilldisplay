@@ -2117,6 +2117,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** strict licence rules for downloaded models (no NC, ND or ripped assets, credits kept). For a preview: "Fully agent-modeled", an invented place, no known characters.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `web`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07`; install pinned to npm 1.2.1).
 - **Preview (2026-12-28, preview job):** done, with npm `@sloemo/diorama` 1.2.1 as pinned above, unpacked in a scratch folder, not `~/.claude`; "Fully agent-modeled", so nothing came from Polyfork or any model library and no video references. Signature feature: a tiny staged 3D world with animated people in a pixel look. Brief: "Who turns the light on in the fridge? Show me." Idea: a crew lives inside; door closed, a party with a DJ on butter; door open, everybody hides, one man pulls a lever, and one dancer who was too slow plays statue with an olive. Scene, food and story are ours; people, poses, light and pixel pass are the skill's templates. The skill's free rotation by mouse was not built in and its test scripts were not run. Three refine passes: a darker party, a tighter frame with room for the open door, a camera that shows more of the inside. No outside images; font Pixelify Sans (OFL). Card 12.2 s, 2.00 MB; explainer 18.9 s, 5.75 MB; poster 137 KB. No audio. Source in `tools/preview-frame/sources/diorama/`.
+- **Deep re-review (2026-12-28):** see #150, passed.
 
 ### #89 Animate: passed (2026-12-28)
 
@@ -3434,3 +3435,26 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1)** If the tool is missing, `resolve-cli.js:28` prints `npx -y draw-your-font`, the newest version, unpinned. Our command avoids this.
   - **(2)** The dependencies of the pinned version can still change over time (`^` ranges).
 - **Verdict:** pass. No change to `data/items.json`.
+
+### #150 Diorama: deep re-review of #88, passed (2026-12-28)
+
+- **Why:** #88 was a quick review; Emre asked for a careful targeted risk scan. Nothing from the repo was installed or run.
+- **Commit:** `a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07` (sloemo01/diorama), the listed `reviewedCommit`, unchanged.
+- **Files read:** In full: `SKILL.md` (all 3,760 lines), `bin.js`, `package.json`, `scripts/publish.sh`, `templates/build.mjs`, the test scripts `frames`, `portrait`, `shoot`, `strip`, `sweep` and `inspection-browser`, `educational-asset-gate.mjs`, `external-models.md`, `educational-models.md`, `INDEX.md`, `pipeline.md`, `build-loop.md`. The other references were compared with `SKILL.md`: most repeat it, and what is new in them was read, except the design sheet, changelog and part of two more (searched). README: install, update and overview parts. Searched: the 3D modules, `audit.mjs`, the other tests, `verify/`, `archive/`. No hidden Unicode, archives, programs or links; the HTML comments are template placeholders.
+- **Runs automatically:** nothing. No hooks, plugin manifest, monitors, MCP config, settings file or GitHub workflow.
+- **Install and setup scripts:** `bin.js` copies fixed files to the chosen folder, refuses a folder that is not empty unless `--force`, and runs nothing afterwards. No `postinstall`. `publish.sh` is the author's own release script and is not in the package.
+- **Published package:** `@sloemo/diorama` 1.2.1 downloaded again as data: sha512 matches the registry, every file is identical to the reviewed commit, and the registry names the same commit. No provenance record. The optional `--media` package was not checked; our command does not use it.
+- **Network:** no telemetry and no upload of files. The installer contacts npm only with `--media`. The agent searches model libraries (names of things are sent as search words) unless the user picks "Fully agent-modeled".
+- **Processes and code:** `ffmpeg` and `tar` with argument lists. `sweep.mjs` and `frames.mjs` evaluate an expression given by whoever starts the test, inside the test browser. No obfuscated code. No reads of credentials or private files; the home folder is used only to find Chrome.
+- **Agent text:** no injection, nothing hidden from the user, no permission tricks. Paid downloads need a yes, and the skill must not change itself. The README's install prompt openly asks for npm instead of GitHub so that downloads are counted.
+- **Licence:** MIT. Strict rules for models: no NC, ND, ripped or unlicensed assets.
+- **Our install command:** correct. It pins npm 1.2.1 and copies the playbook to `~/.claude/skills/diorama`. The update prompt in the README uses `@latest`; the skill does not run it by itself.
+- **Points of attention:**
+  - **(1) Models that are code (the main one).** `references/external-models.md:49` and `:60` prefer importing a `.mjs` from `polyfork.dev` straight into the page. It has no hash and the site can change it. It runs in the browser of everyone who opens the scene, not on the computer itself. Polyfork comes first in the recommended "Hybrid" mode. The skill's own `educational-models.md:40` warns against exactly this. Safe ways: "Fully agent-modeled", or ask for GLB files.
+  - **(2) Text sent to Polyfork (new).** `external-models.md:32` and `:96` tell the agent to report a missing model with `POST /api/demand {"need": "…"}`. That sends a line about the user's scene to an outside site, and the skill does not say to ask first.
+  - **(3) Outside instructions.** `external-models.md:43` points to Polyfork's `/prompt.txt`, "working instructions" that can change at any time.
+  - **(4) Open test server (new).** `templates/qa/README.md:27` starts `python3 -m http.server 4180`, which other devices on the same network can reach while it runs. It shows the project folder. Adding `--bind 127.0.0.1` fixes it.
+  - **(5) A doubtful licence note (new).** `SKILL.md:261` lists repackaged Mixamo animations as CC0. Mixamo's own terms are Adobe's, so that label should not be trusted.
+  - **(6) Video references.** `SKILL.md:199` downloads YouTube clips with `yt-dlp` for study; YouTube's terms may not allow it.
+  - **(7) Unpinned tools.** The checks install `playwright-core` without a version; `three` and `esbuild` have none either.
+- **Verdict:** pass. The risky parts are choices during a build, not hidden behaviour, and "Fully agent-modeled" avoids points 1 to 3. No change to `data/items.json`. Optional for Emre: one sentence in our text that says so.
