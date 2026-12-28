@@ -2141,6 +2141,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** close to Anidoodle, Take One and Stickman Video Director, which also draw films in code. Its own strengths: scenes that change shape into one another, seven quite different looks (cut paper, crosshatch, riso print, pixel, isometric and more), one piece in several screen shapes, and cuts placed on the user's own song.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `rendering`; path `plugins/animate/skills/animate`; dependencies `nodejs`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `7e5eb56feb2dd573f890e1b7b34748af43d58263`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`, in its built-in cut-paper style; nothing copied from a reference. Signature feature: scenes that change shape into one another. Brief: "Tell my whole Monday with one circle. Cut paper, twelve seconds, no speech." Idea: a Monday is round: alarm clock, egg yolk, bus wheel, coffee, washing machine, moon, and then "Tuesday" with the same alarm clock. Seven scenes of our own on the skill's kit; its build check passed (syntax ok, no external assets). Its export, review, sound and voice tools were not used. Three refine passes: a face clear of the clock hands, a hand that really holds the spoon, a bus door clear of the wheel. No outside images; font Patrick Hand (OFL). Card 12.2 s, 2.63 MB; explainer 18.4 s, 5.74 MB; poster 129 KB. No audio. Source in `tools/preview-frame/sources/animate/`.
+- **Deep re-review (2026-12-29):** see #162, passed.
 
 ### #90 Draw Your Font: passed (2026-12-28)
 
@@ -3680,4 +3681,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) Scripts from outside addresses, without a hash (more exact than #107).** The templates load GSAP 3.12.5 from cdnjs, and flubber 0.4.2 from jsDelivr when shapes morph. The versions are fixed, but there is no `integrity` check, so the page trusts those two hosts. For a published page, save the two files next to it.
   - **(2) Text in the video or its prompt file.** The skill copies those words into the page. They are treated as words to show, not as instructions; still, use only your own clips.
   - **(3) Playwright** has no fixed version.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #162 Animate: deep re-review of #89, passed (2026-12-29)
+
+- **Why:** #89 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `7e5eb56feb2dd573f890e1b7b34748af43d58263`, the same as in `items.json`.
+- **Files read:** In full or nearly in full (very long lines cut): `SKILL.md`, both plugin files, `build.mjs`, `capture.mjs`, `voice.mjs`, `voice_words.py`. In part: `export.mjs` (start, browser, frames, deletes), `textcheck.mjs`. Searched (network, web addresses, processes, eval, installs, deletes, credentials, agent-directed text): the other tools, the kit, all style, demo and template code, and the remaining guides. No hidden Unicode, HTML comments, long lines, archives, programs or links.
+- **Runs automatically:** nothing. The plugin files hold only names and descriptions: no hooks, monitors or MCP server. No install script.
+- **Network:** only `capture.mjs` goes online, to the address it is given, in a fresh browser without the user's logins. There is no web address anywhere in the kit, styles, templates or examples, and the build refuses one in a finished piece. `faster-whisper` (optional) downloads its speech model on first use and then works on the computer. No telemetry or uploads.
+- **ElevenLabs:** only through the user's own connector, and only for a voice-over. The skill says the cost first and never clones a voice without its owner's consent.
+- **Processes and files:** `ffmpeg`, `ffprobe`, Python and the system's own speech program with argument lists. On Windows the spoken text is passed to PowerShell as a variable, not as part of the command, which is the safe way. The one shell command is the fixed `npm root -g`. The only deletes are leftover numbered frames of the same piece. No reads of credentials.
+- **Agent text:** clean: three approvals before animating, facts checked with sources, install commands shown instead of run, real product screens only. No promotion or tracking links.
+- **License:** MIT, commercial use allowed. No bundled fonts, music or models.
+- **Our install command:** correct: pinned to the commit, copies only the skill folder. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Style code from folders above (from #89, now exact).** `tools/build.mjs:32-36` looks for `styles/<name>/kit.js` in the piece's folder and in every folder above it, up to the top of the disk, before the skill's own. That code runs only in a local, sandboxed browser page. In a stranger's project, check its `styles/` folder first.
+  - **(2) Playwright is installed globally and without a version** (`npm i -g playwright`), but the skill only shows this command.
+  - **(3) Screenshots of websites.** `capture.mjs` takes any address; the skill says to ask before capturing something the user does not own.
 - **Verdict:** pass. No change to `data/items.json`.
