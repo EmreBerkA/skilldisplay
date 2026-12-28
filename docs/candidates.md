@@ -3166,3 +3166,28 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** OpenShorts does the same job but needs an API key and is a whole app. Ghost Editor edits one short phone take; this one finds clips inside a long video, and the cut on every hit is new here.
 - **Notes:** for a preview: the action mode fits best, without any person: hits on a drum or a chopping board, one cut per hit. For speech, only our clip in `docs/samples/`.
 - **Verdict:** pass. Added to `data/items.json` (video; tags `editing`, `captions`; path root; dependencies `ffmpeg`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4cf39e798693c1e4c810f942ad7d2d6d019c4bd7`; install pinned to that commit).
+
+### #138 Sketchy: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #152).
+- **Concern in one line:** good and clean, but in Claude Code it is a tool server and not a skill, and the skill folder in the repo is only a template that does not run as it is.
+- **Commit:** `b5cb4a4de788671c630a5f50d03dc8e7ebeb3230` (ddkbs/sketchy, 2026-11-30, "chore: release 0.3.0"); 537 stars (longlist, not re-checked). Pushed within the last 3 months. 653 commits since 2026-10-08, one author. Newest tag `v0.3.0`.
+- **Folder:** a tool server (MCP) in TypeScript, a viewer, a Claude Code plugin (`claude-code/`), the skill template (`skill/`) and the project website. 325 files, 7.5 MB. No executables, archives or symlinks.
+- **Files read:** In part (targeted scan, large repo): `skill/SKILL.md`, README (install sections), `http.ts`, `runtime.ts`, `build-skill.mjs`, the plugin's settings and the start of `register.tsx`. Searched only: everything else. No hidden Unicode; one HTML comment, a note in a generated file.
+- **License:** MIT, with third-party notices.
+- **Install:** three ways:
+  - the claude.ai chat: a zip from the release page; its page loads the drawing program from jsDelivr, newest fixes included. A second "pinned" zip loads one fixed version and checks it;
+  - Claude Code: `npx -y @ddkbs/sketchy` as a tool server, or the plugin, which starts `@latest`. Both always take the newest version;
+  - the desktop app: an extension file.
+- **API key:** none.
+- **Red flags (security):** none found. Pictures come from Wikimedia Commons and Openverse, or from an address the user gives. Programs are started with argument lists. Labelling photos installs one npm package (about 470 MB) and a model after the user picks a size. No telemetry in the tool; the website has a visitor counter.
+- **The concern:**
+  - **(1) It does not fit our listing form.** `skill/SKILL.md` contains `{{CDN}}` and `{{SRI}}`, which only the author's build fills in. Copying the folder at a reviewed commit, as all our install commands do, gives a skill that cannot draw. The release files were not compared with the repo.
+  - **(2) The Claude Code way follows the newest version,** so what we reviewed is not what people get.
+  - **(3) Web mode is open.** Started with its HTTP option, the server listens on all network addresses, not only on this computer. It is off by default.
+- **Compared with listed skills:** Diagram Design, Visual Explainer, Archify and SeeCode (#134) also draw explanations. Hand-drawn sketches that move step by step are special here.
+- **Options for Emre:**
+  - (a) do not list it now (recommended);
+  - (b) list the pinned zip of one release, after comparing that file with the repo, with a note that it is for the chat app;
+  - (c) list it as a tool server with a fixed version (`@ddkbs/sketchy@0.3.0`), if the site should show tool servers at all.
+- **Verdict:** concern. Not listed; waiting for Emre.
