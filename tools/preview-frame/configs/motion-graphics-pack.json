@@ -1,0 +1,21 @@
+{
+  "skill": "Motion Graphics Skill Pack",
+  "meta": "Claude skill · Motion",
+  "color": "#f8b81d",
+  "request": "3,200 bees moved into our hives this spring. Celebrate the number, show the honey chart, end on our logo.",
+  "process": {
+    "files": ["plan.py", "plan.json", "film.html"],
+    "codeTitle": "One bee, one dot",
+    "code": [
+      "milestone-reveal   3,199 ... 3,200",
+      "animated-chart     jars of honey: 40, 95, 320",
+      "motion-effects 16  a swarm that turns into the logo",
+      "",
+      "Never round it up, never add \"+\"."
+    ],
+    "renderTitle": "Save every frame",
+    "command": "$ node cap.cjs . out 0 366",
+    "done": "366 frames · 3,200 bees in each picture"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}

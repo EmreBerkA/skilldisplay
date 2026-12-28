@@ -1,0 +1,50 @@
+<!doctype html><meta charset=utf-8><title>3,200 bees</title>
+<style>@font-face{font-family:B;src:url(fonts/b.woff2)}body{margin:0;background:#f8b81d;overflow:hidden}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d',{willReadFrequently:true}),N=3200,INK='#231503';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(f,a,b)=>{const x=cl((f-a)/(b-a));return x*x*x*(x*(6*x-15)+10)},eo=(f,a,b)=>1-Math.pow(1-cl((f-a)/(b-a)),3),h=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
+// one bee, drawn once per wing position
+function bee(w,big=1){const s=document.createElement('canvas');s.width=s.height=60*big;const x=s.getContext('2d');x.scale(big,big);x.translate(30,30);
+ for(const d of[-1,1]){x.save();x.translate(2,d*4);x.rotate(d*(1.15+w*.5));x.fillStyle='rgba(255,250,232,.86)';x.beginPath();x.ellipse(11,0,12,5.6,0,0,7);x.fill();x.strokeStyle='rgba(35,21,3,.35)';x.lineWidth=.8;x.stroke();x.restore()}
+ x.fillStyle=INK;x.beginPath();x.ellipse(-3,0,13,7.6,0,0,7);x.fill();x.save();x.clip();x.fillStyle='#ffc93a';x.fillRect(-10,-9,3.4,18);x.fillRect(-3.6,-9,3.4,18);x.restore();x.fillStyle=INK;x.beginPath();x.arc(11,0,5.8,0,7);x.fill();
+ x.strokeStyle=INK;x.lineWidth=1.4;x.lineCap='round';for(const d of[-1,1]){x.beginPath();x.moveTo(14,d*2);x.quadraticCurveTo(20,d*3,22,d*7);x.stroke()}return s}
+// at rest the wings lie along the back, so a sitting swarm stays dark and the number reads
+function sit(){const s=document.createElement('canvas');s.width=s.height=60;const x=s.getContext('2d');x.translate(30,30);
+ x.fillStyle=INK;x.beginPath();x.ellipse(-2,0,14,8.6,0,0,7);x.fill();x.save();x.clip();x.fillStyle='#ffc93a';x.fillRect(-9.5,-9,2.7,18);x.fillRect(-3.6,-9,2.7,18);x.restore();x.fillStyle=INK;x.beginPath();x.arc(12,0,6.4,0,7);x.fill();
+ for(const d of[-1,1]){x.save();x.translate(4,d*3);x.rotate(Math.PI-d*.26);x.fillStyle='rgba(255,250,232,.3)';x.beginPath();x.ellipse(10,0,11,3.4,0,0,7);x.fill();x.restore()}return s}
+const FAST=(()=>{const s=document.createElement('canvas');s.width=s.height=60;const x=s.getContext('2d'),r=x.createRadialGradient(0,0,2,0,0,14);r.addColorStop(0,'rgba(35,21,3,.85)');r.addColorStop(1,'rgba(35,21,3,0)');x.translate(30,30);x.scale(1.2,.8);x.fillStyle=r;x.fillRect(-20,-20,40,40);return s})();
+const SIT=sit(),SP=[0,.45,1].map(w=>bee(w)),BG=[0,.45,1].map(w=>bee(w,3));let P;
+const drift=(i,t)=>{const a=t*Math.PI*2/366,k=1+Math.floor(h(i,3)*3),q=h(i,4)*6.28;return[P.sw[i][0]+Math.cos(a*k*2+q)*(24+h(i,5)*40),P.sw[i][1]+Math.sin(a*k*2+q*1.7)*(20+h(i,6)*30)]};
+const L=N-1,seg=[[0,42],[131,153],[198,228],[278,306],[354,374]];
+// the late bee: a proud, unhurried route
+const R=[[-90,1010],[260,985],[560,1020],[800,1030],[930,1010],[950,965],[890,948],[840,980],[880,1026],[1040,1034],[1400,1024],[1730,950],[1770,760],[1700,560]];
+function route(u){const n=R.length-1,x=cl(u)*n,i=Math.min(n-1,Math.floor(x)),t=x-i,p=k=>R[cl(k,0,n)],a=p(i-1),b=p(i),d=p(i+1),e=p(i+2);return[0,1].map(j=>.5*(2*b[j]+(d[j]-a[j])*t+(2*a[j]-5*b[j]+4*d[j]-e[j])*t*t+(3*b[j]-a[j]-3*d[j]+e[j])*t*t*t))}
+const late=f=>route(.02+.98*cl((f-64)/66));
+function pos(i,f){if(i==L&&f<131)return late(f);
+ const pts=[null,P.A[i],P.B[i],P.C[i],P.D[i]];let p=drift(i,f);
+ for(let s=0;s<5;s++){const[a,b]=seg[s],d=(b-a)*.42,st=a+h(i,s+11)*d,e=ss(f,st,st+(b-a)-d);if(e<=0)break;
+  const from=s==0?p:(i==L&&s==1?R[R.length-1]:pts[s]),to=s==4?drift(i,f):pts[s+1],dx=to[0]-from[0],dy=to[1]-from[1],m=Math.hypot(dx,dy),w=Math.sin(e*Math.PI)*Math.min(60,m*.22)*(h(i,s+21)-.5)*2,r=m||1;
+  p=[from[0]+dx*e-dy/r*w,from[1]+dy*e+dx/r*w]}
+ return p}
+function txt(s,x,y,z,a,al='center'){g.globalAlpha=a;g.fillStyle=INK;g.font=z+'px B';g.textAlign=al;g.fillText(s,x,y);g.globalAlpha=1}
+window.frameAt=f=>{g.fillStyle='#f8b81d';g.fillRect(0,0,1920,1080);
+ // number
+ const la=eo(f,48,60)*(1-eo(f,192,200));txt('bees moved in this spring',960,900+(1-eo(f,48,60))*14,74,la);
+ const ln=eo(f,44,62)*(1-eo(f,190,198));g.fillStyle='#fff4d2';g.fillRect(960-640,770,1280*ln,14);
+ // chart
+ [['2024',40],['2025',95],['2026',320]].forEach(([y,v],i)=>{const x=520+i*440,a=eo(f,220+i*5,234+i*5)*(1-eo(f,272,280)),n=Math.round(v*ss(f,214+i*5,242+i*5));txt(y,x,966,56,a);txt(n,x,890-v*2.12-34,84,a)});
+ {const a=eo(f,226,240)*(1-eo(f,272,280));txt('Jars of honey',330,236,92,a,'left')}
+ // sign
+ {const a=eo(f,306,320)*(1-eo(f,350,356));txt('Slow Hill',960,622,82,a);txt('Honey',960,722,82,a)}
+ // the trail of the late bee
+ if(f>64&&f<150){g.globalAlpha=1-eo(f,132,148);g.strokeStyle='#fff4d2';g.lineWidth=7;g.lineCap='round';g.setLineDash([3,20]);g.beginPath();for(let t=64;t<=Math.min(f-1,130);t+=.5){const p=late(t);t==64?g.moveTo(...p):g.lineTo(...p)}g.stroke();g.setLineDash([]);g.globalAlpha=1}
+ for(let i=0;i<N;i++){const f2=i==L&&f<150?f:f-f%2,p=pos(i,f2),q=pos(i,f2+.6);let dx=q[0]-p[0],dy=q[1]-p[1];const v=Math.hypot(dx,dy),fly=cl(v/1.4),rest=h(i,8)*6.283;
+  const a0=Math.atan2(dy,dx),a=v<.02?rest:rest+Math.atan2(Math.sin(a0-rest),Math.cos(a0-rest))*fly,big=i==L?1+2.4*eo(f,60,64)*(1-ss(f,128,150)):1;
+  const e=i==L&&f<150?p:pos(i,f2+2),e2=Math.hypot(e[0]-p[0],e[1]-p[1]);
+  const s=i==L&&f<150?BG[f%3]:fly<.3?(h(i,9+Math.floor(f/8))<.988?SIT:SP[(f>>1)%3]):e2>9?FAST:(f<40||f>345)&&i%3==0?SP[1]:SIT,z=(29+h(i,7)*7)*big*(1+.12*fly);
+  // a two-frame shutter: the faster the bee, the longer and softer its streak
+  const n=Math.min(14,Math.max(1,Math.ceil(e2*1.15/4)));g.globalAlpha=n==1?1:Math.min(1,1.7/n);
+  for(let k=0;k<n;k++){const u=n==1?0:k/(n-1);g.save();g.translate(p[0]+(e[0]-p[0])*u,p[1]+(e[1]-p[1])*u);g.rotate(a);g.drawImage(s,-z/2,-z/2,z,z);g.restore()}g.globalAlpha=1}
+};
+Promise.all([fetch('plan.json').then(r=>r.json()),document.fonts.load('50px B')]).then(([p])=>{P=p;frameAt(0);window.ready=1});
+</script>

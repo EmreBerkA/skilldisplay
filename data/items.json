@@ -1091,7 +1091,7 @@
     "requiresApiKey": false,
     "dependencies": ["ffmpeg"],
     "installCommand": "git clone https://github.com/charlie947/motion-graphics-skills.git ~/skills-src/motion-graphics-skills && git -C ~/skills-src/motion-graphics-skills checkout 66e3609353f4 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motion-graphics-skills/skills/* ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "66e3609353f41b34b22ddf40c68698ad04cc4d4b"
   },
   {
