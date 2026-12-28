@@ -2162,6 +2162,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: the letters must be real ink on paper to be honest. Draw the sheet ourselves and say so, or use an openly licensed handwriting picture.
 - **Verdict:** pass. Added to `data/items.json` (image; tags `generation`, `conversion`; path `skills/draw-your-font`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a5f6a02e681124b6bdec370f3ec93cfb3a8aae53`; install pinned to npm 0.2.0).
 - **Preview (2026-12-28, preview job):** done, with npm `draw-your-font@0.2.0` as pinned above (`--save-exact --ignore-scripts`), in a scratch folder, not `~/.claude`. Signature feature: a photo of handwriting turned into a real, installable font. Brief: "Mia is six and just wrote her whole alphabet in crayon. Turn the photo into a real font." Idea: the crayon letters lift off the sheet, say "I AM A FONT NOW!" and turn up where only grown-up letters go: a stop sign, a newspaper front page ("Tooth falls out!") and a motorway sign ("Bedtime 2 km"). **The sheet is made, not real:** we drew the 38 letters stroke by stroke in code and rendered the page lying on a table; Mia is invented, and the source README says so. From there it is the skill's real run: the first try on the whole picture gave 165 pieces (dark table, pale crayon); cropped to the sheet with `--delta 14` it found all 38, and `build` made `Mia'sHand.ttf`, which is the font on every sign. Capitals, digits, `!` and `-` only. Three refine passes: type sized to fit both signs, a real tooth shape on the front page, a shorter line so nothing touches the frame. Blender 5.3.1 from download.blender.org (SHA-256 checked, `-b --disable-autoexec --factory-startup`, own scripts only). Assets: Poly Haven Autumn Road (HDRI), Wood Table 001, Pot Enamel 01 (CC0, MD5 checked, not committed); fonts Playfair Display, Source Serif 4, IBM Plex Mono (OFL). Card 12.2 s, 1.32 MB; explainer 18.6 s, 5.53 MB; poster 142 KB. No audio. Source in `tools/preview-frame/sources/draw-your-font/`.
+- **Deep re-review (2026-12-28):** see #149, passed.
 
 ### #91 Animated Story Shorts: concern, not listed (2026-12-28)
 
@@ -3413,4 +3414,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Agent text:** clean: no hidden steps, no promotion or tracking links, outside pictures only for study. It says clearly what was not looked at or heard.
 - **License:** MIT, commercial use allowed. As in #110, the piano recordings in Window Seat (CC BY 3.0) and the wing outlines in Eclosion (CC BY-SA 4.0) need their credit. The downloaded `ffmpeg` is GPL-3.0, which does not affect the films.
 - **Our install command:** correct. It is pinned to the commit and uses the lock file. It takes the whole repo, because the skills only work inside it; nothing goes into `~/.claude`.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #149 Draw Your Font: deep re-review of #90, passed (2026-12-28)
+
+- **Why:** #90 was a quick review; Emre asked for a careful targeted risk scan. Nothing from the repo was installed or run.
+- **Commit:** `a5f6a02e681124b6bdec370f3ec93cfb3a8aae53` (danilo-znamerovszkij/draw-your-font), the listed `reviewedCommit`, unchanged.
+- **Files read:** In full: `SKILL.md`, `troubleshooting.md`, `resolve-cli.js`, all 12 files in `src/` (also the three maths files that #90 only searched), `package.json`, README, the GitHub workflow, `wrangler.jsonc`, `.gitignore`, the redirect page. Searched: `package-lock.json` (every entry: source, hash, install scripts), the test, the website and its bundled `demo.js`. Whole tree: no hidden Unicode, HTML comments in the documents, archives or programs.
+- **Runs automatically:** nothing. No hooks, plugin manifest, monitors, MCP config or settings file. `.claude/` holds only a link to the skill folder itself.
+- **Install and setup scripts:** none. `package.json` has only `test` and a website build; no `postinstall` or `prepare`.
+- **Network:** none in the tool. No address is opened anywhere in `src/` or the skill; the one web address there is text written into the font's hidden details (`src/assemble.js:34`). "Nothing is uploaded" is true for the tool. Claude does look at the numbered picture of the letters, so that picture goes to the AI service like any image in a chat.
+- **Processes and code:** one child process, a fixed `draw-your-font --help` check. No eval, dynamic import or shell text built from user input. Files are written to the chosen work folder and the paths given on the command line; nothing is deleted. The only minified file is the website's `demo.js`, which is not in the npm package.
+- **Published package:** `draw-your-font` 0.2.0 downloaded again as data: sha512 matches the registry, every file is identical to the reviewed commit, and the registry names the same commit. No provenance record.
+- **Dependencies:** seven, with `^` ranges, so a global install does not use the repo's lock file. The set a user gets today was worked out without installing: 194 packages, all from registry.npmjs.org, none with an install script. `npm audit` shows 5 moderate entries, all one old problem in `phin`, a download helper under `potrace`. The tool hands `potrace` image bytes, never an address, so that code is not used.
+- **Agent text:** clean. No hidden steps, promotion, tracking links or permission tricks; it asks at most one short question.
+- **Licence:** MIT; `potrace` is GPL-2.0 and installed separately by npm. Fonts people make are theirs.
+- **Our install command:** correct. It pins npm 0.2.0 and copies only `skills/draw-your-font` out of that same package. The helper then finds the installed tool.
+- **Points of attention (minor):**
+  - **(1)** If the tool is missing, `resolve-cli.js:28` prints `npx -y draw-your-font`, the newest version, unpinned. Our command avoids this.
+  - **(2)** The dependencies of the pinned version can still change over time (`^` ranges).
 - **Verdict:** pass. No change to `data/items.json`.
