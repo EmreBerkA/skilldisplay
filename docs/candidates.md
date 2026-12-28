@@ -2278,6 +2278,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: one still drawing that comes to life, on the web with the skill's method, with our own character design.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `ui`; path root; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a64ec1782915f14fd8c31ee08df1d2574d81b0d1`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`. Signature feature: a still drawing that comes to life. Brief: "Here is our pub sign, The Sleeping Lion. It's just a drawing. Make it feel alive." Idea: a framed picture captioned "Still."; then the lion on the sign breathes, peeks, yawns, goes cross-eyed at a butterfly on his nose, sneezes so hard that the sign swings, and dozes off; the butterfly ends up outside the picture, next to "Alive." On the web the skill gives the method, not code, so the motion functions are our own, written after its rules (real joints, flowing poses, a mane that follows a beat later); the sneeze was checked frame by frame with its `tools/sheet.sh`. The lion is our own design, not the brand-like look of the author's demo. Three refine passes: lettering clear of the tail and mane, a smaller butterfly so the crossed eyes show, head and paws spaced. No outside images; fonts Abril Fatface and IM Fell English (OFL). Card 12.2 s, 1.79 MB; explainer 18.4 s, 5.75 MB; poster 189 KB. No audio. Source in `tools/preview-frame/sources/rossark-motion/`.
+- **Deep re-review (2026-12-29):** see #179, passed.
 
 ### #96 Scroll Craft: passed (2026-12-28)
 
@@ -4015,4 +4016,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) Same preview file every time.** The skill saves each new version over the last one, so an earlier version the user liked is gone unless they keep a copy.
   - **(2) No size limit on pictures.** A PNG made to unpack to a huge size could fill the memory and crash the script. It can do no more than that, and the user picks the picture.
   - **(3) Rights to the reference picture** stay the user's decision (see #106, point 1).
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #179 Rossark Motion: deep re-review of #95, passed (2026-12-29)
+
+- **Why:** #95 was a quick review. This one is a targeted risk scan of every place trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `a64ec1782915f14fd8c31ee08df1d2574d81b0d1`, the same as in `items.json`.
+- **Files read:** In full: all three tools (`sheet.sh`, `track_edges.py`, `sample_colors.py`), `MOTION.md`. In part: `SKILL.md` (sections 0 to 9), `demo/render.swift` (file access). Searched only: the four template files and the demo scenes (imports, files, network, processes).
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP server, settings or install script.
+- **Install and packages:** none. The Python tools use only the standard library. The templates import SwiftUI, React, `react-native-reanimated` and `react-native-svg`, which an app project already chooses itself.
+- **Network:** none anywhere. No telemetry or uploads.
+- **Processes and files:** only `ffmpeg` and `ffprobe`, with argument lists or quoted values. The Python tools print numbers and write nothing; `sheet.sh` writes one picture; `demo/render.swift` writes frames into the folder it is given. Nothing is deleted. No eval, dynamic import, minified code, archive, symlink or hidden Unicode.
+- **Agent text:** clean. Rules in the user's project win over the skill's. No promotion, tracking links, permission changes or outside instructions.
+- **License:** MIT.
+- **Our install command:** correct: pinned to the commit. It copies the whole repo, including 11 MB of demo files; nothing in it runs. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) A new file in the project.** Without asking first, the agent copies `MOTION.md` next to the user's drawings and keeps notes in it (`SKILL.md`, section 0). Easy to see and to delete.
+  - **(2) It reads saved memory about animation** to find the user's own rules. This stays local.
+  - **(3) The demo character looks close to a known brand's style** (see #95, point 1). Our preview must not use it.
 - **Verdict:** pass. No change to `data/items.json`.
