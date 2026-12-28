@@ -2841,6 +2841,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: a very strong candidate: our own animal or hero on a shiny card that turns and catches light. Never the author's demo character.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `rendering`, `web`; path root; dependencies `blender`, `python`, `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `8f31e323ccab637671ee5553772873d448868dd4`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`. Signature feature: a picture turned into a 3D holographic trading card. Brief: "This is Kevin, the pigeon from my windowsill. He steals chips. Make him a legendary holo card." Idea: the most ordinary bird in town as a legendary card (napkin cape, chip in his beak, "Steal chips 90, Stare 120"); the layers float apart, close up, and the card turns in the light. Kevin and all five layers are drawn by us in code, no photo and no AI picture. The skill's pipeline built the card, and its `verify_web.mjs` passed 33 of 33 checks. **It does not run on Blender 5.x** (a removed call); used 4.5.18 from download.blender.org (SHA-256 checked, `-b --disable-autoexec --factory-startup`). npm install skipped, the shipped page bundle used. The film shows the skill's Blender card with the foil turned up; in the browser page the foil is much quieter, and the source README says so. Three refine passes: chip out of his face and feet above the text panel, foil bands brighter and fuller in colour, soft edge on the cape when he stands alone. Fonts Cinzel and Alegreya Sans (OFL). Card 12.2 s, 2.69 MB; explainer 18.6 s, 5.73 MB; poster 166 KB. No audio. Source in `tools/preview-frame/sources/ruic-holo-card/`.
+- **Deep re-review (2026-12-28):** see #147 (concern, needs Emre: it can overwrite the user's Blender settings).
 
 ### #122 Genjutsu: passed (2026-12-28)
 
@@ -3367,3 +3368,29 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **License:** MIT; the logo has its own terms; Basic Pitch is Apache-2.0 with its notice. The downloaded `ffmpeg` is GPL-3.0, which does not affect the videos.
 - **Our install command:** correct. It is pinned to the commit and copies only `skills/showtime` without tests: no hook, monitor or plugin settings. The MCP server file comes along but nothing starts it.
 - **Verdict:** pass. Point 1 is worth telling the author about. No change to `data/items.json`.
+
+### #147 RuiC Holo Card: deep re-review of #121, concern, needs Emre (2026-12-28)
+
+- **Why:** #121 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `8f31e323ccab637671ee5553772873d448868dd4`, the same as in `items.json`.
+- **Files read:** In full: `SKILL.md`, the references, `openai.yaml`, `ensure_blender.py`, `run_pipeline.py`, `export_web.py`, `validate_assets.py`, `generate_typography.py`, `package_skill.py`, `server.mjs`, `bundle.sh`, both package files. In part: `build_card.py`, `verify_web.mjs`, `app.js`, the English README. Searched: the rest. No hidden Unicode, links or executables.
+- **The concern: it can overwrite the user's own Blender settings.**
+  - `scripts/build_card.py` line 311 calls `bpy.ops.wm.save_userpref()`. The pipeline starts Blender with factory settings, switches the language to Chinese, and saves that as the preferences.
+  - If the skill downloaded its own Blender, only that copy changes. But it first takes a Blender that is already installed (on the PATH, or in Applications on a Mac). Then the user's real preferences are replaced: theme, shortcuts, add-ons and language. It keeps no backup and says nothing.
+  - Tested with a small script of our own in Blender 4.5.18 with a throwaway settings folder: a changed setting was back at the factory value afterwards, and the language was Chinese.
+  - The README says the opposite: the language is "stored in the project's local config". This looks like a mistake by the author, not bad intent.
+- **Correction to #121: a second download.** #121 said npm is used only for three.js. After that, `run_pipeline.py` line 48 also runs `npx --yes esbuild@0.25.0` when `bun` is not installed. The version is fixed and esbuild is well known, but it runs its own install script. `--skip-npm` does not switch it off. If it fails, the finished page file is used.
+- **Hooks and automatic parts:** none.
+- **Blender download:** as in #121: official address, newest 4.5 version, SHA-256 from the same address, safe unpacking.
+- **Bundled code:** `app.bundle.js` was rebuilt here from the skill's `app.js`, three.js 0.180.0 and esbuild 0.25.0. The result is the same except for six comment lines (a repeated licence note). No hidden code, tracking or outside addresses.
+- **Processes and network:** argument lists only; the page server listens on 127.0.0.1. The check script starts its own browser with an empty profile, on Linux without the browser's sandbox, and opens only the local page. No telemetry, no uploads, no reads of credentials.
+- **Points of attention (minor):** the rights to the picture and the Chinese texts, as in #121. The README has a donation code; our install leaves the README out.
+- **Agent text:** clean: no silent switch to paid services, publish only when asked, say what could not be checked.
+- **License:** MIT, commercial use allowed. The built-in font is OFL, renamed and without its notice.
+- **Our install command:** correct. It is pinned to the commit and copies only the skill's text, scripts and page template. It cannot prevent the problem above.
+- **Options for Emre:**
+  - (a) keep it listed and add one sentence to `about`: "Use it without Blender on your PATH, or back up your Blender preferences first: it resets them" (recommended until it is fixed);
+  - (b) extend the install command so that it removes line 311 from the copy; then the listed skill is no longer exactly the author's;
+  - (c) hide it until the author fixes it.
+  - In any case, tell the author: one line to remove.
+- **Verdict:** concern, needs Emre. Not malicious. It stays listed for now and `data/items.json` was not changed.
