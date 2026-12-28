@@ -1,0 +1,21 @@
+{
+  "skill": "Diorama",
+  "meta": "Claude skill · 3D",
+  "color": "#58c4ae",
+  "request": "Who turns the light on in the fridge? Show me. Tiny people, classic pixel look, all models your own.",
+  "process": {
+    "files": ["fridge.js", "film.html"],
+    "codeTitle": "One loop",
+    "code": [
+      "closed   party: a DJ on butter, a swim in the yoghurt",
+      "alarm    everybody hides",
+      "open     one man, one lever. Light.",
+      "         (somebody did not make it. Stand still.)",
+      "closed   party"
+    ],
+    "renderTitle": "Draw every frame",
+    "command": "$ node cap.cjs . out 0 366",
+    "done": "8 people · 3 shelves · 366 frames, every one exact"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}

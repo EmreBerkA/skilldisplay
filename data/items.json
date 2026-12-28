@@ -1032,7 +1032,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "npx --yes @sloemo/diorama@1.2.1 ~/.claude/skills/diorama",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07"
   },
   {
