@@ -1,0 +1,280 @@
+{
+ "schema": "brand-identity/sets@1",
+ "sets": [
+  {
+   "identity": {
+    "set": {
+     "id": "A",
+     "name": "Odd Pair",
+     "mechanism": "Two circles stand side by side like a pair, but one is a ring and one is a full disc: they belong together and never match.",
+     "expression_move": "One letter o is filled in.",
+     "differs_by": "Pairwell and Two by Two Hosiery show matching pairs; here the pair never matches."
+    },
+    "axes": {
+     "playful_serious": 0,
+     "quiet_loud": -2,
+     "classic_contemporary": 2,
+     "warm_cool": -1
+    },
+    "type": {
+     "pairing_mode": "single-family",
+     "display": {
+      "family": "Rethink Sans",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       800
+      ],
+      "location": {
+       "wght": 800
+      }
+     },
+     "text": {
+      "family": "Rethink Sans",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       400
+      ],
+      "location": {
+       "wght": 400
+      }
+     }
+    },
+    "logo": {
+     "type": "wordmark",
+     "concept": "The name in small letters, with the second o filled in like the sock that does not match.",
+     "symbol": null,
+     "wordmark": {
+      "text": "Odd Ones",
+      "case": "lower",
+      "tracking": -25
+     },
+     "colors": {},
+     "tags": [],
+     "defect": null
+    },
+    "palette_build": {
+     "strategy": "complement",
+     "light_bg": "#fdeef4"
+    },
+    "card": {
+     "ground": "light"
+    },
+    "rationale": [
+     {
+      "claim": "The two circles stay readable at 16 px because they carry no thin parts.",
+      "evidence": "judgement"
+     }
+    ]
+   },
+   "palette": {
+    "schema": "brand-identity/palette@1",
+    "name": "Bottle and Blush",
+    "direction": "Bottle green on blush.",
+    "brand": [
+     {
+      "id": "brand-1",
+      "hex": "#0f4c3a"
+     },
+     {
+      "id": "brand-2",
+      "hex": "#ff8fbc"
+     }
+    ]
+   },
+   "symbol_svg": null,
+   "symbol_small_svg": "<svg viewBox=\"0 0 100 100\"><path id=\"ring\" data-color=\"primary\" fill-rule=\"evenodd\" d=\"M26 28 A22 22 0 1 0 26 72 A22 22 0 1 0 26 28 Z M26 39 A11 11 0 1 1 26 61 A11 11 0 1 1 26 39 Z\"/><circle id=\"disc\" cx=\"74\" cy=\"50\" r=\"22\" data-color=\"brand-2\"/></svg>",
+   "app_icon_svg": null,
+   "misuse_svgs": null,
+   "wordmark_detail_svg": "<svg viewBox=\"0 0 640 120\"><ellipse id=\"fill\" data-op=\"union\" data-glyph=\"5\" cx=\"301.4\" cy=\"62\" rx=\"30\" ry=\"33\"/></svg>"
+  },
+  {
+   "identity": {
+    "set": {
+     "id": "B",
+     "name": "Lost Property",
+     "mechanism": "Every sock is treated as a found item: it gets a paper label, a number and a typewritten line, as in a lost property office.",
+     "expression_move": "The sock is a hole punched through its own label.",
+     "differs_by": "Hosiery shops sell softness; this one sells a careful system for something small."
+    },
+    "axes": {
+     "playful_serious": 1,
+     "quiet_loud": -1,
+     "classic_contemporary": -2,
+     "warm_cool": 1
+    },
+    "type": {
+     "pairing_mode": "data-face",
+     "display": {
+      "family": "Courier Prime",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       700
+      ],
+      "location": {}
+     },
+     "text": {
+      "family": "Public Sans",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       400
+      ],
+      "location": {
+       "wght": 400
+      }
+     }
+    },
+    "logo": {
+     "type": "symbol+wordmark",
+     "concept": "A luggage label with a sock cut out of it.",
+     "symbol": "logo/symbol.svg",
+     "wordmark": {
+      "text": "Odd Ones",
+      "case": "as-is",
+      "tracking": -30
+     },
+     "colors": {
+      "tag": "primary"
+     },
+     "tags": [],
+     "defect": null,
+     "lockup": {
+      "symbol_scale": 1.7
+     }
+    },
+    "palette_build": {
+     "strategy": "mono",
+     "light_bg": "#f1dfb6"
+    },
+    "card": {
+     "ground": "light"
+    },
+    "defaults_used": [
+     {
+      "id": "terracotta-clay",
+      "why": "It is the red of the rubber stamp on a found item, not a warm accent: the lost property idea needs stamp ink on manila card."
+     }
+    ],
+    "rationale": [
+     {
+      "claim": "The label keeps its shape in one colour, so it can be rubber-stamped.",
+      "evidence": "judgement"
+     }
+    ]
+   },
+   "palette": {
+    "schema": "brand-identity/palette@1",
+    "name": "Manila and Stamp Red",
+    "direction": "One stamp red on manila.",
+    "brand": [
+     {
+      "id": "brand-1",
+      "hex": "#b3201b"
+     }
+    ]
+   },
+   "symbol_svg": "<svg viewBox=\"0 0 100 100\"><path id=\"tag\" data-color=\"primary\" d=\"M16 28 L36 6 H64 L84 28 V94 H16 Z\"/><circle data-op=\"subtract\" cx=\"50\" cy=\"20\" r=\"6\"/><path data-op=\"subtract\" d=\"M37 36 H57 V62 C57 66 60 67 65 68 C78 70 78 86 66 86 H46 C39 86 37 81 37 75 Z\"/></svg>",
+   "app_icon_svg": null,
+   "misuse_svgs": null
+  },
+  {
+   "identity": {
+    "set": {
+     "id": "C",
+     "name": "Number One",
+     "recommended": true,
+     "mechanism": "A single sock is a number 1: the leg is the stem, the foot is the base, and the colour block of the heel is where the pair is missing.",
+     "expression_move": "The figure 1 wears a heel.",
+     "differs_by": "Pairwell and Two by Two Hosiery count in twos; this shop counts to one."
+    },
+    "axes": {
+     "playful_serious": -2,
+     "quiet_loud": 2,
+     "classic_contemporary": 1,
+     "warm_cool": 1
+    },
+    "type": {
+     "pairing_mode": "contrast",
+     "display": {
+      "family": "Bricolage Grotesque",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       800
+      ],
+      "location": {
+       "wght": 800,
+       "opsz": 96,
+       "wdth": 88
+      }
+     },
+     "text": {
+      "family": "Instrument Sans",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       400
+      ],
+      "location": {
+       "wght": 400,
+       "wdth": 100
+      }
+     }
+    },
+    "logo": {
+     "type": "symbol+wordmark",
+     "concept": "A sock standing up as the figure 1.",
+     "symbol": "logo/symbol.svg",
+     "wordmark": {
+      "text": "Odd Ones",
+      "case": "as-is",
+      "tracking": -20
+     },
+     "colors": {
+      "sock": "primary",
+      "heel": "brand-2"
+     },
+     "tags": [],
+     "defect": null,
+     "lockup": {
+      "symbol_scale": 1.75
+     }
+    },
+    "palette_build": {
+     "strategy": "complement",
+     "light_bg": "#ffd84f"
+    },
+    "card": {
+     "ground": "light"
+    },
+    "rationale": [
+     {
+      "claim": "The mark reads as a sock first and a 1 second, and both readings are true for the shop.",
+      "evidence": "judgement"
+     }
+    ]
+   },
+   "palette": {
+    "schema": "brand-identity/palette@1",
+    "name": "Yolk and Tomato",
+    "direction": "Tomato and blue on yolk yellow.",
+    "brand": [
+     {
+      "id": "brand-1",
+      "hex": "#c92a12"
+     },
+     {
+      "id": "brand-2",
+      "hex": "#1c3fae"
+     }
+    ]
+   },
+   "symbol_svg": "<svg viewBox=\"0 0 100 100\"><path id=\"sock\" data-color=\"primary\" d=\"M40 5 H70 V52 C70 60 74 62 82 64 C98 68 97 94 80 94 H54 C44 94 40 88 40 79 V33 L20 41 V24 Z\"/><path data-op=\"subtract\" d=\"M40 19 H70 V25 H40 Z\"/><path id=\"heel\" data-color=\"brand-2\" d=\"M40 66 C54 69 61 80 59 94 H54 C44 94 40 88 40 79 Z\"/></svg>",
+   "app_icon_svg": null,
+   "misuse_svgs": null
+  }
+ ]
+}

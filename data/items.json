@@ -1308,7 +1308,7 @@
     "requiresApiKey": false,
     "dependencies": ["python"],
     "installCommand": "git clone https://github.com/fatihaydost/brand-identity-skill.git ~/skills-src/brand-identity-skill && git -C ~/skills-src/brand-identity-skill checkout 463936260215 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/brand-identity-skill/skills/brand-identity ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "4639362602153ddeed49b593dd7f286bfa9627c2"
   },
   {

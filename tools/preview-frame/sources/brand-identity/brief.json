@@ -1,0 +1,42 @@
+{
+  "schema": "brand-identity/brief@1",
+  "brand": "Odd Ones",
+  "tagline": "One is enough.",
+  "site": null,
+  "languages": [
+    "en"
+  ],
+  "doc_lang": "en",
+  "numbers": false,
+  "components": {
+    "logo": "new",
+    "type": "new",
+    "palette": "new"
+  },
+  "sources": {},
+  "sets": 3,
+  "sector": "clothing shop",
+  "audience": "people who have lost one sock",
+  "attributes": [
+    "dry",
+    "warm",
+    "exact"
+  ],
+  "competitors": [
+    "Pairwell",
+    "Two by Two Hosiery"
+  ],
+  "axes": [],
+  "copy": {
+    "sentence": {
+      "en": "We sell single socks. You lost one, we have it."
+    },
+    "nav": [
+      "Left",
+      "Right",
+      "Size",
+      "Post"
+    ],
+    "cta": "Find my sock"
+  }
+}

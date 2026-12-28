@@ -1,0 +1,21 @@
+{
+  "skill": "Brand Identity",
+  "meta": "Claude skill · Design",
+  "color": "#e8543c",
+  "request": "Our shop, Odd Ones, sells single socks. You lost one, we have it. Give us three brands to choose from.",
+  "process": {
+    "files": ["brief.json", "sets.json", "board.png", "kit/C/odd-ones-guidelines.pdf"],
+    "codeTitle": "sets.json",
+    "code": [
+      "\"A\": \"Odd Pair\"        the second o is filled in",
+      "\"B\": \"Lost Property\"   a label with a sock cut out",
+      "\"C\": \"Number One\"      a sock standing up as the figure 1",
+      "",
+      "\"recommended\": true    // C"
+    ],
+    "renderTitle": "Build and measure",
+    "command": "$ python3 scripts/brand.py kit brand-identity/odd-ones C",
+    "done": "gates: ✔ fonts, overflow, text contrast, logo sizes · 8 pages"
+  },
+  "timing": { "typeCps": 50, "hold": 1.6, "workFor": 2.2 }
+}

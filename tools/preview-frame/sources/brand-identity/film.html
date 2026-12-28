@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:B;src:url(b.woff2)}html,body{margin:0;overflow:hidden;background:#dfe8ea}#s{position:absolute;left:0;top:0}.pg{position:absolute;left:0;top:0;width:1920px;height:1080px}
+text{font-family:B;font-weight:800}.A [data-color=text]{fill:#0f4c3a}.B [data-color=text]{fill:#251815}.B [data-color=primary]{fill:#b3201b}.C [data-color=text],.C [data-color=surface]{fill:#251815}.W [data-color]{fill:#fff!important}</style>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg><div id="book"></div><svg id="e" class="pg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const $ = (i) => document.getElementById(i), cl = (x) => Math.max(0, Math.min(1, x)), io = (x) => { x = cl(x); return x * x * x * (x * (6 * x - 15) + 10); }, out = (x) => 1 - (1 - cl(x)) ** 4, back = (x) => { x = cl(x) - 1; return 1 + 2.7 * x ** 3 + 1.7 * x * x; }, mix = (a, b, k) => a + (b - a) * k, seg = (f, a, b) => cl((f - a) / (b - a)), F = (x) => x.toFixed(2);
+// the sock of the mark; `flag` 0..1 grows the piece that makes it a 1
+const SOCK = 'M40 5 H70 V52 C70 60 74 62 82 64 C98 68 97 94 80 94 H54 C44 94 40 88 40 79 Z', CUT = 'M40 19 H70.6 V25 H40 Z', HEEL = 'M40 66 C54 69 61 80 59 94 H54 C44 94 40 88 40 79 Z';
+const mark = (x, y, k, rot, flag, c = '#c92a12', heel = '#1c3fae', cut = '#ffd84f') => `<g transform="translate(${F(x)} ${F(y)}) rotate(${F(rot)}) scale(${F(k * 100) / 100}) translate(-58 -5)"><path d="M40.5 5 L${F(40 - 20 * flag)} ${F(5 + 19 * flag)} V${F(20 + 21 * flag)} L40.5 33 Z" fill="${c}" opacity="${flag > 0 ? 1 : 0}"/><path d="${SOCK}" fill="${c}"/><path d="${CUT}" fill="${cut}"/><path d="${HEEL}" fill="${heel}"/></g>`;
+const peg = (x, y, k = 1) => `<g transform="translate(${F(x)} ${F(y)}) scale(${k})"><path d="M-13 -46 H-2 V44 L-8 50 L-13 44 Z M2 -46 H13 V44 L8 50 L2 44 Z" fill="#b98a55"/><rect x="-16" y="-8" width="32" height="9" rx="3" fill="#6f7f86"/></g>`;
+let L = {}; const PG = [1, 2, 5, 6, 8], svg = (id, x, y, w, cls) => { const [, , vw, vh] = L[id].vb; return `<svg class="${cls}" x="${F(x - w / 2)}" y="${F(y - w * vh / vw / 2)}" width="${F(w)}" height="${F(w * vh / vw)}" viewBox="${L[id].vb.join(' ')}">${L[id].in}</svg>`; };
+(async () => { for (const id of ['A', 'B', 'Cw']) { const t = await (await fetch(id + '.svg')).text(), d = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement; L[id] = { vb: d.getAttribute('viewBox').split(' ').map(Number), in: d.innerHTML }; }
+  for (const n of PG) { const i = new Image(); i.className = 'pg'; i.src = `p-${n}.png`; $('book').append(i); await i.decode(); } await document.fonts.load('800 100px B'); window.ready = 1; })();
+const INK = '#251815', T0 = 82, PICK = 166, BOOK = 206, END = 294, STEP = 17;
+window.frameAt = (f) => {
+  const t = f / 30; let h = '';
+  // 1. the washing line
+  if (f < T0 + 34) {
+    const sag = (x) => 210 + 70 * Math.sin(Math.PI * x / 1920) + 5 * Math.sin(t * 1.9 + x / 420), gone = f - 34, wind = (p) => 5 * Math.sin(t * 2.1 + p) + 2 * Math.sin(t * 3.7 + p * 2), x1 = 770, x2 = 1150;
+    h += `<rect width="1920" height="1080" fill="#dfe8ea"/><path d="${Array.from({ length: 61 }, (_, i) => `${i ? 'L' : 'M'}${i * 32} ${F(sag(i * 32))}`).join('')}" fill="none" stroke="${INK}" stroke-width="6"/>`;
+    const col = ['#c92a12', '#1c3fae', '#dfe8ea'], fall = gone > 0 ? 14 * gone + 2.2 * gone * gone : 0;
+    h += mark(x1, sag(x1) - 6, 5, wind(0), 0, ...col) + mark(x2 + (gone > 0 ? gone * 16 : 0), sag(x2) - 6 - (gone > 0 ? 9 * gone : 0) + fall * .9, 5, wind(1.1) + Math.max(0, gone) * 6.5, 0, ...col);
+    h += peg(x1 - 40, sag(x1 - 40)) + peg(x1 + 40, sag(x1 + 40)) + (gone > 0 ? '' : peg(x2 - 40, sag(x2 - 40)) + peg(x2 + 40, sag(x2 + 40)));
+    const o = seg(f, 47, 55); h += `<text x="960" y="${F(960 + 24 * (1 - out(seg(f, 47, 62))))}" font-size="124" letter-spacing="-3" text-anchor="middle" fill="${INK}" opacity="${o}">One went missing.</text>`;
+  }
+  // 2. three identities, 3. the pick
+  if (f >= T0 && f < BOOK + 30) {
+    const P = [['#fbe6ee', 'Odd Pair', '#0f4c3a'], ['#edd9ab', 'Lost Property', '#251815'], ['#ffd84f', 'Number One', INK]], k = io(seg(f, PICK, PICK + 24));
+    P.forEach(([bg, nm, ink], i) => {
+      const a = io(seg(f, T0 + i * 7, T0 + i * 7 + 24)), y = 1080 * (1 - a), x = i < 2 ? i * 640 : mix(1280, 0, k), w = i < 2 ? 640 : mix(640, 1920, k), cx = x + w / 2, r = back(seg(f, T0 + 16 + i * 7, T0 + 40 + i * 7));
+      h += `<g transform="translate(0 ${F(y)})"><rect x="${F(x)}" y="0" width="${F(w + 1)}" height="1081" fill="${bg}"/>`;
+      if (i === 0) h += svg('A', cx, 520, 470 * r + 1, 'A'); if (i === 1) h += svg('B', cx, 520, 500 * r + 1, 'B');
+      if (i === 2) { const fl = back(seg(f, T0 + 34, T0 + 50)), s = mix(1.72, 3.7, k) * r, wx = mix(1660, 1120, k), sx = mix(1408, 555, k); h += mark(sx, 540 - 46 * s, s, 0, fl) + svg('Cw', wx, 540, mix(316, 760, k) * r + 1, 'C'); }
+      h += `<text x="${F(cx)}" y="958" font-size="50" letter-spacing="-.5" text-anchor="middle" fill="${ink}" opacity="${F(seg(f, T0 + 34 + i * 7, T0 + 46 + i * 7) * (1 - seg(f, PICK - 6, PICK + 4)))}">${nm}</text></g>`;
+    });
+  }
+  $('s').innerHTML = h;
+  // 4. the brand book, page over page
+  [...$('book').children].forEach((im, i) => { const a = io(seg(f, BOOK + i * STEP, BOOK + i * STEP + 11)); im.style.display = a > 0 && f < END + 26 ? '' : 'none'; im.style.transform = `translateY(${F(1080 * (1 - a))}px)`; im.style.boxShadow = a < 1 ? '0 -14px 50px rgba(37,24,21,.28)' : 'none'; });
+  // 5. the poster
+  const a = io(seg(f, END, END + 18)), q = back(seg(f, END + 10, END + 32)); let e = '';
+  if (a > 0) { e = `<g transform="translate(0 ${F(1080 * (1 - a))})"><rect width="1920" height="1081" fill="#c92a12"/>` + mark(520, 540 - 465 * q, 9.6 * q + .01, 0, 1, '#fff', '#fff', '#c92a12') + ['One is', 'enough.'].map((s, i) => `<text x="1010" y="${F(520 + i * 190 + 40 * (1 - out(seg(f, END + 18 + i * 5, END + 36 + i * 5))))}" font-size="218" letter-spacing="-7" fill="#fff" opacity="${F(seg(f, END + 18 + i * 5, END + 28 + i * 5))}">${s}</text>`).join('') + '</g>'; }
+  $('e').innerHTML = e;
+};
+</script>
