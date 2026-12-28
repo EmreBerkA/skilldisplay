@@ -2903,3 +2903,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended: other listed skills do the same job);
   - (b) list only the author's own editing skills, with an install command that copies nothing else.
 - **Verdict:** concern. Not listed.
+
+### #125 Motion Video Kit: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #189).
+- **Commit:** `e4b1c0004080fe6a0deb883631bad5eba1e5f339` (echris6/motion-video-kit, 2026-10-14, "Add learnings from a 20 s smart-home display spec ad…"); 1.5k stars (longlist, not re-checked). Pushed within the last 3 months. 7 commits since 2026-09-27, one author. No tags.
+- **Folder:** `business-motion-film` is the Agent Skill: `SKILL.md`, 12 reference files, 8 small scripts and 2 templates. 26 files, 204 KB. No media, archives or symlinks; the seven executables are readable scripts.
+- **Files read:** In full: `SKILL.md`, README, five of the scripts. In part: `backtime-music.py`, `offline-mix.py`. Searched only (network, processes, eval, environment, file access, agent-directed text): the references and templates. No hidden Unicode or HTML comments.
+- **License:** MIT. The 28 films it learned from are only described and linked, not copied.
+- **Install:** README: clone and copy the folder, newest version. Our command checks out the reviewed commit. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** `ffmpeg`; Python with `numpy` and `scipy` for the sound tools; Node.js 22+ with HyperFrames (listed) for rendering.
+- **API key:** none for films made in code. For generated pictures or clips the user needs a tool of their own; the skill contains no code for one.
+- **Red flags:** none. The scripts only start `ffmpeg` and `ffprobe`, with argument lists or quoted values. No network calls, telemetry, deletes or reads of credentials. The one template loads GSAP 3 from jsDelivr, without a fixed minor version. The rule on keys is good: never write them to files.
+- **Points of attention (minor):**
+  - **(1) Ads in a real brand's look.** Two of the worked examples are unofficial concept ads for real products, in the brand's own style, labelled "unofficial". Do not publish such a film as if the brand had made it.
+  - **(2) Many rounds.** Each review goes to a fresh critic, usually 3 to 5 rounds, which costs tokens. It also asks the agent to build after the storyboard without asking for approval at every step.
+  - **(3) A price list.** The business guide holds market prices from September 2026, and says to check them again.
+- **Agent text:** clean and strict on honesty: no invented reviews, ratings, jobs, savings or bookings. No vendor promotion.
+- **Compared with listed skills:** Cinetic and Motionmaxxing make launch films for software. This one is for everyday businesses, and the builder never judges its own work.
+- **Notes:** for a preview: an invented small business with character, a visible storyboard, one harsh critic note, and the improved film.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `generation`, `animation`, `branding`; path `business-motion-film`; dependencies `ffmpeg`, `nodejs`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `e4b1c0004080fe6a0deb883631bad5eba1e5f339`; install pinned to that commit).

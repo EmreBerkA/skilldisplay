@@ -1383,5 +1383,20 @@
     "installCommand": "git clone https://github.com/artemnovitckii/claude-animation-skills.git ~/skills-src/claude-animation-skills && git -C ~/skills-src/claude-animation-skills checkout e225238a715e && mkdir -p ~/.claude/skills && ln -s ~/skills-src/claude-animation-skills/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "e225238a715e5533c0c8f1579eb159a2b849760a"
+  },
+  {
+    "id": "motion-video-kit",
+    "title": "Motion Video Kit",
+    "repo": "echris6/motion-video-kit",
+    "path": "business-motion-film",
+    "description": "Plans, builds and strictly reviews short, premium ads for real businesses, from a roofer to an online shop.",
+    "about": "You describe a business and the one thing viewers should do, like ask for a quote. Claude writes a brief and a storyboard, builds the scenes in code with type, screens and some 3D, and renders a 15 to 40 second ad. Then a fresh critic that did not build it looks at the finished film and lists what is weak, and the round repeats. Small tools measure still moments, loudness and sound effects. It never invents reviews or results, and a made-up brand is labelled as a concept. Generated footage is optional and needs a tool of your own. No API key needed for films made in code.",
+    "category": "motion",
+    "tags": ["generation", "animation", "branding"],
+    "requiresApiKey": false,
+    "dependencies": ["ffmpeg", "nodejs", "python"],
+    "installCommand": "git clone https://github.com/echris6/motion-video-kit.git ~/skills-src/motion-video-kit && git -C ~/skills-src/motion-video-kit checkout e4b1c0004080 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motion-video-kit/business-motion-film ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "e4b1c0004080fe6a0deb883631bad5eba1e5f339"
   }
 ]
