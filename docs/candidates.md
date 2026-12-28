@@ -4366,3 +4366,20 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** none does this job.
 - **Notes:** for a preview: an invented, slightly silly project (for example software that waters one plant), with the plain page first and the new one after it. No real project.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `branding`, `generation`, `animation`; path `skills/beautify-github-readme`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `dbd18b6070ccbed50cd4d9d31fc051f6b4641a65`; install pinned to that commit).
+
+### #197 Qiaomu Design: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #144).
+- **Concern in one line:** no harmful code, but it is written for Codex, puts the author's own taste above the skill's rules, and offers the look of 58 real brands as a starting point.
+- **Commit:** `ccd9cecb5b1f1e994eebf7bd814f2f0c35fe3bea` (joeseesun/qiaomu-design, 2026-10-13, "release: qiaomu-design v3.10.0"); 701 stars (longlist, not re-checked). Pushed within the last 3 months (77 days).
+- **Folder:** the repo root is the Agent Skill (Chinese): `SKILL.md`, about 80 reference files, three Node scripts. 116 files, 20 MB, mostly pictures. No archives or symlinks.
+- **Files read:** In part: `SKILL.md`, `qiaomu-design-preview-server.mjs` (the server itself), `references/user-preferences.md`, `references/evolution-protocol.md`. Searched only: the rest. Nothing was run.
+- **License:** MIT. The 58 style guides come from Awesome DESIGN.md, which we already list.
+- **Red flags (security):** none that stop it. No hooks, packages or telemetry. The preview server listens only on this computer, at a random port, and serves only its own folder. It does not check which website sends a choice, so in theory another open page could send it text that reaches the agent; the random port makes that unlikely. An outside AI model is used only when the user names it.
+- **The concern:**
+  - **(1) The author's own list comes first.** The agent must read `references/user-preferences.md` before every job. It holds the author's personal rules (for example "never use italics") as hard bans that win over the general rules, and the skill can add to it. The current request and the user's own project still come first.
+  - **(2) Looks of real brands.** The 58 guides are named after Spotify, Tesla, Apple, Ferrari and others, for "make it like X".
+  - **(3) Codex first.** Texts and paths speak of Codex and `~/.agents/skills`; in Claude Code the preview commands need other paths.
+- **Compared with listed skills:** Awesome DESIGN.md has the same guides; Interface Skills already shows several versions to choose from. Nice here: four real directions side by side, and cover pictures checked for each platform.
+- **Options for Emre:** (a) do not list it (recommended); (b) list it with a sentence on (1) and (3).
+- **Verdict:** concern. Not listed; waiting for Emre.
