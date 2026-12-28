@@ -3192,6 +3192,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: the action mode fits best, without any person: hits on a drum or a chopping board, one cut per hit. For speech, only our clip in `docs/samples/`.
 - **Verdict:** pass. Added to `data/items.json` (video; tags `editing`, `captions`; path root; dependencies `ffmpeg`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4cf39e798693c1e4c810f942ad7d2d6d019c4bd7`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`. Signature feature: finds the good moments in a take and cuts them into short clips with word-by-word captions. Brief: "This take is mostly mumbling. Find the good moments and cut them into short clips with captions." Idea: the whole take as one strip with its sound; two moments light up, lift out and play ("Be honest! Eh- … be tender." and "Remind her what love is."). Footage: `docs/samples/tos-05-vertical.mp4` (Tears of Steel, CC BY 3.0), credited in the video; published videos silent. Cuts and captions are real (the skill's `build_ass.py`, preset `opus`, Archivo Black instead of the non-free Arial Black). **Whisper did not run** (its model host is blocked here); the word times come from the Ghost Editor preview. Not shown: wide to tall, two speakers, the action mode (no allowed footage for them). For Emre: the protocol also wants the footage credit in the item's `about` text; this job may only change `previewStatus`, so that line is still to add.
+- **Deep re-review (2026-12-29):** see #166, passed.
 
 ### #138 Sketchy: concern, needs Emre (2026-12-28)
 
@@ -3760,4 +3761,21 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) Newest Python packages (more exact than #117).** `pydeps.py:29-34` accepts any newer version, fetched without asking. All three are well known.
   - **(2) Google Fonts code for developers (new).** The brand book hands out a Google Fonts link (`kit_build.py:620`). Visitors' browsers then contact Google; for a public site in the EU it is safer to host the fonts yourself.
   - **(3) No trademark search and unknown font licences**, as in #117.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #166 Clipify: deep re-review of #137, passed (2026-12-29)
+
+- **Why:** #137 read all code already, but was a quick review. This one goes over every place again where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `4cf39e798693c1e4c810f942ad7d2d6d019c4bd7`, the same as in `items.json`.
+- **Files read:** In full: `SKILL.md`, all five scripts, `.gitignore`. In part: README (requirements, install). The one picture ends where its format says. No hidden Unicode, HTML comments, long lines, archives, programs or links.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP config, settings file, CI or install script.
+- **Network:** none in the scripts. Whisper downloads its speech model the first time. No telemetry, no uploads. The speech is turned into text on the computer; the agent then reads that text, so it goes to the AI service like any other text in the chat.
+- **Processes and code:** the scripts start nothing, delete nothing and have no `eval`. They read the files they are given and print numbers; only `build_ass.py` writes a file (the captions). The agent runs the `ffmpeg` commands written in `SKILL.md`; the video path is quoted in them.
+- **Agent text:** clean: show the list and let the user choose, check with a picture that the moment is visible, ask for format and caption style. No promotion, tracking links, hidden steps or permission tricks. It opens the first finished clip by itself, and says so.
+- **License:** MIT, commercial use allowed. No bundled fonts, music or models; the caption style names Arial, which is not included.
+- **Our install command:** correct: pinned to the commit, copies only `SKILL.md`, the licence and the scripts. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Work files stay behind (new).** Sound, transcript and cut clips stay in `/tmp/clipify` until the system clears it ("leave artifacts for debugging", `SKILL.md`). On a shared computer other users may be able to read them. Delete the folder after private recordings.
+  - **(2) A search for a cleaner copy**, as in #137: only use videos you have the rights to.
+  - **(3) No fixed versions** for Whisper and `numpy`; the user installs them.
 - **Verdict:** pass. No change to `data/items.json`.
