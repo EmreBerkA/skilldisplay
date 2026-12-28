@@ -1545,5 +1545,20 @@
     "installCommand": "git clone https://github.com/arjun988/blender-skills.git ~/skills-src/arjun988-blender-skills && git -C ~/skills-src/arjun988-blender-skills checkout 7738b6a02d974a4c6c40ae071ac9e5976b104f26 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/arjun988-blender-skills/.claude/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "7738b6a02d974a4c6c40ae071ac9e5976b104f26"
+  },
+  {
+    "id": "beautify-github-readme",
+    "title": "Beautify README",
+    "repo": "oil-oil/beautify-github-readme",
+    "path": "skills/beautify-github-readme",
+    "description": "Gives a project's front page on GitHub its own look: a drawn title picture, clear sections and a small animation.",
+    "about": "You point Claude at your project. It reads what the project really does, then designs the first page people see on GitHub: a title picture drawn in code, matching section headers, diagrams, and a clearer order of the text. The look comes from the project itself, not from a template. You choose between the whole page and only the pictures, and between a still picture and a small moving one. A script checks for missing or broken pictures. When you are happy, it asks once whether you want to credit the skill or show your page in its list. No API key needed.",
+    "category": "design",
+    "tags": ["branding", "generation", "animation"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/oil-oil/beautify-github-readme.git ~/skills-src/beautify-github-readme && git -C ~/skills-src/beautify-github-readme checkout dbd18b6070ccbed50cd4d9d31fc051f6b4641a65 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/beautify-github-readme/skills/beautify-github-readme ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "dbd18b6070ccbed50cd4d9d31fc051f6b4641a65"
   }
 ]

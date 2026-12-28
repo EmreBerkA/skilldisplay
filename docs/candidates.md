@@ -4345,3 +4345,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Blender Skills (EL4CTEO) builds with ready scripts. Special here: 55 guides for looks, moods, worlds and kinds of games.
 - **Notes:** for a preview: the same small ramen shop in three looks, for example old console, cosy and haunted.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `rendering`, `animation`; path `.claude/skills`; dependencies `blender`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `7738b6a02d974a4c6c40ae071ac9e5976b104f26`; install pinned to that commit).
+
+### #196 Beautify README: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #133).
+- **Commit:** `dbd18b6070ccbed50cd4d9d31fc051f6b4641a65` (oil-oil/beautify-github-readme, 2026-12-17, "docs(skill): focus README mode on user value and install, omit internal CLI and local verification by default"); 2.0k stars (longlist, not re-checked). Pushed this month.
+- **Folder:** `skills/beautify-github-readme` is the Agent Skill: `SKILL.md`, 8 reference files and two Python scripts. The rest is the project's own front page. 50 files, 6.6 MB. No archives or symlinks.
+- **Files read:** In full: `references/showcase-contribution.md`. In part: `SKILL.md` (nearly all), `render_motion_gif.py` (input, programs, writing), `audit_readme.py` (its checks). Searched only: the other references. Nothing was run.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP server, settings or install script.
+- **Install and packages:** none. Only the animation script needs `Pillow`, `ffmpeg` and `rsvg-convert` (on a Mac the built-in `sips`); it stops with a message when one is missing.
+- **Network:** none in the scripts. No telemetry or uploads.
+- **Processes and files:** programs get argument lists. The animation script works in a temporary folder, writes one GIF where it is told, and refuses a frames folder that is not empty. The check script only reads. No eval, minified code or hidden Unicode.
+- **Agent text:** careful: asks whether to change the page or only make pictures, never commits, pushes or publishes without a yes, never invents users or numbers, and keeps private paths, names and logs out of a public page.
+- **License:** MIT.
+- **Our install command:** full commit number, and copies only the skill folder.
+- **Points of attention (minor):**
+  - **(1) One offer at the end.** After the user has approved the result, the agent asks once whether to add a small "README made with" picture that links to the skill, or to prepare a pull request for the author's list of examples. Nothing is offered before that or repeated after a no, and the pull request needs two more yeses. This is milder than the cases held back tonight (#185, #190, #191): no product, no outside service. Named in our `about` text.
+  - **(2) Pictures from an image model** are an extra that Claude Code does not have by itself. The drawn version works without it.
+  - **(3) Sponsor-like links** to the author's other products, with tracking marks, are in the README, not in the skill.
+- **Compared with listed skills:** none does this job.
+- **Notes:** for a preview: an invented, slightly silly project (for example software that waters one plant), with the plain page first and the new one after it. No real project.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `branding`, `generation`, `animation`; path `skills/beautify-github-readme`; dependencies `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `dbd18b6070ccbed50cd4d9d31fc051f6b4641a65`; install pinned to that commit).
