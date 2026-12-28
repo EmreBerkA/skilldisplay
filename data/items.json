@@ -1381,7 +1381,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "python", "ffmpeg"],
     "installCommand": "git clone https://github.com/artemnovitckii/claude-animation-skills.git ~/skills-src/claude-animation-skills && git -C ~/skills-src/claude-animation-skills checkout e225238a715e && mkdir -p ~/.claude/skills && ln -s ~/skills-src/claude-animation-skills/skills/* ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "e225238a715e5533c0c8f1579eb159a2b849760a"
   },
   {

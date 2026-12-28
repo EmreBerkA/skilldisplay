@@ -1,0 +1,20 @@
+{
+  "skill": "Novitckii Animation Skills",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "Dad looks for a parking space on the 24th of December. Tell it in three different styles.",
+  "process": {
+    "files": ["map.json", "parking.html", "graph.json"],
+    "codeTitle": "One story, three styles",
+    "code": [
+      "/map-route  \"destination\": \"The big shop\", \"minutes\": 9",
+      "/ps2        const own = car({ paint: '#4f8f8c', plate: 'DAD 1', …",
+      "            … 'Find a parking space' … 'Hold ○ to slide in'",
+      "/graph      \"label\": \"Minutes looking for a space\", \"final\": 47"
+    ],
+    "renderTitle": "The styles it comes with",
+    "command": "$ ls skills",
+    "done": "16 styles, all upright, all drawn in code"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}
