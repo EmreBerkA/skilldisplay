@@ -1105,7 +1105,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "python", "ffmpeg"],
     "installCommand": "git clone https://github.com/Nyxera0x/cutaway.git ~/.claude/skills/cutaway && cd ~/.claude/skills/cutaway && git checkout 5d8f1c6efe0e && npm ci && npx playwright install chromium",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "5d8f1c6efe0ed65a8fc7647a7a2a3ee9fbb4d20a"
   },
   {

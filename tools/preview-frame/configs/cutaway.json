@@ -1,0 +1,21 @@
+{
+  "skill": "Cutaway",
+  "meta": "Claude skill · 3D",
+  "color": "#ff5a1f",
+  "request": "Build a robot dachshund and take it apart on camera. I want to see what is in the middle.",
+  "process": {
+    "files": ["dog.js", "film.js", "film.html"],
+    "codeTitle": "dog.js",
+    "code": [
+      "// 5 segments: plates, end rings, gears, a telescope between",
+      "dog.pose({ open: 1, long: 1 })",
+      "",
+      "// segment 3: a glass barrel, and what is in it",
+      "// one sock"
+    ],
+    "renderTitle": "Draw every frame",
+    "command": "$ node cap.cjs . out 0 366",
+    "done": "Everything went back in. Except the sock."
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}
