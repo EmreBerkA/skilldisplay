@@ -3067,6 +3067,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: one line in, a visible time plan, one still, one caught fault ("frame 0 is black"), and the fixed film.
 - **Verdict:** pass. Added to `data/items.json` (video; tags `generation`, `animation`, `captions`; path `video-director`; dependencies `ffmpeg`, `python`, `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4ea7a14f5ef164587c39447387d270cd56a5c88b`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`. Signature feature: plans a film in seconds before building it, then measures the finished file. Brief: "Make a 12-second thriller about dunking a biscuit in tea." Idea: one shot, one clock: "How long is too long?", the wet line climbs, a crack, at 5.0 s it breaks: "That long." Real run: `timeline.json` first (`check_timeline.py`: 0 errors, 2 warnings), stills, film, then `qa_video.py`, which found a real fault (contrast of the opening words 6.4:1, needs 7:1); after the fix 9.3:1. That catch is in the explainer. Two warnings about quiet stretches stay on purpose. **Not done:** the skill's independent critic, because this job may not start other agents; and sound. Drawn in one shader, no outside pictures. The five seconds are the film's, not a real test. Refine passes: the clock moved left, clear of the glass and the biscuit, the contrast fix, a slow camera at both ends.
+- **Deep re-review (2026-12-29):** see #172, passed.
 
 ### #132 Product Launch Motion: concern, not listed (2026-12-28)
 
@@ -3877,4 +3878,21 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) The limit is an estimate.** It adds up the author's own prices, not the real bill, and `imagine` is not counted. Setting a limit in the fal.ai account as well is safer.
   - **(2) Pictures leave the computer.** Every input picture and view is uploaded to fal.ai. Our text says so; do not use private or unreleased pictures.
   - **(3) Python packages** have no fixed versions (`requirements.txt`).
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #172 Video Director: deep re-review of #131, passed (2026-12-29)
+
+- **Why:** #131 was a quick review. This one is a targeted risk scan of every place trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `4ea7a14f5ef164587c39447387d270cd56a5c88b`, the same as in `items.json`.
+- **Files read:** In full: `SKILL.md`, `references/sources.md`, both `place-files.sh`. In part: `scripts/qa_video.py` (every process call and file write), `references/quality.md` (the critic brief), `references/sound.md`. Searched only: `scripts/check_timeline.py`, the other references, the test briefs, `METHODOLOGY.md`, the workflow. The two demo films were checked as files: normal MP4, nothing added at the end.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP server, settings or install script. The test workflow runs only on GitHub.
+- **Install and packages:** none bundled and no install command anywhere in the skill. `numpy` and `Pillow` must already be there; no version is named.
+- **Network:** none. No address is called and nothing is uploaded; no telemetry.
+- **Processes and files:** `qa_video.py` starts only `ffmpeg` and `ffprobe`, always with argument lists (lines 49, 91, 209, 259). It writes its report and picture sheets into the folder given with `--out` and deletes nothing there. `check_timeline.py` imports only standard modules and reads one JSON file. No eval, dynamic import, binary, archive, symlink or hidden Unicode.
+- **Agent text:** clean. At most one round of questions; in "autonomous" mode it makes only creative choices, and lists them for the user. A new rule is saved in the notes "only if the user agrees". No promotion, tracking link, permission change or private data.
+- **License:** MIT. `sources.md` says the eight source projects were paraphrased and no file copied; this was not compared file by file.
+- **Our install command:** correct: pinned to the commit, and copies only the `video-director` folder, without the 34 MB of demos. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) A second agent.** The skill asks for a fresh subagent as critic (`references/quality.md:120`), which costs extra tokens. It gets only the film, the brief and the plan.
+  - **(2) Same-name files are overwritten.** `qa_video.py` replaces an earlier report in the same `--out` folder without asking. Only its own report files.
 - **Verdict:** pass. No change to `data/items.json`.
