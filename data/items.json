@@ -1003,9 +1003,9 @@
     "tags": ["generation", "animation", "rendering"],
     "requiresApiKey": false,
     "dependencies": ["ffmpeg", "python"],
-    "installCommand": "git clone https://github.com/JamesDimachkie/make-the-film.git ~/skills-src/make-the-film && git -C ~/skills-src/make-the-film checkout 04f6df495234 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/make-the-film/skills/make-the-film ~/.claude/skills/",
+    "installCommand": "git clone https://github.com/JamesDimachkie/make-the-film.git ~/skills-src/make-the-film && git -C ~/skills-src/make-the-film checkout 18052c9c516e76eda87ab2a2f76941ecb3ae00d3 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/make-the-film/skills/make-the-film ~/.claude/skills/",
     "previewStatus": "done",
-    "reviewedCommit": "04f6df4952349a4f6a3abfb4e542f7e1d3817f78"
+    "reviewedCommit": "18052c9c516e76eda87ab2a2f76941ecb3ae00d3"
   },
   {
     "id": "guizang-ppt",
