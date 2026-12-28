@@ -4153,3 +4153,17 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (b) list seven skills without `design-artifact` (recommended if he wants it: the others say they work when it is missing, so the offer is gone);
   - (c) list all, with a sentence about the publishing offer.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #186 Video Talkcraft: concern, not listed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #11). Same author as the listed Video Shotcraft.
+- **Concern in one line:** its licence is noncommercial. **Not listed, under the licence rule in `CLAUDE.md`; the review stopped at the licence.**
+- **Commit:** `0ff1699cdf63a4936cc816192771ba11c37a1c61` (vincentwei1021/video-talkcraft, 2026-12-23, merge of pull request #73); 2.7k stars (longlist, not re-checked). Pushed this week.
+- **Folder:** the repo root is the Agent Skill (Chinese): scripts for voice and video, 108 ready cards, and a local editing app. 930 files, 38 MB. Two harmless symlinks inside the repo, no archives.
+- **License:** PolyForm Noncommercial 1.0.0. "Videos produced with this toolkit belong to their creators", but "any commercial use of the toolkit requires prior authorization from the author". So a user who makes videos for clients or a business needs permission first. OneTake was dropped for the same licence.
+- **Files read:** `LICENSE`. Searched only (network, processes, eval, hidden text): the whole repo. Nothing was installed or run, and nothing harmful stood out, but this was not a full review: the voice scripts (Fish Audio, paid key), the local editing server and the face finder's model download (`scripts/face_bbox.py:34`) would still need reading.
+- **Compared with listed skills:** Video Shotcraft, Motion Video Kit and Cinematic Skill make narrated films under free licences.
+- **Options for Emre:**
+  - (a) leave it out (recommended);
+  - (b) ask the author, as with other noncommercial skills, and review in full if the answer is yes.
+- **Verdict:** concern. Not listed.
