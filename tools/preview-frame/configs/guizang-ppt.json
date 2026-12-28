@@ -1,0 +1,21 @@
+{
+  "skill": "Guizang PPT",
+  "meta": "Claude skill · Design",
+  "color": "#ff6b35",
+  "request": "Our cat wants to present its annual review to the family. Five slides, very serious, Swiss style.",
+  "process": {
+    "files": ["index.html", "assets/motion.min.js"],
+    "codeTitle": "index.html",
+    "code": [
+      "{ id: 'glasses', title: 'Fourteen glasses',",
+      "  purpose: 'Be proud.',",
+      "  talk: ['Stare. Say nothing.',",
+      "         'Is there a glass on the table?', 'Fifteen.'],",
+      "  transition: 'Results need a team.' }"
+    ],
+    "renderTitle": "Check the layout",
+    "command": "$ node scripts/validate-swiss-deck.mjs index.html",
+    "done": "Swiss deck validation passed: 5 slide(s)."
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}

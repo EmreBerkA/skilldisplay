@@ -1018,7 +1018,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/op7418/guizang-ppt-skill.git ~/skills-src/guizang-ppt-skill && git -C ~/skills-src/guizang-ppt-skill checkout 93d21bf4a73a && mkdir -p ~/.claude/skills/guizang-ppt-skill && git -C ~/skills-src/guizang-ppt-skill archive HEAD | tar -x -C ~/.claude/skills/guizang-ppt-skill",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "93d21bf4a73a851907a6eb00acbf30618236667a"
   },
   {
