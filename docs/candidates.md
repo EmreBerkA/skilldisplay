@@ -3153,6 +3153,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Cutaway rebuilds a machine from a picture with simple parts. This one makes one solid, printable sculpt and measures it against the picture.
 - **Notes:** for a preview (Emre handles key skills himself): the time-lapse from block to figure is ready-made for it. Use a character of our own.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `conversion`, `rendering`; path `skills/image-to-sculpt`; dependencies `blender`, `python`, `ffmpeg`; `requiresApiKey` true; `previewStatus` `needs-api-key`; `reviewedCommit` `0fc2e072d9dd7023e0827630adf498ff605cfc16`; install pinned to that commit).
+- **Deep re-review (2026-12-29):** see #171, passed (the spending limit does not cover `imagine`).
 
 ### #136 Dashi Animation Style: concern, needs Emre (2026-12-28)
 
@@ -3857,4 +3858,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(2) Unpinned companions:** `npx skills add heygen-com/hyperframes`, `npx hyperframes render` and `npx skills add emilkowalski/skills`, all without a version. Both projects are listed here; use our pinned commands for them.
   - **(3) General folder names.** `launch-video` or `animated-chart` could already exist; our `cp -R` would then write into that folder.
   - **(4) Looks like Apple or Vox**, as in #93: not for videos that could pass as theirs.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #171 Image to Sculpt: deep re-review of #135, passed (2026-12-29)
+
+- **Why:** #135 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `0fc2e072d9dd7023e0827630adf498ff605cfc16`, the same as in `items.json`.
+- **Files read:** In full or nearly in full (long lines cut): `SKILL.md`, `falio.py` (all paid calls), `film.py` (Blender and `ffmpeg`), `requirements.txt`. In part: `case.py`, `i2s.py`, `inputs.py` (every upload, download and paid call), `inputs.md`, the plugin file. Searched (network, processes, eval, file loading, Blender settings, credentials, agent-directed text): `build.py` (Blender), the other scripts, references, adapters and tests. No hidden Unicode, HTML comments, long lines, archives, programs or links.
+- **Runs automatically:** nothing. The plugin file holds only a name and description: no hooks, monitors or MCP server. No install script.
+- **Network:** only fal.ai, through its own Python package, and only when `FAL_KEY` is set. Result files are fetched only from `https` addresses. No telemetry in the skill.
+- **Key:** read from the environment by fal's own package; the skill never prints or saves it. The case file keeps request numbers and estimated costs, not the key.
+- **Correction to #135: the spending limit does not cover every paid call.** `i2s.py imagine` (a picture from a text idea) calls fal.ai directly (`scripts/i2s/inputs.py`, function `imagine`), past the limit in `falio.py`. It is one picture per command, estimated at 0.15 dollars, before a project exists. All other paid calls check the limit first.
+- **Processes and files:** Blender in the background with factory settings and `ffmpeg`, with argument lists. Checked because of #147: Blender preferences are never saved. Deletes stay inside the project's own frames and temporary film folders. Data files are loaded in the safe way that cannot run code.
+- **Agent text:** clean and honest: say what is invented, no repeated paid calls without checking, show pictures at every step, stop and let the user decide. No promotion, tracking links or permission tricks.
+- **License:** MIT, commercial use allowed. The rights to the pictures from fal.ai's models follow their own terms.
+- **Our install command:** correct: pinned to the commit, copies only the skill folder. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) The limit is an estimate.** It adds up the author's own prices, not the real bill, and `imagine` is not counted. Setting a limit in the fal.ai account as well is safer.
+  - **(2) Pictures leave the computer.** Every input picture and view is uploaded to fal.ai. Our text says so; do not use private or unreleased pictures.
+  - **(3) Python packages** have no fixed versions (`requirements.txt`).
 - **Verdict:** pass. No change to `data/items.json`.
