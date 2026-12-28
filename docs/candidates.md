@@ -3102,3 +3102,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Archify, Diagram Design, Draw.io and Visual Explainer also draw diagrams. Special here: real charts from a data file, everyday things and objects in parts, and export as a moving GIF or MP4.
 - **Notes:** for a preview: not a system map. A funny everyday subject, for example a sandwich in parts, or where a weekend goes, drawn by the skill itself.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `animation`, `generation`, `conversion`, `web`; path `skills/seecode`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `827744bfa497f8413d6f64c237384dca67359239`; install pinned to that commit).
+
+### #135 Image to Sculpt: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #219). The longlist said "optional (Gemini)"; the main job needs a fal.ai key.
+- **Commit:** `0fc2e072d9dd7023e0827630adf498ff605cfc16` (gokayfem/image-to-sculpt, 2026-12-06, "Fix report encoding on Windows (#2)"); 490 stars (longlist, not re-checked). Pushed within the last 3 months. 3 commits since 2026-11-09, one author, the same as the listed Shader Skills.
+- **Folder:** `skills/image-to-sculpt` is the Agent Skill: `SKILL.md`, 7 reference files, about 3,000 lines of Python, one Blender script and 2 templates. The repo is also a plugin. 49 files, 508 KB. No executables, archives or symlinks.
+- **Files read:** In full: `falio.py` (all paid calls), `CREDITS.md`, `requirements.txt`. In part: `SKILL.md`, `i2s.py`, README. Searched only (network, processes, eval, environment, file access, agent-directed text): the other scripts, the Blender script, references and tests. No hidden Unicode or HTML comments.
+- **License:** MIT, own code; methods and models are credited.
+- **Install:** README: a plugin or a copy of the folder, newest version. Our command checks out the reviewed commit. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** Blender 5.2+, `ffmpeg`, Python 3.10+ with `numpy`, `scipy`, `scikit-image`, `Pillow` and `fal-client`, without fixed versions.
+- **API key:** `FAL_KEY` (fal.ai). Without it only a cut-out picture works, and the depth is a guess, or the user brings photos from several sides. A test subject runs offline.
+- **Red flags:** none.
+  - **Network:** only fal.ai, and only `https` result files. The picture is uploaded there. No telemetry.
+  - **Money:** each project has a spending limit (4 dollars unless changed), checked before every call, with estimated prices. The key is never printed or saved.
+  - **Processes:** Blender (in the background, with factory settings) and `ffmpeg` are started with argument lists. No `eval` of outside text.
+- **Points of attention (minor):**
+  - **(1) Rights to the picture.** The skill does not talk about sculpting somebody else's character or a real person. Our text speaks of figures and objects.
+  - **(2) The prices are the author's estimates;** fal.ai's own page counts.
+- **Agent text:** clean and honest: say what is invented, never claim a fix without before and after, stop and let the user decide.
+- **Compared with listed skills:** Cutaway rebuilds a machine from a picture with simple parts. This one makes one solid, printable sculpt and measures it against the picture.
+- **Notes:** for a preview (Emre handles key skills himself): the time-lapse from block to figure is ready-made for it. Use a character of our own.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `conversion`, `rendering`; path `skills/image-to-sculpt`; dependencies `blender`, `python`, `ffmpeg`; `requiresApiKey` true; `previewStatus` `needs-api-key`; `reviewedCommit` `0fc2e072d9dd7023e0827630adf498ff605cfc16`; install pinned to that commit).

@@ -1443,5 +1443,20 @@
     "installCommand": "git clone https://github.com/Aryanutkarsh/seecode.git ~/skills-src/seecode && git -C ~/skills-src/seecode checkout 827744bfa497 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/seecode/skills/seecode ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "827744bfa497f8413d6f64c237384dca67359239"
+  },
+  {
+    "id": "image-to-sculpt",
+    "title": "Image to Sculpt",
+    "repo": "gokayfem/image-to-sculpt",
+    "path": "skills/image-to-sculpt",
+    "description": "Turns one picture of a figure or object into a 3D sculpt in Blender, and films how it was shaped.",
+    "about": "You give one picture of a troll, a toy or a statue. The skill reads its outline and depth, asks an image model for the sides you cannot see, and throws out the ones that do not fit together. Then it carves a solid block step by step until it matches the picture, and shows you how close it got. You get a file for 3D printing or Blender and a time-lapse of the sculpting. The back is always a guess, and the skill says so. It needs a fal.ai key; the author estimates about 2 dollars per sculpt, with a spending limit you can set. Your picture is sent to fal.ai.",
+    "category": "3d",
+    "tags": ["generation", "conversion", "rendering"],
+    "requiresApiKey": true,
+    "dependencies": ["blender", "python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/gokayfem/image-to-sculpt.git ~/skills-src/image-to-sculpt && git -C ~/skills-src/image-to-sculpt checkout 0fc2e072d9dd && mkdir -p ~/.claude/skills && cp -R ~/skills-src/image-to-sculpt/skills/image-to-sculpt ~/.claude/skills/",
+    "previewStatus": "needs-api-key",
+    "reviewedCommit": "0fc2e072d9dd7023e0827630adf498ff605cfc16"
   }
 ]
