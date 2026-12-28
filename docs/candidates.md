@@ -4225,3 +4225,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Options for Emre:** (a) leave it out (recommended); (b) ask the author for a free commercial licence, then review in full.
 - **Verdict:** concern. Not listed.
 - **Also looked at tonight and skipped without a review,** because in Claude Code they cannot work without a paid key: IP as Logo (longlist #103) and Oil Icon (#76), which need an image model, and What If Animation (#198), which needs ElevenLabs. They belong with the API-key skills.
+
+### #190 Stack Diagram: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #110).
+- **Concern in one line:** a clean and careful skill, but after each diagram the agent must offer to post it in the author's own public gallery.
+- **Commit:** `f964cb366db4eb65f98c4a754321ca6a349cdc1d` (caru-ini/stack-diagram, 2026-12-28); 3.1k stars (longlist, not re-checked). Pushed today.
+- **Folder:** `skills/stack-diagram` is the Agent Skill: `SKILL.md`, a page template, two fonts, five Python scripts (200 KB). The rest is the gallery website. 257 files, 3.8 MB. No executables, archives or symlinks.
+- **Files read:** In full: `share.py`. In part: `SKILL.md`, `fetch_icons.py` (downloads and packages), `render_png.py` (library path). Searched only: `build.py`, `to_drawio.py`, the references, the website. Nothing was installed or run.
+- **License:** MIT; fonts under the Open Font License, licence texts included. The brand logos belong to their owners and are fetched when needed, not shipped.
+- **Red flags (security):** none that stop it.
+  - **Network:** logos from about ten public sources (svgl, jsDelivr, GitHub, the cloud companies' own icon packages), without checksums. They are read in memory and put into the page as pictures, so code inside a logo cannot run. No telemetry.
+  - **Upload:** only `share.py submit` sends anything: the two pictures, a title, the list of technologies and a display name.
+  - **Secrets:** the agent is told never to read values from `.env` files, only names from `.env.example`.
+- **Agent text:** very careful with sharing: offered once per conversation, a first yes, then the exact content is shown, internal names are pointed out, and a second yes is needed.
+- **The concern:**
+  - **(1) The author's gallery is offered every time** (`SKILL.md`, step 7, line 136). Same pattern as Effective HTML (#185): friendly and never without a yes, but it brings users to the author's service. An architecture picture can also show things a company does not want public.
+  - **(2) A weak spot for shared computers.** `render_png.py` loads system libraries from `/tmp/libs` when that folder exists. On a computer with several users, another user could put a bad file there. On one's own laptop this hardly matters.
+- **Compared with listed skills:** SeeCode, Archify, Diagram Design and Draw.io Skill already draw system diagrams. Special here: real product logos.
+- **Options for Emre:**
+  - (a) do not list it (recommended: a development topic that listed skills cover);
+  - (b) list it with a sentence about the gallery offer.
+- **Verdict:** concern. Not listed; waiting for Emre.
