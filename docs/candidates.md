@@ -2784,6 +2784,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: a heart beat, a nerve signal or a plant bending to light, slow and clear. Not one of the drug examples.
 - **Verdict:** pass. Added to `data/items.json` (image; tags `generation`, `animation`, `web`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a040ffafcd8828470414f965e7316261c10780c0`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`; Node only. Signature feature: a moving biology figure in fine lines, with a source for every number. Brief: "Why does a stubbed toe hurt twice, once right away and again a second later? Show me what the nerve does." Idea: three signals leave the toe together, touch and sharp pain race ahead, the ache crawls up the leg in real time ("Ow. Wait for it… OOOOW."). Numbers on screen: touch 50 m/s (35–75, Foundations of Neuroscience), sharp pain 15 m/s (about 5–30) and ache 0.7 m/s (0.4–1.4), both from Dubin and Patapoutian 2010. **The source pages could not be opened from here;** the ranges come from search results that quote them, so a second look is welcome. Only the way from toe to lower back is counted, and the source README says so. The nerve fibres are built with the skill's own tube kit; leg, table and film are ours. It is a film, not one of the skill's interactive pages, so its page checks were not run. Three refine passes: labels clear of the fibres, rounder fibre sleeves, colour that runs along them. No outside images; fonts Libre Caslon (OFL). Card 12.2 s, 1.12 MB; explainer 18.9 s, 4.12 MB; poster 71 KB. No audio. Source in `tools/preview-frame/sources/anima/`.
+- **Deep re-review (2026-12-29):** see #173, passed. It also names a second script that can go online.
 
 ### #119 Creator Generalist: concern, needs Emre (2026-12-28)
 
@@ -3895,4 +3896,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Points of attention (minor):**
   - **(1) A second agent.** The skill asks for a fresh subagent as critic (`references/quality.md:120`), which costs extra tokens. It gets only the film, the brief and the plan.
   - **(2) Same-name files are overwritten.** `qa_video.py` replaces an earlier report in the same `--out` folder without asking. Only its own report files.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #173 Anima: deep re-review of #118, passed (2026-12-29)
+
+- **Why:** #118 was a quick review. This one is a targeted risk scan of every place trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `a040ffafcd8828470414f965e7316261c10780c0`, the same as in `items.json`.
+- **Files read:** In full: `scripts/fetch-protein.mjs`, `scripts/pdb-lib/source.mjs`, `scripts/icon-lib/net.mjs`, `scripts/find-icon.mjs`, `ani/src/expr.js`. In part: `SKILL.md` (up to the craft rules), `scripts/icon-lib/synonyms.mjs`, `scripts/capture.mjs`, `scripts/drive.mjs`, `scripts/export-pub.mjs`, `scripts/contact-sheet.mjs`, `scripts/icons.mjs`, `ani/bin/ani.js`, `ani/src/export-html.js`. Searched only: the kit, the references, the examples, the rest of `ani/`. The very long lines are drawing coordinates.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP server or install script.
+- **Install and packages:** the figures need none. Only the optional `.ani` tools need `ajv`: the lock file has 5 packages, all with a checksum and none with an install script, and `npm audit` finds nothing.
+- **Network:** two scripts, both only when run:
+  - `fetch-protein.mjs` sends a protein ID or the search words to `rcsb.org`, and the ID to the OPM database (`pdb-lib/source.mjs`). The ID must match a strict pattern, and the answer is saved as data, never run.
+  - **Correction to #118,** which named only that script: `find-icon.mjs` can also ask `www.ebi.ac.uk` for other names of a search word (`synonyms.mjs:14`), but only with `--online`. It sends just that word.
+  - The finished pages load nothing from outside; they only link to their sources. No telemetry.
+- **Processes and files:** Chrome, `ffmpeg`, Inkscape and the file opener are started with argument lists. Chrome gets a new temporary profile, which is deleted afterwards, and its control port is on this machine only. `export` in `.ani` escapes text from the document, and its formulas use a fixed list of operations, not `eval`. The one `new Function` runs a fixed piece of an example's own text (`examples/semaglutide-glp1/build.mjs:32`). No binary programs, archives, symlinks or hidden Unicode.
+- **Agent text:** clean: sources before drawing, uncertainty named, a "not medical advice" note on every figure. The very large size is never started without a yes. No promotion or tracking links in `SKILL.md`.
+- **License:** MIT, both copyright lines present. Protein data comes from public databases; the skill says to cite the entry.
+- **Our install command:** correct: pinned to the commit, and copies only the parts the skill uses. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) The `light` and `dark` folders are emptied.** `scripts/icons.mjs:34` deletes both inside the `--out` folder without asking. Harmless in the default `exports/icons`; only a folder of one's own given as `--out` could lose files.
+  - **(2) It writes into its own skill folder.** Fetched proteins are added to `kit/pdb-shapes.mjs` and `assets/.pdb-cache/`, so a reinstall removes them.
+  - **(3) `.ani` tools do not work straight away.** They need `npm ci` in `ani/`, which our command does not run. The normal figures are not affected.
 - **Verdict:** pass. No change to `data/items.json`.
