@@ -3124,3 +3124,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Cutaway rebuilds a machine from a picture with simple parts. This one makes one solid, printable sculpt and measures it against the picture.
 - **Notes:** for a preview (Emre handles key skills himself): the time-lapse from block to figure is ready-made for it. Use a character of our own.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `conversion`, `rendering`; path `skills/image-to-sculpt`; dependencies `blender`, `python`, `ffmpeg`; `requiresApiKey` true; `previewStatus` `needs-api-key`; `reviewedCommit` `0fc2e072d9dd7023e0827630adf498ff605cfc16`; install pinned to that commit).
+
+### #136 Dashi Animation Style: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #196).
+- **Concern in one line:** no security problem; it is made only for Chinese speech on a Mac, with fonts only a Mac has.
+- **Commit:** `aa620f3b859aa5d191b783b2eb0fb59263731c76` (chuspeeism/dashi-animationstyle, 2026-10-13); 463 stars (longlist, not re-checked). Pushed within the last 3 months (76 days). 3 commits, all on that one day, one author. Newest tag `v1.3`.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, seven styles (each with a card, a template and an example page), Node scripts, style knowledge and one spoken example. 79 files, 31 MB, mostly demo pictures. No executables, archives or symlinks.
+- **Files read:** In part: `SKILL.md`, README, `render.mjs` (how it starts programs). Searched only (network, processes, eval, environment, file access, agent-directed text): the other scripts, styles and knowledge files. No hidden Unicode or HTML comments. The demo pictures were not looked at.
+- **License:** MIT. The longlist said "NOASSERTION"; the licence file is there.
+- **Install:** README: clone into the skills folder, newest version. No hooks or packages. Not on npm or PyPI.
+- **Dependencies:** Node.js 22+, `ffmpeg`, Chrome; whisper-cpp is optional.
+- **API key:** none.
+- **Red flags (security):** none found. No network calls except to its own Chrome on this computer, programs are started with argument lists, deletes stay in its own work folders, no telemetry.
+- **The concern:**
+  - **(1) Chinese only.** It turns 15 to 60 seconds of Chinese speech into an explainer. Subtitles, line breaks, templates and every text are built for Chinese.
+  - **(2) Mac only.** The author tested it only on Apple computers, and the styles use Apple's own Chinese fonts. The cloud machine cannot make an honest preview.
+- **Agent text:** clean: ask twice before the long render, the user is responsible for the rights to a reference picture, never put that picture into the film.
+- **Compared with listed skills:** Animate, Animation Styles and Anidoodle offer similar looks in any language. Stickman Video Director is the closest for speech.
+- **Options for Emre:**
+  - (a) do not list it (recommended: small audience, no preview possible);
+  - (b) list it with a clear "Chinese speech, Mac" note and no preview.
+- **Verdict:** concern. Not listed; waiting for Emre.
