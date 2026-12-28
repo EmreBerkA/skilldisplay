@@ -2480,6 +2480,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: an invented brand with its own small website to capture, silent, with one strong 3D moment.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `branding`; path root; dependencies `nodejs`, `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`; `install.sh`, `fetch_logo.mjs`, `voice.py` and `imagegen.py` not used, no key. Signature feature: a launch film with one idea only that brand could own, then tested for the usual AI look. Brief: "Launch film for Clingy, the umbrella that texts you when you leave it somewhere." Idea: the umbrella tells the story by text, first lonely, then jealous ("He looks nice."), until the owner writes "I'M COMING" and it opens over the whole frame. Built on the skill's runtime and its 3D stage; umbrella, bench and rain are ours. Its own checks: one gate failed at first (closing shot 28 % of the film, limit 25 %), the film was retimed and all three script gates plus the lint now pass; it still notes less motion than most human-made films. The website capture was not shown, because the brand is invented. Four refine passes: text bubbles that were hidden, a floor that glared white, the final spin, the retiming. No outside images; font Fredoka (OFL). Card 12.2 s, 1.69 MB; explainer 18.5 s, 5.75 MB; poster 75 KB. No audio. Source in `tools/preview-frame/sources/motionmaxxing/`.
+- **Deep re-review (2026-12-29):** see #153, passed.
 
 ### #106 Codixel: passed (2026-12-28)
 
@@ -3500,3 +3501,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Our install command:** fixed. It now checks out the new commit by its full 40-character SHA and still copies only `skills/make-the-film` (two Markdown files).
 - **Points of attention (minor), as in #85:** the agent writes and runs its own code and picks its own libraries; the README links to the separate skill `colab-gpu`, not reviewed; the skill works for a long time without asking. New: this author rewrites history, so a later rewrite could break the command again. It would then fail, not install something else.
 - **Verdict:** pass. `data/items.json`: `reviewedCommit` and the install command updated. The finished preview stays valid, because the files are the same.
+
+### #153 Motionmaxxing: deep re-review of #105, passed (2026-12-29)
+
+- **Why:** #105 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c`, the same as in `items.json`.
+- **Files read:** In full or nearly in full: `SKILL.md` (very long lines cut), `install.sh`, `providers.sh`, `_cdp.mjs`, `fetch_logo.mjs`. In part: `voice.py` (key lookup, all web requests, local voice), `brand.mjs` (downloads, file writes), `imagegen.py` (Codex start, prompts, file handling). Searched (network, processes, eval, packages, agent-directed text, credentials, promotion): all other tools, the runtime, references, examples, taste notes and the rules list. No hidden Unicode, archives, programs or links; the HTML comments are code examples.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP config or settings file.
+- **Install script:** `install.sh` checks requirements and links or copies the folder; it downloads nothing. With `--force` it deletes whatever folder is given as the target. Our command does not use it.
+- **Bundled libraries, compared with npm again:** GSAP 3.12.5 and three.js 0.186.0 (both files) are identical. The three.js add-ons differ only in import lines and one marked line. `opentype.module.js` lacks only its last comment line. No hidden code.
+- **Network:** no telemetry. `brand.mjs` opens the website the user names; `fetch_logo.mjs` asks svgl.app, jsDelivr and the brand's site; `voice.py` talks only to ElevenLabs. Nothing the user made is uploaded, except the voice script and sound descriptions sent to ElevenLabs when a key is used.
+- **Processes:** Chrome (fresh temporary profile, sandbox left on), `ffmpeg`, `ffprobe`, the Mac's `say` and optionally Codex, all with argument lists. Codex runs in its limited "workspace-write" mode in a temporary folder. Deletes stay inside temporary folders and the tool's own output.
+- **Agent text:** clean: no hidden steps or permission tricks, nothing invented shown as real, "never certify the film as good". The author's taste is presented as the user's, as in #105.
+- **License:** Apache-2.0; bundled parts as in #105. Commercial use is fine; GSAP must not be used to build a competing animation tool.
+- **Our install command:** correct. Pinned to the commit; it copies the whole skill folder without git data, README clips included. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) It can send the wrong key to ElevenLabs (new).** If `ELEVENLABS_API_KEY` is not set, `scripts/voice.py:54` also accepts a line that is simply called `API_KEY=` in the project's `.env`, whatever service it belongs to, and sends it to ElevenLabs as the login. Checked with the same search pattern in a small script of our own: `API_KEY=` is taken, `OPENAI_API_KEY=` is not. It needs a voice command to be run, and the skill's own check (`providers.sh:65`) does not count such a line as an ElevenLabs key, so an agent following the steps should not get there. Worth telling the author.
+  - **(2) Text from websites (new).** The captured page's texts go into `BRAND.md`, which the agent reads. Nothing tells the agent to treat them as data only. Capture only sites you trust.
+  - **(3) Cookie banners (new).** `brand.mjs:59` clicks "accept all" on the visited site. The browser profile is thrown away afterwards.
+  - **(4) Latest icon set.** `fetch_logo.mjs:63` uses `simple-icons@latest`: pictures and colour data, not scripts that are run by the tool.
+- **Verdict:** pass. No change to `data/items.json`.
