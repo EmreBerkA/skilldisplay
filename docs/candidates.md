@@ -2637,6 +2637,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: a very strong candidate: one new small story (not the kettle) jumping through six or seven styles in time.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `7f7afbd4c5a216135e51be354cb245dcfabedb3a`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`; `npm ci --ignore-scripts` from its lock file; the machine's own Chromium instead of the download. Signature feature: one short story in any of 39 looks. Brief: "A flying saucer steals our cow, Betty. Tell it as a woodblock print, a church window, a silent film…" Idea: the picture keeps changing its century while the same cow keeps rising; the silent film's title card says "Oh no, Betty!", and at the end ten versions play side by side. All styles draw one story file, so we wrote our own with the same names (kettle becomes saucer, cup becomes cow) and the styles retold it. That works for about half of them; the 3D looks keep their kettle, so the end line says "any style", not "39 styles". Small edits only in the scratch copy: the words in two styles, glass behind the cow, one shape cache. Three refine passes: the beam as moving dashes (solid lines looked like legs), weak styles left out, story words for pixel art and silent film. No outside images; title font DM Serif Display (OFL). Card 12.2 s, 2.22 MB; explainer 18.7 s, 5.46 MB; poster 160 KB. No audio. Source in `tools/preview-frame/sources/animation-styles/`.
+- **Deep re-review (2026-12-29):** see #158, passed.
 
 ### #113 AI Iso: passed (2026-12-28)
 
@@ -3602,4 +3603,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(2) Same folder names (new detail).** Our `cp -R` copies into an existing folder with the same name and overwrites files in it. `site-check` or `frame-capture` could already exist on someone's computer.
   - **(3) Videos from other sites (new).** `reading-a-reference.md` explains how to read the best version of a clip that only plays on Pinterest, Dribbble or Instagram. It says to ask before downloading and not to republish, but the sites' terms may still not allow it.
   - **(4) Python packages** have only minimum versions (`requirements.txt`), so newer ones are installed over time.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #158 Animation Styles: deep re-review of #112, passed (2026-12-29)
+
+- **Why:** #112 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `7f7afbd4c5a216135e51be354cb245dcfabedb3a`, the same as in `items.json`.
+- **Files read:** In full (very long lines cut): `SKILL.md`, both scripts (`render.mjs`, `new-project.mjs`), `package.json`, `remotion.config.ts`. In part: README (install section for Claude). Searched (network, web addresses, processes, eval, imported packages, credentials, agent-directed text): `SETUP.md` and all style code. The lock file was checked by script. No hidden Unicode, HTML comments, archives, programs or links; the long lines are README tables. All 78 pictures and videos end where their format says: nothing is attached.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP config, settings file or CI, and no install scripts of its own.
+- **Install:** the lock file lists 300 packages, all from the npm registry with checksums; only `esbuild` has an install script (well known). The style code imports nothing beyond Remotion and React.
+- **Known problems in packages:** `npm audit` reports several, the worst "critical": `cross-spawn` 7.0.6, where a specially made command or file name can run other commands **on Windows**. The others (`ws`, `zod`, `semver`, `terser`) are slow-down or memory problems. They all sit inside Remotion 4.0.534 and need hostile input. A normal render uses only names chosen by the user or the agent, so the risk is low. It ends when the author moves to a newer Remotion.
+- **Network:** the first render downloads a headless Chrome; six styles load a Google font. No telemetry or uploads in the repo's own code.
+- **Processes and files:** Remotion and `ffmpeg` with argument lists. Films are built in a separate folder; an existing folder with files is refused. No deletes. No reads of credentials.
+- **Agent text:** clean: no real brands, people, maps or flags, no copying of a film or character, no invented facts. The README's install steps for Claude do what they say. The only promotion is the author's Instagram link in the README.
+- **License:** MIT. Remotion has its own licence: free for individuals and small teams, paid for teams of more than 3 people. Our text says so.
+- **Our install command:** correct: pinned to the commit, `npm ci` with the lock file. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Windows shell (from #112, now exact).** `scripts/render.mjs:52` starts Remotion through the Windows shell. Film names are checked, but the values of `--out`, `--crf` and `--still` are not. Only the person or agent running the command sets them.
+  - **(2) Film projects use `npm install`,** not `npm ci`. The lock file is copied along, so the versions stay the same.
+  - **(3) The README's own install** takes the newest version and pulls updates; our command does not.
 - **Verdict:** pass. No change to `data/items.json`.
