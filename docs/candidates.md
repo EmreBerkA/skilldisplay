@@ -2895,6 +2895,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: the old console game look with our own story, for example a grandma late for bingo. No game logos, no real station or brand names.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `captions`; path `skills`; dependencies `nodejs`, `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `e225238a715e5533c0c8f1579eb159a2b849760a`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skills at the reviewed commit in a scratch folder, not `~/.claude`; `install.sh` and `kit/setup.sh` were not run (three.js 0.169.0 and GSAP 3.12.5 came from npm, pictures saved with Playwright instead of HyperFrames). Signature feature: one line of text becomes an upright animation in any of sixteen styles. Brief: "Dad looks for a parking space on the 24th of December. Tell it in three different styles." Idea: nine minutes to the shop (`map-route`), forty-seven minutes looking for a space (`graph`), and in between a mission in an old console game (`ps2`): a tree on the roof, one free space, a perfect slide, MISSION PASSED. Then he tries the door: MISSION FAILED, stay there until January. The two side films use only a spec; the game scene is ours, written on the skill's style kit as its guide says. The skills make upright video, so three stand side by side. No game logos or characters. Refine passes: a full car park along the aisle, a camera that keeps its distance in the slide, less smoke, no lit sign behind the words.
+- **Deep re-review (2026-12-29):** see #156, passed.
 
 ### #124 Herk Edit Kit: concern, not listed (2026-12-28)
 
@@ -3560,4 +3561,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) `sheet.mjs --name` is not checked (new).** The tool empties the folder `<video>_sheets/<name>` before it writes (`sheet.mjs:85`). A name such as `../..` would empty a folder outside it. Only the person or agent running the command chooses that name; the normal commands do not set it.
   - **(2) Cue sheets and objects are code**, as in #94: do not build a stranger's object folder.
   - **(3) It uses many tokens**, as in #94.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #156 Novitckii Animation Skills: deep re-review of #123, passed (2026-12-29)
+
+- **Why:** #123 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `e225238a715e5533c0c8f1579eb159a2b849760a`, the same as in `items.json`.
+- **Files read:** In full or nearly in full: `install.sh`, `kit/setup.sh`, both plugin files, `kit/anim.py`, `make.sh`, the ElevenLabs, Kokoro and word-timing tools, both render scripts, `captions.py`, and the `SKILL.md` of `stick-figure`, `zach-d-films`, `zach-3d-films` and `vox`. In part: `setup.ps1` (Windows), `SKILL.md` of `ps2` and seven more. Searched (network, web addresses, processes, eval, deletes, credentials, agent-directed text): all other files. No hidden Unicode, HTML comments, archives, programs or links.
+- **Hidden data checked:** the one very long file, `vox/world.json`, was decoded: map outlines and a JPEG height picture, nothing else.
+- **Runs automatically:** nothing. The plugin files hold only names and descriptions: no hooks, monitors or MCP server.
+- **Setup:** `kit/setup.sh` runs the first time a skill is used. It installs three npm packages with exact versions and a lock file with checksums, Playwright's Chromium, GSAP 3.12.5 from cdnjs and HyperFrames 0.8.34. The voice option adds five Python packages **without fixed versions** and about 1 GB of models from two GitHub release pages. GSAP, browser and models are not checked against a checksum, but all come over a secure connection from fixed addresses. It writes only inside its own `kit/` folder and the usual Playwright and npm caches.
+- **Known problem in a package:** Playwright 1.49.1 has a "high" warning (fixed in 1.55.1). It concerns Playwright's way of installing Chrome or Edge without checking the server's certificate. This skill installs only Chromium, with its own checked download, so it does not apply. The render page opens only local files.
+- **Network:** no telemetry in the skills (HyperFrames has its own, see #1). Only ElevenLabs gets the script text, and only if the user picks that voice. The render server listens on 127.0.0.1 and refuses paths outside its folder.
+- **Processes:** `ffmpeg`, `ffprobe`, Node and `npx` with argument lists. Deletes stay in its own work, segment, kit and temporary folders.
+- **Agent text:** clean: check facts with sources, show the script first, no real logos, names, characters or footage. No promotion or tracking links.
+- **License:** MIT, fonts OFL, map data public domain. Commercial use is fine. The licences of the voice and word-timing models were not checked.
+- **Our install command:** correct: pinned to the commit; it links the skills because they need `kit/` next to them, and stops at an existing name. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Open test server (new).** For a live preview, `skills/zach-d-films/SKILL.md:75` starts `python3 -m http.server 8000`. Other devices on the same network can then see the project folder while it runs. Adding `--bind 127.0.0.1` fixes it.
+  - **(2) Python packages without versions** (`kit/setup.sh:115`), voice option only.
+  - **(3) Windows** (`setup.ps1`): PowerShell's script check is skipped (`-ExecutionPolicy Bypass`) for its own setup file only.
+  - **(4) Brand names as style names**, as in #123. Do not use the owners' names or logos in published clips.
 - **Verdict:** pass. No change to `data/items.json`.
