@@ -1351,7 +1351,7 @@
     "requiresApiKey": false,
     "dependencies": ["blender", "python", "nodejs"],
     "installCommand": "git clone https://github.com/HRuiCcc/ruic-card-skill.git ~/skills-src/ruic-card-skill && git -C ~/skills-src/ruic-card-skill checkout 8f31e323ccab && mkdir -p ~/.claude/skills/RuiC-card-skill && git -C ~/skills-src/ruic-card-skill archive HEAD SKILL.md LICENSE references scripts agents assets/web-template | tar -x -C ~/.claude/skills/RuiC-card-skill",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "8f31e323ccab637671ee5553772873d448868dd4"
   },
   {

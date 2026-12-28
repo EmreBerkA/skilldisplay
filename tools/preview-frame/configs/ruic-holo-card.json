@@ -1,0 +1,20 @@
+{
+  "skill": "RuiC Holo Card",
+  "meta": "Claude skill · 3D",
+  "color": "#f1c04e",
+  "request": "This is Kevin, the pigeon from my windowsill. He steals chips. Make him a legendary holo card.",
+  "process": {
+    "files": ["assets/subject.png", "assets/background.png", "assets/effects.png", "assets/lineart.png", "assets/text.png", "card.blend", "web/"],
+    "codeTitle": "card-config.json",
+    "code": [
+      "\"title\": \"Kevin\", \"subtitle\": \"Legendary pigeon\",",
+      "\"technique\": \"Steal chips\", \"edition\": \"1 of 1\",",
+      "\"subjectDepth\": 0.4, \"backgroundDepth\": -0.35,",
+      "\"effectsDepth\": 0.8, \"foil\": 0.9"
+    ],
+    "renderTitle": "Build and check",
+    "command": "$ node scripts/verify_web.mjs kevin",
+    "done": "33/33 checks passed"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}

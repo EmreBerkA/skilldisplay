@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cz;font-weight:900;src:url(cinzel-latin-900-normal.ttf)}
+html,body{margin:0;background:#0b0e29;overflow:hidden}#f{position:fixed;left:0;top:0;width:1920px;height:1080px;background:radial-gradient(ellipse 900px 760px at 1280px 520px,#2a2f6e,#141846 45%,#0b0e29 78%);overflow:hidden}
+#stk{position:absolute;left:1280px;top:540px;width:0;height:0;perspective:2400px}#pv{transform-style:preserve-3d;position:absolute}#pv img{position:absolute;width:640px;height:960px;left:-320px;top:-480px;border-radius:19px}#card{position:absolute;left:0;top:0;width:1920px;height:1080px}
+h2{position:absolute;left:120px;margin:0;font:900 118px/1.06 Cz;color:#fff1cf;letter-spacing:-1px;white-space:pre}#sh{position:absolute;left:960px;top:60px;width:640px;height:960px;border-radius:40px;background:#04061a;filter:blur(46px)}</style>
+<div id="f"><div id="sh"></div><div id="stk"><div id="pv"><img id="l_background" src="background.png"><img id="l_subject" src="subject.png"><img id="l_effects" src="effects.png"><img id="l_text" src="text.png"></div></div><img id="card"></div>
+<script>
+const $ = (i) => document.getElementById(i), cl = (x) => Math.max(0, Math.min(1, x)), io = (x) => { x = cl(x); return x * x * x * (x * (6 * x - 15) + 10); }, out = (x) => 1 - (1 - cl(x)) ** 4, mix = (a, b, k) => a + (b - a) * k, seg = (f, a, b) => cl((f - a) / (b - a)), SNAP = 126;
+const T = ['This is\nKevin.', 'He steals\nchips.', 'Now he’s\nlegendary.'].map((t) => { const e = document.createElement('h2'); e.textContent = t; $('f').append(e); return e; });
+window.frameAt = async (f) => {
+  const w = f >= SNAP; $('stk').style.display = w ? 'none' : ''; $('card').style.display = w ? '' : 'none'; const z = 1.3 * (io(seg(f, 212, 246)) - io(seg(f, 280, 308)));
+  $('sh').style.opacity = .75 * io(seg(f, 100, SNAP)) * (1 - z); $('sh').style.transform = 'translate(26px,40px)';
+  if (!w) { const a = io(seg(f, 66, 104)), sp = 1 - io(seg(f, 98, SNAP)); $('pv').style.transform = `rotateX(${mix(0, -7, a) * sp}deg) rotateY(${mix(-6 + f * .1, 34, a) * sp}deg)`;
+    const put = (n, zz, t, fr) => { const e = $('l_' + n), k = out(t); e.style.transform = `translate3d(${fr[0] * (1 - k)}px,${fr[1] * (1 - k)}px,${zz * sp + fr[2] * (1 - k)}px)`; e.style.opacity = cl(t * 2.4); };
+    const q = 90 * (1 - io(seg(f, 70, 96))); $('l_subject').style.webkitMaskImage = `linear-gradient(90deg,transparent 0,#000 ${q + .1}px)`;      // alone, the napkin has no hard edge
+    put('background', -260, seg(f, 66, 96), [0, 0, -900]); put('subject', 0, seg(f, -6, 16), [0, 90, 0]); put('effects', 150, seg(f, 78, 106), [260, -60, 500]); put('text', 300, seg(f, 86, 114), [0, 0, 700]);
+  } else { $('card').src = `c/c${String(f).padStart(4, '0')}.png`; await $('card').decode(); }
+  [[0, 60], [68, 122], [132, 400]].forEach(([a, b], i) => { T[i].style.opacity = seg(f, a, a + 12) * (1 - seg(f, b - 8, b)) * (1 - io(seg(f, 212, 228)) + io(seg(f, 292, 308))); T[i].style.top = 420 + 26 * (1 - out(seg(f, a, a + 20))) + 'px'; });
+};
+Promise.all([document.fonts.load('900 100px Cz'), ...[...document.images].filter((i) => i.src).map((i) => i.decode())]).then(() => { window.ready = 1; });
+</script>

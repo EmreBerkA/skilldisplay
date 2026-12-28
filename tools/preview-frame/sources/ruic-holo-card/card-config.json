@@ -1,0 +1,32 @@
+{
+  "title": "Kevin",
+  "subtitle": "Legendary pigeon",
+  "technique": "Steal chips",
+  "tagline": "Lives above the bakery. Fears nothing.",
+  "edition": "1 of 1",
+  "collection": "BIRDS OF OUR STREET",
+  "description": "The pigeon from the windowsill.",
+  "assets": {
+    "model": "./assets/card.glb",
+    "subject": "./assets/subject.png",
+    "background": "./assets/background.png",
+    "text": "./assets/text.png",
+    "lineart": "./assets/lineart.png",
+    "effects": "./assets/effects.png"
+  },
+  "parameters": {
+    "subjectScale": 1,
+    "subjectDepth": 0.4,
+    "backgroundDepth": -0.35,
+    "effectsScale": 1,
+    "effectsDepth": 0.8,
+    "foil": 0.9
+  },
+  "safeArea": {
+    "scale": 1,
+    "offset": [
+      0,
+      0
+    ]
+  }
+}
