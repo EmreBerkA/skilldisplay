@@ -1472,5 +1472,19 @@
     "installCommand": "git clone https://github.com/louisedesadeleer/clipify.git ~/skills-src/clipify && git -C ~/skills-src/clipify checkout 4cf39e798693 && mkdir -p ~/.claude/skills/clipify && git -C ~/skills-src/clipify archive HEAD SKILL.md LICENSE scripts | tar -x -C ~/.claude/skills/clipify",
     "previewStatus": "none",
     "reviewedCommit": "4cf39e798693c1e4c810f942ad7d2d6d019c4bd7"
+  },
+  {
+    "id": "hue",
+    "title": "Hue",
+    "repo": "dominikmartn/hue",
+    "description": "Studies your website, a screenshot or a mood, and writes a design style that every new page then follows.",
+    "about": "You give a website address, a few screenshots, your code or just a mood, like a newspaper that sells coffee. Claude reads the colours, typefaces, spacing, corners and movement, tells you what it saw, and writes a new skill from it. From then on every page it builds for you follows that style, in light and dark. You also get sample pages to look at, like a landing page and a sheet with all the parts. It uses free fonts and icons instead of a brand's own. Use it for your own brand, not to look like somebody else. No API key needed.",
+    "category": "design",
+    "tags": ["branding", "generation", "ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/dominikmartn/hue.git ~/skills-src/hue && git -C ~/skills-src/hue checkout 6bdb93791661 && mkdir -p ~/.claude/skills/hue && git -C ~/skills-src/hue archive HEAD | tar -x -C ~/.claude/skills/hue",
+    "previewStatus": "none",
+    "reviewedCommit": "6bdb9379166177db818a78f1e7a9688751600ecc"
   }
 ]

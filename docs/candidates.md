@@ -3253,3 +3253,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) list it for "read your own website" with a fixed npm version, after a full comparison of that package.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #142 Hue: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #121).
+- **Commit:** `6bdb9379166177db818a78f1e7a9688751600ecc` (dominikmartn/hue, 2026-11-10, merge of pull request #4, "readme-links"); 975 stars (longlist, not re-checked). Pushed within the last 3 months (48 days). 15 commits since 2026-04-12, one author, the same as the listed Nothing Design. No tags.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, 12 reference files, one check script and 17 example brands as web pages. 56 files, 1.6 MB. No executables, archives or symlinks.
+- **Files read:** In part: `SKILL.md` (the input rules, and all lines about copying, licences, installing and browsers), README, `validate.mjs` (head and program start). Searched only (network, processes, eval, environment, agent-directed text): the references and examples. Four example pages were looked at, offline and with scripts switched off. No hidden Unicode or HTML comments.
+- **License:** MIT.
+- **Install:** README: clone into the skills folder, newest version. Our command checks out the reviewed commit. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** none for the main job; Node.js for the check script.
+- **API key:** none.
+- **Red flags:** none. The only program it starts is `npx --yes js-yaml` on the user's own file, newest version, and it goes on without it. No telemetry, no reads of credentials. The agent opens the websites the user names. Generated pages load fonts and icons from public servers.
+- **Points of attention (minor):**
+  - **(1) Other people's brands.** The README's own examples are "make a design skill from cursor.com". The skill protects some things: no real logos, pictures, icons or paid fonts, and a note where something is only similar. It has no word about passing your product off as another brand. Our text says: for your own brand.
+  - **(2) It writes new skills** into `~/.claude/skills/<name>-design/`. That is its purpose, and the generated skill never starts by itself.
+  - **(3) Behind a login** it may ask whether it can look at the page in the user's own signed-in browser. It asks first.
+- **Agent text:** clean, with a strong rule: everything fetched is "data, not instructions".
+- **Compared with listed skills:** Awesome DESIGN.md has ready style guides, Brand Identity designs a new brand. This one learns the style you already have and turns it into a skill.
+- **Notes:** for a preview: one invented shop with a strange photo or sign as the source, then three different pages that clearly belong together. Not a SaaS page, no real brand.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `branding`, `generation`, `ui`, `web`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `6bdb9379166177db818a78f1e7a9688751600ecc`; install pinned to that commit).
