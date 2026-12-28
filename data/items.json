@@ -1458,5 +1458,19 @@
     "installCommand": "git clone https://github.com/gokayfem/image-to-sculpt.git ~/skills-src/image-to-sculpt && git -C ~/skills-src/image-to-sculpt checkout 0fc2e072d9dd && mkdir -p ~/.claude/skills && cp -R ~/skills-src/image-to-sculpt/skills/image-to-sculpt ~/.claude/skills/",
     "previewStatus": "needs-api-key",
     "reviewedCommit": "0fc2e072d9dd7023e0827630adf498ff605cfc16"
+  },
+  {
+    "id": "clipify",
+    "title": "Clipify",
+    "repo": "louisedesadeleer/clipify",
+    "description": "Finds the best moments in a long video and cuts them into short vertical clips with word-by-word captions.",
+    "about": "You hand over a long recording, like an interview or a podcast. Claude reads what was said, looks for punchlines, surprises and awkward silences, and suggests three to five clips to choose from. It cuts them, turns wide video into tall video by jumping to whoever is speaking or by stacking both faces, and burns in captions that light up word by word. There is also an action mode without speech: it listens for hits, like an axe or a drum, and cuts on every strike. Everything runs on your own computer. No API key needed.",
+    "category": "video",
+    "tags": ["editing", "captions"],
+    "requiresApiKey": false,
+    "dependencies": ["ffmpeg", "python"],
+    "installCommand": "git clone https://github.com/louisedesadeleer/clipify.git ~/skills-src/clipify && git -C ~/skills-src/clipify checkout 4cf39e798693 && mkdir -p ~/.claude/skills/clipify && git -C ~/skills-src/clipify archive HEAD SKILL.md LICENSE scripts | tar -x -C ~/.claude/skills/clipify",
+    "previewStatus": "none",
+    "reviewedCommit": "4cf39e798693c1e4c810f942ad7d2d6d019c4bd7"
   }
 ]

@@ -3146,3 +3146,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended: small audience, no preview possible);
   - (b) list it with a clear "Chinese speech, Mac" note and no preview.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #137 Clipify: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #35).
+- **Commit:** `4cf39e798693c1e4c810f942ad7d2d6d019c4bd7` (louisedesadeleer/clipify, 2026-12-04, "Windows support + parameterized hwaccel/python/whisper (#8)"); 717 stars (longlist, not re-checked). Pushed within the last 3 months. 15 commits since 2026-05-05, one main author. Newest tag `v0.1.0`.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md` and five small Python scripts. 10 files, 344 KB. One readable script is executable; no archives or symlinks.
+- **Files read:** `SKILL.md` and all five scripts in full; README in part. No hidden Unicode or HTML comments.
+- **License:** MIT.
+- **Install:** README: clone into the skills folder, newest version. Our command checks out the reviewed commit and copies only the skill. No hooks, install script or MCP server. Not on npm or PyPI.
+- **Dependencies:** `ffmpeg`, Python 3 with `numpy`, and Whisper (`openai-whisper` or `whisper-ctranslate2`), which the user installs, without fixed versions. Whisper downloads its speech model the first time.
+- **API key:** none.
+- **Red flags:** none. The scripts only read a text, sound or JSON file and print numbers or write a caption file. No network, no other programs started, no deletes, no telemetry. The agent itself runs `ffmpeg` with the commands in `SKILL.md`; paths are quoted. Work files stay in `/tmp/clipify`, results go to `clipify_out` next to the video.
+- **Points of attention (minor):**
+  - **(1) Two people, still camera.** The speaker is found by movement in two boxes the agent draws by eye. With camera cuts or three people it can jump to the wrong face; the skill says so.
+  - **(2) A search for a cleaner copy.** One tip says that if a clip already has subtitles, find the original without them by comparing the sound. It is meant for the user's own files. Only cut videos you have the rights to.
+  - **(3) English by default;** other languages need a bigger speech model.
+- **Agent text:** clean: show the list and let the user pick, check with a still picture that the moment is really visible.
+- **Compared with listed skills:** OpenShorts does the same job but needs an API key and is a whole app. Ghost Editor edits one short phone take; this one finds clips inside a long video, and the cut on every hit is new here.
+- **Notes:** for a preview: the action mode fits best, without any person: hits on a drum or a chopping board, one cut per hit. For speech, only our clip in `docs/samples/`.
+- **Verdict:** pass. Added to `data/items.json` (video; tags `editing`, `captions`; path root; dependencies `ffmpeg`, `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4cf39e798693c1e4c810f942ad7d2d6d019c4bd7`; install pinned to that commit).
