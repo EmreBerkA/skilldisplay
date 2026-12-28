@@ -3313,3 +3313,26 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Scroll Craft and Open 3D Skills make scroll websites too. Walking into a real place is new here.
 - **Notes:** for a preview: a code design, for example the walk through a 3D gallery, with an invented and slightly odd shop. Do not use the company's own films.
 - **Verdict:** pass for the two skills. Added to `data/items.json` (motion; tags `web`, `animation`, `generation`; path `plugins/motionsites-web-builder/skills`; dependencies `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `4640d533afb890373df94e8e8f7f39c62174ecd7`; install pinned to that commit).
+
+### #145 Answer me with HTML: passed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #102).
+- **Commit:** `0cb929d89232ab64a70c96620410f026a43b087a` (qingyuna/answer-me-with-html, 2026-12-24, "chore: release 0.6.6 (#520)"); 6.8k stars (longlist, not re-checked). Pushed this week. 399 commits since 2026-10-02, several authors. Newest tag `v0.6.6`.
+- **Folder:** `skills/answer-me-with-html` is the Agent Skill: `SKILL.md`, 3 reference files and one big program file, `am.mjs`, built from the source in `src/`. The repo is also a plugin. 452 files, 9 MB. The two executables are Node files; no archives or symlinks.
+- **Files read:** In part: `SKILL.md` (first half), `settings.md`, `update.js`, `themes/catalog.js`, `serve.js` (searched lines and its opening notes), README. Searched only (network, processes, eval, environment, file access, agent-directed text): the rest of `src/`, `am.mjs`. One example picture was looked at. No hidden Unicode or HTML comments.
+- **Built file:** `am.mjs` was not rebuilt here. The project's automatic test rebuilds it and compares it with the repo, and it holds no web address that is missing from the source.
+- **License:** MIT; included parts are named (Temml MIT, font Bangers OFL).
+- **Install:** README: a plugin or `npx skills add`, newest version. Our command checks out the reviewed commit. No hooks, install script or MCP server. Not on npm.
+- **Dependencies:** Node.js 20+, no packages. Chrome and `ffmpeg` only for videos.
+- **API key:** none. ElevenLabs is an optional voice for videos; the computer's own voice works too.
+- **Red flags:** none.
+  - **Network:** once a day it reads the version number and a short news list from the project's GitHub page. It sends nothing about the user, installs nothing, and `am config set update_check false` stops it. The news text is shown on the page only and kept away from the agent. Extra looks come from the project's website, over `https`, with a checksum, only on request. No telemetry.
+  - **Local server:** optional, on 127.0.0.1 with a secret in each link; opening it to the home network or Tailscale must be chosen by the user.
+  - **Processes:** the browser, `ffmpeg` and voice programs are started with argument lists. A fixed math library inside the file is loaded with Node's `runInThisContext`; it is not outside text.
+- **Points of attention (minor):**
+  - **(1) It pushes itself forward.** The description tells the agent to use it "proactively and liberally", also without being asked. That can mean many pages. Our text says so.
+  - **(2) Pages pile up** in `~/.answer-me-with-html`; `am clean` removes them after a yes.
+- **Agent text:** clean: never update or clean up without a yes, ask before installing Node.js.
+- **Compared with listed skills:** Visual Explainer also turns answers into pages, but the agent writes the whole page. Here it writes a short draft and the program draws, which is quicker and always tidy.
+- **Notes:** for a preview: the comic or manga look with a funny everyday question, for example why toast lands on the buttered side. Not a network diagram.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `web`, `animation`; path `skills/answer-me-with-html`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `0cb929d89232ab64a70c96620410f026a43b087a`; install pinned to that commit).

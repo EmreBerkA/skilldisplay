@@ -1501,5 +1501,20 @@
     "installCommand": "git clone https://github.com/motionsites-ai/claude-skill.git ~/skills-src/motionsites && git -C ~/skills-src/motionsites checkout 4640d533afb8 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/motionsites/plugins/motionsites-web-builder/skills/walk-in ~/skills-src/motionsites/plugins/motionsites-web-builder/skills/cinematic-scroll-websites ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "4640d533afb890373df94e8e8f7f39c62174ecd7"
+  },
+  {
+    "id": "answer-me-with-html",
+    "title": "Answer me with HTML",
+    "repo": "qingyuna/answer-me-with-html",
+    "path": "skills/answer-me-with-html",
+    "description": "Turns a hard answer into one clear picture page, with diagrams, tables and even a comic or manga look.",
+    "about": "You ask something that is hard to follow as plain text: how a thing works, which of three options is better, what went wrong. Claude writes a short draft and a small program turns it into a tidy page in a moment, with drawn steps, comparisons and highlights. You can leave notes on the page and send them back. Extra looks like comic, manga and pop can be added, and on request it makes a short explainer video. It likes to answer this way without being asked; say so if you want plain text. Once a day it checks GitHub for a new version, which you can switch off. No API key needed.",
+    "category": "design",
+    "tags": ["generation", "web", "animation"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/QingYunA/answer-me-with-html.git ~/skills-src/answer-me-with-html && git -C ~/skills-src/answer-me-with-html checkout 0cb929d89232 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/answer-me-with-html/skills/answer-me-with-html ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "0cb929d89232ab64a70c96620410f026a43b087a"
   }
 ]
