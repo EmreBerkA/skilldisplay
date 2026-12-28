@@ -1,0 +1,21 @@
+{
+  "skill": "Video Director",
+  "meta": "Claude skill · Video",
+  "color": "#e07b45",
+  "request": "Make a 12-second thriller about dunking a biscuit in tea.",
+  "process": {
+    "files": ["timeline.json", "film.html", "qa/report.md"],
+    "codeTitle": "It measures the finished film, and finds a fault",
+    "code": [
+      "FAIL  hook text  contrast 6.4:1 (>= 7:1)",
+      "",
+      "      … darker letters, a lighter wall, once more",
+      "",
+      "PASS  hook text  contrast 9.3:1 (>= 7:1)"
+    ],
+    "renderTitle": "Check",
+    "command": "$ python scripts/qa_video.py film.mp4 --beats timeline.json",
+    "done": "PASS  single-frame flashes: none   PASS  pops: none"
+  },
+  "timing": { "typeCps": 42, "hold": 1.6, "workFor": 3.2 }
+}

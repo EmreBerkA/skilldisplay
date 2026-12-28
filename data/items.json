@@ -1426,7 +1426,7 @@
     "requiresApiKey": false,
     "dependencies": ["ffmpeg", "python", "nodejs"],
     "installCommand": "git clone https://github.com/win4r/video-director.git ~/skills-src/video-director && git -C ~/skills-src/video-director checkout 4ea7a14f5ef1 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/video-director/video-director ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "4ea7a14f5ef164587c39447387d270cd56a5c88b"
   },
   {

@@ -1,0 +1,16 @@
+{
+  "meta": { "w": 1920, "h": 1080, "fps": 30, "dur": 11.5, "clock": "reads", "register": "clean", "loop": false, "grid": "none", "hookWaiver": null },
+  "objects": [ { "id": "biscuit", "role": "hero", "what": "one round biscuit" }, { "id": "glass", "role": "constant", "what": "a glass of tea, never cut away from" } ],
+  "scenes": [
+    { "id": "question", "start": 0.0, "end": 2.6, "beats": { "dunk": 1.9 }, "reads": [ { "what": "How long is too long?", "from": 0.0, "to": 2.5 } ], "transitionOut": { "type": "one shot", "dur": 0.3, "why": "the clock starts when the biscuit goes in", "bridge": "biscuit" } },
+    { "id": "wait", "start": 2.6, "end": 7.1, "beats": { "sag": 5.0, "crack": 6.3 }, "reads": [ { "what": "the clock runs, the wet line climbs", "from": 2.6, "to": 7.1 } ], "transitionOut": { "type": "one shot", "dur": 0.1, "why": "it breaks", "bridge": "biscuit" } },
+    { "id": "answer", "start": 7.1, "end": 11.5, "beats": { "break": 7.1, "bottom": 8.6 }, "reads": [ { "what": "That long.", "from": 8.7, "to": 11.5 } ] }
+  ],
+  "cuts": [],
+  "hero": { "t": 7.1, "what": "the biscuit breaks" },
+  "texts": [
+    { "id": "hook", "text": "How long is too long?", "from": 0.0, "to": 2.5, "role": "hook", "px": 150, "box": [96, 96, 620, 480] },
+    { "id": "answer", "text": "That long.", "from": 8.7, "to": 11.5, "role": null, "px": 190, "box": [96, 300, 620, 420] }
+  ],
+  "terms": []
+}
