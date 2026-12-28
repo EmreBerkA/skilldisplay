@@ -2943,3 +2943,15 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) look again if the author publishes a general version.
 - **Verdict:** concern. Not listed.
+
+### #127 Three.js Architecture Effects: rejected, failed the activity gate (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #229).
+- **Commit:** `693ca2ec1193e7355054f14d7deb1427439a24d0` (lhlgithub/threejs-architecture-effects, 2026-09-22); 786 stars (longlist, not re-checked). Last push 97 days before this review, so **outside the 3-month activity rule**. Only 3 commits, all on that one day, one author.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, 3 reference files, one copy script and a starter website. 27 files, 26 MB, mostly one demo clip. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, README, `scaffold.mjs`, `package.json`, `openai.yaml`. In part: `App.tsx`, `PagodaThreeScene.tsx`. Searched only: the rest. No hidden Unicode or HTML comments.
+- **License:** MIT. Everything is made in code, no outside models or pictures.
+- **API key:** none.
+- **Red flags (security):** none found. The one script copies the starter into a new folder and refuses to overwrite. npm packages have fixed versions with a lock file. No network calls, processes or telemetry.
+- **Compared with listed skills:** Blueprint also films a house building itself. This one is special in Chinese pavilions and towers, brick by brick.
+- **Verdict:** rejected: failed the activity gate. Not a security rejection. Not added to `data/items.json`. If the repo becomes active again it is a good candidate and only the changes need a review. Emre can also make an exception: the skill itself looks clean and would give a strong preview.
