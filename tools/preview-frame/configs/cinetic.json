@@ -2,21 +2,20 @@
   "skill": "Cinetic",
   "meta": "Claude skill · Motion",
   "color": "#9079e6",
-  "request": "A launch film for Nightjar, our sleeper train. Fall asleep in one place, wake up in another.",
+  "request": "A launch film for Vigil, our ghost story game. Three lighthouse keepers, gone since 1911.",
   "process": {
-    "files": ["film.py", "car.py"],
+    "files": ["film.py", "plates.py"],
     "codeTitle": "film.py",
     "code": [
-      "L1, L2, L3 = line('Fall asleep here.'), line('Wake up here.'), …",
-      "# the letters run into eight lit windows, and back into letters",
-      "FL1 = kinetic.InkFlow(M1, MWALL, guide=GUIDE)",
-      "FL2 = kinetic.InkFlow(MWALL, M2, guide=GUIDE)",
-      "# here becomes there",
-      "SLOT = graphic.Slot(L2, 'Wake up ', 'here.', to=L3)"
+      "S1K = path('THE LIGHT', S1, X1, BL)",
+      "# the I: a bar that stretches to the tower's height …",
+      "F_T = kinetic.InkFlow(np.where(…, bar, 0).T, tow_a.T, …)",
+      "# each 1 flows into a man; the 9 into the lamp he holds",
+      "F_MEN = [rowflow(…, BODY), rowflow(…, LAMPM), …]"
     ],
     "renderTitle": "Check the pace",
     "command": "$ python scripts/tempo.py film.mp4 --out pace.json",
-    "done": "film.mp4  12.20s  median changed area 4.1%"
+    "done": "median changed area 19.3%  under 1% in 7.3% of comparisons  at least 8% in 85.5%"
   },
-  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.2 }
+  "timing": { "typeCps": 50, "hold": 1.6, "workFor": 2.2 }
 }
