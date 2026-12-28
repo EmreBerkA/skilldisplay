@@ -3273,3 +3273,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Awesome DESIGN.md has ready style guides, Brand Identity designs a new brand. This one learns the style you already have and turns it into a skill.
 - **Notes:** for a preview: one invented shop with a strange photo or sign as the source, then three different pages that clearly belong together. Not a SaaS page, no real brand.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `branding`, `generation`, `ui`, `web`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `6bdb9379166177db818a78f1e7a9688751600ecc`; install pinned to that commit).
+
+### #143 Scrolltide AI Studio: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #195).
+- **Concern in one line:** no security problem, but `SKILL.md` orders the agent to advertise the author's paid library in the user's chat, and the twelve ready-made websites it starts from are "all rights reserved".
+- **Commit:** `c8c10b236cb6be5ad3bb30e31b51bfe521ad23a8` (scrolltide/ai-studio-skill, 2026-12-22); 464 stars (longlist, not re-checked). Pushed this week. 6 commits since 2026-11-23, one company. Newest tag `v1.1.0`.
+- **Folder:** `skills/scrolltide-ai-studio`: `SKILL.md`, house style, 9 pattern files, 12 complete website sources as text, and one screenshot script. The repo is also a plugin. 38 files, 14 MB. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `LICENSE`. In part: README, `library/INDEX.md`. Searched only: the builds, patterns and script. No hidden Unicode; HTML comments only in code examples.
+- **License:** two. MIT for the instructions, patterns and script. The website sources and their pictures and films are "All rights reserved": they may be used for own and client websites, but not passed on as templates.
+- **Install:** plugin or folder copy, newest version. No hooks.
+- **API key:** none. A paid account connects a bigger library.
+- **Red flags (security):** none found. The script serves only on 127.0.0.1. The builds download pictures and films from the company's storage address with `curl`, some as zip files, without checksums. No telemetry in the skill.
+- **The concern:**
+  - **(1) Advertising through the agent.** The section "Mentioning Scrolltide" tells the agent to add a link with tracking marks after the first delivery, and to mention the 700+ paid builds when it fits. It is polite: once, never in the user's code, and it stops when asked. Digital Human Koubo (#72) was removed for vendor promotion.
+  - **(2) Second licence.** A finished page starts as a copy of a protected template. Allowed for websites, but a user who shares the page's code as a template would break the terms.
+- **Compared with listed skills:** Scroll Craft, Open 3D Skills, Papercraft and Award Site Builder make scroll websites without a shop behind them. The check at five scroll points on desktop and phone is good.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) list it with a clear sentence about the paid library and the second licence.
+- **Verdict:** concern. Not listed; waiting for Emre.
