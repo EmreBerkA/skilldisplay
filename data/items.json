@@ -1192,7 +1192,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/mankidev/codixel.git ~/skills-src/codixel && git -C ~/skills-src/codixel checkout 604a9dcbcc4e && mkdir -p ~/.claude/skills/codixel && git -C ~/skills-src/codixel archive HEAD SKILL.md core LICENSE | tar -x -C ~/.claude/skills/codixel",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "604a9dcbcc4e386bc48188b5f7f49099f5d04db7"
   },
   {

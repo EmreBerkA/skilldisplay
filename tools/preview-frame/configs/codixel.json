@@ -1,0 +1,21 @@
+{
+  "skill": "Codixel",
+  "meta": "Claude skill · Image",
+  "color": "#e2344a",
+  "request": "This is Norman, our garden gnome. Turn the photo into pixel art and make him a video game boss.",
+  "process": {
+    "files": ["sprite.png", "rig.cjs", "step2.png", "film.cjs"],
+    "codeTitle": "rig.cjs",
+    "code": [
+      "new P.Rig(sprite)",
+      "  .bone('body', null, 31, 104, 31, 72)",
+      "  .bone('head', 'body', 31, 70, 31, 20)",
+      "  .bone('lantern', 'body', 11, 62, 10, 90)",
+      "  .bone('armR', 'body', 50, 66, 53, 98)  // … two legs"
+    ],
+    "renderTitle": "Pixels, bones, a check sheet",
+    "command": "$ node step2.cjs",
+    "done": "sprite.png  57 x 132 pixels · 6 bones"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+}
