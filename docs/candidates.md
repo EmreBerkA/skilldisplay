@@ -2955,3 +2955,28 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Red flags (security):** none found. The one script copies the starter into a new folder and refuses to overwrite. npm packages have fixed versions with a lock file. No network calls, processes or telemetry.
 - **Compared with listed skills:** Blueprint also films a house building itself. This one is special in Chinese pavilions and towers, brick by brick.
 - **Verdict:** rejected: failed the activity gate. Not a security rejection. Not added to `data/items.json`. If the repo becomes active again it is a good candidate and only the changes need a review. Emre can also make an exception: the skill itself looks clean and would give a strong preview.
+
+### #128 Aseprite AI Artist: concern, needs Emre (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #60).
+- **Concern in one line:** a very good skill, but while it runs, a web page open in the user's browser can probably control Aseprite and save over files, because the local connection does not check who is calling.
+- **Commit:** `7f8e757722e84277f645aeae34e5425f48683ca2` (with-pebbly/aseprite-ai-artist, 2026-12-13, "Release 0.9.0: Pi support"); 782 stars (longlist, not re-checked). Pushed within the last 3 months. 177 commits since 2026-09-08, one main author. Newest tag `v0.9.0`.
+- **Folder:** 14 skills in `skills/`, 62 rule files, 4 agents, two hooks, a tool server (MCP) in TypeScript, an extension for Aseprite in Lua, and the project's gallery website. 868 files, 62 MB. No archives or symlinks; four readable executables.
+- **Files read:** In full: `SECURITY.md`, both start scripts, `launcher.mjs`, `hooks.json` and its three scripts, `plugin.json`. In part: `bridge.ts` (connections and message handling), README, `studio/SKILL.md`, `submit/SKILL.md`. Searched only: the rest of the server, the Lua extension, rules and website. Hidden Unicode: byte order marks in code that removes them.
+- **License:** MIT. Aseprite itself is a paid program and is not included. The 2,006 palettes come from Lospec, each with its author named.
+- **Install:** README: `npx @pebbly/aseprite-ai-artist install-extension`, then the plugin. The setups for other agents use `@latest`. The plugin's first start runs `npm ci` with locked versions and without install scripts, then builds.
+- **Published package:** npm `@pebbly/aseprite-ai-artist` 0.9.0 (2026-12-13) was compared with the repo: it names the reviewed commit, all shared files are the same, there is no install script, and only the built `dist/` is added. The built files were searched, not rebuilt.
+- **API key:** none.
+- **Red flags:** no telemetry, no outside network calls, no reads of credentials. The tool that runs any Lua code is off by default and locked twice.
+- **The concern: the local connection.**
+  - The bridge listens on 127.0.0.1, ports 9931 and 9932, without a password. The author says so openly: any program on the computer can use it.
+  - The notes do not mention web pages. `bridge.ts` accepts every WebSocket connection and does not look at where it comes from (`Origin`), and browsers let web pages open such connections to the own computer unless they ask first. A bad page could then draw, close documents, or save a picture over a file. **Found by reading; not tried out.**
+  - The headless mode (no window) does not use the bridge, but a normal session does.
+- **Agent text:** clean and careful: publishing to the gallery needs a clear yes, a separate critic judges the picture, never edit files behind the user's back.
+- **Compared with listed skills:** Codixel, PixelFX and Sprite Stacking make pixel art in code. None works in the user's own drawing program, with every step undoable.
+- **Options for Emre:**
+  - (a) wait, and tell the author privately through the repo's security page; the fix is small, a check of `Origin` or a random key (recommended);
+  - (b) list it now with a sentence about this in the text;
+  - (c) do not list it.
+- **Notes:** a preview needs Aseprite, which is not on the cloud machine.
+- **Verdict:** concern. Not listed; waiting for Emre.
