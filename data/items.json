@@ -1428,5 +1428,20 @@
     "installCommand": "git clone https://github.com/win4r/video-director.git ~/skills-src/video-director && git -C ~/skills-src/video-director checkout 4ea7a14f5ef1 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/video-director/video-director ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "4ea7a14f5ef164587c39447387d270cd56a5c88b"
+  },
+  {
+    "id": "seecode",
+    "title": "SeeCode",
+    "repo": "aryanutkarsh/seecode",
+    "path": "skills/seecode",
+    "description": "Draws moving diagrams and charts in 45 types, from a system map to an office chair in parts.",
+    "about": "You describe something: how your app works, a trip plan, where the money goes, or a chair with its parts named. Claude picks the right kind of picture from 45 and writes a short plan; a script does the drawing. You get one web page where lines flow, steps appear one by one, and a click brings a part into focus. Export it as SVG, PNG, GIF or MP4 for slides and documents. It can also redraw diagrams from other tools and take its numbers from a table file. A small SeeCode logo is on every picture; ask and it goes away. No API key needed.",
+    "category": "design",
+    "tags": ["animation", "generation", "conversion", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/Aryanutkarsh/seecode.git ~/skills-src/seecode && git -C ~/skills-src/seecode checkout 827744bfa497 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/seecode/skills/seecode ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "827744bfa497f8413d6f64c237384dca67359239"
   }
 ]
