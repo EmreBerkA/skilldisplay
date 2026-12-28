@@ -2232,6 +2232,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: one or two of the 16 effects with an invented brand, for example bars turning into a line, or points gathering into a number. Avoid the Mac-style film and real logos.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `branding`; path `skills`; dependencies `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `66e3609353f41b34b22ddf40c68698ad04cc4d4b`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, following the skills at the reviewed commit in a scratch folder, not `~/.claude`; the unpinned companions were not installed. Signature feature: ready recipes for small brand jobs; three of them in one clip (`milestone-reveal`, `animated-chart`, effect 16 of `motion-effects`). Brief: "3,200 bees moved into our hives this spring. Celebrate the number, show the honey chart, end on our logo." Idea: each point is one bee, and the recipe forbids rounding up, so the swarm says 3,199 until the last bee arrives; then the same bees become the bar chart and the honey jar. Exactly 3,200 bees are drawn. The other 12 skills are not shown. Six refine passes: darker number, a clear path for the late bee, sides on the jar, a rounder loop, soft streaks in flight, and fewer bees moving at once to fit the size limit. Slow Hill Honey and its figures are invented; all drawings ours; font Bowlby One (OFL). Card 12.2 s, 2.65 MB; explainer 19.1 s, 5.70 MB; poster 162 KB. No audio. Source in `tools/preview-frame/sources/motion-graphics-pack/`.
+- **Deep re-review (2026-12-29):** see #170, passed.
 
 ### #94 Cutaway: passed (2026-12-28)
 
@@ -3837,4 +3838,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) Published pages contact three outside hosts (more exact than #108):** jsDelivr, Google and Poly Haven. The page calls itself "self contained", but without internet it stays empty, because three.js is missing. For a public page, save three.js and the fonts next to it.
   - **(2) Music rights.** The FreePD tracks come from a collection on archive.org; check the track's own page before using it in an advert.
   - **(3) Not engineering proof**, as in #108. Our text says so.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #170 Motion Graphics Skill Pack: deep re-review of #93, passed (2026-12-29)
+
+- **Why:** #93 was a quick review. This one goes over every place again where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `66e3609353f41b34b22ddf40c68698ad04cc4d4b`, the same as in `items.json`.
+- **Files read:** In full or nearly in full (long lines cut): the `SKILL.md` of `launch-video`, `reference-to-motion`, `motion-prompt-writer`, `motion-effects`, `model-showdown`, `reel-export`, `loop-cover`, `apple-launch-film` and `milestone-reveal`, plus `CANON-FACTS.txt`. In part: `brand-intake`, `motion-brief-writer`, `validate-skills.sh` (not installed). Searched (network, web addresses, installs, agent-directed text, promotion): the other four skills, `effects.md` and the `prompts/` folder. #93 read all 15 skill files in full.
+- **What is installed:** text only: 15 skill files, one recipe file, one short list. No scripts, hooks, plugin manifest, MCP config or settings file. No hidden Unicode, HTML comments, long lines or links.
+- **The two zip files** in `downloads/` were opened as data again: each holds one `SKILL.md`, identical to the one in `skills/`. They are not installed.
+- **Commands in the text:** `ffmpeg` and `ffprobe` on the user's own files, and one short Python check that reads one file. No deletes, no `eval`, no reads of private files or keys.
+- **Network:** nothing by itself. No telemetry or uploads. The pages the agent builds must work without internet ("no network requests").
+- **Agent text:** clean: real numbers with a source, no invented prices, dates or testimonials, sample numbers labelled on screen, ask before installing anything. No hidden steps or permission tricks.
+- **License:** MIT, commercial use allowed. No bundled fonts, music or logos.
+- **Our install command:** correct: pinned to the commit, copies only `skills/*`. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) A lasting rule in `CLAUDE.md` (from #93, more exact).** `brand-intake/SKILL.md`, step 4, creates or extends the project's `CLAUDE.md` with five sentences. The user is shown `MOTION.md` before it is saved, but told about the `CLAUDE.md` rule only afterwards. The text itself is harmless. To undo it, delete the block.
+  - **(2) Unpinned companions:** `npx skills add heygen-com/hyperframes`, `npx hyperframes render` and `npx skills add emilkowalski/skills`, all without a version. Both projects are listed here; use our pinned commands for them.
+  - **(3) General folder names.** `launch-video` or `animated-chart` could already exist; our `cp -R` would then write into that folder.
+  - **(4) Looks like Apple or Vox**, as in #93: not for videos that could pass as theirs.
 - **Verdict:** pass. No change to `data/items.json`.
