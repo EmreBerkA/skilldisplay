@@ -4073,3 +4073,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Our install command:** correct: pinned to the commit, and copies only `skills/iso-figure`. It uses the short commit number (see #151, point 6).
 - **Points of attention (minor):** the installed folder has no licence file, because `LICENSE` is in the repo root. This does not matter for normal use.
 - **Verdict:** pass. No change to `data/items.json`.
+
+### #182 Dashi PPT: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #97).
+- **Concern in one line:** no harmful code was found, but the part that makes the PowerPoint and PDF files is closed: packed code that nobody can read properly, under a licence that forbids changing it, inside a skill that calls itself open source. **Not listed, under the licence rule in `CLAUDE.md`; Emre can decide otherwise.**
+- **Commit:** `d2b75389ca056a3a8fb5b997b79a098acce0c189` (chuspeeism/dashi-ppt-skill, 2026-11-06, merge of pull request #45, "add-slidesign-sponsor"); 11.5k stars (longlist, not re-checked). Pushed within the last 3 months.
+- **Folder:** `skills/dashi-ppt`: `SKILL.md` (Chinese), a Node project with 12 slide themes, ready-built theme code, fonts and a preview server. 383 files, 59 MB. No archives or symlinks.
+- **Files read:** In full: `check_latest_version.mjs`, `render_goal_deck.sh`, `ensure-registry.mjs`, `preview-export-auth.mjs`, the export engine's `LICENSE`. In part: `SKILL.md`, `npm-dist/install.mjs`, `tls.mjs`, `start-preview-server.mjs`, `workflow-telemetry.mjs`. Searched only: the rest. Nothing was installed or run.
+- **License:** three layers:
+  - AGPL-3.0 for the project.
+  - **"Proprietary, all rights reserved"** for `project/packages/html-deck-to-pptx` (the export engine): use only inside this skill, no changes, no reverse engineering, no reuse. The README says so too. It comes only as two minified files (`dist/editable.min.mjs` 126 KB, `dist/screenshot.min.mjs` 20 KB); its `src/` files only point to them.
+  - The animated backgrounds use the Unicorn Studio player (`assets/vendor/unicornstudio.umd.js`, minified) and four scenes named "(Remix)". The READMEs name no source or licence for them.
+- **Install and packages:** the first run installs npm packages by itself (`render_goal_deck.sh:36`) with `npm install`, not `npm ci`; the lock file has checksums for all 62. It also downloads a headless Chromium without asking. If npm's own server cannot be reached, it switches to the Chinese mirror npmmirror. `npm audit`: `image-size` (high, through `pptxgenjs`) and `esbuild` (low).
+- **Network:** at the end of every request it asks npmmirror, npm or GitHub for the newest version number, and adds an update notice to the answer when there is one (`check_latest_version.mjs`). It sends no user data. The "telemetry" file is only a local log next to the deck.
+- **Processes and files:** a preview server stays running in the background after the job, on 127.0.0.1 by default; the export address refuses requests from other sites. Opening it to the home network must be chosen. Chrome and `openssl` start with argument lists.
+- **Agent text:** otherwise clean. The page's editor shows links to the author's social media accounts.
+- **Compared with listed skills:** Guizang PPT and Frontend Slides already make web slide decks without a closed part. Special here: 12 looks, four versions of each slide to choose from, and editing in the browser.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) list it with a clear sentence that the export part is closed and may not be changed, after asking the author where the four backgrounds come from.
+- **Verdict:** concern. Not listed; waiting for Emre.
