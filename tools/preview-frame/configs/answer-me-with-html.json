@@ -1,0 +1,22 @@
+{
+  "skill": "Answer me with HTML",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "Why does toast always land butter side down? Show me. As a comic, please.",
+  "process": {
+    "files": ["toast.md", "toast.html"],
+    "codeTitle": "The draft, toast.md",
+    "code": [
+      "theme: comic",
+      "title: Why does toast always land butter side down?",
+      "…",
+      "The toast is not against you. Your table is too short.",
+      "…",
+      "## Get a taller table"
+    ],
+    "renderTitle": "Make the page",
+    "command": "$ am render toast.md -o toast.html --no-open --mode light",
+    "done": "sheet · comic · 5 panels · chart×1"
+  },
+  "timing": { "typeCps": 44, "hold": 1.6, "workFor": 2.4 }
+}

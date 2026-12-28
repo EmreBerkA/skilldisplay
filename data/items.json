@@ -1514,7 +1514,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/QingYunA/answer-me-with-html.git ~/skills-src/answer-me-with-html && git -C ~/skills-src/answer-me-with-html checkout 0cb929d89232 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/answer-me-with-html/skills/answer-me-with-html ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "0cb929d89232ab64a70c96620410f026a43b087a"
   }
 ]
