@@ -1528,7 +1528,7 @@
     "requiresApiKey": false,
     "dependencies": ["python", "ffmpeg"],
     "installCommand": "git clone https://github.com/ythx-101/live-panel-skill.git ~/skills-src/live-panel-skill && git -C ~/skills-src/live-panel-skill checkout d5aa86d8a5729cea2c78f083df672977f168a147 && mkdir -p ~/.claude/skills/live-panel && git -C ~/skills-src/live-panel-skill archive HEAD SKILL.md LICENSE NOTICE assets references scripts examples/minimal/config.json examples/ring/config.json examples/funnel/config.json examples/excalidraw-import/config.json | tar -x -C ~/.claude/skills/live-panel",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "d5aa86d8a5729cea2c78f083df672977f168a147"
   },
   {

@@ -1,0 +1,20 @@
+{
+  "skill": "Live Panel",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "The last night of Troy, as the control room would have seen it. Every light is green.",
+  "process": {
+    "files": ["troy.py", "config.json"],
+    "codeTitle": "The night, one entry per beat",
+    "code": [
+      "(\"sea\",    \"Greek ships: gone\", \"ok\"),",
+      "(\"beach\",  \"1 horse left behind, wood\", \"ok\"),",
+      "(\"gate\",   \"gate opened for horse\", \"ok\"),",
+      "(\"square\", \"horse delivered, no sender\", \"ok\"), …"
+    ],
+    "renderTitle": "Check the layout",
+    "command": "$ python3 scripts/check_frames.py --config config.json --out-dir frames",
+    "done": "checked 122 time points, 0 distinct problems; PNGs in frames"
+  },
+  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.2 }
+}
