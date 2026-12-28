@@ -4115,3 +4115,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (b) ask the author in one line whether a free gallery that only links is fine, for this skill and for Guizang PPT;
   - (c) list it, with a sentence that web pictures need a rights check by the user.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #184 Apple Design: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #104).
+- **Concern in one line:** no security problem, but the repo republishes 123 pages of Apple's design guidelines word for word, and says itself that whether this is allowed "is a question for a lawyer".
+- **Commit:** `1a49b2289d23e34be196334786c8d176827586a5` (dickwu/apple-design-skill, 2026-12-23, merge of pull request #39); 5.1k stars (longlist, not re-checked). Pushed this week.
+- **Folder:** two versions of the same skill. The repo root holds everything, with Apple's pages in `references/hig/`. `plugin/skills/apple-design` is a small copy (8 text files, about 106 KB) **without Apple's text**. 168 files, 2 MB. No archives or symlinks.
+- **Files read:** In part: `SKILL.md`, `NOTICE.md`, README (install, "What it runs, sends, and fetches"). Searched only: the guideline pages, the scripts, `evals/`, the plugin folder. Nothing was installed or run.
+- **License:** MIT for the author's own work. `NOTICE.md`: "The MIT License does not cover that text."
+- **Red flags (security):** none found. No hooks, MCP server, install script or packages. Of the scripts, only `pull-hig.mjs` goes online (Apple's public pages) and only when run; `evals/run_evals.py` uses the author's own API key and is not part of a review. The plugin folder has no scripts at all. No telemetry. One pair of invisible characters sits in Apple's own text in `icons.md` and is harmless.
+- **Agent text:** clean: open the page before quoting it, say when something is only an opinion.
+- **The concern:**
+  - **(1) Apple's text without permission.** `npx skills add` and a normal clone both install it. Even with the clean folder, our card would link to a repo that republishes it. App Store Screenshots (#79) was left out for a similar reason.
+  - **(2) It mostly reviews.** It checks screens and improves them; it can also build a web page in Apple's style. That is less visual than our other picks.
+- **Compared with listed skills:** Interface Skills and Emil Kowalski Skills already cover careful interface work, the second one with its own Apple chapter.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) list only `plugin/skills/apple-design`, which has none of Apple's text, under a title that does not look official.
+- **Verdict:** concern. Not listed; waiting for Emre.
