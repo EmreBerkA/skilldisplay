@@ -1,0 +1,20 @@
+{
+  "skill": "Blueprint",
+  "meta": "Claude skill · 3D",
+  "color": "#3f73c4",
+  "request": "Here is my sketch. A house for Gerald. He is a giraffe. Build it, and let me watch.",
+  "process": {
+    "files": ["film.py", "count.py"],
+    "codeTitle": "Read the sketch into numbers",
+    "code": [
+      "5 x 4 m, one room       bedroom, all of it",
+      "door 5.7 m              and a small one in it, for guests",
+      "window under the roof   for looking out",
+      "letterbox               his height"
+    ],
+    "renderTitle": "Build every part, film it",
+    "command": "$ blender -b -P film.py",
+    "done": "parts: 737"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}

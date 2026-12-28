@@ -1264,7 +1264,7 @@
     "requiresApiKey": false,
     "dependencies": ["blender", "python", "ffmpeg"],
     "installCommand": "git clone https://github.com/Nyxera0x/blueprint.git ~/skills-src/blueprint && git -C ~/skills-src/blueprint checkout 2d3463e42de9 && mkdir -p ~/.claude/skills/blueprint && git -C ~/skills-src/blueprint archive HEAD . ':(exclude)docs' | tar -x -C ~/.claude/skills/blueprint",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "2d3463e42de902bef64157fdfb0dc1d09790b740"
   },
   {
