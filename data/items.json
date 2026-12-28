@@ -1441,7 +1441,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/Aryanutkarsh/seecode.git ~/skills-src/seecode && git -C ~/skills-src/seecode checkout 827744bfa497 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/seecode/skills/seecode ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "827744bfa497f8413d6f64c237384dca67359239"
   },
   {

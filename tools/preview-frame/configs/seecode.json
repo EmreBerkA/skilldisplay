@@ -1,0 +1,20 @@
+{
+  "skill": "SeeCode",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "I have lost the TV remote. Draw me what is really inside my sofa, all the parts, lifted apart.",
+  "process": {
+    "files": ["sofa.json", "sofa.html"],
+    "codeTitle": "sofa.json, a short list of parts",
+    "code": [
+      "{ \"type\": \"exploded\", \"title\": \"What is inside my sofa?\", …",
+      "  { \"label\": \"The crumbs\", \"sub\": \"eleven years of toast\", … },",
+      "  { \"label\": \"The remote\", \"sub\": \"missing since March\", … },",
+      "  { \"label\": \"The holiday fund\", \"sub\": \"1 euro 40\", … },"
+    ],
+    "renderTitle": "Draw",
+    "command": "$ seecode render sofa.json",
+    "done": "\"ok\":true, … \"type\":\"exploded\",\"nodes\":6, … \"motion\":\"reveal\""
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}
