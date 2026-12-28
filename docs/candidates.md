@@ -2509,6 +2509,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: a full scene drawn in code (river, fire, storm) or our own reference picture brought to life. Do not use the README's pictures.
 - **Verdict:** pass. Added to `data/items.json` (image; tags `animation`, `generation`; path root; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `604a9dcbcc4e386bc48188b5f7f49099f5d04db7`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill at the reviewed commit in a scratch folder, not `~/.claude`; Node only, no packages. Signature feature: a picture turned into pixel art, given bones, and animated. Brief: "This is Norman, our garden gnome. Turn the photo into pixel art and make him a video game boss." Idea: the calmest face in the garden becomes "Gnorman the Eternal", 9,999 health; the hero is a snail that hides from his fire, then hits for 1 ("Only 9998 to go"). **The opening picture is not a real photo:** it is our render of Poly Haven's Garden Gnome, and the source README says so. The skill's core did the resizing, colours, cleanup, bones (checked on its owner map), sky, trees, grass, fire and letters; snail, fence, moon and fight are ours. None of the README's pictures were used. Three refine passes: sharper eyes, a sleeve so the raised lantern stays attached, fire that really reaches the snail, end line off his face. Blender 5.3.1 (SHA-256 checked, `-b --disable-autoexec --factory-startup`). Assets: Poly Haven Garden Gnome (Bhargav Kubal) and Autumn Road (Sergej Majboroda), CC0, MD5 checked, not committed. Card 12.2 s, 1.39 MB; explainer 18.6 s, 4.21 MB; poster 189 KB. No audio. Source in `tools/preview-frame/sources/codixel/`.
+- **Deep re-review (2026-12-29):** see #178, passed.
 
 ### #107 Motion2Code: passed (2026-12-28)
 
@@ -3996,4 +3997,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(1) No fixed versions** for HyperFrames and GSAP in the work page (above).
   - **(2) Paid tools are named.** The worked examples used ElevenLabs and Replicate. The skill holds no code for them and does not need them, but a user with keys can run up costs. It says to track the spending.
   - **(3) One script is made for one film.** `offline-mix.py` always works on 40 seconds and changes the volume at fixed times (14.0 to 17.1 s and after 37.2 s). Not a danger, but the sound of another film comes out wrong until those numbers are changed. The file says so at the top.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #178 Codixel: deep re-review of #106, passed (2026-12-29)
+
+- **Why:** #106 was a quick review. This one is a targeted risk scan of every place trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `604a9dcbcc4e386bc48188b5f7f49099f5d04db7`, the same as in `items.json`.
+- **Files read:** In part: `SKILL.md` (tools, first questions, working from a picture, style; the rest searched), `core/pixel.js` (every place that touches files, and the PNG reader). Searched only: the drawing code in `pixel.js`, the README, the GitHub text files.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP server, settings or install script.
+- **Install and packages:** none.
+- **Network:** none in the code. The agent is told not to search for or download pictures by itself. No telemetry or uploads.
+- **Processes and files:** `pixel.js` loads only Node's own `fs` and `zlib`. It reads one PNG at the path given (`pixel.js:650`) and writes one at the path given (`:651`), and does nothing else with files. No process starts, eval, dynamic import, environment reads, minified code, archive, symlink or hidden Unicode.
+- **Agent text:** clean: one step at a time, a preview first, game files only after a yes. No promotion or tracking links.
+- **License:** MIT.
+- **Our install command:** correct: pinned to the commit, and copies only `SKILL.md`, `core` and `LICENSE`, so the README pictures of unknown source stay out. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) Same preview file every time.** The skill saves each new version over the last one, so an earlier version the user liked is gone unless they keep a copy.
+  - **(2) No size limit on pictures.** A PNG made to unpack to a huge size could fill the memory and crash the script. It can do no more than that, and the user picks the picture.
+  - **(3) Rights to the reference picture** stay the user's decision (see #106, point 1).
 - **Verdict:** pass. No change to `data/items.json`.
