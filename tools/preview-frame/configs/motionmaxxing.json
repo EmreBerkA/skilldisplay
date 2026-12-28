@@ -1,0 +1,21 @@
+{
+  "skill": "Motionmaxxing",
+  "meta": "Claude skill · Motion",
+  "color": "#ff2e6a",
+  "request": "Launch film for Clingy, the umbrella that texts you when you leave it somewhere.",
+  "process": {
+    "files": ["index.html"],
+    "codeTitle": "One idea only this brand could film",
+    "code": [
+      "The umbrella tells the story itself, by text.",
+      "It gets lonely, then jealous.",
+      "",
+      "Its opening is the big moment:",
+      "the canopy becomes the whole frame."
+    ],
+    "renderTitle": "Test the film",
+    "command": "$ python3 look.py clingy.mp4 --expect 12.2",
+    "done": "no empty frame: PASS · end card: PASS · page chrome: PASS"
+  },
+  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+}

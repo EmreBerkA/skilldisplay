@@ -1178,7 +1178,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs", "python", "ffmpeg"],
     "installCommand": "git clone https://github.com/Tejashmakwana/motionmaxxing.git ~/skills-src/motionmaxxing && git -C ~/skills-src/motionmaxxing checkout 8c8ec0f2a6f6 && mkdir -p ~/.claude/skills/motionmaxxing && git -C ~/skills-src/motionmaxxing archive HEAD | tar -x -C ~/.claude/skills/motionmaxxing",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c"
   },
   {

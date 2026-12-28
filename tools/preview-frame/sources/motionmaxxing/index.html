@@ -1,0 +1,60 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><title>Clingy</title><style>
+@font-face{font-family:Fr;src:url(f.woff2);font-weight:300 700}
+*{box-sizing:border-box}body{margin:0;background:#0c2b33;overflow:hidden}#main{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Fr}
+canvas{position:absolute;inset:0}.b{position:absolute;padding:34px 58px 40px;border-radius:64px;font-size:104px;line-height:1.02;font-weight:560;letter-spacing:-.02em;white-space:pre;transform-origin:0% 100%}
+.u{background:#ff2e6a;color:#fff;border-bottom-left-radius:14px}.me{background:#eef6f4;color:#10343c;border-bottom-right-radius:14px;transform-origin:100% 100%}
+#nm{position:absolute;left:0;width:1920px;top:560px;text-align:center;color:#fff;font-size:300px;line-height:1;font-weight:640;letter-spacing:-.045em}#ln{position:absolute;left:0;width:1920px;top:910px;text-align:center;color:#fff;font-size:60px;font-weight:460}
+</style></head><body><div id=main data-composition-id=main>
+<canvas id=bg width=1920 height=1080></canvas><canvas id=gl width=1920 height=1080 style="position:absolute;inset:0"></canvas><canvas id=rain width=1920 height=1080></canvas>
+<div class="b u" id=m1 style="left:900px;top:300px">Hi.</div><div class="b u" id=m2 style="left:900px;top:120px">You left me
+at the bus stop.</div><div class="b u" id=m3 style="left:575px;top:70px">A man
+is looking
+at me.</div><div class="b u" id=m4 style="left:940px;top:640px">His hair is wet.</div><div class="b u" id=m5 style="left:900px;top:300px">He looks nice.</div><div class="b me" id=m6 style="right:120px;top:560px">I’M COMING</div>
+<div id=nm>Clingy</div><div id=ln>The umbrella that texts when you leave it.</div></div>
+<script src=runtime/vendor/gsap.min.js></script><script src=runtime/motion.js></script><script>
+// "Clingy": an umbrella that is left behind and texts about it. The hero moment is the umbrella opening over the whole frame.
+const M=Motion.film({fps:30,duration:12.2,width:1920,height:1080,clock:'smooth'}),PK='#ff2e6a';
+const CUT=[0,52,104,156,200,242,275];
+const hero=M.hero3d('#gl',{envMap:'studio',toneMapping:'neutral',exposure:1.05,envIntensity:.75,key:{position:[-4,7,5],intensity:2.6},rim:{position:[5,4,-6],intensity:1.5},ground:{y:0,opacity:.5},camera:{fov:32,position:[0,2,9],target:[0,1.3,0]},
+ build:(T,scene)=>{const P=(c,r,m=0,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,...o}),mesh=(g,m,p)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;p&&p.add(o);return o};
+  // the bench, the stop, the wet pavement
+  const set=new T.Group(),wood=P('#8a5a3a',.55,0,{clearcoat:.5,clearcoatRoughness:.25}),iron=P('#1a2f36',.35,.8);
+  for(let i=0;i<4;i++){const s=mesh(new T.BoxGeometry(5.2,.09,.2,1,1,1),wood,set);s.position.set(-.6,.95,-.36+i*.25)}for(let i=0;i<3;i++){const s=mesh(new T.BoxGeometry(5.2,.2,.08),wood,set);s.position.set(-.6,1.28+i*.28,-.6-i*.06);s.rotation.x=-.2}
+  for(const x of[-2.7,1.5]){for(const z of[-.36,.36]){const l=mesh(new T.CylinderGeometry(.05,.05,.94,16),iron,set);l.position.set(x,.47,z)}const b=mesh(new T.BoxGeometry(.08,1.2,.08),iron,set);b.position.set(x,1.45,-.66);b.rotation.x=-.2}
+  const pole=mesh(new T.CylinderGeometry(.06,.06,5.4,20),iron,set);pole.position.set(-3.9,2.7,-.7);const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#eef6f4';g.fillRect(0,0,512,512);g.fillStyle='#10343c';g.beginPath();g.arc(256,256,226,0,7);g.fill();g.fillStyle='#eef6f4';g.beginPath();g.roundRect(136,118,240,250,34);g.fill();g.fillStyle='#10343c';g.fillRect(160,162,192,100);g.beginPath();g.arc(180,320,20,0,7);g.arc(332,320,20,0,7);g.fill();g.fillStyle='#eef6f4';g.fillRect(156,360,44,38);g.fillRect(312,360,44,38);
+  const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const d=mesh(new T.CylinderGeometry(.62,.62,.06,64).rotateX(Math.PI/2),iron,set);d.position.set(-3.9,4.35,-.6);const f=mesh(new T.CircleGeometry(.6,64),new T.MeshStandardMaterial({map:tx,roughness:.5}),set);f.position.set(-3.9,4.35,-.565);
+  const fl=mesh(new T.PlaneGeometry(60,60).rotateX(-Math.PI/2),P('#1b4c57',1,0,{envMapIntensity:.3,specularIntensity:0}),set);fl.position.y=-.005;
+  // the man, seen only as far as his trousers and shoes
+  const man=new T.Group(),tr=P('#26343f',.9),sh=P('#0e1114',.25);for(const s of[-1,1]){const l=mesh(new T.CylinderGeometry(.25,.19,2.7,28),tr,man);l.position.set(s*.3,1.55,0);const q=mesh(new T.SphereGeometry(.24,32,20).scale(.85,.55,1.65),sh,man);q.position.set(s*.32,.13,.18)}const ct=mesh(new T.CylinderGeometry(.6,.66,3.4,40),P('#c2a26a',.8),man);ct.position.y=3.15;
+  // the umbrella: eight ribs, one opening value
+  const um=new T.Group(),NR=8,NU=26,NV=14,geo=new T.BufferGeometry(),n=NR*NV,pos=new Float32Array((NU+1)*n*3),idx=[];for(let i=0;i<NU;i++)for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n;idx.push(a,b,a+n,b,b+n,a+n)}geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setIndex(idx);
+  const cloth=P(PK,.42,0,{side:T.DoubleSide,sheen:.6,sheenColor:new T.Color('#ff9dbb'),sheenRoughness:.4,clearcoat:.35,clearcoatRoughness:.3}),can=mesh(geo,cloth,um),steel=P('#dfe6e8',.2,1),hand=P('#c98a4e',.35,0,{clearcoat:1,clearcoatRoughness:.12}),ribs=[];
+  const L=1.72;const rib=(u,k)=>{const th=.075+1.32*k,cu=.62*k;let x=0,y=0;const N=12;for(let i=0;i<N;i++){const a=th-cu*.5+cu*(i+.5)/N*u*1.0;x+=Math.sin(a)*L*u/N;y-=Math.cos(a)*L*u/N}return[x+.02,y]};
+  um.userData.open=(k)=>{for(let i=0;i<=NU;i++){const u=i/NU,[r,y]=rib(u,k);for(let j=0;j<n;j++){const v=(j%NV)/NV,mid=Math.sin(Math.PI*v),fold=(1-k)*mid,sag=k*mid*u,a=j/n*Math.PI*2+ (1-k)*.5*u*mid,R=r*(1-.05*sag)*(1-.0*fold)+fold*.085*Math.sin(u*Math.PI*.92),o=(i*n+j)*3;pos[o]=Math.cos(a)*R;pos[o+1]=y+.10*sag*u;pos[o+2]=Math.sin(a)*R}}geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();ribs.forEach((q,i)=>{const[r,y]=rib(1,k),a=i/NR*Math.PI*2;q.position.set(Math.cos(a)*r,y,Math.sin(a)*r)});};
+  const sf=mesh(new T.CylinderGeometry(.026,.026,2.35,20),steel,um);sf.position.y=-1.1;const tip=mesh(new T.CylinderGeometry(.012,.034,.24,20),steel,um);tip.position.y=.14;const cap=mesh(new T.SphereGeometry(.05,24,16).scale(1,.6,1),steel,um);cap.position.y=.02;
+  for(let i=0;i<NR;i++)ribs.push(mesh(new T.SphereGeometry(.028,16,12),steel,um));
+  class J extends T.Curve{getPoint(t){if(t<.45)return new T.Vector3(0,-2.05-.55*(t/.45),0);const a=(t-.45)/.55*Math.PI*1.12;return new T.Vector3(.17-.17*Math.cos(a),-2.6-.17*Math.sin(a),0)}}mesh(new T.TubeGeometry(new J(),60,.055,20),hand,um);const e1=mesh(new T.SphereGeometry(.055,20,14),hand,um);{const p=new J().getPoint(1);e1.position.copy(p)}
+  um.userData.open(0);return{set,man,um}},
+ state:(t,o,{key})=>{const f=t*30,s=CUT.findIndex((c,i)=>f>=c&&(i==CUT.length-1||f<CUT[i+1])),u=(f-CUT[s])/((CUT[s+1]||366)-CUT[s]);
+  const shake=s==5?Math.sin(f*2.1)*.035*u:0,open=s<6?0:key(t,[[275/30,.0],[284/30,1.06,'whip'],[294/30,1,'glide']]);o.um.userData.open(open);
+  const lean=[.78,2.62,.42],R=[.0,.35,-.34];                                   // leaning on the bench back, tip up
+  const K=[{p:[2.4,1.75,8.6],q:[2.0,1.72,8.0],a:[-.9,1.95,0]},{p:[-2.2,2.5,4.9],q:[-1.9,2.45,4.6],a:[1.25,1.9,.2]},{p:[2.7,.75,5.4],q:[2.45,.72,5.2],a:[-.3,1.75,0]},{p:[-.7,.9,2.9],q:[-.55,.86,2.7],a:[1.0,.62,.35]},{p:[-1.5,2.7,3.7],q:[-1.35,2.7,3.4],a:[1.3,2.35,.2]},{p:[1.9,1.9,5.2],q:[1.8,1.9,4.6],a:[1.0,1.7,.1]}][s];
+  const mx=s==2?key(t,[[104/30,-4.6],[131/30,-2.05,'glide']]):s==3||s==4?-2.05:-60;
+  if(s<6)return{camera:{position:K.p.map((v,i)=>v+(K.q[i]-v)*u),target:K.a,fov:32},objects:{um:{position:lean,rotation:[R[0]+shake,R[1],R[2]+shake+(s==4?.16*key(t,[[204/30,0],[222/30,1,'softInOut']]):0)]},man:{position:[mx,0,.75],rotation:[0,.9,0],visible:s>=2&&s<5}},keyIntensity:s==2?2.6-1.5*u:2.6,envIntensity:.75};
+  // it leaps up, opens at the camera and becomes the frame
+  const z=0,cz=key(t,[[275/30,6.5],[285/30,2.5,'whip'],[366/30,2.25,'cruise']]);
+  return{camera:{position:[0,1.72,cz],target:[0,1.72,0],fov:32},objects:{um:{position:[0,1.86,z],rotation:[Math.PI/2+key(t,[[275/30,-1.2],[287/30,.0,'glide']]),t*.5-3,0],visible:true},set:{visible:false},man:{visible:false}},keyPosition:[-4,6,7],keyIntensity:2.7,envIntensity:.9}}});
+const shot=[['#m1',20,52],['#m2',60,104],['#m3',121,156],['#m4',164,200],['#m5',212,242],['#m6',249,275]];
+shot.forEach(([q,a,b],i)=>{M.enter(q,{at:a,frames:9,ease:'softLand',from:{scale:.72,y:60},smear:{axis:'y',px:18,frames:2}});M.show(q,a,b)});
+CUT.slice(1).forEach(c=>M.mark(c,'cut','shot'));
+M.show('#nm',285);M.show('#ln',307);M.words('#nm',{at:285,mech:'shrink',frames:12,ease:'softLand'});M.words('#ln',{at:307,mech:'rise',dist:60,gaps:3,frames:11});
+// street lights behind, rain in front: both a pure function of the frame
+const h=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)},B=document.getElementById('bg').getContext('2d'),W=document.getElementById('rain').getContext('2d');
+function world(t){const f=Math.round(t*30),s=CUT.filter(c=>f>=c).length-1,g=B.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#0a2229');g.addColorStop(.62,'#1d5560');g.addColorStop(1,'#12353d');B.fillStyle=g;B.fillRect(0,0,1920,1080);
+ for(let i=0;i<34;i++){const r=26+h(i,1)*92,x=(h(i,2)*2300+s*613+f*(.3+h(i,3)*.5))%2300-190,y=120+h(i,4)*560,c=['255,196,110','255,120,120','170,230,235','255,226,170'][i%4],q=B.createRadialGradient(x,y,r*.72,x,y,r);q.addColorStop(0,`rgba(${c},${.10+.20*h(i,5)})`);q.addColorStop(1,`rgba(${c},0)`);B.fillStyle=q;B.beginPath();B.arc(x,y,r,0,7);B.fill()}
+ if(s==0){const x=1500+f*70,q=B.createRadialGradient(x,520,0,x,520,900);q.addColorStop(0,'rgba(255,230,180,.55)');q.addColorStop(1,'rgba(255,230,180,0)');B.fillStyle=q;B.fillRect(0,0,1920,1080)}
+ W.clearRect(0,0,1920,1080);W.lineCap='round';if(s<6)for(let i=0;i<150;i++){const d=.4+h(i,6)*.6,sp=52*d+22,y=(h(i,7)*1300+f*sp+s*77)%1300-140,x=h(i,8)*2050-60-y*.06;W.strokeStyle=`rgba(214,240,244,${.13+.22*d})`;W.lineWidth=1+2.2*d;W.beginPath();W.moveTo(x,y);W.lineTo(x-5*d,y+84*d);W.stroke()}
+ else if(f>285)for(let i=0;i<46;i++){const p=8+Math.floor(h(i,9)*8),q=(f+Math.floor(h(i,10)*p))%p,c=Math.floor((f+Math.floor(h(i,10)*p))/p),x=h(i*7+c,11)*1920,y=h(i*7+c,12)*1080;W.strokeStyle=`rgba(255,226,236,${.75*(1-q/p)})`;W.lineWidth=3;W.beginPath();W.ellipse(x,y,5+q*5,5+q*5,0,0,7);W.stroke()}}
+const sk=window.__seek;window.__seek=async(t)=>{const r=await sk(t);world(t);return r};world(0);
+window.__ready=Motion.loaded();
+</script></body></html>
