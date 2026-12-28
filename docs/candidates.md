@@ -2667,6 +2667,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: a small object people want to press, such as a drum machine or a kitchen timer, played by a cursor. Silent video, so show the result on the object's screen.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `web`, `ui`; path `skills/iso-figure`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `44b4da7714148eef547cc1b102e433472dfe3531`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, at the reviewed commit, cloned into a scratch folder (not `~/.claude`); the skill is one text file, so nothing was installed. Signature feature: a thin-line isometric drawing of an object that really works. Brief: "Every evening: what's for dinner, who cooks, who washes up? Draw me a little machine that decides." Idea: a slot machine for the family argument, with a cat asleep beside it; the second pull prints "Dad cooks pancakes, the cat washes up", and the cat opens its eyes. The page is real and playable (lever by mouse, space or Enter); it was driven in a headless browser and its readout read back (`dad · pancakes · the cat`), no script errors. Filmed with a real mouse and the page's clock stepped frame by frame; the film adds only the drawing-in, the camera, thicker lines and a visible cursor. Three refine passes: the figure fitted to the frame, a ticket that can be read on one face, lever and tail that vanished in close-up. Own SVG only; font IBM Plex Mono (OFL); no downloaded pictures, no Blender, no key. Card 12.2 s, 1.80 MB; explainer 19.0 s, 5.63 MB; poster 91 KB. No audio. Source in `tools/preview-frame/sources/ai-iso/`.
+- **Deep re-review (2026-12-29):** see #181, passed.
 
 ### #114 Posterly: concern, needs Emre (2026-12-28)
 
@@ -4057,3 +4058,18 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(2) A badge with a tracking link.** The outside climbing gym page ends with "Made with MotionSites" and a link with tracking marks. It is marked as removable, but it could end up in the user's site if the agent copies the whole page.
   - **(3) Open test server.** `python3 -m http.server 8000` (`walk-in/SKILL.md:68`) can be reached by others on the same network while it runs. It shows only the website folder.
 - **Verdict:** pass for the two skills. No change to `data/items.json`.
+
+### #181 AI Iso: deep re-review of #113, passed (2026-12-29)
+
+- **Why:** #113 was a quick review. This one is a targeted risk scan of every place trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `44b4da7714148eef547cc1b102e433472dfe3531`, the same as in `items.json`.
+- **Files read:** In full: `SKILL.md`, both plugin manifests. Searched only: the README and the two example pages.
+- **Runs automatically:** nothing. No hooks, MCP server, settings or install script; the manifests hold only names and links.
+- **Install and packages:** none.
+- **Network:** none in the skill, and it forbids outside scripts in the page it makes. Only the two example pages load a Google font, and our command does not copy them. No telemetry or uploads.
+- **Processes and files:** the skill is one text file. The agent writes one web page and opens it in a browser. No eval, binary, archive, symlink or hidden Unicode.
+- **Agent text:** clean: short code samples and drawing rules. Typed text must be escaped before it is shown. No promotion, tracking links or outside instructions.
+- **License:** MIT.
+- **Our install command:** correct: pinned to the commit, and copies only `skills/iso-figure`. It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):** the installed folder has no licence file, because `LICENSE` is in the repo root. This does not matter for normal use.
+- **Verdict:** pass. No change to `data/items.json`.
