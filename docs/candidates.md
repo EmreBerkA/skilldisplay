@@ -2614,6 +2614,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes:** for a preview: our own simple sketch becoming a house. The example films need a graphics card, so plan a small house, low resolution and few samples on the cloud machine.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `rendering`; path root; dependencies `blender`, `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `2d3463e42de902bef64157fdfb0dc1d09790b740`; install pinned to that commit).
 - **Preview (2026-12-28, preview job):** done, with the skill's kit at the reviewed commit in a scratch folder, not `~/.claude`; its `fetch_assets.py` and `music.py` not used, no key. Signature feature: a sketch becomes a 3D house that builds itself, part by part, on top of the sketch. Brief: "Here is my sketch. A house for Gerald. He is a giraffe. Build it, and let me watch." Idea: a 5.7 m door with a small one in it for guests, a letterbox at 5 m, a window under the roof, and then Gerald looks out. The sketch is drawn by us in code, not a real one. 737 parts of our own on the skill's kit; clay turns into wood and paper into grass, as in its courtyard film. Four refine passes: the whole house in frame, no beam through the window or the roof, grass up to the hills, a head that shows its eyes. No graphics card: Cycles on the processor with 8 samples and a denoiser, so the skill's own films are cleaner. Blender 5.3.1 from download.blender.org (SHA-256 checked, `-b --disable-autoexec --factory-startup`, own script and the skill's kit only). Assets: Poly Haven Kiara 1 Dawn (HDRI) and Wood Planks (CC0, MD5 checked, not committed); font Caveat (OFL). Card 12.2 s, 2.98 MB; explainer 18.6 s, 5.72 MB; poster 159 KB. No audio. Source in `tools/preview-frame/sources/blueprint/`.
+- **Deep re-review (2026-12-29):** see #154, passed.
 
 ### #112 Animation Styles: passed (2026-12-28)
 
@@ -3520,4 +3521,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(2) Text from websites (new).** The captured page's texts go into `BRAND.md`, which the agent reads. Nothing tells the agent to treat them as data only. Capture only sites you trust.
   - **(3) Cookie banners (new).** `brand.mjs:59` clicks "accept all" on the visited site. The browser profile is thrown away afterwards.
   - **(4) Latest icon set.** `fetch_logo.mjs:63` uses `simple-icons@latest`: pictures and colour data, not scripts that are run by the tool.
+- **Verdict:** pass. No change to `data/items.json`.
+
+### #154 Blueprint: deep re-review of #111, passed (2026-12-29)
+
+- **Why:** #111 was a quick review. This one is a targeted risk scan of every place where trouble can come from. Nothing from the repo was installed or run.
+- **Commit:** `2d3463e42de902bef64157fdfb0dc1d09790b740`, the same as in `items.json`.
+- **Files read:** In full: `SKILL.md`, the downloaders for the apartment and the courtyard (the villa's was compared with the courtyard's), `music.py`, `run_sfx.py`, `sfx/__main__.py`, the main part of `hud.py`, `SOURCES.md`. In part: README, `synth.py` (its child process). Searched (network, processes, eval, Blender settings, file writes and deletes, agent-directed text, credentials): the three houses, `bkit.py` and the other sound files. No hidden Unicode, HTML comments, long lines, archives, programs or links. The pictures and sounds have the right file types and hold no web addresses.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP config, settings file, install script or CI.
+- **Downloads:** only the three `fetch_assets.py` files, only when run, from Poly Haven's API into `~/.blueprint/polyhaven`: glTF models, pictures and skies, no `.blend` files (those could carry scripts). No checksums. File names from the API's answer are used without a check (`houses/courtyard/fetch_assets.py:45`), so it trusts Poly Haven.
+- **Network otherwise:** `music.py` sends a music plan (style words and lengths) to ElevenLabs, only when a key exists. It accepts only a line named `ELEVENLABS_API_KEY` in the `.env`. No telemetry and no uploads of sketches, plans or films by the scripts.
+- **Processes and code:** `ffmpeg` and the skill's own sound script, with argument lists. `film.py` runs the skill's own `build.py` through `exec` (a fixed local file), and a score file is loaded as Python code; both are the skill's normal way of working. The only delete is its own temporary sound file.
+- **Blender settings:** checked because of #147. The commands start Blender with factory settings in the background; the scripts choose the graphics card in memory and never save preferences.
+- **Agent text:** clean: no hidden steps, promotion, tracking links or permission tricks.
+- **License:** MIT; sounds and downloaded materials CC0. Commercial use is fine.
+- **Our install command:** correct. Pinned to the commit; it copies the skill without the README pictures (`docs`). It uses the short commit number (see #151, point 6).
+- **Points of attention (minor):**
+  - **(1) The apartment example comes from a sales brochure.** Its walls were traced from a real developer's floor plan. The plan picture is not included, only the numbers. Do not show that house as your own design.
+  - **(2) Downloaded material lists can get lost (new).** The apartment's downloader rewrites `assets.json` instead of adding to it, so a villa or courtyard fetched earlier has to be fetched again. A nuisance, not a danger.
+  - **(3) Python packages** (`pillow`, `opencv-python`, `numpy`, `requests`) have no fixed versions; the agent installs them.
 - **Verdict:** pass. No change to `data/items.json`.
