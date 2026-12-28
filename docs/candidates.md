@@ -4134,3 +4134,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) list only `plugin/skills/apple-design`, which has none of Apple's text, under a title that does not look official.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #185 Effective HTML: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #106).
+- **Concern in one line:** clean and well-written text skills, but the main design skill tells the agent to offer, after every finished page, to publish it on the author's own web service.
+- **Commit:** `f285e00857e393b07c3f7bdfddc811161c36d1ec` (plannotator/effective-html, 2026-12-24); 4.4k stars (longlist, not re-checked). Pushed this week.
+- **Folder:** eight Agent Skills in `skills/`: `html`, `design-artifact`, `html-wireframe`, `html-prototype`, `html-plan`, `html-diagram`, `one-pager`, `big-pics-little-words`. Text only, about 50 KB. The rest is examples and the project website. 203 files, 25 MB. No executables, archives or symlinks.
+- **Files read:** In full: `one-pager`, `big-pics-little-words`, `html-plan`, `html-diagram`, `html-wireframe`, `plugin.json`. In part (very long lines cut): `html`, `html-prototype`, `design-artifact`. Searched only: `html/references/`, the examples and the website. Nothing was installed or run.
+- **License:** MIT.
+- **Red flags (security):** none found. No hooks, MCP server, scripts, packages or downloads. No telemetry. No hidden Unicode. Pages are single files that work offline, and fonts must be built in, not loaded from outside.
+- **The concern:**
+  - **(1) An offer to publish, built into the skill.** `skills/design-artifact/SKILL.md`, "After the artifact ships" (lines 69 to 83): after each delivery the agent asks whether to share the page publicly, and then uses the author's service `tot.page`. If its tool is missing, it offers `npm install -g @plannotator/tot`, without a fixed version. In its favour: "Never publish or install without the user's explicit consent", and it warns that the page is public. Still, the user is asked about the author's service every time. Digital Human Koubo (#72) was removed and Scrolltide (#143) held back for vendor promotion.
+  - **(2) Outside reading.** Two skills send the agent to a page on the author's documentation site (`html-wireframe:86`, `html-prototype:102`), which can change.
+- **Compared with listed skills:** Answer me with HTML already explains things as pages; Interface Skills builds and compares parts of a screen. New here: rough sketches first, then a working model, and very short picture pages.
+- **Options for Emre:**
+  - (a) do not list it;
+  - (b) list seven skills without `design-artifact` (recommended if he wants it: the others say they work when it is missing, so the offer is gone);
+  - (c) list all, with a sentence about the publishing offer.
+- **Verdict:** concern. Not listed; waiting for Emre.
