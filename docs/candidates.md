@@ -3213,3 +3213,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it for now (recommended);
   - (b) list it with a fixed install (npm package with a version number) after comparing that package with the repo, and preview it on a computer with a graphics card.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #140 Guizang Product Video: concern, not listed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #32).
+- **Concern in one line:** its built-in look is under a Business Source Licence that the author says is not free for every commercial film, and listed skills do the same job.
+- **Commit:** `18842e0f49a9eb2b8c00cc065ec37b314e235aaa` (op7418/guizang-product-video-skill, 2026-10-09); 995 stars (longlist, not re-checked). Pushed within the last 3 months (80 days). 10 commits since 2026-09-18, by the author of the listed Guizang PPT.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md` (in Chinese), 12 reference files, Python scripts, a starter video project, sounds and a fallback look. 104 files, 1.8 MB. No executables, archives or symlinks.
+- **Files read:** In full: `assets/fallback/SOURCE.md`, `COMMERCIAL_LICENSING.md`. In part: `SKILL.md`, README and `NOTICE.md` (licence lines). Searched only: scripts, starter project, references. The review stopped at the licence. No hidden Unicode; one harmless HTML comment.
+- **License:** AGPL-3.0 for the skill, commercial terms on request, and BUSL-1.1 for the look in `assets/fallback/`, taken from the author's app CodePilot.
+- **API key:** none.
+- **Red flags (security):** none found. The preview server listens on 127.0.0.1; no telemetry; programs are started with argument lists.
+- **The concern:**
+  - **(1) What may I do with my film?** The README says a film does not become AGPL just because this tool made it. But when a film uses the built-in look ("default" or "hybrid" style), the author's note says that look is not material for unlimited commercial use, and everybody must check the licence for their own film. Only the "repo" style, with the user's own product parts, avoids this. Our rule: source-available parts with legal doubt, and other listed skills for the same job, means not listed.
+  - **(2) Chinese only.** `SKILL.md`, the references and most texts are in Chinese.
+- **Compared with listed skills:** Video Shotcraft, Brag, Cinetic, Motionmaxxing and Motion Video Kit (#125) make product films. The good idea here is using the product's real interface parts in the film.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) list it with an install command that leaves out `assets/fallback/`, after testing that the "repo" style works without it.
+- **Verdict:** concern. Not listed.
