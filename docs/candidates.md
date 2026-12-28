@@ -2884,3 +2884,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Animation Styles has 39 looks for five-second stories. This set has fewer, but complete 3D scenes in the look of games and reels, in vertical format.
 - **Notes:** for a preview: the old console game look with our own story, for example a grandma late for bingo. No game logos, no real station or brand names.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `captions`; path `skills`; dependencies `nodejs`, `python`, `ffmpeg`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `e225238a715e5533c0c8f1579eb159a2b849760a`; install pinned to that commit).
+
+### #124 Herk Edit Kit: concern, not listed (2026-12-28)
+
+- **Found by:** discovery longlist (longlist #9).
+- **Concern in one line:** the repo hands out other companies' material (Anthropic's own typefaces, captured brand pages, music without a source), and most of its skills repeat HyperFrames, which is already listed.
+- **Commit:** `10511e5af86fc47756ea89803b397422e2d89284` (nateherkai/herk-edit-kit, 2026-10-14); 3.3k stars (longlist, not re-checked). Pushed within the last 3 months. 14 commits since 2026-04-18, one author.
+- **Folder:** 15 skills in `.claude/skills`, mirrored in `.agents/skills`, plus style cards and 12 finished video projects. 1,050 files, 406 MB. One archive (a design export); no executables or symlinks.
+- **Files read:** In part (targeted scan, large repo): README, `THIRD_PARTY_NOTICES.md`. Searched only (network, processes, eval, environment, agent-directed text): everything else. No hidden Unicode.
+- **License:** MIT for the author's work, with a notices file for parts of the rest.
+- **Install:** README: clone the newest version, `npm ci`, `npm run setup`, and work inside the repo. No hooks.
+- **API key:** none for cutting and motion graphics; ElevenLabs (word timings) and Kie.ai (pictures, music) are optional, and the author's own routine uses them.
+- **Red flags (security):** none found. Programs are started with argument lists; keys are read from the environment or the repo's `.env`; no telemetry. The Kie.ai helper uploads the files it is given to that service.
+- **The concern:**
+  - **(1) Material of others.** `video-projects/hyperframes-sizzle` holds a capture of Anthropic's website with seven font files, among them Anthropic Sans, Serif and Mono, the company's own fonts with no licence next to them. Other projects hold logos and screenshots of Linear and ClickUp; the notices file says that including them "does not grant third-party rights". Several music files have no licence next to them. The kit cannot be installed the way its README says without these files.
+  - **(2) Overlap.** `hyperframes`, `hyperframes-cli`, `hyperframes-registry` and `gsap` are copies of HyperFrames' own skills (the notices file says so). Cutting silences and mistakes is covered by FFmpeg Skill, Video Use, Take One and Ghost Editor.
+- **Options for Emre:**
+  - (a) do not list it (recommended: other listed skills do the same job);
+  - (b) list only the author's own editing skills, with an install command that copies nothing else.
+- **Verdict:** concern. Not listed.
