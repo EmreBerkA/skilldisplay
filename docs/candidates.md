@@ -5259,3 +5259,27 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Make the Film and Take One tell a story; these are three fixed, well described styles for showing a product, plus the only listed skill that adds sound by measuring.
 - **Notes:** for a preview: `explainer-engaging`, one ball that runs through every step of an invented bakery's morning in a single take. The published preview is silent.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `rendering`, `editing`; path `skills`; dependencies Node.js, Python, ffmpeg; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `3d83d987d658601d8a1269eb691622bdcd427335`; install pinned to that commit).
+
+### #239 Bang Motion: passed, without two helper files (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #171). It was skipped in an earlier job because its last update was too old; it has been updated since.
+- **Commit:** `2383b228dca8497b6d046f7c215ceeb969b79c8a` (bangtutorial/bang-motion, 2026-12-24, "README: add satellite map to the style gallery"); 3.5k stars (longlist, not re-checked). Pushed 5 days ago. Version 1.53.1.
+- **Folder:** the repo root is the Agent Skill (in Indonesian): a 57 KB `SKILL.md`, about a dozen guides, twelve HTML starting points and about 25 helper scripts. 94 files, 7.3 MB. No programs in binary form, archives or symlinks.
+- **Files read:** In full: `plugin.json`, `serve.py`, `server.js`. In part: `SKILL.md` (about two thirds, long lines cut), `export-frames.mjs`, `peta-siapkan.py`, `pisah-subjek.py` (the loading part), the After Effects bridge guide. Searched only (network, processes, eval, agent-directed text): the other guides, scripts and starting points. Nothing was run.
+- **Runs automatically:** nothing. No hooks, MCP server or install script; the plugin file only names the skill.
+- **Left out by our install command:**
+  - **`scripts/pisah-subjek.py`** (puts an object behind a speaking person). It fetches **program code of another author** from GitHub in whatever version is there and runs it, with the safety question switched off (`torch.hub.load(…, trust_repo=True, skip_validation=True)`, line 51). That code is also GPL-3.0.
+  - **`scripts/ae/server.js`** (a second way to After Effects). It gives no address to listen on, so other devices in the same network can read the project folder and store files in it while it runs. The normal way (`record.mjs`) and the normal preview server (`serve.py`, only for this computer) stay.
+  - What is missing without them: objects behind a speaker, and the one After Effects route that records by hand in the browser (used for pages made of plain HTML text, `references/after-effects.md` from line 140). The rest does not use them. The guides still mention both files.
+- **Install and packages:** none to watch a result; it is one HTML file. Puppeteer, ffmpeg, Whisper and Pillow only for videos and for editing a recording, by visible commands, versions open.
+- **Network:** results load GSAP and Three.js from well-known hosts at fixed versions, without a checksum, and Google fonts. The map style downloads from NASA and Natural Earth, after asking. No telemetry.
+- **Child processes:** ffmpeg and ffprobe, as argument lists. No eval in the scripts; `server.js` suggested one for the browser console, it is left out.
+- **Agent text:** clean: style and plan must be approved before any code, a reference gives rhythm but never its look, colours and logo only from the real source, facts need a source. No hidden Unicode.
+- **License:** MIT.
+- **Our install command:** full commit number, and copies the text, guides, starting points and scripts without the two files above.
+- **Points of attention (minor):**
+  - **(1) An invisible signature:** the starting points begin with a comment "Made with the Bang Motion skill" and a link to the author's channel. It is only in the code and may be deleted.
+  - **(2) Generated pictures cost money:** some styles can use outside picture tools. The guide asks about look and cost first.
+- **Compared with listed skills:** Animation Styles gives looks and Make the Film tells a story. This one knows many formats: opener, channel ident, moving text, seven ways to explain something, a satellite map, and the way into After Effects.
+- **Notes:** for a preview: the cartoon stage with a living figure or the satellite map (NASA, public domain) are the two things nobody else in the gallery shows.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `web`, `generation`; no `path`, the skill is the repo root; dependencies Python, Node.js, ffmpeg; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `2383b228dca8497b6d046f7c215ceeb969b79c8a`; install pinned to that commit).

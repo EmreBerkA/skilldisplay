@@ -1901,5 +1901,19 @@
     "installCommand": "git clone https://github.com/Barty-Bart/motion-graphics.git ~/skills-src/barty-motion-graphics && git -C ~/skills-src/barty-motion-graphics checkout 3d83d987d658601d8a1269eb691622bdcd427335 && mkdir -p ~/.claude/skills && cd ~/skills-src/barty-motion-graphics/skills && cp -R explainer-default explainer-engaging explainer-high-energy object-separation sound-effects ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "3d83d987d658601d8a1269eb691622bdcd427335"
+  },
+  {
+    "id": "bang-motion",
+    "title": "Bang Motion",
+    "repo": "bangtutorial/bang-motion",
+    "description": "Openers, channel idents, moving type and explainers that move like video and never look like slides.",
+    "about": "You ask for an opener, a logo animation, moving lyrics or an explainer. Claude proposes three ideas born from your subject, writes down colours, type and motion, and builds only after your yes. Explainers come in seven styles, from paper collage to a cartoon stage with living figures and a satellite map you fly across. It can also edit a talking video or carry the animation into After Effects. The result is one page that plays by itself, or an MP4. The guides are in Indonesian. Two risky helper files are left out of our install. No API key needed.",
+    "category": "motion",
+    "tags": ["animation", "web", "generation"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "nodejs", "ffmpeg"],
+    "installCommand": "git clone https://github.com/bangtutorial/bang-motion.git ~/skills-src/bang-motion && git -C ~/skills-src/bang-motion checkout 2383b228dca8497b6d046f7c215ceeb969b79c8a && mkdir -p ~/.claude/skills/bang-motion && git -C ~/skills-src/bang-motion archive HEAD SKILL.md LICENSE references assets scripts ':!scripts/pisah-subjek.py' ':!scripts/ae/server.js' | tar -x -C ~/.claude/skills/bang-motion",
+    "previewStatus": "none",
+    "reviewedCommit": "2383b228dca8497b6d046f7c215ceeb969b79c8a"
   }
 ]
