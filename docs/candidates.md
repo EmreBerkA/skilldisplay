@@ -5196,3 +5196,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Notes for Emre:** you did not like Huashu Motion's preview. This is another tool by the same person, not the same style. Guides are in Chinese.
 - **Notes:** for a preview: one invented subject, for example a night ferry, as three really different first drafts, then the chosen one finished.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `web`, `ui`, `animation`; no `path`, the skill is the repo root; dependencies Python, Node.js, ffmpeg; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `ba83cc2e3b6554b353edda6bc1cf2254a1c697f7`; install pinned to that commit).
+
+### #236 Oil UI: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #107). It was a runner-up in an earlier job and never reviewed.
+- **Commit:** `5c8578209764900df93fba6762cd74ba88e23cab` (oil-oil/oil-ui, 2026-12-22, "chore(release): 同步 v0.38.0，新增七个目标式指令与 README 指令菜单"); 4.2k stars (longlist, not re-checked). Pushed a week ago.
+- **Folder:** the repo root is the Agent Skill `oil-ui` with guides and tools; `skills/` holds two companions, `oil-ux` (steps of a task) and `oil-motion-effect` (movement). 94 files, 3.6 MB. No binaries, archives or symlinks.
+- **Files read:** In full: `check_update.sh`; most of `check_update.py`. In part: `SKILL.md` (first 60 lines), `oiloil-image.mjs` (help text), `curate-media.mjs` (addresses). Searched only: the screenshot tools, the other guides, the two companions. Nothing was run.
+- **Runs automatically:** no hooks or MCP server. But the first step of a task is an update check ("开始前" in `SKILL.md`).
+- **The concern: commands allowed in advance are drawn far too wide.** The head of `SKILL.md` lets Claude run these without asking the user:
+  - `Bash(python3 *check_update.py*)`, and the same for `python`, `py -3` and `sh`, plus `node *oiloil-image.mjs preflight*`.
+  - The stars match anything. `python3 -c "any code" check_update.py` fits the pattern too (found by reading; not tested against Claude Code). So while the skill is active, a planted text in a project could get code past the question that normally protects the user.
+  - It also covers `check_update.py --update`, which replaces the skill's own files with the newest version from the author's shop.
+- **Smaller points:**
+  - **(1) It contacts the author's server** `ui.oiloil.org` when it is used, at most every ten minutes. It only fetches a list of versions and sends no project data; `OIL_NO_UPDATE_CHECK=1` switches it off.
+  - **(2) A shop behind it.** It steps back when the paid `oil-ui-pro` is installed, and brings a tool for the author's own paid picture service. If the user is logged in there, Claude looks up the balance before a new design.
+- **What is good:** the update itself needs an explicit yes and uses a helper at a fixed version; keys are not passed on; pictures come from museums and libraries with their licence noted; the design rules are strong.
+- **License:** MIT.
+- **Options for Emre:**
+  - **(a) Leave it out** (recommended as it is).
+  - **(b) Tell the author:** narrow the patterns to the exact script path, as Huashu Design (#235) does. Then it would probably pass.
+  - **(c) Look at `oil-ux` and `oil-motion-effect` alone;** they need their own short review.
+- **Verdict:** concern. Not added to `data/items.json`.
