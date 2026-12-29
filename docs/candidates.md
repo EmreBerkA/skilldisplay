@@ -4500,3 +4500,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it for now (recommended), and ask the author about (1), (2) and (3) in one message;
   - (b) list it without `build_minitool.mjs` in our install command, with a licence note about `input.js`.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #203 UI Craft: passed, skill folders only (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #123, listed there as 246 skills; almost all of them are copies of the same four for other agents).
+- **Commit:** `165f595a4cfe0f6cb8617efd8e44f04c6478ad2e` (educlopez/ui-craft, 2026-12-27, "Merge pull request #210 from educlopez/chore/dependabot-batch"); 498 stars (longlist, not re-checked). Pushed two days ago.
+- **Folder:** `skills/` holds four Agent Skills: `ui-craft` with 34 reference files, and three fixed styles (`minimal`, `editorial`, `dense-dashboard`) that build on it. Markdown only, 511 KB. The rest of the repo is a Go installer, an MCP server, a checker script, tests and the same skills repeated. 1,197 files, 17 MB. No symlinks or submodules.
+- **Files read:** In full: `skills/ui-craft/SKILL.md`, `references/agents.md`, `hooks/hooks.json`, `.mcp.json`, the Claude plugin manifest. In part: `ui-craft-minimal`, `references/loops.md`, `references/inspiration.md`, `scripts/detect.mjs`, `scripts/detect/hooks.mjs`. Searched only (network, processes, installs, home folder, promotion): the other files in `skills/` and `commands/`. **Not reviewed, because our command does not install them:** the Go installer, the MCP server, `scripts/install.sh`, the evals. Nothing was run.
+- **Runs automatically:** in our install, nothing. The plugin install would add a hook that runs the author's checker after every file edit, and an MCP server started with `npx -y ui-craft-mcp@1.0.0`.
+- **Install and packages:** none. The guides name `npm install motion`, `gsap` or `three` only after the user picks one.
+- **Network, processes:** none in the four folders. No scripts, no telemetry, no hidden Unicode.
+- **Files written:** design notes in `.ui-craft/` inside the user's project.
+- **Agent text:** clean: asks before choosing colours or fonts, keeps the project's own style, never installs anything by itself in its check loops, and says when it could not see the result.
+- **License:** MIT.
+- **Our install command:** full commit number, and copies only the four skill folders.
+- **Points of attention (minor):**
+  - **(1) Parts that are missing in our install.** The skill names commands such as `/craft` and `/audit`, two review agents and an MCP tool. They come only with the plugin. Asking in plain words works, because the guides behind them are included. One link (`../../examples/animation-storyboard.md`) leads nowhere.
+  - **(2) An advice to run `ui-craft install`.** `SKILL.md:152` suggests the author's installer for the notes folder. Not needed, and not reviewed.
+  - **(3) Strong overlap** with Taste Skill, Hallmark and Interface Skills. Use one of them at a time, because their rules can disagree.
+- **Compared with listed skills:** special here: complete recipes for a dashboard, a landing page and a sign-in page, lists of what a screen still lacks, and three fixed styles.
+- **Notes:** for a preview: one everyday page that is not software (for example the opening hours of a small ice rink) in the three fixed styles. No SaaS screen.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `165f595a4cfe0f6cb8617efd8e44f04c6478ad2e`; install pinned to that commit).

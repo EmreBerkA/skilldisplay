@@ -1604,5 +1604,20 @@
     "installCommand": "npm install -g --ignore-scripts @antv/ava@4.0.9 && git clone https://github.com/antvis/AVA.git ~/skills-src/ava && git -C ~/skills-src/ava checkout 1a7b925e636c8a08ea6a444792440b6966f9df2c && mkdir -p ~/.claude/skills && cp -R ~/skills-src/ava/skills/ava ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "1a7b925e636c8a08ea6a444792440b6966f9df2c"
+  },
+  {
+    "id": "ui-craft",
+    "title": "UI Craft",
+    "repo": "educlopez/ui-craft",
+    "path": "skills",
+    "description": "Builds and reviews web pages with firm design rules, plus three fixed styles: minimal, editorial and dense.",
+    "about": "You ask for a page or a screen, or point Claude at one you have. It first looks at your project and asks about style, colour and font, then builds by a recipe with clear limits, for example for a landing page, a dashboard or a sign-in form. It also reviews what exists: a table with what to change and why, or a list of what the screen still lacks, such as empty and error states. Three extra skills lock the look to minimal, editorial or data-dense. Our command installs only these guides, not the author's plugin with its commands, automatic checker and server. No API key needed.",
+    "category": "design",
+    "tags": ["ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/educlopez/ui-craft.git ~/skills-src/ui-craft && git -C ~/skills-src/ui-craft checkout 165f595a4cfe0f6cb8617efd8e44f04c6478ad2e && mkdir -p ~/.claude/skills && cp -R ~/skills-src/ui-craft/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "165f595a4cfe0f6cb8617efd8e44f04c6478ad2e"
   }
 ]
