@@ -4456,3 +4456,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (b) ask the author to limit web access to the canvas page itself and to name a fixed version in the skill, then review again;
   - (c) list it with `npm i -g mcp-excalidraw-server@2.2.0` and a warning. The skill's text would still say `npx -y`, so this solves (1) only partly and (2) not at all.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #201 AVA: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #117).
+- **Commit:** `1a7b925e636c8a08ea6a444792440b6966f9df2c` (antvis/AVA, 2026-12-28, "test(langfuse): cover byte budget and page limit (#1215)"); 1.7k stars (longlist, not re-checked). Pushed yesterday. By the AntV team of Ant Group.
+- **Folder:** `skills/ava` is the Agent Skill: `SKILL.md`, about 50 guides for kinds of analysis, 12 small Node scripts; 610 KB of text. The numbers are computed by the npm package `@antv/ava` from the same repo. No binaries, archives or symlinks in the skill folder (the repo's test data has some; not installed).
+- **Files read:** In full: `SKILL.md`, `references/setup.md`, `package.json`, the plugin manifest. In part: `evidence.mjs`, `report.mjs` (page building, file writing), `references/sources.md`, `references/visualization.md`, `src/cli/session/client.ts`, `src/cli/feishu.ts`, `src/visualization/html.ts`. Searched only (network, processes, keys, eval, telemetry): the rest of the skill and of `src`. Not looked at: the website, the tests and the benchmarks. Nothing from the repo was installed or run.
+- **Package compared with the repo:** npm `@antv/ava` 4.0.9, checksum correct, no install script of its own. Its source commit is `38adb4e` (22 December). I translated that source to JavaScript with our own TypeScript and compared: **all 176 files are the same, none added.** The reviewed commit is a little newer (6 source files). The `esm` copy in the package, which the command does not use, was not compared.
+- **Runs automatically:** nothing. No hooks, MCP server or settings; the plugin manifest only names the skill.
+- **Network:** none for local files such as CSV, Excel or SQLite, except that DuckDB may download its own reader for Excel or SQLite the first time. Online sources (databases, GitHub, Feishu, Tencent Docs, Langfuse) are contacted only when the user names one. No telemetry found.
+- **Processes and files:** `ava source` starts a background process that ends after 30 minutes without use. The database is locked down after loading: no outside access, unsigned add-ons off, settings frozen. Reports and evidence go into new files and never overwrite.
+- **Keys:** none needed. `OPENAI_API_KEY` is used only by five optional commands that send data to a model; the guide says to use them only when the data may be sent. A GitHub token from the environment can be used for GitHub sources. Feishu keys can be kept in `~/.ava`.
+- **Agent text:** careful: treats text in the data as data, uses only authorized sources, hides passwords, installs only with permission, and rechecks every number before a claim. No promotion.
+- **License:** MIT.
+- **Our install command:** the skill folder at the full commit number, plus the compared package version with `--ignore-scripts`. Not tested, because that would install the package.
+- **Points of attention (minor):**
+  - **(1) A script from outside in every report with charts.** `report.mjs:1002` loads the chart library from `registry.npmmirror.com`: fixed version 1.4.1, but no checksum. That host could in theory see or change what a report shows. The report tool accepts a local copy (`--runtime`) instead. Named in our `about` text.
+  - **(2) The setup guide has no version.** `references/setup.md:6` says `npm install -g @antv/ava`. Our command installs the compared version first, so Claude does not need that line. The package's own dependencies are ranges and were not reviewed.
+  - **(3) Written for analysts.** The guides are thorough, so a simple question can take many steps and tokens.
+- **Compared with listed skills:** none does this job.
+- **Notes:** for a preview: a small, funny set of invented numbers with a wrong first impression (for example "the cat café earns more on rainy days") that the report then corrects.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `conversion`, `web`; path `skills/ava`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `1a7b925e636c8a08ea6a444792440b6966f9df2c`; install pinned to that commit and to npm 4.0.9).

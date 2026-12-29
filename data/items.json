@@ -1589,5 +1589,20 @@
     "installCommand": "git clone https://github.com/axtonliu/axton-obsidian-visual-skills.git ~/skills-src/axton-obsidian-visual-skills && git -C ~/skills-src/axton-obsidian-visual-skills checkout f765f24f16ccdff03b3b42cd8333f51664f264aa && mkdir -p ~/.claude/skills && cp -R ~/skills-src/axton-obsidian-visual-skills/excalidraw-diagram ~/skills-src/axton-obsidian-visual-skills/mermaid-visualizer ~/skills-src/axton-obsidian-visual-skills/obsidian-canvas-creator ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "f765f24f16ccdff03b3b42cd8333f51664f264aa"
+  },
+  {
+    "id": "ava",
+    "title": "AVA",
+    "repo": "antvis/AVA",
+    "path": "skills/ava",
+    "description": "Answers questions about your data with checked numbers, charts and a finished report as a web page.",
+    "about": "You give Claude a table, a spreadsheet or a database and ask a question, such as why sales fell in May. It looks at the data, picks a fitting method, tests other explanations and recalculates each number before it makes a claim. You get a short answer, a chart, or a full report as a web page in which every figure can be traced to its query. Your files stay on your computer and are only read. Reports load their chart library from an outside server, unless you ask for a local copy. No API key needed; a few optional commands send data to OpenAI if you set a key.",
+    "category": "design",
+    "tags": ["generation", "conversion", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "npm install -g --ignore-scripts @antv/ava@4.0.9 && git clone https://github.com/antvis/AVA.git ~/skills-src/ava && git -C ~/skills-src/ava checkout 1a7b925e636c8a08ea6a444792440b6966f9df2c && mkdir -p ~/.claude/skills && cp -R ~/skills-src/ava/skills/ava ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "1a7b925e636c8a08ea6a444792440b6966f9df2c"
   }
 ]
