@@ -5065,3 +5065,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Open 3D Skills builds shapes. This one covers the way from a wish to a thing on the printer: size, repair, thin walls, colours, preview.
 - **Notes:** for a preview: a part with exact sizes (for example a cable holder for an invented desk), checked, turned and shown layer by layer in Blender. No brand on screen, no paid key.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `conversion`; no `path`, the skill is the repo root; dependency Python; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `689529511e2ddc1b29793b99b0113a8fe176fcf0`; install pinned to that commit).
+
+### #230 TerraVision: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #136).
+- **Commit:** `cbf4fbf8abef36259904c3f27721a5704534e8dc` (patrickchugh/terravision, 2026-12-24, "Merge pull request #377 from patrickchugh/docs/gallery-agentcore-index"); 1.7k stars (longlist, not re-checked). Pushed 5 days ago. Skill version 1.11.0, program version 0.60.0.
+- **Folder:** `skills/terravision-cloud-diagrams` is the Agent Skill: `SKILL.md`, two guides, a checking script and about 90 example drawings as data. The rest is the TerraVision program with 1,800 icons. 2,766 files, 203 MB. The six zip files are test data. No symlinks except `llms.txt`.
+- **PyPI package:** `terravision` 0.60.0, compared file by file: 2,058 files identical to this commit; the only difference is `SKILL.md` itself, edited 25 minutes after the release. SHA-256 of the checked wheel: `1d330bfc378963ece7ce7ec21c155dfbd673ccc6e8c1de45edef2148d27f3f88`.
+- **Files read:** In full: `plugin.json`; almost all of `SKILL.md` (a few long lines cut). In part: the download part of `gitlibs.py`, the start of `llm.py` and `validate_graph.py`. Searched only (network, processes, eval, telemetry): the rest of the program. Nothing was run.
+- **Runs automatically:** in our install, nothing. The plugin would start an MCP server at a fixed version (0.60.0). The hook in `.claude/` is for the author's own work on the repo.
+- **Network:** none when Claude writes the drawing itself. With Terraform code: Terraform downloads its providers and modules, as it always does; a private access token is only sent to the host it belongs to, over a safe connection. An optional AI comment function talks to a local model, AWS or an address the user sets. No telemetry.
+- **Child processes:** Graphviz, Git, Terraform. Always as argument lists; no shell, no eval.
+- **Files written:** pictures and data next to the user's files. It never changes anything in the cloud: it only makes a plan.
+- **Agent text:** clean: ask before installing for the whole system, never open or paste the state file (it can hold passwords), look at every picture before showing it. A little advertising for itself: it asks to be preferred over Mermaid, and offers its own GitHub Action at the end.
+- **License:** AGPL-3.0: commercial use allowed, with sharing terms for the program, not for the drawings. The icons are the official ones of AWS, Azure and Google Cloud, with their owners' rules for use.
+- **Our install command:** program at the fixed version 0.60.0, skill at the full commit number; only the skill folder is downloaded and copied.
+- **Points of attention (minor):**
+  - **(1) Without our command the version is open:** `SKILL.md` says `uv tool install terravision`. Whoever used ours already has it.
+  - **(2) Planning runs the user's Terraform code,** including providers and modules from the internet. Only for code one trusts; drawings from words do not need it.
+  - **(3) It needs Graphviz** (free) on the computer.
+- **Compared with listed skills:** Excalidraw CLI and the diagram skills draw freely. This one draws cloud systems with the official signs and the right boxes around them.
+- **Notes:** for a preview: the signs are trademarks of large companies, so the preview should show the boxes and paths with neutral shapes, or wait for Emre's word. An invented system, for example a lighthouse network.
+- **Verdict:** pass. Added to `data/items.json` (design; tag `generation`; path `skills/terravision-cloud-diagrams`; dependency Python, Graphviz is named in the text; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `cbf4fbf8abef36259904c3f27721a5704534e8dc`; install pinned to that commit and version).

@@ -1826,5 +1826,20 @@
     "installCommand": "git clone https://github.com/heyixuan2/bambu-studio-ai.git ~/skills-src/bambu-studio-ai && git -C ~/skills-src/bambu-studio-ai checkout 689529511e2ddc1b29793b99b0113a8fe176fcf0 && mkdir -p ~/.claude/skills/bambu-studio-ai && git -C ~/skills-src/bambu-studio-ai archive HEAD SKILL.md LICENSE THIRD_PARTY_NOTICES.md requirements.txt references assets scripts | tar -x -C ~/.claude/skills/bambu-studio-ai",
     "previewStatus": "none",
     "reviewedCommit": "689529511e2ddc1b29793b99b0113a8fe176fcf0"
+  },
+  {
+    "id": "terravision",
+    "title": "TerraVision",
+    "repo": "patrickchugh/terravision",
+    "path": "skills/terravision-cloud-diagrams",
+    "description": "Draws cloud systems the way an architect would: official AWS, Azure and Google Cloud signs in the right boxes.",
+    "about": "You describe a system in words, for example a web shop with two servers and a database, and Claude draws it: every service with its official sign, inside its network, zone or group, with the paths between them. If you already have Terraform code (files that describe a cloud setup), it draws the picture from the code instead. You get an image, an editable draw.io file and the data behind it, and can add numbered steps that show how a request travels. It runs on your computer and needs Graphviz, a free program. No cloud account needed for drawings from words.",
+    "category": "design",
+    "tags": ["generation"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "pip install terravision==0.60.0 && git clone --filter=blob:none --no-checkout https://github.com/patrickchugh/terravision.git ~/skills-src/terravision && git -C ~/skills-src/terravision sparse-checkout set skills/terravision-cloud-diagrams && git -C ~/skills-src/terravision checkout cbf4fbf8abef36259904c3f27721a5704534e8dc && mkdir -p ~/.claude/skills && cp -R ~/skills-src/terravision/skills/terravision-cloud-diagrams ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "cbf4fbf8abef36259904c3f27721a5704534e8dc"
   }
 ]
