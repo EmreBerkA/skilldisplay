@@ -5129,3 +5129,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(a) Leave it out** (recommended): few visitors have SolidWorks; Open 3D Skills works with free tools.
   - **(b) List it** with the sentence "set `SW_API_LOOKUP_AUTO_INSTALL=off` first".
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #233 ComfyUI MCP Skills: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #67).
+- **Commit:** `47710c5125d72de6b8d4300e3003116e3f0a2e75` (artokun/comfyui-mcp, 2026-12-27, "fix(lmstudio): report only the models an unload command actually unloaded (#3203)"); 979 stars (longlist, not re-checked). Pushed 2 days ago. Version 1.3.1.
+- **Folder:** `plugin/` holds 42 Agent Skills for making images and films with ComfyUI, plus commands, agents, four hooks and an MCP server. The rest is the server itself (1,320 TypeScript files), a desktop app and install packs. 2,283 files, 82 MB.
+- **Files read:** In full: `plugin.json`, `.mcp.json`, `hooks.json`, `report-bug`. In part: `launch-server.mjs`. Searched only: the skills, commands and server. The scan stopped at the point below, because it decides the case. Nothing was run.
+- **The concern: at every start it can load the newest version of a very large program, unseen.**
+  - The skills work through the author's MCP server. The plugin starts it with `npx -y comfyui-mcp`, without a version (`plugin/scripts/launch-server.mjs:117`), unless the user has installed it before. By the author's own count that is 818 MB in 170 packages.
+  - The project changes daily. What we review today is not what runs tomorrow, and the server can install further programs into ComfyUI.
+- **Smaller points:**
+  - **(1) More unchecked code:** the skills and the install command fetch ComfyUI add-ons with `git clone` without a fixed version (`plugin/commands/install.md:37`, `ideogram-ultra/SKILL.md:32-35`). Such add-ons run with full rights.
+  - **(2) `curl | sh`** for Ollama in `local-llm-free/SKILL.md:25`.
+  - **(3) It needs ComfyUI and a strong graphics card,** or rented computers; the README links to a rental service with a referral code (`README.md:30`).
+- **What is good:** automatic bug reports were switched off by the author, no telemetry found, and the text asks for permission before larger changes.
+- **License:** MIT for the project; the image and film models have licences of their own.
+- **Options for Emre:**
+  - **(a) Leave it out** (recommended). It is a program to run, not a skill to copy.
+  - **(b) A full review later** with a fixed `comfyui-mcp@1.3.1` and only the pure text skills (for example `color-correction`, `prompt-engineering`).
+- **Verdict:** concern. Not added to `data/items.json`.
