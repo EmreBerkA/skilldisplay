@@ -4667,3 +4667,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (b) first let a separate job without secrets build the package and compare the bundle;
   - (c) do not list it.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #211 melonJS Skills: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #221).
+- **Commit:** `d84890e7b062cba7878b9ec4f6e930b56d9a7e0e` (melonjs/melonJS, 2026-12-29, "WebGL: a lost context only concerns its own application, and one helper for the shaders"); 6.5k stars (longlist, not re-checked). Pushed today. By the makers of the engine, open source since 2011.
+- **Folder:** `packages/melonjs/skills` holds 28 Agent Skills, one `SKILL.md` each, 1 MB of text. The rest is the game engine itself with plugins, examples and a project starter. 3,423 files, 99 MB. No symlinks or submodules.
+- **Files read:** In full: `melonjs-deployment`. In part: `melonjs`, `melonjs-getting-started`, `melonjs-inspector`, the start of the project starter (`create-melonjs.js`) and its template's `package.json`. Searched only (network, installs, commands, agent-directed text, hidden characters): the other 24 skills and the starter's code. **Not reviewed:** the engine, its plugins and the examples. Nothing was installed or run.
+- **Runs automatically:** nothing. No hooks, MCP server or settings.
+- **Install and packages:** the skills need none. To make a game, Claude uses `npm create melonjs@latest` or `npm install melonjs`, the normal way for a web project. The starter also brings Vite, TypeScript, Electron (for an optional desktop version) and the engine's inspector.
+- **Network:** nothing in the skills runs by itself. Links go to the engine's own examples, npm and known tools (Tiled, LDtk, Aseprite). Scripts of game portals (Poki, CrazyGames, Facebook) appear only as samples for games that are published there. No telemetry found.
+- **Agent text:** clean and unusually honest: it says for which games the engine is the wrong choice, and asks to run the game and look at it before saying it works. No sponsor or star requests in the skills.
+- **License:** MIT.
+- **Our install command:** full commit number, and copies only the 28 skill folders.
+- **Points of attention (minor):**
+  - **(1) Newest versions.** `npm create melonjs@latest` and, for the two optional MCP servers, `npx -y` without a version (`melonjs-deployment/SKILL.md:41`, `melonjs-inspector/SKILL.md:125`). The servers are described, not set up by Claude itself. A lock file in the game keeps its versions afterwards.
+  - **(2) 28 skills at once.** Their descriptions (about 18,000 characters) load in every session. For one game that is fine; otherwise install them in the project instead of the home folder.
+  - **(3) One engine only.** The first skill also offers itself "to build a game for the browser with no engine named".
+- **Compared with listed skills:** Three.js Game Skills makes 3D browser games, pixelfx and Sprite Stacking make effects and sprites. This is our first complete set for 2D games with maps, collisions, menus and sound.
+- **Notes:** for a preview: one small finished game with a joke in the rules, played for ten seconds (for example a snail that delivers express mail). Own pictures, or CC0 ones from the allowed hosts.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `web`; path `packages/melonjs/skills`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `d84890e7b062cba7878b9ec4f6e930b56d9a7e0e`; install pinned to that commit).

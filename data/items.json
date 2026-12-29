@@ -1649,5 +1649,20 @@
     "installCommand": "npm install -g --ignore-scripts @swiftlysingh/excalidraw-cli@1.7.0 && git clone https://github.com/swiftlysingh/excalidraw-cli.git ~/skills-src/excalidraw-cli && git -C ~/skills-src/excalidraw-cli checkout aba27e9995f5821881914255b5fe9948be6c1e84 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/excalidraw-cli/skills/excalidraw-cli ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "aba27e9995f5821881914255b5fe9948be6c1e84"
+  },
+  {
+    "id": "melonjs-skills",
+    "title": "melonJS Skills",
+    "repo": "melonjs/melonJS",
+    "path": "packages/melonjs/skills",
+    "description": "28 guides from the makers of a free game engine, so Claude can build 2D and light 3D browser games that run.",
+    "about": "You describe a small game: a platformer, a puzzle, a racing game seen from above. Claude picks the matching guides and builds it with melonJS, a free engine for games that run in the browser. The guides cover maps, characters, collisions, light, particles, sound, menus, touch controls and simple 3D, and end with a test: start the game and look at it before saying it works. They also say when another engine fits better. Claude downloads the engine from npm when you start a game. All 28 names load in every session, which costs some tokens. No API key needed.",
+    "category": "3d",
+    "tags": ["generation", "animation", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/melonjs/melonJS.git ~/skills-src/melonJS && git -C ~/skills-src/melonJS checkout d84890e7b062cba7878b9ec4f6e930b56d9a7e0e && mkdir -p ~/.claude/skills && cp -R ~/skills-src/melonJS/packages/melonjs/skills/melonjs* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "d84890e7b062cba7878b9ec4f6e930b56d9a7e0e"
   }
 ]
