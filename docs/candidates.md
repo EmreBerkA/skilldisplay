@@ -5087,3 +5087,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Excalidraw CLI and the diagram skills draw freely. This one draws cloud systems with the official signs and the right boxes around them.
 - **Notes:** for a preview: the signs are trademarks of large companies, so the preview should show the boxes and paths with neutral shapes, or wait for Emre's word. An invented system, for example a lighthouse network.
 - **Verdict:** pass. Added to `data/items.json` (design; tag `generation`; path `skills/terravision-cloud-diagrams`; dependency Python, Graphviz is named in the text; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `cbf4fbf8abef36259904c3f27721a5704534e8dc`; install pinned to that commit and version).
+
+### #231 Game Dev Agentic Skills: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #225).
+- **Commit:** `db004d74c40686ca2f7a35fe067b119a9cda593e` (thedivergentai/game-dev-agentic-skills, 2026-10-16, "Remove the models placeholder from the public repo."); 1.0k stars (longlist, not re-checked). Pushed under three months ago.
+- **Folder:** 184 Agent Skills: 100 for the Godot engine, 83 for Bevy, one general. (The longlist said Unity; there is none.) 4,039 files, 32 MB, among them 2,418 Godot scripts. No symlinks, archives or program files.
+- **Files read:** In full: `launcher.sh`, `headless_build.sh`, three of the PowerShell examples. In part: `godot-master`, `godot-agent-vision`, `godot-combat-system`, `stage_editor_bridge.py`. Searched only (network, processes, eval, links): the rest. Nothing was run.
+- **Runs automatically:** nothing. No hooks, MCP server or install script.
+- **The concern: the skills lead Claude to live web pages instead of the installed copy.**
+  - All 184 `SKILL.md` files name the other skills by a link to the `main` branch on GitHub; 10,844 such links in total. Some are orders, for example "Route abilities to [link]" (`godot-combat-system/SKILL.md:33`) and "use **[godot-version-migration](link)**" (`godot-master/SKILL.md`).
+  - Claude may open the link and follow what is there **that day**, not what we reviewed. Our fixed commit number then protects only the first page. Today the pages are harmless; nobody would notice a change.
+  - The Godot links also use the repo's old name, which works only as long as GitHub forwards it.
+- **Smaller points:**
+  - **(1) Screenshots:** `godot-agent-vision` can photograph a window or the whole screen for Claude. The text calls the whole screen a last resort.
+  - **(2) LGPL-3.0** for ready scripts that go into the user's game. The licence has terms for passing them on; the skills do not mention it.
+  - **(3) 57,000 characters of descriptions** load in every session if all are installed, far more than the other game collections.
+- **What is good:** no network calls of its own, no telemetry, no hidden Unicode; `PARTNERS.md` asks for sponsors but nothing of it is in the skills.
+- **Options for Emre:**
+  - **(a) Leave it out** (recommended): GodotPrompter (#220) and Gamedev Agent Skills (#212) cover Godot; Bevy is a small audience.
+  - **(b) Ask the author** to use relative links (`../godot-composition/SKILL.md`). Then it would probably pass.
+- **Verdict:** concern. Not added to `data/items.json`.
