@@ -1783,5 +1783,19 @@
     "installCommand": "git clone https://github.com/diego3g/craft.git ~/skills-src/craft && git -C ~/skills-src/craft checkout a61231f83f6c299663858a25369681643aa14a6e && mkdir -p ~/.claude/skills && cp -R ~/skills-src/craft/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "a61231f83f6c299663858a25369681643aa14a6e"
+  },
+  {
+    "id": "gzh-design",
+    "title": "GZH Design",
+    "repo": "isjiamu/gzh-design-skill",
+    "description": "Lays out a plain text as a finished magazine-style article for WeChat, ready to paste into its editor.",
+    "about": "You give Claude a text, a Word file or a PDF. It finds the chapters, suggests a look that fits the subject, for example quiet white space, a receipt or an olive-green journal, and builds the article: opening card, numbered chapters, underlined key phrases, quotes, code and pictures. Two checks catch what the WeChat editor would break. You get a preview page with a copy button. You can also describe your own look and keep it. Made for WeChat public accounts; the guides are in Chinese. The AGPL licence has sharing terms to read if you pass on or sell changed themes.",
+    "category": "design",
+    "tags": ["conversion", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "git clone https://github.com/isjiamu/gzh-design-skill.git ~/skills-src/gzh-design-skill && git -C ~/skills-src/gzh-design-skill checkout 750a50dffdc4abb5e853b98136dad13a57e64ce3 && mkdir -p ~/.claude/skills/gzh-design && git -C ~/skills-src/gzh-design-skill archive HEAD SKILL.md LICENSE references assets scripts | tar -x -C ~/.claude/skills/gzh-design",
+    "previewStatus": "none",
+    "reviewedCommit": "750a50dffdc4abb5e853b98136dad13a57e64ce3"
   }
 ]

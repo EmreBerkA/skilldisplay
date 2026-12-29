@@ -4938,3 +4938,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(b) List it for use without ElevenLabs,** with a sentence that Claude should not install extra skills.
   - **(c) Ask the author** to drop the two install lines; `elevenlabs.py` already works alone. Then it would pass.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #224 GZH Design: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #128, licence was unclear there).
+- **Commit:** `750a50dffdc4abb5e853b98136dad13a57e64ce3` (isjiamu/gzh-design-skill, 2026-10-21, "Merge pull request #24 from isjiamu/codex/docs-atomgit-mirror"); 4.5k stars (longlist, not re-checked). Pushed 10 weeks ago.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, theme and component guides, theme preview pages and five small Python programs. `archive/` and `docs/` are old versions and README pictures. 75 files, 1.6 MB. No binaries, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `wrap_preview.py`, the preview page and its copy button; most of `extract_docx.py`; the licence part of the README. Searched only (links, names, commands): the theme guides, the preview pages, the two checking programs. Nothing was run.
+- **Runs automatically:** nothing. No hooks, MCP server, settings or install script.
+- **Install and packages:** none. The programs use only Python itself.
+- **Network, telemetry:** none in the programs. The theme preview pages load grey placeholder pictures from `placehold.orence.net` when opened; finished articles do not.
+- **Files written:** the article and a preview page in the current folder; a self-made theme is saved in the skill's own folder, after the user approved it.
+- **Agent text:** clean. It explicitly forbids writing the authors' names into the user's article and leaves a space for the user's own. No promotion in the results, no hidden Unicode.
+- **License:** AGPL-3.0 (plain text in `LICENSE`; GitHub shows "other" because of a heading above it). Commercial use allowed. An article contains the skill's HTML building blocks and the authors do not say what that means for it; someone who passes on or sells changed themes must share them under the same licence. Same situation as Guizang PPT, which is listed.
+- **Our install command:** full commit number, and copies only `SKILL.md`, `references`, `assets`, `scripts` and the licence.
+- **Points of attention (minor):**
+  - **(1) For WeChat only.** The output is made for the editor of WeChat public accounts. Guides are in Chinese.
+  - **(2) A ready line at the end** asks readers to like and share. It is only a default; the user can drop it.
+- **Compared with listed skills:** nothing listed lays out articles for WeChat.
+- **Notes:** for a preview: one plain text, then the same text in three themes. An invented article; Chinese on screen is fine here (as with Drama Skills).
+- **Verdict:** pass. Added to `data/items.json` (design; tags `conversion`, `web`; no `path`, the skill is the repo root; dependency Python; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `750a50dffdc4abb5e853b98136dad13a57e64ce3`; install pinned to that commit).
