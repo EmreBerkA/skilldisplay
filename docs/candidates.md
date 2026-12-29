@@ -5024,3 +5024,20 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** UI Craft and Anti-Slop give rules; this one brings measuring programs for contrast, keyboard use, small screens and right-to-left text.
 - **Notes:** for a preview: one invented ticket machine screen, and the measuring values running over it like a test bench. No real brand profile.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`, `branding`; path `.claude/skills`; dependencies Node.js, Python; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6`; install pinned to npm 3.1.1).
+
+### #228 PPTX Nova: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #159).
+- **Commit:** `a77e9e3209172bc3a88c4fea0a28bd08f7ce8495` (hustcer/pptx-nova, 2026-12-27, "test(pptx-nova): verify continued editing and adjacent motion for M6.4"); 364 stars (longlist, not re-checked). Pushed 2 days ago.
+- **Folder:** two Agent Skills, `pptx-nova` (create, edit, translate decks) and `deckkit-maker` (new styles). 1,458 files, 31 MB: guides, about 600 JavaScript files, ready styles and 30 PowerPoint examples. No program files in binary form, no symlinks.
+- **Files read:** In part: `SKILL.md` (first 9,000 characters, with all rules on trust, keys and licences), `remediation.mjs`, README, the install and licence guides. Searched only: the scripts. Nothing was run. The scan stopped at the point below, because it decides the case.
+- **Runs automatically:** no hooks or MCP server.
+- **The concern: nothing works without a closed program that nobody can check, and its free version is a trial.**
+  - Every deck goes through `xdoc`, a finished program from the same author, installed with `npm i -g @s8fy/xdoc@0.39.0` or as a download. The source code is not public in this repo ("executable-only" in `docs/xdoc-installation.md`), the licence is its own, not open source. We cannot say what it does.
+  - Free use: at most 10 slides, with a `structurify.io` watermark on the results (`docs/xdoc-introducution.md`, `docs/xdoc-compatibility.md`). Commercial work needs a paid agreement (`references/runtime/licensing.md:43`).
+  - So the skill is open (Apache-2.0), but in practice the front door of a paid product. The README is open about this; the longlist did not know it.
+- **What is good:** the text itself is careful: content from files is never an instruction, licence files are never read into the chat, no `sudo`, and Claude may not install `xdoc` by itself. No telemetry found in the scripts, no hidden Unicode.
+- **Options for Emre:**
+  - **(a) Leave it out** (recommended). Same reason as other listings dropped for vendor promotion.
+  - **(b) List it** with a clear line: closed program, free version with watermark and 10 slides.
+- **Verdict:** concern. Not added to `data/items.json`.
