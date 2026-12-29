@@ -1678,5 +1678,20 @@
     "installCommand": "git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git ~/skills-src/gamedev-agent-skills && git -C ~/skills-src/gamedev-agent-skills checkout 07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/gamedev-agent-skills/router ~/skills-src/gamedev-agent-skills/skills/*/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1"
+  },
+  {
+    "id": "unreal-engine-skills",
+    "title": "Unreal Engine Skills",
+    "repo": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+    "path": "skills",
+    "description": "Epic's own skills that let Claude work inside the open Unreal Editor: levels, materials, effects and cameras.",
+    "about": "You have a project open in Unreal Engine and say what should happen: place lamps along the path, make a wet stone material, build a camera move. Claude is connected to the running editor and does it there, step by step, checking each result. It covers scenes, Blueprints, materials, particles, animation, menus and tests. The skills come from Epic Games; the connection is a plugin inside Unreal that you switch on first. Claude can change and delete things in your project, so save or commit it before you start. You need Unreal Engine on your computer. No API key needed.",
+    "category": "3d",
+    "tags": ["generation", "animation", "rendering"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin.git ~/skills-src/unreal-engine-skills && git -C ~/skills-src/unreal-engine-skills checkout 0e27bde2b55c5d3f6948532f4296aaa3654d8f4b && mkdir -p ~/.claude/skills && cp -R ~/skills-src/unreal-engine-skills/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b"
   }
 ]

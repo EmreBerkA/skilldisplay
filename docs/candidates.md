@@ -4730,3 +4730,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) ask the author for an install with a fixed version and checksum and for updates that are off by default.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #214 Unreal Engine Skills: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #211).
+- **Commit:** `0e27bde2b55c5d3f6948532f4296aaa3654d8f4b` (epicgames/unreal-engine-skills-for-claude-code-plugin, 2026-10-23, "[MCP] Document running several editors at once, bump to `3.1.2`"); 2.1k stars (longlist, not re-checked). Pushed within the last 3 months (67 days). From Epic Games, the makers of Unreal Engine.
+- **Folder:** `skills/` holds three Agent Skills: `unreal-mcp` (works in the open editor), `create-toolset` and `unreal-skill` (for people who extend it). 12 files, 124 KB, text only. No binaries, archives or symlinks.
+- **Files read:** In full: `unreal-mcp` with both references, the hook and its settings, the plugin manifest, the README. In part: `create-toolset`, `unreal-skill`. Nothing was run.
+- **Runs automatically:** in our install, nothing. The plugin install adds a hook that runs once per session: it looks upward from the current folder for an Unreal project and adds a short note for Claude. It sends nothing and changes nothing.
+- **Install and packages:** none. The connection itself is part of Unreal Engine (the plugins `ModelContextProtocol` and `AllToolsets`), not of this repo, and was not reviewed.
+- **Network:** only the editor on the same computer (`127.0.0.1:8000`). No telemetry, no hidden Unicode.
+- **Files written:** when setting up, Claude edits the project's `.uproject`, its editor settings and `.mcp.json`. The text says not to do that silently.
+- **Agent text:** careful: save before and after bigger changes, check every result, stop at anything that is not a clear success. No promotion.
+- **License:** MIT for the skills. Unreal Engine has its own licence, with fees above a certain revenue.
+- **Our install command:** full commit number, and copies only the three skill folders.
+- **Points of attention:**
+  - **(1) Wide access.** Claude can change, move and delete things in the open project and run Python inside the editor. The README says this openly and advises against skipping permission prompts. Not every change can be undone, so the project should be in version control. Named in our `about` text.
+  - **(2) Projects can bring their own instructions.** An Unreal project or plugin can register skills, and `unreal-mcp` tells Claude to follow a matching one before its own defaults. In a project from a stranger that is a way in for bad instructions.
+  - **(3) Any program of the same user can use the connection** while it runs. The README says so too.
+- **Compared with listed skills:** Gamedev Agent Skills (#212) gives advice for Unreal. This one works directly in the editor.
+- **Notes:** the cloud job has no Unreal Engine, so a real preview needs Emre's computer.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `rendering`; path `skills`; no dependencies in our list, Unreal is named in the text; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `0e27bde2b55c5d3f6948532f4296aaa3654d8f4b`; install pinned to that commit).
