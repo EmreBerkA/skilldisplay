@@ -4645,3 +4645,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) ask the author to add a warning and a question before each upload, then review again.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #210 Pascal 3D (Pascal Editor): concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #220, "Pascal Editor").
+- **Concern in one line:** no red flag found and unusually careful work, but the skill is useless without a program whose main part, a 5 MB bundle, could not be checked against its source.
+- **Commit:** `f9b91c4043ebdff2baf126b2ea7cb30523acd3d7` (pascalorg/editor, 2026-12-28, "Seven panels and fence drawing on the shared versions, unused code out (#1488)"); 26.0k stars (longlist, not re-checked). Pushed yesterday.
+- **Folder:** `skills/pascal-3d` (rooms and buildings in 3D) and `skills/architect` (only for the company's paid online service) are text-only Agent Skills. The work is done by the npm program `@pascal-app/cli`. The repo is the whole editor: 6,872 files, 125 MB. Its symlinks only connect the authors' own agent settings.
+- **Files read:** In full: `skills/architect/SKILL.md`, `references/setup.md`, the plugin manifest, the CLI's `package.json`, `runtime-download.ts`, `command-install.ts`. In part: `pascal-3d/SKILL.md`, `mcp-service.ts`, `agent-account.ts`, `local-geometry-scripts.ts`. Searched only (processes, network, telemetry): the rest of the CLI and MCP parts. Not reviewed: the editor itself. Nothing was installed or run.
+- **License:** MIT.
+- **Package compared with the repo:** npm 1.1.6, checksum correct, no install script. I translated its source commit (`b5519cc`) with our own TypeScript: **all 23 files of the command-line part are the same.** The reviewed commit is about six weeks newer than the package.
+- **Points in its favour:** the local service listens only on this computer and needs a secret token; the editor (134 MB, from GitHub releases) is checked with SHA-256 before it is unpacked; scripts written by the agent are not run by the local service unless a setting allows it; no telemetry found. The text forbids creating accounts, spending credits, publishing or uploading without the user's yes.
+- **The concern:**
+  - **(1) A bundle nobody can read.** `dist/services/pascal-mcp.mjs` (5.0 MB) and `geometry-script-worker.js` (3.1 MB) are shortened, bundled code. They hold the MCP server that Claude talks to. Checking them against the source means building the project, which would run its code. A search found no unexpected web addresses, but that is not a proof. The 134 MB editor was not looked at.
+  - **(2) A lasting change to the user's setup.** Without the plugin, `pascal mcp setup claude` adds an MCP server for all projects of the user, and a background service keeps running. Projects are kept in `~/.pascal`.
+  - **(3) Advice from outside the skill.** The skill tells Claude to read the server's own guide (`pascal://agent-guide`) first, so part of the instructions comes from the program and changes with its version.
+  - **(4) An online service beside it.** The company sells hosted projects and an AI architect. The local way needs no account and no key.
+- **Compared with listed skills:** Floorplan draws software, not houses. Blender Skills build scenes with scripts. This would be our only tool for real, editable rooms with walls, doors and measurements, and a strong subject for a film.
+- **Options for Emre:**
+  - (a) list only `pascal-3d`, with npm 1.1.6 fixed and points (1) and (2) in the text (reasonable for a known project with 26k stars);
+  - (b) first let a separate job without secrets build the package and compare the bundle;
+  - (c) do not list it.
+- **Verdict:** concern. Not listed; waiting for Emre.
