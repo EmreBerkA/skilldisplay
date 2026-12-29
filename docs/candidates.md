@@ -5108,3 +5108,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(a) Leave it out** (recommended): GodotPrompter (#220) and Gamedev Agent Skills (#212) cover Godot; Bevy is a small audience.
   - **(b) Ask the author** to use relative links (`../godot-composition/SKILL.md`). Then it would probably pass.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #232 SolidWorks Automation: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #222).
+- **Commit:** `d7ea6a5ec0ef5e44f8f011361589f043b38a862b` (wzyn20051216/solidworks-automation-skill, 2026-12-27, a commit about sizes in seven sketches of a CNC part); 3.0k stars (longlist, not re-checked). Pushed 2 days ago. Version 2.2.0.
+- **Folder:** the repo root is the Agent Skill (Chinese), with five sub-skills, about 390 Python files, an MCP server and a separate desktop app. 707 files, 15 MB. No symlinks or finished programs.
+- **Files read:** In part: `SKILL.md`, `install.js` (rules and options), `sw_api_lookup.py`, `api_environment.py`, `parallel_api_lookup.py`, `server.py` (start), `register_all_ai_mcp.js`. Searched only: the rest. Nothing was run.
+- **Runs automatically:** nothing by itself. The author's installer registers an MCP server in several AI programs; ours would not use it.
+- **The concern: a look into the manual installs software without asking.**
+  - Claude must run `sw_api_lookup.py` before it uses an unfamiliar SolidWorks function. That script installs missing Python packages by itself (`api_environment.py:128-163`) and, on Windows, downloads and unpacks 7-Zip from GitHub (`api_environment.py:22-27`). Both are switched **on** unless the user sets `SW_API_LOOKUP_AUTO_INSTALL=off`.
+  - It is done carefully: the 7-Zip files are checked by SHA-256, the packages have version limits. But the user is not asked.
+- **Smaller points:**
+  - **(1) An outside service:** if the official help page cannot be read, the name of the function is sent to `mcp.parallel.ai` (`parallel_api_lookup.py:12`). No project data; the text says so and it can be switched off.
+  - **(2) It writes into itself:** new findings go into the skill's own guides (`SKILL.md`, rule 5 before the lookup part).
+  - **(3) Only for a few:** needs Windows and SolidWorks 2026, an expensive program. A cloud job cannot make a preview.
+- **What is good:** telemetry off, the MCP server listens only on the own computer and wants a password otherwise, unproven abilities are marked as such, originals are never overwritten.
+- **License:** MIT.
+- **Options for Emre:**
+  - **(a) Leave it out** (recommended): few visitors have SolidWorks; Open 3D Skills works with free tools.
+  - **(b) List it** with the sentence "set `SW_API_LOOKUP_AUTO_INSTALL=off` first".
+- **Verdict:** concern. Not added to `data/items.json`.
