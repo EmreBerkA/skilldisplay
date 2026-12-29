@@ -5149,3 +5149,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(a) Leave it out** (recommended). It is a program to run, not a skill to copy.
   - **(b) A full review later** with a fixed `comfyui-mcp@1.3.1` and only the pure text skills (for example `color-correction`, `prompt-engineering`).
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #234 Unslop: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #94). It was a runner-up in an earlier job and never reviewed.
+- **Commit:** `86c7e48a902b3ebab404a79489efdf16ae068773` (heydamir/unslop, 2026-12-26, "Merge pull request #91 from Parsa-Emami/snapshot-preserve-css-references"); 25.6k stars (longlist, not re-checked). Pushed 3 days ago.
+- **Folder:** `skills/unslop` is the Agent Skill: `SKILL.md`, seven guides, a few example pictures and four small programs. The rest is examples and tests. 32 files, 1.7 MB. No binaries, archives or symlinks.
+- **Files read:** In full: `snapshot.mjs`, `story-path.mjs`, `plugin.json`. In part: `SKILL.md` (up to the visuals step, the rest searched), `story.mjs` (start and the part with server, browser and ffmpeg). Searched only: the guides. Nothing was run.
+- **Runs automatically:** nothing. No hooks, MCP server or install script.
+- **Install and packages:** none needed for the work itself. To copy a live page or to make the before-and-after film it needs Playwright, and ffmpeg for the film; the scripts only print the install line, the user installs.
+- **Network:** `snapshot.mjs` opens the page the user names and saves a copy without its scripts. `story.mjs` starts a tiny server that only this computer can reach and that only serves files of the story folder (checked against tricks with `..` and links). No telemetry, no eval, no hidden Unicode.
+- **Files written:** the screen it was asked to change, and copies in `unslop/`.
+- **Agent text:** very good: it stops and shows its plan before changing anything, asks before a picture is generated because that costs money, and forbids invented customer numbers, reviews and logos even if the user asks for them.
+- **License:** CC BY 4.0, for a licence of texts an unusual choice but clear: commercial use allowed, name Damir Sokolovsky and link to the repo when the skill is passed on. The author's credit stands in the skill, not in the user's page.
+- **Our install command:** full commit number, and copies only the skill folder.
+- **Points of attention (minor):**
+  - **(1) A copy of someone else's page.** With only a link it saves a live page as a file. Fine for one's own site; for others the picture rights stay with them.
+  - **(2) A picture for the first screen** needs an image tool that Claude Code does not have by itself. Without one it writes the description and leaves the space.
+  - **(3) The README offers paid design help** by the author. The skill itself only names him.
+- **Compared with listed skills:** Anti-Slop, Unslop Anything, Unslop UI and Taste Skill work on the same problem. This one is the most popular and the most like a designer: nine passes in a fixed order and a film that shows each one.
+- **Notes:** for a preview: its own film idea is the preview. One invented screen, nine passes, each named on screen.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills/unslop`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `86c7e48a902b3ebab404a79489efdf16ae068773`; install pinned to that commit).

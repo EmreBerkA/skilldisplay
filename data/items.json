@@ -1841,5 +1841,20 @@
     "installCommand": "pip install terravision==0.60.0 && git clone --filter=blob:none --no-checkout https://github.com/patrickchugh/terravision.git ~/skills-src/terravision && git -C ~/skills-src/terravision sparse-checkout set skills/terravision-cloud-diagrams && git -C ~/skills-src/terravision checkout cbf4fbf8abef36259904c3f27721a5704534e8dc && mkdir -p ~/.claude/skills && cp -R ~/skills-src/terravision/skills/terravision-cloud-diagrams ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "cbf4fbf8abef36259904c3f27721a5704534e8dc"
+  },
+  {
+    "id": "unslop",
+    "title": "Unslop",
+    "repo": "heydamir/unslop",
+    "path": "skills/unslop",
+    "description": "Turns a screen that looks AI-made into one with its own character, in nine passes from spacing to motion.",
+    "about": "You point Claude at a page that glows, shouts and looks like all the others. It lists what gives it away, finds a direction in the product itself, for example paper and ink for a notes app, and shows you the plan before touching anything. Then it works like a designer with a red pen: spacing, colour, icons, words, type, layout, details, pictures and motion, one layer at a time. Your features and content stay. It never invents customers or numbers. On request it makes a short film of every step, for which it needs Playwright and ffmpeg.",
+    "category": "design",
+    "tags": ["ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/heydamir/unslop.git ~/skills-src/unslop && git -C ~/skills-src/unslop checkout 86c7e48a902b3ebab404a79489efdf16ae068773 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/unslop/skills/unslop ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "86c7e48a902b3ebab404a79489efdf16ae068773"
   }
 ]
