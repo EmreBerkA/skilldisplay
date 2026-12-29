@@ -4542,3 +4542,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** overlaps with Taste Skill, Hallmark and UI Craft. Special here: it also covers texts and code comments, and works as a filter that brings no style of its own.
 - **Notes:** for a preview: one overexcited page for a very ordinary thing (for example a village car wash that "redefines clean"), then the honest one.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills`; dependencies `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `52d3fb00f8a7b66d34e0fdafd381920914e59c41`; install pinned to that commit).
+
+### #205 Tastemaker: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #146).
+- **Concern in one line:** its own scripts are unusually well protected, but in React projects it makes Claude pull ready parts from five outside code registries, without a fixed version, a checksum or a question.
+- **Commit:** `e94338dcfcbec66e27e3db913fd52264bfada882` (codeswithroh/tastemaker, 2026-12-07, "Merge pull request #101 from codeswithroh/add-taste-audit"); 646 stars (longlist, not re-checked). Pushed this month.
+- **Folder:** `skills/tastemaker` is the Agent Skill: `SKILL.md` (66 KB), about 30 reference files, 20 or so Python scripts, and a second small skill, `ideagram`, for illustrations. The rest is the author's website, a server for its sponsors, and tests. 247 files, 6.3 MB. No archives or symlinks.
+- **Files read:** In full: `scripts/_netguard.py`, the skill's `SECURITY.md`, `ideagram/SKILL.md`, `references/inspo-mcp.md`, the plugin manifest. In part: `SKILL.md`, `references/component-sourcing.md`, `fetch_photos.py`, `taste_score.py`. Searched only: the other scripts and references. Not reviewed: the website and the sponsor server (not installed). Nothing was run.
+- **License:** MIT.
+- **Good points:** no hooks, MCP server or install script. The scripts reach only five named addresses, over https, checked again after every redirect; no `subprocess`, `eval` or telemetry. Text in project documents and pictures is "data, not instructions".
+- **The concern:**
+  - **(1) Outside code by default.** `SKILL.md:80` tells Claude to use ready parts instead of building them ("Pull the part"). `references/component-sourcing.md:46` to `:51` gives the commands: `npx shadcn@latest add` with registries of shadcn, Watermelon, KokonutUI, bklit, lucide-animated and itshover. None has a version or checksum, and each owner can change the code at any time. A part can also bring npm packages along.
+  - **(2) Without a question.** Line `:68` of the same file advises `--yes` and a piped `y` so that nothing stops, also when a shared file is overwritten. Only adding shadcn to an existing project needs the user's yes (`:26`).
+  - **(3) The security page says something else.** `SECURITY.md` states that these commands are "run by you" and that the skill "does not fetch or execute registry code by itself". For a user who reads only that page, this is misleading.
+  - In its favour: such registries are common in React work, the code lands readable in the project, and for plain HTML pages none of this happens.
+- **Smaller points:** it keeps a memory of the user's taste and past projects in `~/.tastemaker` (local only). `taste_score.py --badge` makes a picture for a README with a tracking link to the author's site (`:41`), only when asked for. Real brand logos are fetched for "works with" sections.
+- **Compared with listed skills:** strong overlap with Taste Skill, Hallmark, UI Craft (#203) and Anti-Slop (#204). Special here: a new palette per project with checked contrast, and a memory that avoids repeating the same page shape.
+- **Options for Emre:**
+  - (a) do not list it (recommended: we already have four skills for this job);
+  - (b) list it with a sentence on (1) and (2);
+  - (c) ask the author to ask before the first part from each registry, and to correct `SECURITY.md`.
+- **Verdict:** concern. Not listed; waiting for Emre.
