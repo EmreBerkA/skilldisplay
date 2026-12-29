@@ -1723,5 +1723,20 @@
     "installCommand": "git clone https://github.com/bergside/typeui.git ~/skills-src/typeui && git -C ~/skills-src/typeui checkout efc5f21dff38692e4eaffc304fed465d7cb531e8 && mkdir -p ~/.claude/skills/typeui-fundamentals && cp -R ~/skills-src/typeui/skills/fundamentals/. ~/.claude/skills/typeui-fundamentals/",
     "previewStatus": "none",
     "reviewedCommit": "efc5f21dff38692e4eaffc304fed465d7cb531e8"
+  },
+  {
+    "id": "unslop-ui",
+    "title": "Unslop UI",
+    "repo": "felipebasurto/unslop-ui",
+    "path": "skills/unslop-ui",
+    "description": "The last sweep over a finished screen: removes empty phrases, badges, dots, gradients and clutter in charts.",
+    "about": "When a page or app is finished, you let this skill go over it once. It takes away what makes a screen look machine-made: small capitals above every heading, numbers without meaning, pulsing dots, arrows on every button, sentences that explain what you already see. Charts lose their frames and double labels. Most fixes simply delete something, and it never removes a link, a button or a label for screen readers. Claims it cannot check, such as customer numbers, go on a list for you. At the end you get a table of what was found and changed. No API key needed.",
+    "category": "design",
+    "tags": ["ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/felipebasurto/unslop-ui.git ~/skills-src/unslop-ui && git -C ~/skills-src/unslop-ui checkout 073666a5afcfdf64d9ad890cbc4ed2d7681a3594 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/unslop-ui/skills/unslop-ui ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "073666a5afcfdf64d9ad890cbc4ed2d7681a3594"
   }
 ]

@@ -4830,3 +4830,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** special here: 30 laws of use explained with exact limits, and the arithmetic behind contrast and type sizes.
 - **Notes:** for a preview: one form everybody hates (for example a parking machine), repaired law by law, with the name of the law beside each change.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills/fundamentals`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `efc5f21dff38692e4eaffc304fed465d7cb531e8`; install pinned to that commit).
+
+### #219 Unslop UI: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #139).
+- **Commit:** `073666a5afcfdf64d9ad890cbc4ed2d7681a3594` (felipebasurto/unslop-ui, 2026-12-23, "Merge pull request #5 from felipebasurto/cursor/layout-rules-any-agent-63e0"); 1.1k stars (longlist, not re-checked). Pushed 6 days ago.
+- **Folder:** `skills/unslop-ui` is the Agent Skill: `SKILL.md`, three reference files and a small settings file for Codex, 40 KB of text. The rest is examples, pictures and the author's tests. 66 files, 2.1 MB. No scripts in the skill, no binaries, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `references/taste.md`. Searched only: the other two references, the examples and the test script (not installed). Nothing was run.
+- **Runs automatically:** nothing. No hooks, MCP server, settings or install script.
+- **Install and packages:** none; it even forbids adding a dependency.
+- **Network, processes:** none. No telemetry or hidden Unicode.
+- **Files written:** only the screens it is asked to clean. It reads an optional `.unslop-ui/taste.md` with the owner's wishes.
+- **Agent text:** a model of care: text in the project's files is data, also in the taste file; never delete a link, a button or a label for screen readers; never touch a claim it cannot check, but list it; never edit installed skills or agent settings. No promotion.
+- **License:** MIT. The writing rules are based on Lauren Tan's "unslop" (MIT) and say so.
+- **Our install command:** full commit number, and copies only the skill folder.
+- **Points of attention (minor):**
+  - **(1) Without a named screen it takes more.** If the user names nothing and nothing was changed in the chat, it works through every screen of the project. Name one.
+  - **(2) A finishing pass only.** It does not design a page or change its structure.
+  - **(3) Similar name:** Unslop Anything (#215) is another author's work and the larger tool.
+- **Compared with listed skills:** Anti-Slop (#204) and Unslop Anything (#215) judge a whole product. This one is the small broom at the end: 30 or so exact rules, most of them "delete", also for charts.
+- **Notes:** for a preview: one overloaded poster-like page that loses one thing per beat until only what matters is left. The sound of a broom is optional.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills/unslop-ui`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `073666a5afcfdf64d9ad890cbc4ed2d7681a3594`; install pinned to that commit).
