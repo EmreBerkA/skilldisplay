@@ -1797,5 +1797,20 @@
     "installCommand": "git clone https://github.com/isjiamu/gzh-design-skill.git ~/skills-src/gzh-design-skill && git -C ~/skills-src/gzh-design-skill checkout 750a50dffdc4abb5e853b98136dad13a57e64ce3 && mkdir -p ~/.claude/skills/gzh-design && git -C ~/skills-src/gzh-design-skill archive HEAD SKILL.md LICENSE references assets scripts | tar -x -C ~/.claude/skills/gzh-design",
     "previewStatus": "none",
     "reviewedCommit": "750a50dffdc4abb5e853b98136dad13a57e64ce3"
+  },
+  {
+    "id": "ux-ui-agent-skills",
+    "title": "UX/UI Agent Skills",
+    "repo": "plugin87/ux-ui-agent-skills",
+    "path": ".claude/skills",
+    "description": "A design kit that measures what it builds: contrast, keyboard use, small screens and every state of a button.",
+    "about": "You ask for a page and Claude first writes down who it is for and which mood it must earn. It builds from a fixed set of colours, sizes and 52 described parts. Then small programs test the real page in a browser: is the text readable, does it work with the keyboard, on a phone, in dark mode, in right-to-left languages? Claude may only state numbers it has measured. A strict critic looks at the result last. It is a large kit that copies about 300 files into your project, so run it in a new or test project first. No API key needed.",
+    "category": "design",
+    "tags": ["ui", "web", "branding"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "python"],
+    "installCommand": "npx ux-ui-agent-skills@3.1.1 init",
+    "previewStatus": "none",
+    "reviewedCommit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6"
   }
 ]

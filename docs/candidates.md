@@ -5002,3 +5002,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(a) Leave it out** (recommended).
   - **(b) Tell the author:** register the name on PyPI or remove it from `SKILL.md`, and look for the engine next to the script. Two small changes; then a new review would probably pass.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #227 UX/UI Agent Skills: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #130; the path given there is one of the author's test files, the real skills are in `.claude/skills`).
+- **Commit:** `d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6`, the commit npm version 3.1.1 was built from (plugin87/ux-ui-agent-skills, 2026-11-18). The scan ran on the newest commit `615d3196cb8d69641df11424bf77111712619dfb` (2026-12-24); of the files in the package only five differ between the two, and those differences were looked at (two scripts) or are data and README. 3.3k stars (longlist, not re-checked).
+- **Folder:** 26 Agent Skills in `.claude/skills`, plus tokens, 52 part descriptions, 120 or so small check programs, and 2,144 profiles of real companies' designs. 2,839 files, 75 MB; the npm package has 314 files, 8 MB.
+- **npm package:** `ux-ui-agent-skills@3.1.1`, compared file by file: 309 files identical to the newest commit, the other five identical to `d0ee2fa`. No install script, no dependencies.
+- **Files read:** In full: the installer `bin/cli.js`, `hooks.json`, `_events.mjs`, `_ledger.mjs`, the start and stop hooks, `plugin.json`, both settings files, `package.json`. In part: `library.mjs` (download part), `gate.mjs`, `accuracy_report.mjs`, `CLAUDE.md`, the skills `design-screen` and `image-to-code`, `design-critic`, `docs/INSTALL.md`. Searched only (network, processes, eval, commands, agent-directed text, hidden Unicode): the other skills and programs, the MCP server and all 2,144 profiles. Nothing was run.
+- **Runs automatically:** with our install, nothing. The plugin install adds three hooks: they write a local diary of edited files (30 days, can be switched off) and stop Claude from finishing before a page was measured. No network in them.
+- **Network:** only `library.mjs`: it fetches one company profile when asked, from the author's repo at a fixed version, and writes it **only if its SHA-256 matches** the list in the package. No telemetry.
+- **Child processes:** the check programs start Node, Python and the browser. The browser and test tools are installed by the user, at fixed versions.
+- **Files written:** the installer copies the kit into the current folder and leaves every existing file alone. It does not install the author's permission settings.
+- **Agent text:** very good: never state a number that was not measured, say openly when a check could not run, never take logos, photos or texts from a reference. No promotion. The zero-width characters found are two emoji joiners in a test and in a search pattern.
+- **License:** MIT.
+- **Our install command:** the fixed npm version, run inside a project folder.
+- **Points of attention (minor):**
+  - **(1) Profiles of real brands.** They hold measured colours, sizes, font names and short quotes from the companies' public sites, no logos or pictures. Good for learning; using one as it is can look like that company. The fonts named are often paid fonts.
+  - **(2) It is a big kit, not one skill.** It puts about 300 files and a long `CLAUDE.md` (26 KB, read in every session) into the project. If the project has its own `CLAUDE.md`, that one stays and the kit's is skipped.
+  - **(3) Strict house rules,** for example no emoji anywhere, also in Claude's own texts.
+- **Compared with listed skills:** UI Craft and Anti-Slop give rules; this one brings measuring programs for contrast, keyboard use, small screens and right-to-left text.
+- **Notes:** for a preview: one invented ticket machine screen, and the measuring values running over it like a test bench. No real brand profile.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`, `branding`; path `.claude/skills`; dependencies Node.js, Python; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6`; install pinned to npm 3.1.1).
