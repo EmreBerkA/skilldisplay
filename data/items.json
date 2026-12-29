@@ -1812,5 +1812,19 @@
     "installCommand": "npx ux-ui-agent-skills@3.1.1 init",
     "previewStatus": "none",
     "reviewedCommit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6"
+  },
+  {
+    "id": "bambu-studio-ai",
+    "title": "Bambu Studio AI",
+    "repo": "heyixuan2/bambu-studio-ai",
+    "description": "From a wish to a printable object: finds or builds the 3D model, repairs it, shows it and hands it to the printer app.",
+    "about": "You say what you need, for example a wall hook for a 20 mm pole. Claude searches free model sites or builds the part in exact millimetres, repairs holes and thin walls, checks that it fits your printer, sorts the colours and shows a turning preview. Then it opens the file in Bambu Studio and you start the print yourself; the skill can only read the printer, not control it. Making a model from a text or a photo is optional and needs your own paid key. For Bambu Lab printers. An independent project, not from Bambu Lab.",
+    "category": "3d",
+    "tags": ["generation", "conversion"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "git clone https://github.com/heyixuan2/bambu-studio-ai.git ~/skills-src/bambu-studio-ai && git -C ~/skills-src/bambu-studio-ai checkout 689529511e2ddc1b29793b99b0113a8fe176fcf0 && mkdir -p ~/.claude/skills/bambu-studio-ai && git -C ~/skills-src/bambu-studio-ai archive HEAD SKILL.md LICENSE THIRD_PARTY_NOTICES.md requirements.txt references assets scripts | tar -x -C ~/.claude/skills/bambu-studio-ai",
+    "previewStatus": "none",
+    "reviewedCommit": "689529511e2ddc1b29793b99b0113a8fe176fcf0"
   }
 ]

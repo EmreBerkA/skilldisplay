@@ -5041,3 +5041,27 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(a) Leave it out** (recommended). Same reason as other listings dropped for vendor promotion.
   - **(b) List it** with a clear line: closed program, free version with watermark and 10 slides.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #229 Bambu Studio AI: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #235).
+- **Commit:** `689529511e2ddc1b29793b99b0113a8fe176fcf0` (heyixuan2/bambu-studio-ai, 2026-12-28, "fix(types): annotate two arrays so numpy 2.6 stubs resolve"); 302 stars (longlist, not re-checked). Pushed yesterday. Version 3.0.0.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, ten or so guides, data tables and the Python programs in `scripts/`. Half of the 338 files are the author's tests. 2.8 MB. No binaries, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `security.md`, the printer connection `client.py`, `requirements.txt`, the third-party notices. In part: `setup.md`, `common.py`, `configure.py`, `download.py`, `makerworld.py`, `blender.py`. Searched only (network, processes, eval, deletes): the mesh, colour and slicing programs. Nothing was run.
+- **Runs automatically:** nothing. No hooks, MCP server or install script.
+- **Install and packages:** nine well-known Python packages with minimum versions; Claude must ask before installing them. Blender and Bambu Studio are optional and found if present.
+- **Network, checked against its own table:** the user's printer at home; a search on MakerWorld and Printables with only the search words; Meshy, Tripo or Rodin with the user's key if a model is made by AI. Downloads from these are limited in size and checked to be a real model. No telemetry.
+- **The printer is safe:** the code only asks for the status. The one message it sends is "send me the full report" (`client.py`, `pushall`). **It cannot start, pause or change a print**; the user does that in Bambu Studio.
+- **Child processes:** Blender (started without the user's settings), Bambu Studio, desktop notes. Always as argument lists, no shell, no eval.
+- **Files written:** `bambu-output/` in the current folder, settings and keys in `~/.bambu-studio-ai/`, readable only by the user.
+- **Agent text:** a model of care: downloaded texts are data, never run a script that came with a model, never repeat a key, never say a print has started before it has. No promotion, no hidden Unicode.
+- **License:** MIT. One settings file for multi-colour prints and some number tables come from Bambu Studio (AGPL-3.0) and say so.
+- **Our install command:** full commit number, and copies only `SKILL.md`, `references`, `assets`, `scripts`, the package list and the licences.
+- **Points of attention (minor):**
+  - **(1) MakerWorld search uses an unofficial address.** The skill says itself that MakerWorld's terms restrict automatic access; it sends one request per search and never downloads there.
+  - **(2) The printer's identity is not checked** (`client.py:121`). Somebody already inside the home network could pretend to be the printer and catch its access code. Printers have no normal certificate, so most tools do the same.
+  - **(3) Turning a text or photo into a model needs a paid key.** Exact parts, search, repair, preview and colours work without one.
+  - **(4) A brand in the name.** An independent project, not from Bambu Lab.
+- **Compared with listed skills:** Open 3D Skills builds shapes. This one covers the way from a wish to a thing on the printer: size, repair, thin walls, colours, preview.
+- **Notes:** for a preview: a part with exact sizes (for example a cable holder for an invented desk), checked, turned and shown layer by layer in Blender. No brand on screen, no paid key.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `conversion`; no `path`, the skill is the repo root; dependency Python; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `689529511e2ddc1b29793b99b0113a8fe176fcf0`; install pinned to that commit).
