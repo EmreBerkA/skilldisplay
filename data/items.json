@@ -1856,5 +1856,21 @@
     "installCommand": "git clone https://github.com/heydamir/unslop.git ~/skills-src/unslop && git -C ~/skills-src/unslop checkout 86c7e48a902b3ebab404a79489efdf16ae068773 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/unslop/skills/unslop ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "86c7e48a902b3ebab404a79489efdf16ae068773"
+  },
+  {
+    "id": "huashu-design",
+    "title": "Huashu Design",
+    "repo": "alchaincyf/huashu-design",
+    "description": "A small design studio: pages, app drafts, editable slides, infographics and short films, always from three first drafts.",
+    "about": "You say what you need in one line, and Claude checks the facts, collects real pictures and builds three first drafts that truly differ. You choose one or mix them; only then it finishes the work, looking at its own screenshots again and again. Out come web pages, app and slide designs (also as PowerPoint you can edit), long infographics, PDF or MP4. It remembers your taste in a file on your computer. If an image key is set, it may use it, and films get a small credit line you can switch off. The guides are in Chinese. No key needed.",
+    "category": "design",
+    "tags": ["generation", "web", "ui", "animation"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "nodejs", "ffmpeg"],
+    "installCommand": "git clone https://github.com/alchaincyf/huashu-design.git ~/skills-src/huashu-design && git -C ~/skills-src/huashu-design checkout ba83cc2e3b6554b353edda6bc1cf2254a1c697f7 && mkdir -p ~/.claude/skills/huashu-design && git -C ~/skills-src/huashu-design archive HEAD SKILL.md LICENSE SECURITY.md package.json package-lock.json references scripts assets | tar -x -C ~/.claude/skills/huashu-design",
+    "license": "MIT",
+    "licenseNote": "22 demo bird stickers are under PolyForm Shield; replace them in your own work.",
+    "previewStatus": "none",
+    "reviewedCommit": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
   }
 ]

@@ -5170,3 +5170,29 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Anti-Slop, Unslop Anything, Unslop UI and Taste Skill work on the same problem. This one is the most popular and the most like a designer: nine passes in a fixed order and a film that shows each one.
 - **Notes:** for a preview: its own film idea is the preview. One invented screen, nine passes, each named on screen.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills/unslop`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `86c7e48a902b3ebab404a79489efdf16ae068773`; install pinned to that commit).
+
+### #235 Huashu Design: passed (2026-12-29)
+
+- **Found by:** discovery longlist, ★★ (longlist #82). It was a runner-up in an earlier job ("harder to review in one run") and never reviewed. Same author as Huashu Motion (#53).
+- **Commit:** `ba83cc2e3b6554b353edda6bc1cf2254a1c697f7` (alchaincyf/huashu-design, 2026-12-27, "Merge pull request #69 from wrenkee/master"); 31.6k stars (longlist, not re-checked). Pushed 2 days ago. Version 4.1.0.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, about 45 guides, a library of style samples, 37 sounds and about 60 scripts. `demos/` holds examples. 459 files, 19 MB. No programs in binary form, archives or symlinks.
+- **Files read:** In full: `SKILL.md` (long lines cut), `SECURITY.md` (long lines cut), `plugin.json`, `package.json`, `.env.example`, `design-gate-hook.sh`, `get-bgm.sh`. In part: `gen_image.py`, `hd.py` (start and update check), `capabilities.py`, `steady.py`, `tts-doubao.mjs`, `mp_handoff.py`, `materials.md`, `evolution.md`, `about-author.md`. Searched only (network, processes, eval, deletes, home folder): the other scripts and guides. Nothing was run.
+- **Bundled code:** React 18.3.1, ReactDOM 18.3.1 and Babel 7.29.0, five files, all identical to the official npm packages (SHA-256).
+- **Runs automatically:** nothing. The hook in the repo is not installed by itself and says so; the plugin file only names the skill.
+- **Update check:** once in 30 days it asks GitHub for the newest version number, **only if the skill folder is a git copy. With our install it is not, so the check never runs.** It never updates by itself.
+- **Install and packages:** scripts print the install line for Playwright, Pillow and others; the user or Claude installs, versions open. Background music is downloaded on first use from a fixed address and **checked by SHA-256**.
+- **Network:** picture search on Wikimedia and Openverse, App Store pages for comparison, logos from brand sites. Cloud voice and film check are separate, need the user's key **and** a clear yes. No telemetry.
+- **Child processes:** ffmpeg, Node, Python, the browser, LibreOffice; as argument lists. One small `eval` in `verify-video.sh:48` works on the frame rate that ffprobe reports, a number.
+- **Files written:** the project folder, and a taste diary in `~/.huashu-design/` with short quotes of what the user said about designs. It must tell the user, and leaves it out if they object. Nothing is sent.
+- **Agent text:** strong and honest: no invented facts, real logos only from the owner, three directions and then stop for the user's choice. The author's other works are named only when asked for, or when something is missing (see 3).
+- **License:** MIT, except 22 bird stickers in the sample pages for Xiaohongshu, under PolyForm Shield (not fully open; clearly marked in their folder). The guide says to replace them in real work. Our text says so too.
+- **Our install command:** full commit number; copies `SKILL.md`, licence, security text, `references`, `scripts`, `assets` and the package list, without `demos`.
+- **Points of attention (minor):**
+  - **(1) It may spend the user's image credit.** If `OPENAI_API_KEY` or `ARK_API_KEY` is set, or the Codex program is logged in, the guide tells Claude to make pictures with it, one by one, without a separate question (`materials.md`, "图从哪来"). Claude Code still asks before it runs that command. The author's own `SECURITY.md` promises that everything for the cloud sits behind a yes; **this script (`gen_image.py`) and the App Store lookup are missing from its list.**
+  - **(2) A line of credit in films:** animations get "Created by Huashu-Design" by default; one word removes it (`references/modules/motion.md:65`).
+  - **(3) A little advertising:** when no picture tool is there, Claude may name one of the author's other skills at the end.
+  - **(4) Two commands are allowed in advance** (`hd.py`, `polish.py`), so Claude Code does not ask for them. Both are the skill's own check and screenshot tools.
+- **Compared with listed skills:** the widest design skill in the gallery: pages, app drafts, slides that stay editable, infographics, films and reviews, always with three real first drafts.
+- **Notes for Emre:** you did not like Huashu Motion's preview. This is another tool by the same person, not the same style. Guides are in Chinese.
+- **Notes:** for a preview: one invented subject, for example a night ferry, as three really different first drafts, then the chosen one finished.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `web`, `ui`, `animation`; no `path`, the skill is the repo root; dependencies Python, Node.js, ffmpeg; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `ba83cc2e3b6554b353edda6bc1cf2254a1c697f7`; install pinned to that commit).
