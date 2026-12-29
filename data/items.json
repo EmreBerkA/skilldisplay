@@ -1886,5 +1886,20 @@
     "installCommand": "git clone https://github.com/JDhruv14/line-art-animation.git ~/skills-src/line-art-animation && git -C ~/skills-src/line-art-animation checkout f9be468823ce9efa763be038dca1a90077d2404e && mkdir -p ~/.claude/skills/line-art-animation && git -C ~/skills-src/line-art-animation archive HEAD SKILL.md LICENSE skills references lib examples scripts index.html package.json package-lock.json tsconfig.json vite.config.ts | tar -x -C ~/.claude/skills/line-art-animation",
     "previewStatus": "none",
     "reviewedCommit": "f9be468823ce9efa763be038dca1a90077d2404e"
+  },
+  {
+    "id": "motion-graphics-explainers",
+    "title": "Motion Graphics Explainers",
+    "repo": "barty-bart/motion-graphics",
+    "path": "skills",
+    "description": "Explains a product in a short film: calm and elegant, one single take, or fast on the beat. With real sounds.",
+    "about": "You name a product and say what people should remember. Claude writes a small script and builds the film in one of three styles: a calm tour that glides into the details, one object that travels through every step without a cut, or a fast piece where each change lands on the beat. Two helpers come along: one cuts a person or thing out of a video on your own computer, the other adds free sounds and measures volume and rhythm. It never invents numbers or customers. A final minute can take up to an hour to render. No API key needed.",
+    "category": "motion",
+    "tags": ["animation", "rendering", "editing"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/Barty-Bart/motion-graphics.git ~/skills-src/barty-motion-graphics && git -C ~/skills-src/barty-motion-graphics checkout 3d83d987d658601d8a1269eb691622bdcd427335 && mkdir -p ~/.claude/skills && cd ~/skills-src/barty-motion-graphics/skills && cp -R explainer-default explainer-engaging explainer-high-energy object-separation sound-effects ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "3d83d987d658601d8a1269eb691622bdcd427335"
   }
 ]

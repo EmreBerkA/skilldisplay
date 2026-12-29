@@ -5238,3 +5238,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** the only one that draws living figures with a thin pen: people who walk with planted feet, coats that follow the stride, a village that goes from day to night.
 - **Notes:** for a preview: a very strong candidate. One invented place drawn in ink, for example a harbour at five in the morning that wakes up and lights its windows. Can be made in a cloud job without a key.
 - **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `web`; no `path`, the skill is the repo root; dependencies Node.js, ffmpeg; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `f9be468823ce9efa763be038dca1a90077d2404e`; install pinned to that commit).
+
+### #238 Motion Graphics Explainers: passed, five of six skills (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #188, "Barty Motion Graphics"; licence was unclear there). Runs under a neutral title here.
+- **Commit:** `3d83d987d658601d8a1269eb691622bdcd427335` (barty-bart/motion-graphics, 2026-10-13, "sound-effects: licence check, CREDITS.txt and suggested music"); 1.7k stars (longlist, not re-checked). Pushed 11 weeks ago.
+- **Folder:** six Agent Skills in `skills/`: three styles of explainer film (`explainer-default`, `explainer-engaging`, `explainer-high-energy`), `object-separation`, `sound-effects` and `motion-broll`. 160 files, 28 MB, mostly README pictures; 109 short sounds. No programs in binary form, archives or symlinks.
+- **Files read:** In full: `setup.sh`, most of `sound_pass.py`, `sound-effects/SKILL.md` (long lines cut). In part: the three explainer texts, `object-separation`, `motion-broll`, the sound licence list. Searched only: the engine of `motion-broll`, its examples, `MUSIC.md`. Nothing was run.
+- **Runs automatically:** nothing. No hooks, MCP server or plugin file.
+- **Left out: `motion-broll`.** Its first step runs `setup.sh`, which installs numpy by itself and, if the system refuses, again with `--break-system-packages` (line 11), then the newest Playwright (line 15), without asking. The other five do not need it. If Emre wants it: read line 11 out and it would probably pass.
+- **Install and packages (the five):** Playwright for the films, by a visible command in the project folder; Python packages only inside a folder that can be deleted. Versions are open.
+- **Network:** `object-separation` downloads Meta's SAM 2 model from Hugging Face on first use (156 to 898 MB, no fixed version); the film to be cut **stays on the computer**. `sound-effects` fetches one typing sound from Mixkit, fonts come from Google. No telemetry, no hidden Unicode.
+- **Child processes:** ffmpeg, ffprobe, curl, the browser, as argument lists. `sound_pass.py:24` runs `eval` on the frame rate that ffprobe reports, a number.
+- **Agent text:** very good: never invent customer numbers or quotes, never use a logo that was not given, check the licence of every sound before publishing, never claim it "sounds good" because Claude cannot hear. No promotion; one credit to the inventor of the sound method.
+- **License:** MIT. Fonts OFL (only in `motion-broll`). All 109 bundled sounds are listed as CC0 with their sources; I read the list, I did not open the source pages.
+- **Our install command:** full commit number, and copies only the five skill folders.
+- **Points of attention (minor):**
+  - **(1) A film takes time:** 20 to 60 minutes for the final version of one minute; the skill says so before it starts.
+  - **(2) Cutting out a person** without a graphics card takes about half an hour for ten seconds.
+- **Compared with listed skills:** Make the Film and Take One tell a story; these are three fixed, well described styles for showing a product, plus the only listed skill that adds sound by measuring.
+- **Notes:** for a preview: `explainer-engaging`, one ball that runs through every step of an invented bakery's morning in a single take. The published preview is silent.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `rendering`, `editing`; path `skills`; dependencies Node.js, Python, ffmpeg; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `3d83d987d658601d8a1269eb691622bdcd427335`; install pinned to that commit).
