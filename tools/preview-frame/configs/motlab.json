@@ -2,19 +2,19 @@
   "skill": "motlab",
   "meta": "Claude skill · Motion",
   "color": "#9079e6",
-  "request": "Make a short film of a snail race, the last few metres. I will tell you what to change.",
+  "request": "An opening shot for our sea thriller: one ship, alone at night, from above. I will tell you what to change.",
   "process": {
-    "files": ["project.json", "scenes/01-race.html"],
+    "files": ["project.json", "scenes/01-deep.html", "assets/"],
     "codeTitle": "The scene, in code",
     "code": [
-      "const WINNER = 1;   // who wins the race",
+      "const NOTE = false;  // \"Something down here. Bigger than the ship.\"",
       "const TOTAL = 6, …",
       "",
       "window.renderAt = renderAt; …"
     ],
     "renderTitle": "Open it in the viewer",
-    "command": "$ motlab edit race",
-    "done": "Viewer: http://127.0.0.1:4173/p/race/"
+    "command": "$ motlab edit deep",
+    "done": "Viewer: http://127.0.0.1:4173/p/deep/"
   },
-  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+  "timing": { "typeCps": 54, "hold": 1.6, "workFor": 2.0 }
 }
