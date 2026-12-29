@@ -1,0 +1,39 @@
+// "Ninety-Nine": the trailer. Every picture is a pure function of t (ST.onSeek): Blender frames, smoke, embers, light.
+const W = 1920, H = 1080, FPS = 30, c = document.getElementById('g'), g = c.getContext('2d');
+const cl = (x) => Math.min(1, Math.max(0, x)), ss = (a, b, t) => { t = cl((t - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, k) => a + (b - a) * k, pad = (n) => String(n).padStart(4, '0');
+let sd = 9; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, EM = Array.from({ length: 260 }, () => [rn(), rn(), rn(), rn(), rn()]), SN = Array.from({ length: 300 }, () => [rn(), rn(), rn(), rn()]);
+const cache = new Map(), pic = (u) => { if (!cache.has(u)) cache.set(u, new Promise((ok, no) => { const i = new Image(); i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = no; i.src = u; })); if (cache.size > 24) cache.delete(cache.keys().next().value); return cache.get(u); };
+// smoke: soft sprites, drifting; built once
+const puff = document.createElement('canvas'); puff.width = puff.height = 512; { const q = puff.getContext('2d'), n = q.createImageData(512, 512), G = Array.from({ length: 5 }, (_, o) => { const s = 4 << o; return { s, v: Array.from({ length: (s + 1) * (s + 1) }, rn) }; }); for (let y = 0; y < 512; y++) for (let x = 0; x < 512; x++) { let v = 0, a = .5; for (const { s, v: L } of G) { const u = x / 512 * s, w = y / 512 * s, i = u | 0, j = w | 0, f = u - i, h = w - j, F = f * f * (3 - 2 * f), K = h * h * (3 - 2 * h), at = (p, r) => L[r * (s + 1) + p]; v += a * mix(mix(at(i, j), at(i + 1, j), F), mix(at(i, j + 1), at(i + 1, j + 1), F), K); a *= .5; } const d = Math.hypot(x - 256, y - 256) / 256, m = cl(1 - d) ** 1.3, k = (y * 512 + x) * 4; n.data[k] = n.data[k + 1] = n.data[k + 2] = 255; n.data[k + 3] = 255 * cl((v - .30) * 2.1) * m; } q.putImageData(n, 0, 0); }
+const tint = {}, smoke = (col) => tint[col] || (tint[col] = (() => { const p = document.createElement('canvas'); p.width = p.height = 512; const q = p.getContext('2d'); q.drawImage(puff, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = col; q.fillRect(0, 0, 512, 512); return p; })());
+const blow = (col, x, y, s, a, r, sy = 1) => { if (a <= 0) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(r); g.scale(s, s * sy); g.drawImage(smoke(col), -256, -256); g.restore(); };
+const glow = (x, y, r, col, a, op = 'screen') => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(${col},${a})`); q.addColorStop(.35, `rgba(${col},${a * .38})`); q.addColorStop(1, `rgba(${col},0)`); g.globalCompositeOperation = op; g.fillStyle = q; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; };
+function embers(t, k, cx, spread, up = 1) { g.globalCompositeOperation = 'lighter'; for (const [a, b, d, e, h] of EM) { const life = 2.2 + 2 * d, u = ((t * (0.6 + .5 * e) + a * life) % life) / life, x = cx + (b - .5) * spread + 90 * Math.sin(u * 7 + a * 20) * u + 60 * u * (h - .4), y = 1000 - u * (560 + 560 * e) * up, r = (1.1 + 2.8 * h * h) * (1 - .5 * u), al = k * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (.55 + .45 * Math.sin(t * 17 + a * 40)); if (al <= .02) continue; g.fillStyle = `rgba(255,${(120 + 90 * (1 - u)) | 0},40,${al})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = `rgba(255,90,20,${al * .12})`; g.beginPath(); g.arc(x, y, r * 5, 0, 7); g.fill(); } g.globalCompositeOperation = 'source-over'; }
+function snow(t, k, z) { for (const [a, b, d, e] of SN) { const s = .5 + 1.8 * d * d, x = ((a * 2300 - t * (60 + 150 * d) * z) % 2300 + 2300) % 2300 - 190, y = ((b * 1300 + t * (90 + 170 * d)) % 1300) - 110; g.fillStyle = `rgba(205,222,245,${k * (.25 + .5 * e)})`; g.beginPath(); g.ellipse(x, y, s * 1.5, s * 2.1, .5, 0, 7); g.fill(); } }
+const S1 = 84 / FPS, S2 = 144 / FPS, S3 = 290 / FPS;
+async function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#040303'; g.fillRect(0, 0, W, H); const f = Math.round(t * FPS), fl = .92 + .08 * Math.sin(t * 13) * Math.sin(t * 5.1);
+  if (t < S1 - 1e-6) {                       // the field: one sword for each of them
+    const u = t / S1, im = await pic(`img/field_${pad(Math.min(85, f))}.jpg`); g.drawImage(im, 0, 0, W, H); const mx = 960, my = mix(640, 600, u);
+    for (let i = 0; i < 9; i++) blow('#5d7392', ((i * 397 + t * 46 * (1 + i % 3 * .3)) % 2700) - 380, 700 + (i % 4) * 46, 2.0 + (i % 3) * .5, .17, i, .34);
+    glow(mx, my, mix(420, 620, u), '255,92,18', .42 * fl); for (let i = 0; i < 6; i++) { const q = (t * .22 + i / 6) % 1; blow('#c4531c', mx + (i - 2.5) * 40 + 70 * q, my - 40 - 300 * q, .5 + 1.3 * q, .30 * Math.sin(q * Math.PI), i + q, 1); }
+    embers(t, .8, mx, 460, .8); snow(t, .8, 1); g.fillStyle = `rgba(0,0,0,${1 - ss(0, .7, t) * (1 - ss(S1 - .16, S1, t))})`; g.fillRect(0, 0, W, H);
+  } else if (t < S2 - 1e-6) {                // dark; then two slits of fire
+    const n = Math.min(59, f - 84), u = n / 59, on = ss(.5, .95, t - S1) * (t - S1 < .72 && t - S1 > .60 ? .35 : 1), im = await pic('img/knight_close_0062.png'), z = 1 + .055 * u;
+    for (let i = 0; i < 7; i++) blow('#7a3214', 300 + i * 230 + 40 * Math.sin(t + i), 620 - 40 * (i % 3) - 30 * u, 2.6, .34 * ss(.8, 1.7, t - S1), i + t * .06); g.save(); g.filter = `brightness(${mix(.06, .94, on * .35 + .65 * ss(.8, 1.6, t - S1))})`; g.translate(966, 250); g.scale(z, z); g.translate(-966, -250); g.drawImage(im, 0, 0, W, H); g.restore(); { const q = g.createLinearGradient(0, 430, 0, 1000); q.addColorStop(0, 'rgba(6,4,3,0)'); q.addColorStop(1, 'rgba(6,4,3,.94)'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+    glow(894, 246, 150, '255,96,20', .55 * on * fl); glow(1038, 246, 150, '255,96,20', .55 * on * fl); glow(966, 246, 620, '255,70,12', .20 * on); embers(t, .6 * on, 960, 1500, 1); blow('#1a1210', 500, 960, 3.4, .8, t * .05, .5); blow('#1a1210', 1400, 980, 3.6, .8, 2 - t * .05, .5);
+    g.fillStyle = `rgba(4,3,3,${ss(S2 - .12, S2, t)})`; g.fillRect(0, 0, W, H);
+  } else if (t < S3 - 1e-6) {                // he walks out. Then they open
+    const n = Math.min(149, f - 144), q = n / 30, sh = q > 2.7 && q < 3.6 ? 10 * Math.exp(-(q - 2.7) * 4) : 0, op = ss(70, 122, n), im = await pic(`img/knight_${pad(n)}.png`), bg = await pic('img/back_0000.jpg'), z = 1.03 + .05 * ss(0, 150, n); g.translate(960 + sh * Math.sin(t * 71), 620 + sh * Math.sin(t * 87)); g.scale(z, z); g.translate(-960, -620);
+    g.drawImage(bg, 0, 0, W, H); glow(1000, 640, 700, '255,84,14', (.55 + .35 * op) * fl);
+    for (let i = 0; i < 12; i++) { const k = (t * .16 + i / 12) % 1; blow(i % 3 ? '#b4481a' : '#6e2a12', 960 + (i - 5.5) * 95 + 60 * Math.sin(i * 3 + t), 900 - 620 * k, 1.0 + 2.0 * k, .42 * Math.sin(k * Math.PI), i + k * .8); }
+    g.drawImage(im, 0, 0, W, H); const hy = mix(600, 392, ss(0, 62, n)); glow(960, hy, mix(60, 210, op), '255,110,30', (.35 + .4 * op) * fl);
+    for (let i = 0; i < 8; i++) blow(i % 2 ? '#2a1712' : '#5a2614', ((i * 331 + t * 70) % 2500) - 280, 985 + 22 * (i % 3), 2.2, .55, i, .30);
+    embers(t, .7 + .6 * op, 960, mix(700, 2100, op), 1); if (op > 0) glow(960, 560, 1200, '255,70,10', .12 * op); g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = `rgba(4,3,3,${Math.max(1 - ss(0, .35, q), ss(S3 - .1, S3, t))})`; g.fillRect(0, 0, W, H);
+  } else {                                   // the title, in what is left of the fire
+    const u = t - S3; for (let i = 0; i < 9; i++) blow(i % 2 ? '#5c2410' : '#2c1710', 160 + i * 205 + 34 * Math.sin(t * .7 + i), 700 + 60 * Math.sin(i * 2), 2.7, .42 * ss(0, .6, u), i + t * .05, .7); glow(960, 640, 900, '255,72,14', .26 * ss(0, .5, u) * fl); embers(t, .95, 960, 2000, 1);
+  }
+  const v = g.createRadialGradient(960, 540, 420, 960, 540, 1180); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.62)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+}
+ST.onSeek(draw);

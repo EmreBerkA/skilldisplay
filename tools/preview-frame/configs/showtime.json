@@ -2,20 +2,28 @@
   "skill": "Showtime",
   "meta": "Claude skill · Motion",
   "color": "#e08a4a",
-  "request": "Make a movie trailer about the way my husband loads the dishwasher. As serious as possible.",
+  "request": "A movie trailer: ninety-nine knights went into the dragon's cave. One came out. It was not a knight.",
   "process": {
-    "files": ["index.html", "film.js", "showtime.json"],
-    "codeTitle": "The trailer, on one line of time",
+    "files": [
+      "index.html",
+      "film.js",
+      "showtime.json",
+      "plates.py"
+    ],
+    "codeTitle": "index.html",
     "code": [
-      "0:00  One kitchen",
-      "0:02  One machine",
-      "0:04  One husband",
-      "0:06  four mistakes, fast",
-      "0:08  LOADED WRONG"
+      "<div … data-start=.45 data-dur=2.25 …>99 knights went in</div>",
+      "<div … data-start=3.35 data-dur=1.75 …>One came out</div>",
+      "<div … data-start=7.1 data-dur=2.45 …>It was not one of them</div>",
+      "<div … data-start=9.55 data-dur=2.85>NINETY-NINE</div>"
     ],
     "renderTitle": "Check it, then render it on this computer",
     "command": "$ showtime check trailer && showtime render trailer",
-    "done": "result: PASS (0 error(s), 0 warning(s))"
+    "done": "result: PASS with warnings (0 error(s), 2 warning(s), 2 note(s))"
   },
-  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.4 }
+  "timing": {
+    "typeCps": 54,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
 }
