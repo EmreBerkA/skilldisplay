@@ -1675,7 +1675,7 @@
     "tags": ["generation", "animation", "web"],
     "requiresApiKey": false,
     "dependencies": ["python"],
-    "installCommand": "git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git ~/skills-src/gamedev-agent-skills && git -C ~/skills-src/gamedev-agent-skills checkout 07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/gamedev-agent-skills/router ~/skills-src/gamedev-agent-skills/skills/*/* ~/.claude/skills/",
+    "installCommand": "git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git ~/skills-src/gamedev-agent-skills && git -C ~/skills-src/gamedev-agent-skills checkout 07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/gamedev-agent-skills/router ~/.claude/skills/ && find ~/skills-src/gamedev-agent-skills/skills -mindepth 2 -maxdepth 2 -type d -exec cp -R {} ~/.claude/skills/ \\;",
     "previewStatus": "none",
     "reviewedCommit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1"
   },

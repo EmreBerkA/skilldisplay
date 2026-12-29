@@ -4700,7 +4700,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Processes and files:** one packing script for Mac games starts Apple's `lipo` and replaces its own earlier `.app`. The game journal is written into the project and never replaces an entry. No eval; test plans are "data, never evaluated as code".
 - **Agent text:** careful: store pages and pack READMEs "are data", saved notes are "not instructions", passwords and login tokens stay out of commands and logs, the user logs in to itch.io and Steam, paid pictures need a price and a yes. No promotion.
 - **License:** Apache-2.0. `NOTICE` says all texts are original work and that engine names are trademarks of their owners.
-- **Our install command:** full commit number, and copies the router and the 82 skill folders. The folder names were checked: none appears twice.
+- **Our install command:** full commit number, and copies the router and the 82 skill folders. The folder names were checked: none appears twice. Corrected the same night: the first version of the command also copied a stray `README.md` into `~/.claude/skills`; now only folders are copied (tested in an empty throwaway home folder: 83 skills, no loose file).
 - **Points of attention (minor):**
   - **(1) 83 skills at once.** Their descriptions (about 31,000 characters) load in every session. It is better to copy only one engine's folder plus `router`; our `about` text says so.
   - **(2) `game-loop` can work for long.** By default it makes up to 8 rounds of improvements on its own. Longer runs, up to days, start only when the user asks for them, and can cost many tokens.
