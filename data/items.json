@@ -1575,5 +1575,19 @@
     "installCommand": "git clone https://github.com/jakubkrehel/make-interfaces-feel-better.git ~/skills-src/make-interfaces-feel-better && git -C ~/skills-src/make-interfaces-feel-better checkout 9aa32c09fcc396e1bbcab01ab43eb25a7434f12d && mkdir -p ~/.claude/skills && cp -R ~/skills-src/make-interfaces-feel-better/skills/make-interfaces-feel-better ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "9aa32c09fcc396e1bbcab01ab43eb25a7434f12d"
+  },
+  {
+    "id": "obsidian-visual-skills",
+    "title": "Obsidian Visual Skills",
+    "repo": "axtonliu/axton-obsidian-visual-skills",
+    "description": "Turns notes and articles into hand-drawn diagrams, mind maps and flowcharts you can keep editing in Obsidian.",
+    "about": "You give Claude a text: notes, an article, a plan. It picks a fitting form, such as a flowchart, mind map, timeline or comparison, and writes a drawing file. There are three kinds: a hand-drawn sketch (Excalidraw), a large board of connected cards (Obsidian Canvas), and a tidy diagram in text form (Mermaid) that also shows on GitHub. Everything stays editable, and a sketch can be given an order so it draws itself. Obsidian is a free note app; the sketches also open on excalidraw.com. Some of the instructions are in Chinese, so ask for English names if you want them. No API key needed.",
+    "category": "design",
+    "tags": ["generation", "conversion"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/axtonliu/axton-obsidian-visual-skills.git ~/skills-src/axton-obsidian-visual-skills && git -C ~/skills-src/axton-obsidian-visual-skills checkout f765f24f16ccdff03b3b42cd8333f51664f264aa && mkdir -p ~/.claude/skills && cp -R ~/skills-src/axton-obsidian-visual-skills/excalidraw-diagram ~/skills-src/axton-obsidian-visual-skills/mermaid-visualizer ~/skills-src/axton-obsidian-visual-skills/obsidian-canvas-creator ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "f765f24f16ccdff03b3b42cd8333f51664f264aa"
   }
 ]

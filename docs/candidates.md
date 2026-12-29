@@ -4413,3 +4413,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Interface Skills is the big set of 17; Emil Kowalski Skills is about motion. This is one light skill for the last few percent.
 - **Notes:** for a preview: one everyday object with a small screen (for example a ticket machine), the same action before and after: the button that jumps, the timer that shakes, the menu that opens from nowhere.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`, `animation`; path `skills/make-interfaces-feel-better`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `9aa32c09fcc396e1bbcab01ab43eb25a7434f12d`; install pinned to that commit).
+
+### #199 Obsidian Visual Skills: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #108).
+- **Commit:** `f765f24f16ccdff03b3b42cd8333f51664f264aa` (axtonliu/axton-obsidian-visual-skills, 2026-12-25, "chore: re-export demo images as sRGB PNG"); 3.7k stars (longlist, not re-checked). Pushed 4 days ago.
+- **Folder:** three Agent Skills at the repo root: `excalidraw-diagram`, `mermaid-visualizer`, `obsidian-canvas-creator`, each with one or two reference files; the last one also has two small layout templates. 17 files, 1.1 MB, mostly three demo pictures. No scripts, binaries, archives or symlinks.
+- **Files read:** In full: all three `SKILL.md`, the plugin manifest, all four reference files. In part: the templates. Searched only: both READMEs. The demo pictures were not opened. Nothing was run.
+- **Runs automatically:** nothing. No hooks, MCP server, settings or install script; the plugin manifest only lists the three folders.
+- **Install and packages:** none.
+- **Network, processes:** none. The Python in the references is example code for layouts, not a tool. No telemetry, no hidden Unicode.
+- **Files written:** the Excalidraw skill saves its drawing into the current folder by itself and says where. It does not say what to do when a file of that name already exists.
+- **Agent text:** clean, no hidden steps, no promotion in the skills. The README links the author's courses; our command does not install it.
+- **License:** MIT.
+- **Our install command:** full commit number, and copies only the three skill folders.
+- **Points of attention (minor):**
+  - **(1) Partly Chinese.** The Excalidraw skill is written mostly in Chinese and prefers Chinese file names. A user can simply ask for English ones.
+  - **(2) Brackets and quotes change.** The rules replace double quotes and round brackets in the drawn text with Japanese-style ones, which looks odd in English.
+  - **(3) Outside websites.** For animated drawings the user is told to load the file into the public `excalidraw-animate` page, or into excalidraw.com for the plain kind. The skill itself uploads nothing.
+- **Compared with listed skills:** Draw.io Skill and Diagram Design make finished diagrams. This one makes drawings that stay editable inside the user's notes.
+- **Notes:** for a preview: one messy, funny page of notes (for example a family's plan for a wedding seating) that becomes a hand-drawn map, drawn stroke by stroke.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `conversion`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `f765f24f16ccdff03b3b42cd8333f51664f264aa`; install pinned to that commit).
