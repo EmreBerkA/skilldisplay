@@ -4772,3 +4772,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** special here: phone apps (iPhone, Android, Flutter, React Native) as well as websites, a score with six parts, and a record that shows whether a link or button got lost in the redesign.
 - **Notes:** for a preview: a phone app for something small and human (for example a village choir's rehearsal plan), diagnosed by "Dr. Unslopovich", then healed. The critic's dry verdict line is the joke.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills/unslop-anything`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `88984cfcf2a0245c0eb69c746100238d306060a0`; install pinned to that commit).
+
+### #216 Unity Skills: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #224).
+- **Concern in one line:** while Unity is open, any website in the user's browser can give commands to the editor, because the local server has no key and allows every origin.
+- **Commit:** `f01b7442fc05fdcb025a099a473cb8e9383ebae3` (Besty0728/Unity-Skills, 2026-12-28, "docs: update Star History charts"); 2.0k stars (longlist, not re-checked). Pushed yesterday. Version 3.5.2.
+- **Folder:** `SkillsForUnity` is a Unity package (C#) that runs a small web server inside the editor. The Agent Skill lies in `SkillsForUnity/unity-skills~` and talks to it. 2,071 files, 79 MB. No symlinks or archives.
+- **Files read:** In full: the main `SKILL.md`. In part: the server files `SkillsHttpServer.cs`, `.Listener.cs`, `.Lifecycle.cs`, `.Responses.cs`, `.Dispatch.cs`, `SkillsModeManager.cs`, `protocol-operating-mode.md`, `SETUP_GUIDE.md`. Searched only (network, processes, origin checks, updates): the rest. Nothing was run.
+- **License:** MIT.
+- **The concern (security):**
+  - **(1) Open to every website.** The server listens on `127.0.0.1`, ports 8090 to 8100 (`SkillsHttpServer.Lifecycle.cs`), and answers with `Access-Control-Allow-Origin: *` (`.Listener.cs:433`, `.LongPoll.cs:193`, `.Responses.cs:104`). It also allows `POST` with JSON from outside (`SkillsHttpServer.cs:76` and `:77`). There is no key, and I found no check of who is asking. A web page that is open at the same time could read the project and create or change objects, materials and scenes. Browsers that ask before a site may reach the local machine make this harder. Found by reading, not tested.
+  - **(2) It can become code execution.** In the "bypass" mode the same way also allows `script:create`, which writes C# that Unity then compiles and runs. New installs start in "auto", where scripts and deletes are refused. But an upgrade from an old version starts in "bypass" (`SkillsModeManager.cs:67` to `:69`), and `SKILL.md` names bypass as the way to do these jobs.
+  - **(3) Moving versions.** The setup guide recommends installing from the moving `main` branch; a fixed version is only one of the choices. When the package changes, it replaces the skill texts in the agent folders by itself (this can be switched off).
+- **Points in its favour:** three levels of permission, a log, undo, and a check before deleting are built in. With a secret key and without the open origin, this would be a strong candidate.
+- **Compared with listed skills:** Unreal Engine Skills (#214) does the same for Unreal; Epic's README says that its server checks the origin. Gamedev Agent Skills (#212) has Unity guides without any connection.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) tell the author privately about (1) first, since it affects people who already use it, and review again after a fix. This job contacted nobody.
+- **Verdict:** concern. Not listed; waiting for Emre.
