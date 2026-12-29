@@ -4914,3 +4914,27 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** UI Craft (#203) and Interface Skills judge or polish. This one leads the work: brief, every state of a screen (empty, error, too long), three real alternatives, then its own critique.
 - **Notes:** for a preview: one screen of an invented night-train app and all the states nobody draws: no seat left, no signal, a very long name.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a61231f83f6c299663858a25369681643aa14a6e`; install pinned to that commit).
+
+### #223 AI Promo Video Maker: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #42).
+- **Commit:** `279ba5178c3c80d472b84ac2efa36c6fca33bba2` (liyupi/ai-promo-video-maker, 2026-10-09, "feat: 产品宣传视频制作器首次开源", the first and so far only release); 520 stars (longlist, not re-checked). Pushed under three months ago.
+- **Folder:** the whole repo is the Agent Skill (`promo-video-maker`): `SKILL.md` points to a long `AGENTS.md`, eight guides, and a Remotion project with 17 scripts that is copied for each film. 72 files, 7.3 MB, mostly pictures for the README. No binaries, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `shot.py`, `snapshot.js`, `snapshot.py`, `xgrab.py`, `images.py`, `package.json`, `requirements.txt`, `.env.example`. In part: `AGENTS.md` (up to the mixing step), `music.py`, `elevenlabs.py` (network and key part), `sync_template.py`, the guides for material, voice and music. Searched only: the rest. Nothing was run.
+- **Runs automatically:** nothing by itself. No hooks or MCP server.
+- **Install and packages:** npm packages mostly at fixed versions with a lock file (all from npmjs.org). Python packages without versions, after telling the user.
+- **The concern: it installs other people's skills for all projects, without asking.** With an ElevenLabs account, the voice guide's first step is `npx skills add elevenlabs/skills@text-to-speech -g -y` (`references/配音.md:7`), and the music guide has the same for `music` and `sound-effects` (`references/音乐与卡点.md:72`).
+  - `-g` puts new instructions for Claude into the user's home folder, for every project. `-y` skips the question. No version is given, so it is whatever is there that day.
+  - It comes from ElevenLabs itself, and the music guide says it also works without. So this is a bad habit, not an attack.
+- **Smaller points:**
+  - **(1) Logged-in sessions on disk.** For pages behind a login, the user signs in to a browser window; the cookies stay in `out/.browser-profile/` of the film project (`shot.py:33`). The program warns not to share the folder and git ignores it, but nothing deletes it afterwards.
+  - **(2) Other people's posts.** It downloads pictures and videos from X posts through the outside service fxtwitter and shows them with the author's name (`xgrab.py`). A name on screen is not permission.
+  - **(3) `npx -y http-server` without a version** shows the web version of the film (only on this computer).
+- **Agent text:** otherwise strong: facts need a source, never present someone else's work as the product's, the user approves plan, music and voice. No telemetry, no hidden Unicode, no promotion beyond examples from the author's own products.
+- **License:** MIT. Remotion needs a paid licence for companies with more than three people.
+- **API key:** not needed for the main job (free music and large captions instead of a voice).
+- **Options for Emre:**
+  - **(a) Leave it out** (recommended): Make the Film, Take One and Video Director cover product films.
+  - **(b) List it for use without ElevenLabs,** with a sentence that Claude should not install extra skills.
+  - **(c) Ask the author** to drop the two install lines; `elevenlabs.py` already works alone. Then it would pass.
+- **Verdict:** concern. Not added to `data/items.json`.
