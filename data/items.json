@@ -1738,5 +1738,20 @@
     "installCommand": "git clone https://github.com/felipebasurto/unslop-ui.git ~/skills-src/unslop-ui && git -C ~/skills-src/unslop-ui checkout 073666a5afcfdf64d9ad890cbc4ed2d7681a3594 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/unslop-ui/skills/unslop-ui ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "073666a5afcfdf64d9ad890cbc4ed2d7681a3594"
+  },
+  {
+    "id": "godot-prompter",
+    "title": "GodotPrompter",
+    "repo": "jame581/GodotPrompter",
+    "path": "skills",
+    "description": "60 guides for the free Godot game engine: movement, menus, dialogue, shaders, saving, up to the finished export.",
+    "about": "You build a game in Godot, a free engine, and ask for a part: a double jump, an inventory, rain, a dialogue with choices. Claude takes the matching guide, tells you which way it would build it and why, and writes the scenes and code in either of Godot's two languages. There are guides for 2D and 3D, light, animation, sound, enemies, multiplayer, phones and publishing. In a teaching mode it explains and lets you do the work. You need Godot on your computer. It fits best inside one game project, because all 60 names load in every session. No API key needed.",
+    "category": "3d",
+    "tags": ["generation", "animation"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/jame581/GodotPrompter.git ~/skills-src/GodotPrompter && git -C ~/skills-src/GodotPrompter checkout c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b && mkdir -p ~/.claude/skills && find ~/skills-src/GodotPrompter/skills -mindepth 1 -maxdepth 1 -type d -exec cp -R {} ~/.claude/skills/ \\;",
+    "previewStatus": "none",
+    "reviewedCommit": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b"
   }
 ]

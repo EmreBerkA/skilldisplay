@@ -4851,3 +4851,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Anti-Slop (#204) and Unslop Anything (#215) judge a whole product. This one is the small broom at the end: 30 or so exact rules, most of them "delete", also for charts.
 - **Notes:** for a preview: one overloaded poster-like page that loses one thing per beat until only what matters is left. The sound of a broom is optional.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills/unslop-ui`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `073666a5afcfdf64d9ad890cbc4ed2d7681a3594`; install pinned to that commit).
+
+### #220 GodotPrompter: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #226).
+- **Commit:** `c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b` (jame581/GodotPrompter, 2026-12-26, "Merge pull request #56 from jame581/feature/project-thread-e9hy7x"); 1.0k stars (longlist, not re-checked). Pushed 3 days ago. Version 1.19.0.
+- **Folder:** `skills/` holds 60 Agent Skills for the Godot game engine, Markdown only (284 files) and one index. The rest is a plugin with a hook, nine helper agents, tests and notes. 750 files, 7.4 MB. No symlinks, archives or programs.
+- **Files read:** In full: `hooks.json`, `PRIVACY.md` (start), the plugin manifest. In part: the hook `session-start` (about 190 lines), `using-godot-prompter/SKILL.md`, `shader-basics`. Searched only (network, installs, commands, home folder, agent-directed text): the other 58 skills. Nothing was run.
+- **Runs automatically:** in our install, nothing. The plugin install adds a hook that looks for a Godot project near the current folder and adds a page of advice for Claude. In the part I read, it only reads files; no network.
+- **Install and packages:** none for the texts. Some guides show how to add free Godot add-ons with `git submodule add` without a fixed version (test tools, `godot-cpp`), and one sample for a build server downloads itch.io's `butler` in its latest version (`distribution-itch-steam.md:13`). They are samples for the user's own project.
+- **Network, telemetry:** none. No hidden Unicode.
+- **Files written:** the teaching mode keeps one small file per project in `~/.godot-prompter/state/`. Everything else stays in the project.
+- **Agent text:** clean: name the pattern, the rejected one and the reason, and let the developer decide. A bit pushy about its own use ("you are rationalizing"), a style it takes from Superpowers.
+- **License:** MIT. Parts of the hook come from Superpowers (MIT) and say so.
+- **Our install command:** full commit number, and copies only the 60 skill folders.
+- **Points of attention (minor):**
+  - **(1) Names with a prefix.** The texts call each other `godot-prompter:player-controller`. Without the plugin the name is just `player-controller`; Claude finds it anyway.
+  - **(2) Very common folder names,** such as `save-load` or `state-machine`. The command mixes files into folders of the same name that already exist. Best installed inside a Godot project.
+  - **(3) 60 descriptions** (about 9,000 characters) load in every session.
+- **Compared with listed skills:** Gamedev Agent Skills (#212) has 16 Godot skills among many engines. This one goes deeper: whole systems such as inventory, dialogue, skills and saving, in both of Godot's languages, plus a teaching mode.
+- **Notes:** for a preview: Godot itself is not in the cloud job's list of allowed downloads, so a real one needs Emre's yes or his computer.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`; path `skills`; no dependencies in our list, Godot is named in the text; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b`; install pinned to that commit).
