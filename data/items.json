@@ -1693,5 +1693,20 @@
     "installCommand": "git clone https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin.git ~/skills-src/unreal-engine-skills && git -C ~/skills-src/unreal-engine-skills checkout 0e27bde2b55c5d3f6948532f4296aaa3654d8f4b && mkdir -p ~/.claude/skills && cp -R ~/skills-src/unreal-engine-skills/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b"
+  },
+  {
+    "id": "unslop-anything",
+    "title": "Unslop Anything",
+    "repo": "erkamyaman/unslop-anything",
+    "path": "skills/unslop-anything",
+    "description": "A fussy design critic for apps and websites: finds what looks generated or annoys users, scores it and fixes it.",
+    "about": "You point Claude at your phone app or website. It plays a strict doctor: first it looks for what gets in people's way, like slow lists, moved buttons or invented numbers, then for the typical generated look. You get a diagnosis with a score and the exact places in the code. If you want, it agrees a direction with you, repairs the screens and checks that no link or button was lost on the way. There are four ready styles, such as an iPhone or a Material look. A script does part of the checking on your own computer. No API key needed.",
+    "category": "design",
+    "tags": ["ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "git clone https://github.com/erkamyaman/unslop-anything.git ~/skills-src/unslop-anything && git -C ~/skills-src/unslop-anything checkout 88984cfcf2a0245c0eb69c746100238d306060a0 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/unslop-anything/skills/unslop-anything ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "88984cfcf2a0245c0eb69c746100238d306060a0"
   }
 ]
