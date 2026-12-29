@@ -4583,3 +4583,26 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) review the npm package too, and list both with a fixed version and a sentence about the viewer.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #207 Slides Maker: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #143).
+- **Concern in one line:** honest and very thorough, but it installs missing Python packages by itself in their newest versions, and pushes for its own updates at every start.
+- **Commit:** `0d5c617c71ef0efa0c5fee2c3ee49f508452f711` (addsumtech/slides_maker, 2026-12-29, "Know a title band that grows with its title as the part of a form that stays"); 721 stars (longlist, not re-checked). Pushed today. Version 7.0.0.
+- **Folder:** `skills/slide-maker` is the Agent Skill: `SKILL.md` (254 KB), about 70 reference files, over 350 Python files with their tests, sample pictures. 548 files, 24 MB. No archives or symlinks.
+- **Files read:** In full: `SECURITY.md`, `check_env.sh`, `requirements.txt`, the plugin manifest. In part: `SKILL.md` (the start and Step 0), `deckkit.py` (its installer), `check_env.py`, `progress.py`, `generate_images_codex.py`, `fetch_images.py`, `visual_languages.py`. Searched only (network, processes, installs, promotion): the rest. Nothing was run.
+- **License:** MIT. The origin of the bundled sample pictures was not checked.
+- **Runs automatically:** no hooks or MCP server. But see (1).
+- **Network:** pictures from Wikimedia Commons and Openverse, icons, map data from GitHub (`maps.py:32`, the moving `master` branch, read as data), the version check, and OpenAI pictures only after a yes to the price. No telemetry found.
+- **Agent text:** strict about true content ("do not invent"), and it says that a key in the environment "is NOT consent". Picture prompts from outside documents are marked as data.
+- **The concern (security):**
+  - **(1) Installs without a question.** `scripts/deckkit.py:41` to `:62` runs `pip install` for five packages as soon as the file is loaded, without fixed versions and without asking, again with `--user` if the first try fails. The comment says this is meant for the case that the agent skips the written step. The five are well known (python-pptx, PyMuPDF, Pillow, matplotlib, numpy), and `SLIDE_MAKER_NO_ENV_CHECK=1` switches it off.
+  - **(2) A version check first, every time.** Step 0.0 of `SKILL.md` asks GitHub for the newest version (`check_version.py:56`) before anything else, also when only a review is wanted, and then has Claude offer the update. That works against our fixed, reviewed commit. `SLIDE_MAKER_NO_VERSION_CHECK=1` switches it off.
+  - **(3) Codex as a helper.** `generate_images_codex.py` starts `codex exec` for pictures if that program is installed. It works in its own folder and is well fenced, but it spends the user's ChatGPT plan.
+- **Cost:** the file Claude must read "in full" is 254 KB, very roughly 60,000 tokens, before the first slide. The skill itself names about 600,000 tokens and 30 to 60 minutes for a standard review round.
+- **Compared with listed skills:** Guizang PPT and Frontend Slides make decks as web pages. This would be our first one for real, editable PowerPoint files.
+- **Options for Emre:**
+  - (a) do not list it (recommended while (1) stands);
+  - (b) list it with both switches set in our install text and a sentence about the token cost;
+  - (c) ask the author to ask before installing and to fix the versions.
+- **Verdict:** concern. Not listed; waiting for Emre.
