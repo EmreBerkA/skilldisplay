@@ -4682,7 +4682,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Our install command:** full commit number, and copies only the 28 skill folders.
 - **Points of attention (minor):**
   - **(1) Newest versions.** `npm create melonjs@latest` and, for the two optional MCP servers, `npx -y` without a version (`melonjs-deployment/SKILL.md:41`, `melonjs-inspector/SKILL.md:125`). The servers are described, not set up by Claude itself. A lock file in the game keeps its versions afterwards.
-  - **(2) 28 skills at once.** Their descriptions (about 18,000 characters) load in every session. For one game that is fine; otherwise install them in the project instead of the home folder.
+  - **(2) 28 skills at once.** Their descriptions (about 24,000 characters) load in every session. For one game that is fine; otherwise install them in the project instead of the home folder.
   - **(3) One engine only.** The first skill also offers itself "to build a game for the browser with no engine named".
 - **Compared with listed skills:** Three.js Game Skills makes 3D browser games, pixelfx and Sprite Stacking make effects and sprites. This is our first complete set for 2D games with maps, collisions, menus and sound.
 - **Notes:** for a preview: one small finished game with a joke in the rules, played for ten seconds (for example a snail that delivers express mail). Own pictures, or CC0 ones from the allowed hosts.
