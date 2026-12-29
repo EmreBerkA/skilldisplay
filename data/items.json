@@ -1708,5 +1708,20 @@
     "installCommand": "git clone https://github.com/erkamyaman/unslop-anything.git ~/skills-src/unslop-anything && git -C ~/skills-src/unslop-anything checkout 88984cfcf2a0245c0eb69c746100238d306060a0 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/unslop-anything/skills/unslop-anything ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "88984cfcf2a0245c0eb69c746100238d306060a0"
+  },
+  {
+    "id": "typeui-fundamentals",
+    "title": "TypeUI Fundamentals",
+    "repo": "bergside/typeui",
+    "path": "skills/fundamentals",
+    "description": "A design textbook for Claude: spacing, type, contrast and 30 laws of how people use screens, with exact limits.",
+    "about": "You ask Claude to build or check a screen, and it looks up the rule behind each decision: how much space belongs between two things, how big a heading should be, how many choices are too many, whether a colour pair can be read. The rules come with numbers, so they can be checked. Your own colours, fonts and components always come first; the guide only decides where they say nothing. It is text only, without scripts or an online service. The company's plugin connects to its server; we do not install that. No API key needed.",
+    "category": "design",
+    "tags": ["ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/bergside/typeui.git ~/skills-src/typeui && git -C ~/skills-src/typeui checkout efc5f21dff38692e4eaffc304fed465d7cb531e8 && mkdir -p ~/.claude/skills/typeui-fundamentals && cp -R ~/skills-src/typeui/skills/fundamentals/. ~/.claude/skills/typeui-fundamentals/",
+    "previewStatus": "none",
+    "reviewedCommit": "efc5f21dff38692e4eaffc304fed465d7cb531e8"
   }
 ]

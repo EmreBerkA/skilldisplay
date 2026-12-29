@@ -4810,3 +4810,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended, under the licence rule in `CLAUDE.md`);
   - (b) list it with an install command that leaves out the two copied examples; the breakdowns in the references would still be there.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #218 TypeUI Fundamentals: passed, one skill only (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #132, "TypeUI").
+- **Commit:** `efc5f21dff38692e4eaffc304fed465d7cb531e8` (bergside/typeui, 2026-10-23, "fix typo"); 2.3k stars (longlist, not re-checked). Pushed within the last 3 months (67 days).
+- **Folder:** `skills/fundamentals` is the Agent Skill: `SKILL.md` and five long guides (layout, spacing, type, use, accessibility), 281 KB of text. The rest is a command-line tool, prompts and plugins for many editors that connect to the company's online service. 218 files, 11 MB. No symlinks or archives; three compiled Python files lie in the plugin for another agent, not in this skill.
+- **Files read:** In full: `SKILL.md`, the Claude plugin's two settings files, the licence. In part: the start of each guide. Searched only (network, installs, agent-directed text): the rest of the guides. Not reviewed: the command-line tool and the online service. Nothing was run.
+- **Runs automatically:** in our install, nothing. The Claude plugin would connect to an outside MCP server (`https://mcp.typeui.sh/mcp`) and does not contain this skill at all.
+- **Install and packages:** none. The guides suggest a known icon library when a project has none.
+- **Network, processes, files:** none. No scripts, telemetry or hidden Unicode.
+- **Agent text:** clean: the project's own design system always wins, and accessibility comes before looks. The company's name stands only in the file head.
+- **License:** MIT.
+- **Our install command:** full commit number, and copies only this one folder under the name `typeui-fundamentals`.
+- **Points of attention (minor):**
+  - **(1) Links to missing parts.** `SKILL.md` names files such as `skills/vertical/SKILL.md` that are not in the repo. The five guides work without them.
+  - **(2) Long.** All five together are roughly 70,000 tokens. Claude should read only the one it needs.
+  - **(3) The weakest addition of this night.** It is a textbook without tools or pictures and overlaps with UI Craft (#203), Anti-Slop (#204), Interface Skills and UI UX Pro Max. If Emre wants a shorter list, this is the first to drop.
+- **Compared with listed skills:** special here: 30 laws of use explained with exact limits, and the arithmetic behind contrast and type sizes.
+- **Notes:** for a preview: one form everybody hates (for example a parking machine), repaired law by law, with the name of the law beside each change.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills/fundamentals`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `efc5f21dff38692e4eaffc304fed465d7cb531e8`; install pinned to that commit).
