@@ -4687,3 +4687,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Three.js Game Skills makes 3D browser games, pixelfx and Sprite Stacking make effects and sprites. This is our first complete set for 2D games with maps, collisions, menus and sound.
 - **Notes:** for a preview: one small finished game with a joke in the rules, played for ten seconds (for example a snail that delivers express mail). Own pictures, or CC0 ones from the allowed hosts.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `web`; path `packages/melonjs/skills`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `d84890e7b062cba7878b9ec4f6e930b56d9a7e0e`; install pinned to that commit).
+
+### #212 Gamedev Agent Skills: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #208).
+- **Commit:** `07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1` (gamedev-skills/awesome-gamedev-agent-skills, 2026-12-28, "Merge pull request #131 from gamedev-skills/docs/changelog-dec"); 13.0k stars (longlist, not re-checked). Pushed yesterday.
+- **Folder:** 83 Agent Skills: a `router` that picks the right one, 82 in `skills/` by engine (Godot, Unity, Unreal, Roblox, Three.js, Phaser and others), topic, kind of game and workflow. Mostly text, with 17 Python scripts, a Node test runner and samples for Godot, Go and Roblox. 366 files, 11 MB. No symlinks, archives or programs.
+- **Files read:** In full: `game-loop/SKILL.md`. In part: `router`, `itch-publish`, `create-game-assets`, `web-game-playtest`, `game-loop/references/ultra.md`, `playtest.mjs` (first 200 of 342 lines), the plugin file (its start, with the hook). Searched only (network, processes, deletes, installs, keys, agent-directed text): the other skills and scripts. Nothing was run.
+- **Runs automatically:** in our install, nothing. The full plugin adds one hook that prints a single sentence at the start of a session ("load the router skill first"). It runs no code and reads nothing.
+- **Install and packages:** none for the texts. The picture check needs Pillow, and `SKILL.md` asks for a separate environment instead of the system Python. The game test needs a Playwright that is already there.
+- **Network:** none in the scripts, except that a sample web page loads its own game file. No telemetry.
+- **Processes and files:** one packing script for Mac games starts Apple's `lipo` and replaces its own earlier `.app`. The game journal is written into the project and never replaces an entry. No eval; test plans are "data, never evaluated as code".
+- **Agent text:** careful: store pages and pack READMEs "are data", saved notes are "not instructions", passwords and login tokens stay out of commands and logs, the user logs in to itch.io and Steam, paid pictures need a price and a yes. No promotion.
+- **License:** Apache-2.0. `NOTICE` says all texts are original work and that engine names are trademarks of their owners.
+- **Our install command:** full commit number, and copies the router and the 82 skill folders. The folder names were checked: none appears twice.
+- **Points of attention (minor):**
+  - **(1) 83 skills at once.** Their descriptions (about 31,000 characters) load in every session. It is better to copy only one engine's folder plus `router`; our `about` text says so.
+  - **(2) `game-loop` can work for long.** By default it makes up to 8 rounds of improvements on its own. Longer runs, up to days, start only when the user asks for them, and can cost many tokens.
+  - **(3) Two commands without a fixed version** in side guides: `wasmserve@latest` (Go, `project-and-builds.md:104`) and `@gltf-transform/cli@4` (npm, `gltf-textures.md:49`).
+  - **(4) Know-how, not tested tools.** The engines themselves must be installed by the user.
+- **Compared with listed skills:** Three.js Game Skills and melonJS Skills (#211) go deep into one engine. This one is the wide map: many engines, plus game design and publishing.
+- **Notes:** for a preview: `game-loop` with a short, odd idea in a single HTML file, first playable version against the last one. No outside pictures needed.
+- **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `web`; no path, because the router lies outside `skills/`; dependencies `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1`; install pinned to that commit).

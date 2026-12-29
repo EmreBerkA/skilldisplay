@@ -1664,5 +1664,19 @@
     "installCommand": "git clone https://github.com/melonjs/melonJS.git ~/skills-src/melonJS && git -C ~/skills-src/melonJS checkout d84890e7b062cba7878b9ec4f6e930b56d9a7e0e && mkdir -p ~/.claude/skills && cp -R ~/skills-src/melonJS/packages/melonjs/skills/melonjs* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "d84890e7b062cba7878b9ec4f6e930b56d9a7e0e"
+  },
+  {
+    "id": "gamedev-agent-skills",
+    "title": "Gamedev Agent Skills",
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "description": "83 guides for making games: twelve engines, game feel, levels and sound, up to publishing on Steam or itch.io.",
+    "about": "You say what you want, from \"surprise me with a game\" to \"the jump feels heavy\". A first skill looks at your project and picks the right guide: one for your engine, such as Godot, Unity, Unreal, Roblox or Three.js, and if needed one for the topic, like cameras, enemies or level design. Another builds a small game from one sentence, plays it and improves it round by round. You need the engine itself on your computer. All 83 names load in every session, so it is better to copy only the folder of your engine plus the router. No API key needed.",
+    "category": "3d",
+    "tags": ["generation", "animation", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git ~/skills-src/gamedev-agent-skills && git -C ~/skills-src/gamedev-agent-skills checkout 07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/gamedev-agent-skills/router ~/skills-src/gamedev-agent-skills/skills/*/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1"
   }
 ]
