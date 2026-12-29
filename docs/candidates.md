@@ -4872,3 +4872,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Gamedev Agent Skills (#212) has 16 Godot skills among many engines. This one goes deeper: whole systems such as inventory, dialogue, skills and saving, in both of Godot's languages, plus a teaching mode.
 - **Notes:** for a preview: Godot itself is not in the cloud job's list of allowed downloads, so a real one needs Emre's yes or his computer.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`; path `skills`; no dependencies in our list, Godot is named in the text; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b`; install pinned to that commit).
+
+### #221 Video Recap Skills: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #37).
+- **Commit:** `d52e6f6d6498503f13ae60861ce51587e015f872` (zenstory-ai/video-recap-skills, 2026-12-25, "feat(video-recap): editorial craft guardrails, production boundaries, and opening_immediate_repeat hint (#236)"); 669 stars (longlist, not re-checked). Pushed 4 days ago. Same author as Drama Skills (listed).
+- **Folder:** `skills/video-recap` (20 Python programs, about 9,100 lines, plus guides, four themes and a small Remotion project) and `skills/video-reference` (measures finished videos). 756 KB. No binaries, archives, symlinks or minified code.
+- **Files read:** In full: both `SKILL.md`, `remote-services.md`, `packaging-and-sfx.md`, the short-commentary playbook, `plugin.json`, `pyproject.toml`, the overlay's `package.json`. In part, every place that touches the network or installs: `_models.py`, `tts.py`, `transcribe.py`, `packaging.py`, `separate.py`, `export_jianying.py`. Searched only (network, processes, eval, environment variables, deletes): the other programs and guides, and the tests. Nothing was run.
+- **Runs automatically:** nothing. No hooks, MCP server or install script; the plugin file only names the skills.
+- **Install and packages:** `pip install -e .` with minimum versions only (numpy, OpenCV, ONNX Runtime, Demucs and others); the basic cut works with Python and ffmpeg alone. Two small vision models are downloaded on first use from the OpenCV project and **checked by SHA-256**. The optional Remotion overlay runs `npm install` with version ranges and no lock file (`packaging.py:359`), and Demucs fetches its own model; both are named in the guide.
+- **Network:** none by default. Cloud speech-to-text needs the user's own address **and** key (`transcribe.py:332`). Cloud voice sends the narration text only. No telemetry.
+- **Child processes:** ffmpeg, ffprobe, local voice and Whisper programs, Demucs, npm, Remotion. Always as argument lists, no shell. No eval or pickle.
+- **Files written:** the project's work folder and `~/.cache/video-recap/models`. Deletes only its own temporary files.
+- **Agent text:** good: a table of every outside call with what is sent and how to switch it off, risks are shown to the user before work starts, invented plot is forbidden, a cloned voice needs permission. No promotion. Chinese.
+- **License:** MIT. The CapCut draft templates come from duo-video (MIT, notice kept). Remotion itself needs a paid licence for companies with more than three people; it is optional.
+- **Our install command:** full commit number, and copies only the two skill folders.
+- **Points of attention (minor):**
+  - **(1) A key already on the computer changes the voice.** With `FISH_API_KEY` set, the automatic choice is the cloud voice, not the local one (`tts.py:232-241`). The guide says so; `--engine local` keeps it offline.
+  - **(2) Whose film is it?** Recaps of films and series use other people's footage. The guide does not talk about the rights. It also has no tricks to get past copyright checks (searched for them).
+  - **(3) The free local voice is plain:** `say` on a Mac, `espeak` elsewhere.
+- **Compared with listed skills:** Drama Skills write a new short drama; Cutaway and Clipify cut one talk. This one tells a long film in minutes, with narration, and checks the cut for flash frames.
+- **Notes:** for a preview: an old public-domain film told in 20 seconds. Only with footage from the allowed sources; the published preview stays silent, so captions carry it.
+- **Verdict:** pass. Added to `data/items.json` (video; tags `editing`, `captions`; path `skills`; dependencies Python, ffmpeg; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `d52e6f6d6498503f13ae60861ce51587e015f872`; install pinned to that commit).

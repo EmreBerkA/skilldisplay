@@ -1753,5 +1753,20 @@
     "installCommand": "git clone https://github.com/jame581/GodotPrompter.git ~/skills-src/GodotPrompter && git -C ~/skills-src/GodotPrompter checkout c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b && mkdir -p ~/.claude/skills && find ~/skills-src/GodotPrompter/skills -mindepth 1 -maxdepth 1 -type d -exec cp -R {} ~/.claude/skills/ \\;",
     "previewStatus": "none",
     "reviewedCommit": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b"
+  },
+  {
+    "id": "video-recap-skills",
+    "title": "Video Recap Skills",
+    "repo": "zenstory-ai/video-recap-skills",
+    "path": "skills",
+    "description": "Turns a long film or a whole series into a short narrated recap, a beat-cut montage or a fast dialogue edit.",
+    "about": "You give Claude a long video and say what you want: a two-minute recap with a narrator, a montage on the beat, or only the best lines. It reads the subtitles, looks at chosen frames, plans the story with you, then cuts, adds voice, music and moving captions, and checks the result for flash frames and cut-off words. It can also hand over a CapCut (JianYing) draft for your own finish. All of it runs on your computer; cloud voices are optional and need your own key. The guides are in Chinese. Use only footage you have the rights to.",
+    "category": "video",
+    "tags": ["editing", "captions"],
+    "requiresApiKey": false,
+    "dependencies": ["python", "ffmpeg"],
+    "installCommand": "git clone https://github.com/zenstory-ai/video-recap-skills.git ~/skills-src/video-recap-skills && git -C ~/skills-src/video-recap-skills checkout d52e6f6d6498503f13ae60861ce51587e015f872 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/video-recap-skills/skills/video-recap ~/skills-src/video-recap-skills/skills/video-reference ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "d52e6f6d6498503f13ae60861ce51587e015f872"
   }
 ]
