@@ -2,10 +2,10 @@
 <script src="kit.js"></script>
 <script>
 { // its own scope: the kit has names of its own
-// "Just a trim": three plates (yellow, pink, blue), drawn in full every frame, screened with the kit's own dot screens and printed on its paper.
+// "Quick on the draw": three plates (yellow, pink, blue), drawn in full every frame, screened with the kit's own dot screens and printed on its paper.
 const X = 1920, Y = 1080, cx = document.getElementById('f').getContext('2d'), INKS = ['yellow', 'pink', 'blue'], TAU = Math.PI * 2;
 const plate = Object.fromEntries(INKS.map((n) => { const c = cv(X, Y); return [n, { c, g: c.getContext('2d', { willReadFrequently: true }) }]; })), sheet = bakePaper();
-const cl = (x) => clamp(x, 0, 1), seg = (f, a, b) => cl((f - a) / (b - a)), io = (x) => { x = cl(x); return x * x * x * (x * (6 * x - 15) + 10); }, out = (x) => 1 - (1 - cl(x)) ** 3, R = (() => { const r = rngFor('trim'); return Array.from({ length: 900 }, () => r()); })();
+const cl = (x) => clamp(x, 0, 1), seg = (f, a, b) => cl((f - a) / (b - a)), io = (x) => { x = cl(x); return x * x * x * (x * (6 * x - 15) + 10); }, out = (x) => 1 - (1 - cl(x)) ** 3, R = (() => { const r = rngFor('noon'); return Array.from({ length: 900 }, () => r()); })();
 let g, ink; const P = (d) => new Path2D(d);
 // one shape owns its place on every plate: clear it, then print each ink at its own tone [yellow, pink, blue]
 const col = (v) => v[INKS.indexOf(ink)] || 0;
@@ -13,70 +13,98 @@ const put = (p, v, w) => { g.globalAlpha = 1; g.globalCompositeOperation = 'dest
 const over = (p, v, w) => { const a = col(v); if (!a) return; g.globalCompositeOperation = 'source-over'; g.globalAlpha = a; w ? (g.lineWidth = w, g.stroke(p)) : g.fill(p); g.globalAlpha = 1; };
 const blob = (x, y, r, s = 0, k = .05) => { const p = new Path2D(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, q = r * (1 + k * Math.sin(3 * a + s) + k * .6 * Math.sin(5 * a + s * 2.3)); i ? p.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q) : p.moveTo(x + q, y); } p.closePath(); return p; };
 const group = (tr, fn) => { g.save(); g.translate(tr[0], tr[1]); if (tr[2]) g.rotate(tr[2]); if (tr[3]) g.scale(tr[3], tr[4] || tr[3]); fn(); g.restore(); };
-const DARK = [0, .85, 1], WHITE = [0, 0, 0], PINK = [0, 1, 0], YEL = [1, 0, 0], ORA = [1, .55, 0];
-
-// ---------- the haircut ----------
-const HAIR = [[655, 430, 92], [705, 320, 100], [800, 246, 112], [905, 268, 104], [985, 350, 96], [1010, 455, 84], [612, 530, 70], [850, 340, 90], [745, 400, 84]], CUTS = [[4, 52], [2, 76], [1, 98], [3, 118], [0, 138], [5, 154]];
-const cutAt = Object.fromEntries(CUTS);
-const fall = (i, f) => { const a = f - cutAt[i]; if (a < 0) return null; const t = a / 30, [x, y] = HAIR[i]; return { x: x + (x < 830 ? -210 : 40) * out(t * 1.4) + 34 * Math.sin(t * 2.6 + i) * cl(t), y: y - 30 * Math.sin(cl(t * 2.5) * Math.PI) + 60 * t + 250 * t * t * (t < 1.6 ? 1 : 0) + (t >= 1.6 ? 640 + 800 * (t - 1.6) : 0), r: HAIR[i][2] * .82, a: t }; };
-const beakTo = (f) => { const K = [[0, 1080, 300], ...CUTS.map(([i, t]) => [t, HAIR[i][0] + 62, HAIR[i][1] + 26]), [176, 1130, 330]]; let i = 0; while (i < K.length - 2 && f >= K[i + 1][0]) i++; const [a, x, y] = K[i], [b, u, v] = K[i + 1], k = io((f - a) / (b - a)); return [lerp(x, u, k), lerp(y, v, k) - 46 * Math.sin(k * Math.PI)]; };
-const open = (f) => { let o = .10; for (const [, t] of CUTS) { const d = f - t; if (d > -12 && d < 5) o = d < -4 ? lerp(.10, .5, io((d + 12) / 8)) : lerp(.5, 0, io((d + 4) / 5)); } return o; };
-function sky(cam) { const G = (st) => { const q = g.createLinearGradient(0, -cam, 0, 3240 - cam); st.forEach(([o, a]) => q.addColorStop(o, `rgba(0,0,0,${a})`)); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = q; g.fillRect(0, 0, X, Y); g.fillStyle = '#000'; };
-  if (ink === 'blue') G([[0, .55], [.18, .42], [.32, .12], [.4, 0], [.52, 0], [.62, .5], [.7, .92], [1, 1]]); if (ink === 'pink') G([[0, 0], [.2, .05], [.34, .34], [.5, .72], [.62, .6], [.72, .4], [1, .3]]); if (ink === 'yellow') G([[0, 0], [.26, 0], [.36, .4], [.46, .8], [.56, .25], [.62, 0], [1, 0]]); }
-function shop(f) {
-  // far clouds
-  for (const [x, y, s] of [[230, 190, 1], [1640, 300, 1.25], [1500, 1180, 1], [330, 1330, 1.3], [1180, 1560, .9]]) for (const [a, b, r] of [[0, 0, 60], [70, 12, 46], [-68, 14, 42], [18, -34, 44]]) put(blob(x + (a + 4 * Math.sin(f / 60)) * s, y + b * s, r * s, a), WHITE);
-  // floor
-  put(P('M330 930 L1590 930 L1700 1010 L220 1010 Z'), WHITE); for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) if ((i + j) % 2) { const a = 330 + i * 105, b = 275 + i * 114.2, c = 220 + i * 123.3, [u, v, w, z] = j ? [b, b + 114.2, c + 123.3, c] : [a, a + 105, b + 114.2, b]; put(P(`M${u} ${j ? 970 : 930} H${v} L${w} ${j ? 1010 : 970} H${z} Z`), DARK); } put(P('M220 1010 H1700 V1038 H220 Z'), [0, 1, .5]);
-  // pole
-  const pole = P('M430 430 H510 V820 H430 Z'); put(P('M462 820 H478 V930 H462 Z'), DARK); put(pole, WHITE); g.save(); g.clip(pole); for (let i = -2; i < 9; i++) { const y = 430 + i * 78 + (f * 1.6) % 156 - 78; put(P(`M420 ${y + 60} L520 ${y} V${y + 38} L420 ${y + 98} Z`), i % 2 ? PINK : [0, 0, 1]); } g.restore(); put(pole, DARK, 7); put(P('M414 408 H526 V436 H414 Z M414 814 H526 V842 H414 Z'), DARK); put(blob(470, 378, 34, 1, .01), ORA); put(blob(470, 378, 34, 1, .01), DARK, 6);
-  // chair
-  put(P('M800 800 H848 V900 H800 Z'), DARK); put(P('M700 930 C700 892 760 884 824 884 C888 884 948 892 948 930 Z'), DARK); put(P('M640 500 C640 440 1008 440 1008 500 L990 790 H658 Z'), [0, 1, .28]); put(P('M600 770 H1048 V818 C1048 832 1040 838 1026 838 H622 C608 838 600 832 600 818 Z'), DARK); 
-  // the client
-  const nod = 3 * Math.sin(f / 14), hum = Math.sin(f / 9) * 1.5; group([0, nod], () => {
-    for (let i = 0; i < HAIR.length; i++) { const [x, y, r] = HAIR[i], a = cutAt[i], q = a === undefined ? .8 - .28 * io(seg(f, 60, 160)) : f < a ? 1 : .46, k = a === undefined ? 0 : f < a ? 0 : .42 + .16 * Math.exp(-(f - a) / 5) * Math.sin(f - a); const px = lerp(x, 826, k), py = lerp(y, 470, k); put(blob(px, py + hum * (i % 2 ? 1 : -1), r * q, i + f / 50), WHITE); }
-    for (const [x, y, r] of [[838, 418, 104 - 30 * io(seg(f, 60, 160))], [826, 520, 138], [716, 566, 92], [938, 566, 92], [826, 596, 130]]) put(blob(x, y, r, x), WHITE);
-    over(blob(748, 566, 30, 2), [0, .42, 0]); over(blob(904, 566, 30, 2), [0, .42, 0]);
-    const peek = seg(f, 140, 150) * (1 - seg(f, 168, 172)); if (peek > .5) { put(blob(778, 520, 13, 0, 0), DARK); put(blob(874, 520, 13, 0, 0), DARK); } else { put(P('M756 518 Q778 538 800 518'), DARK, 8); put(P('M852 518 Q874 538 896 518'), DARK, 8); } put(P(`M800 566 Q826 ${590 + 3 * hum} 852 566`), DARK, 8);
-    put(P('M690 640 C760 664 892 664 962 640 C1030 690 1062 760 1072 838 C1000 862 960 838 910 858 C860 876 800 838 750 858 C690 876 640 838 580 846 C590 760 624 690 690 640 Z'), YEL); g.save(); g.clip(P('M690 640 C760 664 892 664 962 640 C1030 690 1062 760 1072 838 C1000 862 960 838 910 858 C860 876 800 838 750 858 C690 876 640 838 580 846 C590 760 624 690 690 640 Z')); for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) put(blob(600 + i * 60 + (j % 2) * 30, 676 + j * 52, 11, i, 0), [0, 1, 0]); g.restore(); put(P('M690 640 C760 664 892 664 962 640'), [0, 1, .4], 18);
-  });
-  hair(f, false);   // locks fall behind the barber, then in front of the floor
-  // the barber
-  const [bx, by] = beakTo(f), hx = bx + 104, hy = by - 34, br = 3 * Math.sin(f / 13); put(P(`M1370 ${700 + br} L1366 930 M1430 ${700 + br} L1450 800 L1420 930`), [0, 1, .35], 15); put(P('M1366 926 h-48 M1366 926 h30 M1420 926 h-48 M1420 926 h34'), [0, 1, .35], 13);
-  const neck = P(`M1330 ${600 + br} C1190 ${560 + br} 1290 ${hy + 150} ${hx + 46} ${hy + 10}`); put(P(`M1290 ${600 + br} C1300 ${500 + br} 1440 ${490 + br} 1520 ${560 + br} C1580 ${600 + br} 1600 ${650 + br} 1640 ${668 + br} C1560 ${740 + br} 1310 ${760 + br} 1290 ${600 + br} Z`), PINK); put(neck, PINK, 58); put(blob(hx + 22, hy, 50, 1, .02), PINK);
-  put(P(`M1380 ${590 + br} C1440 ${560 + br} 1540 ${590 + br} 1590 ${660 + br} C1520 ${700 + br} 1420 ${700 + br} 1380 ${590 + br} Z`), [0, 1, .3]); for (const i of [0, 1, 2]) put(P(`M${1430 + i * 44} ${640 + i * 8 + br} q26 26 58 22`), [0, 1, .9], 6);
-  const o = open(f); for (const s of [-1, 1]) group([hx - 14, hy + 12, Math.atan2(by + 6 - hy, bx - hx) + s * o], () => { put(P(s < 0 ? 'M-8 -20 C40 -30 108 -14 146 6 C104 10 50 12 -8 8 Z' : 'M-8 -4 C40 -8 104 0 146 8 C104 26 44 30 -8 18 Z'), s < 0 ? DARK : [0, .4, 1]); put(P(s < 0 ? 'M8 -10 C40 -16 70 -10 96 -4' : 'M10 10 C40 14 70 14 92 10'), WHITE, 5); });
-  put(blob(hx + 14, hy - 12, 13, 0, 0), YEL); put(blob(hx + 12, hy - 12, 6.5, 0, 0), DARK); put(P(`M${hx + 40} ${hy - 46} q18 -34 46 -30 M${hx + 50} ${hy - 38} q30 -20 52 -6`), PINK, 11);
+const DARK = [0, .85, 1], WHITE = [0, 0, 0], PINK = [0, 1, 0], YEL = [1, 0, 0];
+// ---------- two men, an hour before dark ----------
+const TAN = [.75, .42, 0], RUST = [.5, .95, .25], SKIN = [.62, .46, 0], SHADE = [.2, .55, .62], NIGHT = [0, .72, .95], DUST = [.55, .22, 0];
+const SUNX = 960, HOR = 372, FEET = 508, MS = .80, SY = 1.24, MEN = [{ x: 520, d: 1 }, { x: 1400, d: -1 }];
+// one figure, feet at (0, 0), facing right. o: arm 0 (hand by the holster) .. 1 (drawn and level), flat: one tone for everything (a shadow)
+function man(k, o) {
+  const fl = o.flat, C = (v) => fl || v, a = o.arm || 0, w = o.wind || 0, lin = (p, v, q) => { if (!fl) put(p, v, q); };
+  // boots and legs
+  const st = o.step || 0; for (const q of [0, 1]) group([0, -206, (q ? st : -st) * .42], () => { g.translate(0, 206); if (q) { put(P('M26 0 C24 -24 26 -44 28 -66 L58 -66 C58 -40 62 -22 80 -15 C90 -11 90 -4 88 0 Z'), C(DARK)); put(P('M-2 -206 H38 L64 -60 H22 L6 -176 Z'), C(k ? NIGHT : [.1, .5, .9])); } else { put(P('M-46 0 L-44 -14 C-34 -20 -30 -40 -30 -66 L-2 -66 C-4 -44 0 -22 -2 0 Z'), C(DARK)); lin(P('M-48 -20 h-16 M-66 -28 l10 16 M-68 -12 l14 -14'), DARK, 5); put(P('M-38 -60 L-26 -210 H22 L6 -176 L0 -60 Z'), C(k ? NIGHT : [.1, .5, .9])); } });
+  if (k) { // the long coat
+    put(P(`M-34 -330 C-58 -262 -56 -190 ${-92 - 26 * w} ${-58 - 10 * w} L-30 -74 L-12 -186 H20 L44 -78 L${84 - 14 * w} -66 C62 -170 60 -262 36 -330 Z`), C(DARK)); lin(P('M6 -318 C14 -260 12 -220 6 -190 M-26 -300 C-44 -230 -44 -170 -62 -92'), [0, .3, .55], 5); lin(P('M8 -326 L30 -300 L14 -252 L0 -300 Z'), WHITE);
+  } else { // the poncho
+    const p = P(`M-20 -336 C-62 -300 -86 -240 ${-104 - 14 * w} ${-178 - 6 * w} C-60 -196 -30 -176 0 -170 C34 -176 52 -196 ${82 - 10 * w} -188 C74 -250 56 -304 28 -336 Z`); put(p, C([.85, .55, .06])); if (!fl) { g.save(); g.clip(p); for (const [y, v, q] of [[-206, PINK, 13], [-228, DARK, 7], [-262, PINK, 9]]) over(P(`M-130 ${y + 26} C-60 ${y - 12} -10 ${y + 14} 0 ${y + 20} C40 ${y + 10} 60 ${y - 10} 110 ${y + 6}`), v, q); g.restore(); }
+  }
+  // gun belt
+  lin(P('M-30 -206 L42 -192'), [.7, .6, .2], 13); if (!fl && a < .12) { put(P('M34 -204 L56 -200 L50 -150 L34 -152 Z'), RUST); put(P('M40 -214 q18 -6 18 14 l-14 0 Z'), DARK); }
+  // the arm: shoulder, elbow, hand
+  const A = lerp(.98, -.02, a), sx = 16, sy = -306, ex = sx + 64 * Math.cos(lerp(1.78, .25, a)), ey = sy + 64 * Math.sin(lerp(1.78, .25, a)), hx = ex + 66 * Math.cos(A - (a > .5 ? .2 : .1) * a), hy = ey + 66 * Math.sin(A - .2 * a), arm = P(`M${sx} ${sy} L${ex} ${ey} L${hx} ${hy}`);
+  g.lineJoin = 'round'; put(arm, C(k ? DARK : [.1, .5, .9]), 27); if (!fl) over(arm, [0, .2, .3], 3); put(blob(hx, hy, 13, k, .06), C(SKIN));
+  if (a > .12) group([hx, hy, A * .9 * (1 - a) - .02], () => { put(P('M-4 8 L-10 34 L8 34 L12 6 Z'), C([.4, .9, .5])); put(P('M-6 -10 H70 V2 H26 L22 10 H-6 Z'), C(DARK)); });
+  // head and hat
+  put(P('M-14 -326 L-16 -352 C-22 -392 28 -392 28 -362 L36 -348 L28 -344 L27 -332 C20 -326 8 -328 6 -320 Z'), C(SKIN)); put(P('M-22 -334 C-4 -322 18 -322 34 -334 L22 -308 L2 -300 L-18 -312 Z'), C(k ? [0, .1, 0] : PINK)); if (!fl) { put(P(k ? 'M10 -346 L26 -350' : 'M8 -346 L24 -350'), DARK, 5); if (!k) over(P('M2 -340 C10 -346 26 -344 30 -340 L27 -332 C20 -326 8 -328 4 -322 Z'), [0, .2, .45]); }
+  const hat = o.tip || 0; group([4, -372, -.16 * hat], () => { put(P(k ? 'M-30 2 C-34 -50 -22 -66 -4 -52 C10 -68 34 -56 32 2 Z' : 'M-34 2 L-26 -34 C-10 -42 16 -42 28 -34 L36 2 Z'), C(k ? DARK : TAN)); lin(P('M-31 -4 H33'), k ? PINK : DARK, 9); put(P('M-70 -4 C-40 10 40 12 76 -8 C50 -14 -40 -14 -70 -4 Z'), C(k ? DARK : [.8, .55, .18])); });
 }
-function flake(x, y, r, i) { put(blob(x, y, r, i, .09), WHITE); }
-function hair(f, low) { for (const i of Object.keys(cutAt)) { const q = fall(+i, f); if (!q || (q.y > 900) !== low) continue; const b = io(seg(q.y, 900, 1700)); if (b < 1) for (const [a, c, r] of [[0, 0, 1], [.55, .1, .7], [-.55, .14, .66], [.1, -.4, .66]]) put(blob(q.x + a * q.r, q.y + c * q.r, q.r * r * .72 * (1 - b), i * 3 + f / 40), WHITE);
-    if (b > .02) for (let k = 0; k < 16; k++) { const n = +i * 16 + k, an = R[n] * TAU, d = (40 + 420 * R[n + 100]) * b; flake(q.x + Math.cos(an) * d + 16 * Math.sin(f / 16 + n), q.y + Math.sin(an) * d * .8, (9 + 17 * R[n + 200]) * Math.min(1, b * 2), n); } } }
-// ---------- the town ----------
-const HOUSES = [[-40, 330, 560, [0, .55, .45]], [250, 270, 700, [.9, .5, 0]], [500, 300, 470, [0, .95, .15]], [1320, 280, 520, [0, .7, .4]], [1570, 250, 740, [.95, .35, .1]], [1790, 260, 500, [0, .95, .3]]];
-function town(f) {
-  const s = io(seg(f, 214, 356)), G0 = 3110; put(P(`M0 ${2790} C300 2660 560 2700 820 2776 C1080 2850 1300 2690 1600 2700 C1760 2706 1860 2740 1920 2760 V3240 H0 Z`), [0, .55, .85]); put(P(`M0 ${2790 - 26 * s} C300 ${2660 - 26 * s} 560 ${2700 - 26 * s} 820 ${2776 - 26 * s} C1080 ${2850 - 26 * s} 1300 ${2690 - 26 * s} 1600 ${2700 - 26 * s} C1760 ${2706 - 26 * s} 1860 ${2740 - 26 * s} 1920 ${2760 - 26 * s} V2768 C1860 2748 1760 2716 1600 2712 C1300 2704 1080 2862 820 2790 C560 2716 300 2676 0 2802 Z`), WHITE);
-  HOUSES.forEach(([x, w, h, c], i) => { const t = G0 - h, p = w * .52; put(P(`M${x} ${t} H${x + w} V${G0 + 20} H${x} Z M${x} ${t} L${x + w / 2} ${t - p} L${x + w} ${t} Z`), c); if (i % 2) put(P(`M${x + w * .7} ${t - p * .3} V${t - p * .95} h34 V${t - p * .2} Z`), DARK);
-    put(P(`M${x - 26} ${t + 14} L${x + w / 2} ${t - p - 14} L${x + w + 26} ${t + 14}`), DARK, 24); if (s > 0) { const d = 34 * s; put(P(`M${x - 30} ${t - 2} L${x + w / 2} ${t - p - 28} L${x + w + 30} ${t - 2} L${x + w + 24} ${t - 6 - d} Q${x + w * .72} ${t - p * .5 - 32 - d} ${x + w / 2} ${t - p - 34 - d} Q${x + w * .28} ${t - p * .5 - 32 - d} ${x - 24} ${t - 6 - d} Z`), WHITE); if (i % 2) put(P(`M${x + w * .7 - 6} ${t - p * .95} h46 v${-26 * s} q-23 -12 -46 0 Z`), WHITE); }
-    for (let r = 0; r < Math.floor((h - 90) / 130); r++) for (let k = 0; k < 2; k++) { const u = x + w * (.2 + k * .38), v = t + 46 + r * 130, on = R[i * 12 + r * 2 + k] > .3; put(P(`M${u} ${v} h${w * .2} v72 h${-w * .2} Z`), on ? YEL : [0, .8, 1]); put(P(`M${u + w * .1} ${v} v72 M${u} ${v + 36} h${w * .2}`), DARK, 6); if (s > 0) put(P(`M${u - 6} ${v + 74} h${w * .2 + 12} v${-13 * s} q${-w * .1} -8 ${-w * .2 - 12} 0 Z`), WHITE); } });
-  // lamp
-  put(P(`M880 ${G0 + 10} V2640`), DARK, 18); put(P('M842 2640 H918 L902 2556 H858 Z'), YEL); put(P('M842 2640 H918 L902 2556 H858 Z'), DARK, 9); put(P('M838 2556 H922 L880 2516 Z'), DARK); if (s > 0) put(P(`M836 2550 L880 2508 L924 2550 Q880 ${2510 - 34 * s} 836 2550 Z`), WHITE);
-  // street and snow
-  put(P(`M0 ${G0} H1920 V3240 H0 Z`), DARK); put(P(`M0 ${G0 + 16 - 40 * s} Q420 ${G0 - 4 - 62 * s} 900 ${G0 + 10 - 40 * s} T1920 ${G0 + 14 - 44 * s} V${G0 + 40 + 100 * s} Q1200 ${G0 + 30 + 100 * s} 800 ${G0 + 44 + 96 * s} T0 ${G0 + 34 + 100 * s} Z`), WHITE);
-  // the child
-  const j = Math.abs(Math.sin(Math.max(0, f - 262) / 9)) * 26 * seg(f, 262, 274) * (1 - seg(f, 326, 334)), up = io(seg(f, 246, 262)), sw = Math.sin(f / 7) * .1; group([1130, G0 + 18 - 10 * s - j, 0, 1.12], () => {
-    put(P('M-30 -8 V-60 M30 -8 V-60'), [0, .2, 1], 26); put(P('M-52 6 h42 v-24 h-34 q-10 8 -8 24 Z M10 6 h42 q0 -18 -10 -24 h-32 Z'), YEL); put(P('M-52 6 h42 v-24 h-34 q-10 8 -8 24 Z M10 6 h42 q0 -18 -10 -24 h-32 Z'), DARK, 5);
-    for (const d of [-1, 1]) group([d * 46, -166, d * (.5 + (1.9 + sw * d) * up) * -1], () => { put(P('M0 0 V66'), [.7, 1, 0], 34); put(blob(0, 88, 19, d, .03), [0, .1, 1]); });
-    put(P('M-46 -196 C-20 -212 20 -212 46 -196 L74 -48 C30 -34 -30 -34 -74 -48 Z'), [.7, 1, 0]); put(P('M0 -190 V-44'), DARK, 5); for (const b of [-150, -110, -74]) put(blob(12, b, 6, 0, 0), YEL);
-    group([0, -200, -.26 * up], () => { put(blob(0, -52, 58, 2, .015), [.35, .28, 0]); put(P('M-60 -62 C-66 -140 66 -140 60 -62 C30 -84 -30 -84 -60 -62 Z'), [0, .1, 1]); put(blob(0, -130, 20, 1, .06), WHITE); put(P('M-62 -66 C-30 -92 30 -92 62 -66'), YEL, 17); put(blob(-22, -48, 6, 0, 0), DARK); put(blob(22, -48, 6, 0, 0), DARK); over(blob(-36, -28, 11, 0), [0, .7, 0]); over(blob(36, -28, 11, 0), [0, .7, 0]); up > .5 ? (put(blob(0, -22, 14, 0, 0), DARK), put(blob(0, -12, 9, 0, 0), PINK)) : put(P('M-12 -24 Q0 -14 12 -24'), DARK, 6); put(P('M-52 -2 C-20 14 20 14 52 -2 L46 22 C20 32 -20 32 -46 22 Z'), YEL); });
-  });
+const gunAt = (x, d, q) => [x + d * (16 + 64 * .97 + 66 * .98 + 70) * q[0], 0];
+// the light falls from behind them: a shadow starts at the boots and reaches for us
+const shadowOf = (m, k, o, tone, after) => group([m.x, FEET, 0, MS], () => { g.transform(m.d, 0, m.d * o.sk, -SY, 0, 0); if (o.fall) { g.rotate(-1.42 * o.fall); g.translate(-60 * o.fall, -10 * o.fall); } man(k, { ...o, flat: tone }); after && after(); });
+const EVT = { still: 176, draw: 196, fire: 212, look: 248, hat: 268, walk: 286 };
+function sun(f, cx, cy, r) { put(blob(cx, cy, r, 0, 0), YEL); for (let i = 0; i < 9; i++) { const y = cy + r * (.05 + i * .105), h = 3 + i * 3.6; g.save(); g.clip(blob(cx, cy, r, 0, 0)); put(P(`M${cx - r} ${y} H${cx + r} V${y + h} H${cx - r} Z`), [.95, .75, 0]); g.restore(); } }
+function skyG(st) { for (const [n, s] of Object.entries(st)) if (n === ink) { const q = g.createLinearGradient(0, 0, 0, HOR + 60); s.forEach(([o, a]) => q.addColorStop(o, `rgba(0,0,0,${a})`)); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = q; g.fillRect(-200, -400, 2400, HOR + 460); g.fillStyle = '#000'; } }
+function street(f, z) {
+  skyG({ blue: [[0, .62], [.35, .22], [.62, 0], [1, 0]], pink: [[0, .55], [.4, .82], [.8, .62], [1, .4]], yellow: [[0, 0], [.35, .12], [.7, .8], [1, 1]] }); sun(f, SUNX, 224, 216);
+  // mesas, then the town on both sides
+  g.save(); g.translate(0, HOR - 560);
+  put(P(`M-200 560 L-200 470 L120 470 L170 420 L330 420 L372 500 L560 512 L640 560 Z M1250 560 L1330 500 L1500 488 L1540 396 L1690 396 L1742 470 L2200 452 V560 Z`), [.25, .85, .42]);
+  put(P(`M-300 640 V150 H-40 V120 H190 V150 H214 V300 H244 V640 Z`), NIGHT); put(P('M-20 170 H176 V236 H-20 Z'), [.75, .35, 0]); put(P('M-6 204 h26 m10 0 h26 m10 0 h26 m10 0 h26 m10 0 h26'), DARK, 22); for (const x of [-20, 100]) { put(P(`M${x} 290 h64 v96 h-64 Z`), YEL); put(P(`M${x + 32} 290 v96 M${x} 338 h64`), DARK, 7); } put(P('M-60 440 H262 L282 474 H-60 Z'), RUST); for (const x of [30, 130, 240]) put(P(`M${x} 470 V642`), DARK, 13); put(P('M60 640 V500 H112 V640 Z'), [.9, .5, .1]);
+  put(P(`M2220 640 V236 H1990 V210 H1846 V320 H1700 V640 Z`), NIGHT); put(P('M1716 640 V360 L1770 306 L1826 360 V640 Z'), [.15, .75, .8]); for (const y of [404, 500]) { put(P(`M1868 ${y} h52 v66 h-52 Z`), YEL); put(P(`M1894 ${y} v66 M1868 ${y + 33} h52`), DARK, 7); } put(P('M1640 640 L1662 330 M1600 640 L1604 330 M1540 640 L1546 330 M1540 520 L1662 400 M1546 400 L1650 520'), DARK, 9); put(P('M1522 332 H1684 V226 H1522 Z'), [.35, .85, .5]); put(P('M1512 228 L1603 168 L1694 228 Z'), DARK); put(P('M1522 262 H1684 M1522 300 H1684'), DARK, 6);
+  g.restore();
+  // ground: bare, hot, ruled with dust
+  put(P(`M-300 ${HOR + 76} C300 ${HOR + 56} 1500 ${HOR + 52} 2300 ${HOR + 76} V1500 H-300 Z`), [.92, .34, 0]); for (let i = 0; i < 26; i++) { const y = HOR + 88 + i * i * 1.0, x = 2100 * R[i] - 100, l = 120 + 420 * R[i + 40]; over(P(`M${x} ${y} q${l / 2} ${-6 - i * .2} ${l} 0`), [0, .5, .12], 3 + i * .18); }
 }
-function snow(f, cam) { for (let k = 0; k < 150; k++) { const st = 196 + 60 * R[k + 300], a = f - st; if (a < 0) continue; const sp = 5 + 4 * R[k + 400], y = 1500 + ((a * sp + R[k + 500] * 1600 * seg(f, 230, 300)) % 1660), big = k % 7 === 0; if (y > 3080 && !big) continue; flake(R[k + 600] * 1980 - 30 + 26 * Math.sin(f / 22 + k), y, big ? 17 : 6 + 7 * R[k + 700], k); } }
+function weed(f) { const a = f - 70, x = 2100 - 15 * a, y = 640 - 40 * Math.abs(Math.sin(a / 11)); if (x < -200 || a < 0) return; group([x, y, -a / 7], () => { for (let i = 0; i < 9; i++) put(blob(9 * Math.cos(i * 2.4), 9 * Math.sin(i * 2.4), 44 - i * 3.6, i, .16), i % 2 ? [.7, .5, .3] : [.3, .6, .75], 4.5); }); }
+function burst(x, y, r, s) { const p = new Path2D(); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU + s, q = i % 2 ? r * .42 : r * (.8 + .4 * R[i + 60]); p[i ? 'lineTo' : 'moveTo'](x + q * Math.cos(a), y + q * Math.sin(a)); } p.closePath(); return p; }
+const tip = () => { const lx = 16 + 62 + 65 + 70, ly = -300; return [MEN[0].x + MS * (lx + SK * ly), FEET - MS * SY * ly]; }, SK = -.34;
+function wide(f) {
+  const D = EVT, k0 = f < 100, z = k0 ? lerp(1.30, 1.20, io(seg(f, 0, 72))) : lerp(1.0, 1.04, io(seg(f, 172, 260))), cy0 = k0 ? 356 : 540, sh = f >= D.fire && f < D.fire + 9 ? (D.fire + 9 - f) * 1.5 : 0, dr = io(seg(f, D.draw, D.draw + 9)), fallen = io(seg(f, D.fire + 4, D.fire + 22)) + .035 * Math.sin(cl((f - D.fire - 22) / 8) * Math.PI), w = Math.sin(f / 13), wk = Math.max(0, f - D.walk), look = io(seg(f, D.look, D.look + 10));
+  g.save(); g.translate(960 + sh * Math.sin(f * 2.4), 540 + sh * Math.cos(f * 3.1)); g.scale(z, z); g.translate(-960, -cy0); street(f, z);
+  // the shadows. They do not wait
+  const tone = [.25, .85, 1], hold = f >= D.fire ? 1 : dr, u = wk / 30, k = Math.min(1, u / 2.8);
+  shadowOf(MEN[0], 0, { arm: hold * (1 - io(seg(f, 300, 316))), sk: SK, wind: w * .5, tip: 1.7 * io(seg(f, 322, 332)) }, tone);
+  shadowOf(MEN[1], 1, { arm: 0, sk: SK * (1 - fallen), fall: fallen, wind: w * .5 }, tone);
+  // the men
+  const him = () => { const s = MS * lerp(1, .46, k), x = lerp(MEN[1].x, 1064, k), y = lerp(FEET, HOR + 84, k); group([x, y - 5 * Math.abs(Math.sin(f / 4.4)) * (wk > 0) * s, 0, s], () => { g.scale(-1, 1); man(1, { arm: 0, wind: wk ? .8 * Math.sin(f / 4.4) : w, step: wk ? Math.sin(f / 4.4) * Math.min(1, wk / 6) : 0, tip: io(seg(f, D.hat, D.hat + 8)) * 1.5 * (1 - io(seg(f, D.hat + 10, D.hat + 18))) + look * .8 * (1 - k) }); }); };
+  if (k > .3) him(); group([MEN[0].x, FEET, 0, MS], () => man(0, { arm: 0, wind: w })); if (k <= .3) him();
+  weed(f);
+  // the shot, down on the ground where the shadows are
+  const [gx, gy] = tip(); if (f >= D.fire && f < D.fire + 5) { const r = [130, 210, 170, 110, 60][f - D.fire]; put(burst(gx + 50, gy, r * 1.4, f), YEL); put(burst(gx + 50, gy, r, f + .3), WHITE); }
+  const a = f - D.fire; if (a > 4 && a < 70) for (let i = 0; i < 4; i++) { const b = a - 4 - i * 9; if (b < 0 || b > 40) continue; const q = b / 40; over(blob(gx + 30 + 18 * Math.sin(b / 9 + i * 1.3), gy + 26 + 96 * q, 10 + 26 * q, i, .12), [0, .16 * (1 - q), .30 * (1 - q)]); }
+  g.restore();
+}
+// close: what each of them is watching
+function eyes(k, y0, y1, f, s) {
+  const cy = (y0 + y1) / 2 + 26 + (k ? 74 : y1 < 1000 ? -30 : 0), sq = .22 + io(seg(f, k ? 118 : 92, k ? 126 : 102)) * .34, mv = (f - s) * (k ? -1.0 : 1.0); g.save(); const box = P(k ? `M0 ${y0 + 26} L1920 ${y0 - 26} V${y1} H0 Z` : `M0 ${y0} H1920 V${y1 - 26} L0 ${y1 + 26} Z`); put(box, k ? [.45, .52, .10] : [.85, .5, .0]); g.clip(box); g.translate(960 + mv, cy); g.scale(k ? -1.42 : 1.42, 1.42);
+  put(P('M-1100 -700 H1100 V-128 C500 -84 -500 -84 -1100 -128 Z'), k ? DARK : [.75, .62, .2]); put(P('M-1100 -128 C-500 -84 500 -84 1100 -128 V-60 C500 -34 -500 -34 -1100 -72 Z'), [.45, .72, .62]);
+  over(P('M-70 -90 C-34 0 -40 110 -96 210 L70 210 C40 110 34 0 60 -90 Z'), [0, .3, .10]); put(P('M-70 40 C-90 110 -108 150 -112 210 M52 60 C60 110 78 160 82 210'), [.2, .85, .5], 7);
+  for (const e of [-1, 1]) { const x = e * 262; put(P(`M${x - 168} ${-42 - 12 * e} C${x - 80} ${-78 - 10 * e} ${x + 70} ${-78 + 10 * e} ${x + 168} ${-36 + 26 * e * -1} C${x + 70} ${-40} ${x - 80} ${-40} ${x - 168} ${-42 - 12 * e} Z`), k ? [.2, .3, .75] : DARK);
+    const o = 1 - sq, eye = P(`M${x - 124} 12 C${x - 60} ${12 - 46 * o} ${x + 60} ${12 - 46 * o} ${x + 124} 10 C${x + 60} ${12 + 34 * o} ${x - 60} ${12 + 36 * o} ${x - 124} 12 Z`); put(eye, WHITE); g.save(); g.clip(eye); const gx = x + 12; put(blob(gx, 6, 40, 0, 0), k ? [0, .1, .85] : [.55, .75, .35]); put(blob(gx, 6, 40, 0, 0), DARK, 6); put(blob(gx, 6, 18, 0, 0), DARK); put(blob(gx + 13, -5, 8, 0, 0), WHITE); over(P(`M${x - 130} -36 H${x + 130} V${-10} H${x - 130} Z`), [.1, .4, .5]); g.restore();
+    put(P(`M${x - 132} 14 C${x - 60} ${10 - 48 * o} ${x + 60} ${10 - 48 * o} ${x + 132} 10`), DARK, 12); put(P(`M${x - 110} 22 C${x - 50} ${20 + 32 * o} ${x + 50} ${20 + 32 * o} ${x + 112} 18`), [.3, .95, .55], 5); for (let i = 0; i < 4; i++) put(P(`M${x + e * 146} ${4 + i * 13} q${e * 40} ${-6 + i * 9} ${e * (74 - i * 9)} ${-8 + i * 21}`), [.2, .85, .5], 5); put(P(`M${x - 96} ${64 + 8 * sq} q90 ${30} 190 0`), [.1, .75, .4], 5); }
+  if (k) put(P('M-400 -30 L-352 54 M-392 -2 l26 -12 M-380 22 l26 -12'), [0, .95, .3], 7);
+  const dp = f - s; if (!k) { const y = -70 + dp * 5.2; put(P(`M410 ${y - 26} C422 ${y - 4} 426 ${y + 6} 410 ${y + 10} C394 ${y + 6} 398 ${y - 4} 410 ${y - 26} Z`), [0, 0, .28]); put(blob(406, y + 1, 4, 0, 0), WHITE); }
+  g.restore(); put(P(k ? `M-20 ${y0 + 26} L1940 ${y0 - 26}` : `M-20 ${y1 + 26} L1940 ${y1 - 26}`), WHITE, 16);
+}
+function hand(f) {   // the hand that is waiting
+  skyG({ yellow: [[0, 1], [1, 1]], pink: [[0, .55], [1, .15]] }); put(P('M0 0 H1920 V1080 H0 Z'), [1, .46, 0]); sun(f, 1420, 330, 300); const m = (f - 134) * 1.1; g.save(); g.translate(-m, 0);
+  put(P('M420 -40 C380 300 360 700 300 1120 H1010 C1000 760 1010 380 960 -40 Z'), DARK); put(P('M520 -40 C500 300 480 700 440 1120'), [0, .3, .55], 9);
+  put(P('M300 420 C560 470 840 470 1060 420 L1066 520 C840 572 560 572 292 522 Z'), RUST); put(P('M300 440 C560 490 840 490 1060 440 M294 504 C560 554 840 554 1064 502'), [.9, .5, 0], 6); for (let i = 0; i < 8; i++) { put(P(`M${340 + i * 62} ${452 + 26 * Math.sin((i + 1) / 9 * 3.14)} v46`), YEL, 17); put(P(`M${340 + i * 62} ${452 + 26 * Math.sin((i + 1) / 9 * 3.14)} v46`), DARK, 3); }
+  put(P('M820 520 L1070 500 C1080 700 1060 880 1010 1000 C960 1030 900 1020 872 980 C840 820 826 660 820 520 Z'), [.62, .9, .25]); put(P('M846 556 L1046 540 C1052 700 1036 860 994 972'), [.9, .5, 0], 7);
+  put(P('M876 520 L884 440 C880 404 916 396 950 404 L1012 420 L1016 510 Z'), DARK); put(P('M900 446 C880 380 850 340 868 300 C900 270 960 290 966 330 C970 372 980 400 1006 430 Z'), [.42, .7, .45]); put(P('M900 330 C912 350 916 380 926 410 M930 322 C940 350 946 380 958 412'), DARK, 6); put(P('M1000 424 L1030 384 L1046 396 L1018 440 Z'), DARK);
+  const tw = [0, 1, 2, 3].map((i) => 15 * Math.sin((f + i * 5) / 3.4) * io(seg(f, 146, 152)) * (1 - io(seg(f, 164, 168)))); 
+  put(P('M1980 60 C1720 80 1500 120 1330 210 L1370 372 C1560 320 1760 300 1990 300 Z'), [.1, .5, .9]); put(P('M1330 200 L1290 222 L1330 392 L1376 378 Z'), WHITE); const SK = SKIN, LN = [.2, .85, .55];
+  put(P('M1300 226 C1210 220 1130 236 1084 286 C1060 330 1080 384 1130 404 C1210 424 1290 410 1334 388 Z'), SK);
+  [[1100, 290, -1.0, 150], [1108, 330, -1.32, 168], [1132, 366, -1.62, 164], [1178, 396, -1.92, 140]].reverse().forEach(([x, y, a, l], n) => { const i = 3 - n, b = -a + Math.PI / 2 * 0 + tw[i] * .012, x1 = x + l * .52 * Math.cos(Math.PI - b * .55), y1 = y + l * .52 * Math.sin(b * .55 + .25), x2 = x1 + l * .46 * Math.cos(Math.PI - b * .95), y2 = y1 + l * .46 * Math.sin(b * .95), p = P(`M${x + 20} ${y - 6} L${x1} ${y1} L${x2} ${y2 + tw[i] * .6}`); put(p, LN, 47); put(p, SK, 38); put(blob(x2 - 2, y2 + 6 + tw[i] * .6, 11, 0, .03), [.2, .2, 0]); });
+  { const p = P(`M1220 262 C1150 214 1090 210 ${1030} ${246 + tw[1] * .5}`); put(p, LN, 52); put(p, SK, 42); } put(P('M1240 236 C1200 250 1170 262 1150 282'), LN, 5);
+  g.restore();
+}
 const TH = {}; function screen(name) { const p = plate[name], sc = screenOf(name), im = p.g.getImageData(0, 0, X, Y), s = im.data, S = sc.S, c = INK[name].match(/\w\w/g).map((h) => parseInt(h, 16)); for (let y = 0; y < Y; y++) { const row = (y % S) * S; for (let x = 0; x < X; x++) { const i = (y * X + x) * 4, a = s[i + 3] / 255, on = cl((a - sc.th[row + x % S]) * 7 + .5) * (a > .012 ? 1 : 0); s[i] = c[0]; s[i + 1] = c[1]; s[i + 2] = c[2]; s[i + 3] = 246 * (.5 * on + .5 * (a > .012 ? a : 0));   /* half dots, half flat tone: ink soaked into soft paper, and a video that stays small */ } } const o = cv(X, Y); o.getContext('2d').putImageData(im, 0, 0); return o; }
 window.frameAt = (f) => {
-  const cam = 2160 * io(seg(f, 146, 236)); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.drawImage(sheet, 0, 0, X, X); cx.globalCompositeOperation = 'multiply';
-  INKS.forEach((n, i) => { ink = n; g = plate[n].g; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, X, Y); g.fillStyle = g.strokeStyle = '#000'; g.lineCap = g.lineJoin = 'round'; sky(cam); g.translate(0, -cam); if (cam < 1100) shop(f); if (cam > 700) town(f); if (cam > 200) snow(f, cam); hair(f, true); g.setTransform(1, 0, 0, 1, 0, 0);
+  cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.drawImage(sheet, 0, 0, X, X); cx.globalCompositeOperation = 'multiply';
+  INKS.forEach((n, i) => { ink = n; g = plate[n].g; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, X, Y); g.fillStyle = g.strokeStyle = '#000'; g.lineCap = g.lineJoin = 'round';
+    if (f >= 72 && f < 134) { const s = 108; if (f < s) { eyes(0, 0, Y, f, 72); } else { eyes(1, 0, Y, f, s); eyes(0, 0, Y / 2, f, 72); } } else if (f >= 134 && f < 172) hand(f); else { wide(f); }
     // the plates land one after another at the start
-    const a = i * 11, k = f < 40 ? out(seg(f, a, a + 9)) : 1; if (k <= 0) return; const [rx, ry] = REG[n]; cx.globalAlpha = cl(k * 1.6); cx.drawImage(screen(n), rx * 1.2 + (1 - k) * [70, -70, 60][i], ry * 1.2 + (1 - k) * [-40, 30, 50][i]); cx.globalAlpha = 1; });
+    const a = i * 9, k = f < 40 ? out(seg(f, a, a + 9)) : 1; if (k <= 0) return; const [rx, ry] = REG[n]; cx.globalAlpha = cl(k * 1.6); cx.drawImage(screen(n), rx * 1.2 + (1 - k) * [70, -70, 60][i], ry * 1.2 + (1 - k) * [-40, 30, 50][i]); cx.globalAlpha = 1; });
   // a paper edge, like an untrimmed print
   cx.globalCompositeOperation = 'source-over'; cx.save(); cx.beginPath(); cx.rect(0, 0, X, Y); cx.rect(38, 38, X - 76, Y - 76); cx.clip('evenodd'); cx.drawImage(sheet, 0, 0, X, X); cx.restore();
 };

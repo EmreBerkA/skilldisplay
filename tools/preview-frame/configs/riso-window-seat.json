@@ -1,21 +1,21 @@
 {
   "skill": "Riso Window Seat",
   "meta": "Claude skill · Motion",
-  "color": "#ff48b0",
-  "request": "A cloud gets a haircut. Down below, the town thinks it is snowing. Make it look like a riso print.",
+  "color": "#9079e6",
+  "request": "A gunfight at sundown, printed like a riso poster. The shadows draw first.",
   "process": {
-    "files": ["films/haircut/index.html", "film.html", "kit.js"],
+    "files": ["films/noon/index.html", "film.html", "kit.js"],
     "codeTitle": "film.html",
     "code": [
       "const INKS = ['yellow', 'pink', 'blue'];",
       "",
-      "// one shape owns its place on every plate",
-      "put(cape,    YEL);           put(flamingo, PINK);",
-      "put(floor,   [0, .85, 1]);   put(cloud,    WHITE);  // bare paper"
+      "// the shadows. They do not wait",
+      "shadowOf(MEN[0], 0, { arm: …, sk: SK, … }, tone);",
+      "shadowOf(MEN[1], 1, { arm: 0, fall: fallen, … }, tone);"
     ],
     "renderTitle": "Start a print",
-    "command": "$ node new-riso.mjs --kind film --duration 12.2 --out ../films/haircut/index.html",
-    "done": "Created blank film source. No inherited scenes, cues, score or ending."
+    "command": "$ node new-riso.mjs --kind film --duration 12.2 --out ../films/noon/index.html",
+    "done": "Add art in ART BEGIN. No inherited scenes, cues, score or ending."
   },
-  "timing": { "typeCps": 48, "hold": 1.6, "workFor": 2.2 }
+  "timing": { "typeCps": 44, "hold": 1.6, "workFor": 2.2 }
 }
