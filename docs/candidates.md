@@ -4606,3 +4606,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (b) list it with both switches set in our install text and a sentence about the token cost;
   - (c) ask the author to ask before installing and to fix the versions.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #208 Excalidraw CLI: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #162).
+- **Commit:** `aba27e9995f5821881914255b5fe9948be6c1e84` (swiftlysingh/excalidraw-cli, 2026-12-26, "Merge pull request #79 from swiftlysingh/gardening/single-source-formats-and-enums"); 322 stars (longlist, not re-checked). Pushed 3 days ago.
+- **Folder:** `skills/excalidraw-cli` is the Agent Skill: `SKILL.md` and four small example files. The work is done by the npm package `@swiftlysingh/excalidraw-cli` from the same repo. 101 files, 1.2 MB. No archives, symlinks or executables.
+- **Files read:** In full: `SKILL.md`, `package.json`, `dom-polyfill.ts`. In part: `image-factory.ts` (how pictures are loaded). Searched only (network, processes, files, environment, eval): the rest of `src`. Not looked at: the website, tests and GitHub workflows (not installed). Nothing from the repo was installed or run.
+- **Package compared with the repo:** npm 1.7.0, checksum correct, no install script of its own. I translated its source commit (`ba3fc65`, "Release v1.7.0") to JavaScript with our own TypeScript and compared: **all 24 files are the same;** the only additions are type and map files. The reviewed commit is newer (22 source files changed, mostly tidying), so the skill text can name a detail that 1.7.0 does not have yet.
+- **Runs automatically:** nothing. No hooks, MCP server or settings.
+- **Network:** none. Remote pictures are refused with a warning; fonts come from the package. No telemetry in the tool (only the author's website has statistics).
+- **Processes and files:** no other programs, no eval. It reads the file it is given and local pictures named in the drawing, and writes where it is told; an existing file of that name is replaced without a question. The default name is `flowchart.excalidraw`.
+- **Agent text:** clean and short, no promotion.
+- **License:** MIT.
+- **Our install command:** the compared package version with `--ignore-scripts`, plus the skill folder at the full commit number. Not tested, because that would install the package.
+- **Points of attention (minor):**
+  - **(1) `npx` without a version** is the skill's third choice, only when no installed program is found (`SKILL.md`, "Command"). Our command installs it first, so Claude uses the fixed version.
+  - **(2) Dependencies** are ranges, except the Excalidraw part, and were not reviewed.
+- **Compared with listed skills:** Obsidian Visual Skills (#199) lets Claude place every box by hand. Here a program does the layout, so arrows and boxes do not collide, and it can also make PNG and SVG. The other Excalidraw skill (#200) is waiting for Emre.
+- **Notes:** for a preview: a decision tree everybody knows and nobody has drawn (for example "Should I answer the phone?"), growing from four lines of text.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `conversion`; path `skills/excalidraw-cli`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `aba27e9995f5821881914255b5fe9948be6c1e84`; install pinned to that commit and to npm 1.7.0).

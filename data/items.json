@@ -1634,5 +1634,20 @@
     "installCommand": "git clone https://github.com/miqdadbadjuber/anti-slop.git ~/skills-src/anti-slop && git -C ~/skills-src/anti-slop checkout 52d3fb00f8a7b66d34e0fdafd381920914e59c41 && mkdir -p ~/.claude/skills && cd ~/skills-src/anti-slop/skills && cp -R antislop antislop-ui antislop-copywriting antislop-code antislop-human antislop-layoutmobile ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41"
+  },
+  {
+    "id": "excalidraw-cli",
+    "title": "Excalidraw CLI",
+    "repo": "swiftlysingh/excalidraw-cli",
+    "path": "skills/excalidraw-cli",
+    "description": "Turns a few lines of text into a tidy hand-drawn flowchart you can still edit, plus PNG and SVG pictures.",
+    "about": "You describe a process, a decision or how a system fits together. Claude writes it down in a few short lines, and a small program arranges the boxes and arrows so nothing overlaps. You get a drawing in the sketchy Excalidraw style that you can open and change on excalidraw.com, and if you like a picture file for a document. You can set the direction, colours, line styles and add your own local images. It also reads Graphviz files. Everything runs on your computer without internet once installed. No API key needed.",
+    "category": "design",
+    "tags": ["generation", "conversion"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs"],
+    "installCommand": "npm install -g --ignore-scripts @swiftlysingh/excalidraw-cli@1.7.0 && git clone https://github.com/swiftlysingh/excalidraw-cli.git ~/skills-src/excalidraw-cli && git -C ~/skills-src/excalidraw-cli checkout aba27e9995f5821881914255b5fe9948be6c1e84 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/excalidraw-cli/skills/excalidraw-cli ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "aba27e9995f5821881914255b5fe9948be6c1e84"
   }
 ]
