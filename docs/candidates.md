@@ -4434,3 +4434,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Draw.io Skill and Diagram Design make finished diagrams. This one makes drawings that stay editable inside the user's notes.
 - **Notes:** for a preview: one messy, funny page of notes (for example a family's plan for a wedding seating) that becomes a hand-drawn map, drawn stroke by stroke.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `conversion`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `f765f24f16ccdff03b3b42cd8333f51664f264aa`; install pinned to that commit).
+
+### #200 Excalidraw Skill: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #113).
+- **Concern in one line:** honest and well made, but every command runs the newest version of a package from npm, and its local drawing server accepts requests from any website open in the browser.
+- **Commit:** `62ced4fb2b59520284f2fd7dfca3c8697a0c62ed` (yctimlin/mcp_excalidraw, 2026-12-29 02:07 +08:00, "fix: give unbound arrows and lines points from their width and height (#163) (#167)"); 2.7k stars (longlist, not re-checked). Pushed within the last day.
+- **Folder:** `skills/excalidraw-skill` is the Agent Skill: `SKILL.md`, a cheat sheet and a test list. The work is done by the npm package `mcp-excalidraw-server` (2.2.0), built from the same repo. 96 files, 4.7 MB. No archives or symlinks.
+- **Files read:** In full: `package.json`, `core/spawn.ts`, `core/config.ts`, `core/share-url.ts`, `install-skill.ts`. In part: `SKILL.md` (first half), `server.ts` (start, web access, connections, list of addresses), `canvas-persistence.ts`. Searched only: the rest. Nothing was installed or run.
+- **Package compared with the repo:** in 2.2.0 the `src` folder differs from this commit in 5 files (the repo is newer) and the skill folder is identical. The built `dist` files were not compared line by line; the built server has the same open web access.
+- **License:** MIT.
+- **Agent text:** clean, no promotion or hidden steps.
+- **The concern (security):**
+  - **(1) Newest version on every use.** `SKILL.md:15`, `:146`, `:149`, `:229`, `:251` and `:252` tell Claude to run `npx -y mcp-excalidraw-server` without a version and without a question. A later, unreviewed release would run by itself.
+  - **(2) Any website can reach the drawing.** The server on `127.0.0.1:3000` answers every origin (`src/server.ts:63`, `cors()` without limits), checks no origin on its live connection (`:184`) and has no key. While it runs, another page in the same browser could read, change or delete the drawing, or put text into it that Claude reads later. Browsers that ask before a site may reach the local machine make this harder. Found by reading, not tested.
+  - **(3) It keeps running.** The server starts by itself in the background and stays on until `stop`.
+- **Points in its favour:** listens only on this computer; the share link is encrypted before the upload and made only on request; MCP file paths are kept inside the project folder; no telemetry found.
+- **Compared with listed skills:** Obsidian Visual Skills (#199) makes Excalidraw files without any program; Draw.io Skill is another editable option.
+- **Options for Emre:**
+  - (a) do not list it for now (recommended);
+  - (b) ask the author to limit web access to the canvas page itself and to name a fixed version in the skill, then review again;
+  - (c) list it with `npm i -g mcp-excalidraw-server@2.2.0` and a warning. The skill's text would still say `npx -y`, so this solves (1) only partly and (2) not at all.
+- **Verdict:** concern. Not listed; waiting for Emre.
