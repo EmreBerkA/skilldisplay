@@ -1,0 +1,47 @@
+// Eight icons for Delve, an invented dungeon crawler. Each entry has the skill's three parts: svg(u), target(hover), draw(p, E).
+// Appended to the skill's src/icons.js, which brings OL, LINE, ACC, DEEP, DEEPS, KR, CR and the geometry helpers.
+const cwc = (x, y, r) => `M${f(x - r)} ${f(y)}A${f(r)} ${f(r)} 0 1 1 ${f(x + r)} ${f(y)}A${f(r)} ${f(r)} 0 1 1 ${f(x - r)} ${f(y)}Z`;   // a circle that runs clockwise, to join with rectangles
+const settle = (o, a, k) => a * (1 - o) * Math.sin(k * Math.PI * o);
+const D_TOWER = rp([[4.4, 2], [9.4, 2], [9.4, 5], [13, 5], [13, 2], [18, 2], [18, 5], [21.6, 5], [21.6, 2], [26.6, 2], [26.6, 23], [4.4, 23]], [1, .8, .4, .4, .8, .8, .4, .4, .8, 1, KR, KR]);
+const D_ARCH = 'M9.6 23V14.6A5.9 5.9 0 0 1 21.4 14.6V23Z';
+const D_FLAME = (h, s) => `M9.8 7.6C9.6 5.6 10.8 4.6 11.4 ${f(2.6 - h * .5)}C12.6 ${f(3.4 - h * .3)} 13 4.4 13.2 5.2C14 ${f(3.6 - h * .5)} ${f(14.2 + s)} ${f(1.6 - h)} ${f(16.4 + s)} ${f(-.6 - h)}C${f(16.8 + s * .8)} ${f(2.4 - h * .6)} 21.2 4 21.2 7.8C21.2 10.8 18.6 12.6 15.5 12.6C12.4 12.6 10 10.6 9.8 7.6Z`;
+const D_KEY = cwc(9.2, 12.5, 5.6) + rr(13.4, 10.9, 13.6, 3.2, 1) + rr(19, 13, 2.6, 4.6, .7) + rr(23.6, 13, 2.8, 5.8, .7), D_HOLE = circ(9.2, 12.5, 2.4);
+const D_FLASK = cwc(15.5, 14.9, 8.3) + rr(12.3, 1.6, 6.4, 8.4, 1);
+const D_SKULL = 'M5 10.8C5 4.9 9.5 1.2 15.5 1.2S26 4.9 26 10.8C26 14.2 24.5 16.2 22 17.2V18.2Q22 19.6 20.6 19.6H10.4Q9 19.6 9 18.2V17.2C6.5 16.2 5 14.2 5 10.8Z';
+const D_STONE = rp([[4, 23], [6, 18], [10.6, 15.4], [20.4, 15.4], [25, 17.4], [27, 23]], [1.6, 1.4, 1.4, 1.4, 1.4, 1.6]);
+const D_BODY = rr(4, 12, 23, 11, KR), D_LID = 'M4 12V9.2Q4 3.4 9.8 3.4H21.2Q27 3.4 27 9.2V12Z';
+const teeth = (y, h, n, off) => { let d = ''; const w = 19.6 / n; for (let i = 0; i < n; i++) { const x = 5.7 + off + i * w; d += `M${f(x)} ${f(y)}L${f(x + w / 2)} ${f(y + h)}L${f(x + w)} ${f(y)}Z`; } return d; };
+ICONS.push(
+  { name: 'Gate', svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${D_TOWER}" fill="${u.loS}"/></g></g><path d="${D_TOWER}" ${OL}/><path d="${D_ARCH}" fill="#fff"/>
+      <clipPath id="${u.id('arch')}"><path d="${D_ARCH}"/></clipPath><g clip-path="url(#${u.id('arch')})"><g data-n="bars"><path d="M12.4 4V21.4M15.5 4V21.4M18.6 4V21.4M9 12.6H22M9 17.4H22" ${ACC} stroke-width="1.6"/></g></g>`,
+    target: (h) => ({ y: h ? -9.4 : 0 }), draw(p, E) { at(E.bars, { transform: `translate(0 ${f(p.y)})` }); } },
+  { name: 'Torch', svg: (u) => `<g filter="${u.sh}"><path data-n="fl" fill="${u.loS}"/></g><path data-n="flO" ${OL}/><path data-n="core" fill="#fff"/>
+      <path d="${rp([[12.7, 13], [18.3, 13], [17.2, 24.4], [13.8, 24.4]], [.6, .6, 1.4, 1.4])}" fill="${u.upS}"/><path d="${rp([[12.7, 13], [18.3, 13], [17.2, 24.4], [13.8, 24.4]], [.6, .6, 1.4, 1.4])}" ${OL}/>
+      <g filter="${u.hi}"><path d="${rr(9.6, 11.4, 11.8, 3.8, 1.5)}" fill="${u.upS}"/></g><path d="${rr(9.6, 11.4, 11.8, 3.8, 1.5)}" ${OL}/>`,
+    target: (h) => ({ o: h ? 1 : 0 }), draw(p, E) { const h = 2.2 * p.o + settle(p.o, 1.6, 2), s = settle(p.o, 3.2, 3), d = D_FLAME(h, s); at(E.fl, { d }); at(E.flO, { d }); at(E.core, { d: `M12.6 9.2C12.8 ${f(7 - h * .5)} ${f(15 + s * .5)} ${f(6.4 - h * .5)} ${f(15.8 + s * .6)} ${f(4.6 - h * .7)}C${f(16.8 + s * .4)} ${f(6.4 - h * .3)} 18.4 7.2 18.4 9.2C18.4 10.8 17.2 11.8 15.5 11.8C13.8 11.8 12.5 10.8 12.6 9.2Z` }); } },
+  { name: 'Map', svg: (u) => `<g filter="${u.sh}"><path data-n="all" fill="${u.loS}"/></g><path data-n="allO" ${OL}/><g filter="${u.hi}"><path data-n="a" fill="${u.upS}"/><path data-n="c" fill="${u.upS}"/></g>
+      <path data-n="way" ${DEEPS} class="ln" stroke-width="1.6" stroke-dasharray="2.4 2.4"/><path data-n="x" ${DEEPS} class="ln" stroke-width="2.2"/>`,
+    target: (h) => h ? { w: 7.7, k: 1.1, m: 1 } : { w: 5, k: 2.6, m: 0 },
+    draw(p, E) { const x = [0, 1, 2, 3].map((i) => 15.5 + (i - 1.5) * p.w), y = (i) => 3.6 + (i % 2 ? p.k : 0), H = 16.8, q = (i) => rp([[x[i], y(i)], [x[i + 1], y(i + 1)], [x[i + 1], y(i + 1) + H], [x[i], y(i) + H]], [i ? 0 : 1.4, i < 2 ? 0 : 1.4, i < 2 ? 0 : 1.4, i ? 0 : 1.4]);
+      const d = rp([[x[0], y(0)], [x[1], y(1)], [x[2], y(2)], [x[3], y(3)], [x[3], y(3) + H], [x[2], y(2) + H], [x[1], y(1) + H], [x[0], y(0) + H]], [1.4, .3, .3, 1.4, 1.4, .3, .3, 1.4]); at(E.all, { d }); at(E.allO, { d }); at(E.a, { d: q(0) }); at(E.c, { d: q(2) });
+      const cx = (x[2] + x[3]) / 2, r = 1.9 * p.m; at(E.x, { d: `M${f(cx - r)} ${f(9 - r)}L${f(cx + r)} ${f(9 + r)}M${f(cx + r)} ${f(9 - r)}L${f(cx - r)} ${f(9 + r)}`, opacity: f(Math.min(1, p.m * 3)) }); at(E.way, { d: `M${f(x[0] + 2.4)} ${f(17.2)}Q${f(x[1] + 1)} ${f(18.6)} ${f(x[1] + p.w * .5)} 14.6T${f(cx - 1.4)} 13`, opacity: f(p.m) }); } },
+  { name: 'Sword', svg: (u) => { const B = rp([[13.6, 6], [17.4, 6], [17.4, 17.4], [15.5, 19], [13.6, 17.4]], .3), G = rr(9.6, 5.2, 11.8, 3, 1.3), H = rr(14, .2, 3, 6, .8), O = cwc(15.5, -.4, 2); return `<g filter="${u.sh}"><g data-n="sw"><path d="${B}" fill="#fff"/><path d="${B}" ${OL}/><path d="M15.5 10V17" ${LINE} stroke-width="1.6"/><path d="${H}" fill="${u.loS}"/><path d="${H}" ${OL}/><path d="${O}" fill="${u.loS}"/><path d="${O}" ${OL}/><path d="${G}" fill="${u.loS}"/><path d="${G}" ${OL}/></g></g>
+      <g filter="${u.sh}"><g filter="${u.hi}"><path d="${D_STONE}" fill="${u.upS}"/></g></g><path d="${D_STONE}" ${OL}/><path d="M12.4 15.6H18.6" ${DEEPS} class="ln" stroke-width="1.6"/>`; },
+    target: (h) => ({ o: h ? 1 : 0 }), draw(p, E) { at(E.sw, { transform: `translate(0 ${f(-5.4 * p.o)}) rotate(${f(settle(p.o, 5, 3))} 15.5 14)` }); } },
+  { name: 'Key', svg: (u) => `<g filter="${u.sh}"><g data-n="k1"><path d="${D_KEY + D_HOLE}" fill="${u.loS}"/></g></g><g data-n="k2"><path d="${D_KEY + D_HOLE}" ${OL}/></g>`,
+    target: (h) => ({ o: h ? 1 : 0 }), draw(p, E) { const t = { transform: `rotate(${f(-45 + 90 * p.o + settle(p.o, 16, 2))} 15.5 12.5)` }; at(E.k1, t); at(E.k2, t); } },
+  { name: 'Potion', svg: (u) => `<g filter="${u.sh}"><path d="${D_FLASK}" fill="${u.loS}"/></g><g filter="${u.hi}"><path data-n="liq" fill="${u.upS}"/></g><circle data-n="b1" r="1.7" fill="#fff"/><circle data-n="b2" r="1.3" fill="#fff"/><circle data-n="b3" r="1.5" fill="#fff"/><path d="${D_FLASK}" ${OL}/>
+      <g data-n="ck"><path d="${rr(11.7, -1, 7.6, 3.4, 1.1)}" fill="${u.upS}"/><path d="${rr(11.7, -1, 7.6, 3.4, 1.1)}" ${OL}/></g>`,
+    target: (h) => ({ o: h ? 1 : 0 }), draw(p, E) { const c = 16.6 - 5.4 * p.o - Math.abs(settle(p.o, .8, 2)); at(E.liq, { d: frontPiece([15.5, 14.9, 8.3], [15.5, 14.9, 8.3], c, 1.2) }); at(E.b1, { cx: 12.4, cy: f(20.4 - 4.6 * p.o) }); at(E.b2, { cx: f(17 + settle(p.o, 1, 2)), cy: f(20.8 - 2.4 * p.o) }); at(E.b3, { cx: 18.6, cy: f(18.6 - 3.8 * p.o) }); at(E.ck, { transform: `translate(${f(1.4 * p.o)} ${f(-3.2 * p.o - Math.abs(settle(p.o, 1.6, 2)))}) rotate(${f(16 * p.o)} 15.5 1)` }); } },
+  { name: 'Skull', svg: (u) => `<g filter="${u.sh}"><g data-n="jaw"><path d="${rr(10, 15.4, 11, 7.8, 2.6)}" fill="${u.loS}"/><path d="${rr(10, 15.4, 11, 7.8, 2.6)}" ${OL}/><path d="M13.6 18V20.4M17.4 18V20.4" stroke="#fff" data-w="stroke" class="ln" stroke-width="1.6"/></g><g filter="${u.hi}"><path d="${D_SKULL}" fill="${u.upS}"/></g></g><path d="${D_SKULL}" ${OL}/>
+      <ellipse data-n="e1" cx="10.8" cy="10.6" ${DEEP}/><ellipse data-n="e2" cx="20.2" cy="10.6" ${DEEP}/><path d="M15.5 13L17 16H14Z" ${DEEP} stroke-linejoin="round"/>`,
+    target: (h) => ({ o: h ? 1 : 0 }), draw(p, E) { at(E.jaw, { transform: `translate(0 ${f(3.6 * p.o + settle(p.o, 2, 3))})` }); at(E.e1, { rx: f(2.7 + .5 * p.o), ry: f(2.7 + .7 * p.o) }); at(E.e2, { rx: f(2.7 + .5 * p.o), ry: f(2.7 + .7 * p.o) }); } },
+  { name: 'Loot', allow: { leaves: 'the lid flies up: it is a mimic', edgeGap: 'slit pupils' }, svg: (u) => `<g data-n="mouth"><path data-n="in" ${DEEP}/><path data-n="inO" ${OL}/><g data-n="eyes"><circle cx="10.4" cy="0" r="2.9" fill="#fff"/><circle cx="20.6" cy="0" r="2.9" fill="#fff"/><path data-n="p1" ${DEEP}/><path data-n="p2" ${DEEP}/></g></g>
+      <path data-n="t2" fill="#fff"/><g filter="${u.sh}"><g filter="${u.hi}"><path d="${D_BODY}" fill="${u.up(11)}"/></g></g><path d="${D_BODY}" ${OL}/><g data-n="tgg"><path data-n="tg" data-t="fill:#5393FF"/><path data-n="tgl" ${LINE} stroke-width="1.2"/></g>
+      <g data-n="lid"><path data-n="t1" fill="#fff"/><g filter="${u.hi}"><path d="${D_LID}" fill="${u.loS}"/></g><path d="${D_LID}" ${OL}/><path d="${rr(12.9, 9.4, 5.2, 5.2, 1.4)}" fill="#fff"/><path d="${rr(12.9, 9.4, 5.2, 5.2, 1.4)}" ${OL}/></g>`,
+    target: (h) => ({ o: h ? 1 : 0 }), draw(p, E) { const o = p.o, up = 13.4 * o; const d = `M4.8 ${f(13)}V${f(10 - up)}H26.2V${f(13)}Z`; at(E.in, { d }); at(E.inO, { d }); at(E.mouth, { opacity: o > .02 ? 1 : 0 });
+      at(E.lid, { transform: `translate(0 ${f(-up)}) rotate(${f(-6 * o + settle(o, 5, 2))} 15.5 8)` }); at(E.t1, { d: teeth(11.6, 4.4 * Math.min(1, o * 1.6), 6, 0) }); at(E.t2, { d: teeth(12.4, -3.8 * Math.min(1, o * 1.6), 5, 0) });
+      at(E.eyes, { transform: `translate(0 ${f(8 - 3.6 * o)})`, opacity: f(cl01((o - .55) / .3)) }); at(E.p1, { d: 'M10.9 -2.1L12.1 0L10.9 2.1L9.7 0Z' }); at(E.p2, { d: 'M20.1 -2.1L21.3 0L20.1 2.1L18.9 0Z' }); const L = 6.4 * cl01((o - .3) / .7); at(E.tgg, { opacity: o > .3 ? 1 : 0 });
+      at(E.tg, { d: `M12.6 ${f(11.2)}H18.4V${f(12 + L)}Q18.4 ${f(14.4 + L)} 15.5 ${f(14.4 + L)}Q12.6 ${f(14.4 + L)} 12.6 ${f(12 + L)}Z` }); at(E.tgl, { d: `M15.5 12V${f(12 + L * .8)}` }); } }
+);
+function cl01(x) { return Math.max(0, Math.min(1, x)); }

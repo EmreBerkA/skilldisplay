@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Delve</title><style>
+@font-face { font-family: GG; src: url(gg.woff2); }
+html, body { margin: 0; background: #0d0b0a; overflow: hidden; } #cam { position: absolute; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#wall { position: absolute; inset: -600px; background: repeating-linear-gradient(0deg, #0000 0 118px, #0007 118px 122px), repeating-linear-gradient(90deg, #0000 0 238px, #0004 238px 242px), #2a2522; }
+.slot { position: absolute; width: 330px; height: 330px; margin: -165px; background: #1c1816; box-shadow: inset 0 0 0 3px #4d4137, inset 0 0 0 9px #14110f, inset 0 0 60px 10px #000a, 0 2px 0 #5a4c40; } .slot i { position: absolute; width: 16px; height: 16px; background: #6d5a48; transform: rotate(45deg); }
+.ic { position: absolute; width: 236px; height: 221px; margin: -110px -118px; } .ic svg { width: 100%; height: 100%; overflow: visible; display: block; } .ln { stroke-linecap: round; stroke-linejoin: round; fill: none; } .ol { stroke-width: 2; fill: none; }
+.nm { position: absolute; width: 330px; margin-left: -165px; text-align: center; font: 500 50px/1 GG; color: #cfc0a8; letter-spacing: 1px; }
+#light, #dark { position: absolute; inset: -600px; pointer-events: none; } #dark { mix-blend-mode: multiply; } #light { mix-blend-mode: screen; }
+#cur { position: absolute; width: 64px; height: 84px; } #cur svg { display: block; overflow: visible; }
+</style></head><body><div id="cam"><div id="wall"></div><div id="g"></div><div id="light"></div><div id="dark"></div><svg id="bit" width="26" height="26" viewBox="0 0 10 10" style="position:absolute;overflow:visible;z-index:6"><path d="M1 1L9 4L4 9Z" fill="#fff" stroke="#1a1512" stroke-width="1.6" stroke-linejoin="round"/></svg><div id="cur"><svg width="64" height="84" viewBox="0 0 16 21"><path d="M1 1V16.2L4.7 12.8L7.2 18.8L10 17.6L7.5 11.8H12.6Z" fill="#fff" stroke="#1a1512" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+<script src="src/engine.js"></script><script src="src/icons.js"></script><script>
+// The eight icons in inventory slots. The skill's engine draws them; hovering is worked out from the time alone, with the engine's own curve.
+const NAMES = ['Gate', 'Torch', 'Map', 'Sword', 'Key', 'Potion', 'Skull', 'Loot'], COL = ['#6F87B5', '#F97316', '#C9946A', '#4A86C8', '#F59E0B', '#22C55E', '#8B95A7', '#C2571A'];
+const X = (i) => [360, 760, 1160, 1560, 1560, 1160, 760, 360][i], Y = (i) => (i < 4 ? 290 : 740), $ = (q) => document.querySelector(q), cl = (x) => Math.max(0, Math.min(1, x)), ss = (a, b, t) => { t = cl((t - a) / (b - a)); return t * t * t * (t * (6 * t - 15) + 10); }, mix = (a, b, k) => a + (b - a) * k;
+runtime.palette = { colors: COL };
+const insts = NAMES.map((n, i) => { const s = document.createElement('div'); s.className = 'slot'; s.style.cssText = `left:${X(i)}px;top:${Y(i)}px`; s.innerHTML = '<i style="left:-8px;top:-8px"></i><i style="right:-8px;top:-8px"></i><i style="left:-8px;bottom:-8px"></i><i style="right:-8px;bottom:-8px"></i>'; const h = document.createElement('div'); h.className = 'ic'; h.style.cssText = `left:${X(i)}px;top:${Y(i)}px;z-index:2`; const l = document.createElement('div'); l.className = 'nm'; l.style.cssText = `left:${X(i)}px;top:${Y(i) + 178}px`; l.textContent = n; $('#g').append(s, h, l); return mountIcon(ICONS.find((q) => q.name === n), i, h); });
+const ON = [.95, 1.8, 2.65, 3.5, 4.4, 5.25, 6.1], BITE = 8.75, OPEN = 7.75;
+const EV = NAMES.map((n, i) => i < 7 ? [[ON[i], 1], [ON[i] + .78, 0]] : [[OPEN, 1], [BITE, 0], [9.35, .16], [9.55, 0], [9.8, .16], [10.0, 0], [10.45, .3], [10.72, 0]]);
+const val = (ev, t) => { let v = 0, from = 0, t0 = -9, to = 0; for (const [a, b] of ev) { if (a > t) break; v = from + (to - from) * EASE((a - t0) / .46); from = v; to = b; t0 = a; } const d = to === 0 && ev.length > 2 ? .16 : .46; return from + (to - from) * EASE(Math.min(1, (t - t0) / d)); };
+const lerpT = (icon, o) => interp(icon.target(false, {}), icon.target(true, {}), o);
+const KEY = [[0, 1000, 1240], [.9, 420, 356], [1.75, 820, 356], [2.6, 1220, 356], [3.45, 1620, 356], [4.35, 1620, 806], [5.2, 1220, 806], [6.05, 820, 806], [7.7, 404, 812], [8.35, 384, 760], [BITE, 366, 716]];
+function cursor(t) { let i = 0; while (i < KEY.length - 2 && t >= KEY[i + 1][0]) i++; const [a, x, y] = KEY[i], [b, u, v] = KEY[i + 1], go = i === 7 ? cl((t - a - .55) / (b - a - .55)) : i === 0 ? cl((t - a) / (b - a)) : cl((t - a - .36) / (b - a - .36)), k = ss(0, 1, go); return [mix(x, u, k), mix(y, v, k) - 34 * Math.sin(k * Math.PI) * (i < 7)]; }
+window.frameAt = (t) => {
+  insts.forEach((q, i) => { const o = val(EV[i], t); q.cur = lerpT(q.icon, o); q.cur.c = rgb(COL[i]); q.cur.e = rgb(COL[i]); render(q); });
+  const [x, y] = cursor(t), gone = t >= BITE + .07, c = $('#cur'); c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.zIndex = 5; c.style.display = gone ? 'none' : 'block'; c.style.transform = t > OPEN ? `translateX(${3 * Math.sin(t * 70) * ss(OPEN + .25, OPEN + .5, t) * (1 - ss(BITE - .2, BITE, t))}px) scale(${1 - .25 * ss(BITE - .16, BITE + .05, t)})` : '';
+  const z = 1 + 1.35 * ss(6.7, 8.1, t) * (1 - ss(10.9, 11.95, t)), hit = t > BITE ? 9 * Math.exp(-(t - BITE) * 9) : 0, fx = mix(960, 440, (z - 1) / 1.35), fy = mix(540, 716, (z - 1) / 1.35); $('#cam').style.transform = `translate(${960 + hit * Math.sin(t * 90)}px, ${540 + hit * Math.cos(t * 77)}px) scale(${z}) translate(${-fx}px, ${-fy}px)`;
+  // the chest swallows: squash and stretch from its base
+  const w = t > BITE ? .16 * Math.exp(-(t - BITE) * 7) * Math.cos((t - BITE) * 30) : 0, h = insts[7].E.lid.ownerSVGElement; h.style.transformOrigin = '50% 88%'; h.style.transform = `scale(${1 + w}, ${1 - w})`;
+  // what is left of the cursor
+  const b = t - 10.5, e = $('#bit'); e.style.display = b > 0 ? 'block' : 'none'; if (b > 0) { const T1 = .52, k = Math.min(b, T1), b2 = cl((b - T1) / .22), sx = 366 + 190 * k + 18 * b2, sy = 716 - 520 * k + 1230 * k * k - 22 * Math.sin(b2 * Math.PI); e.style.left = sx + 'px'; e.style.top = sy + 'px'; e.style.transform = `rotate(${520 * k + 60 * b2}deg)`; }
+  // torchlight goes with the cursor; the torch itself makes it flare; when the cursor is gone the chest keeps a little
+  const fl = 1 + .03 * Math.sin(t * 11) * Math.sin(t * 4.3), tor = val(EV[1], t), lx = gone ? mix(x, 760, ss(10.9, 12, t)) : x, ly = gone ? mix(y, 500, ss(10.9, 12, t)) : y, r = (560 + 330 * tor + 260 * (1 - ss(.2, .9, t)) + (gone ? 420 * ss(10.9, 12, t) : 0)) * fl;
+  $('#dark').style.background = `radial-gradient(circle at ${lx + 600}px ${ly + 600}px, #fff 0, #f4e6d6 ${r * .35}px, #b39c88 ${r}px, #6b5c52 ${r * 2}px, #4a403a ${r * 3.2}px)`; $('#light').style.background = `radial-gradient(circle at ${lx + 600}px ${ly + 600}px, rgba(255,150,60,${.20 + .14 * tor}) 0, rgba(255,120,40,.07) ${r * .6}px, transparent ${r * 1.3}px)`;
+};
+window.ready = document.fonts.load('50px GG').then(() => { frameAt(0); return 1; });
+</script></body></html>

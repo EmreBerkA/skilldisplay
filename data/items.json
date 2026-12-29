@@ -1514,7 +1514,7 @@
     "requiresApiKey": false,
     "dependencies": ["nodejs"],
     "installCommand": "git clone https://github.com/Kubai087/kubai-icons.git ~/skills-src/kubai-icons && git -C ~/skills-src/kubai-icons checkout aab144421deda11fe035eeaaa28620b86e5b87af && mkdir -p ~/.claude/skills/kubai-icons && git -C ~/skills-src/kubai-icons archive HEAD SKILL.md PROMPT.md LICENSE index.html src scripts styles licenses | tar -x -C ~/.claude/skills/kubai-icons",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "aab144421deda11fe035eeaaa28620b86e5b87af"
   },
   {

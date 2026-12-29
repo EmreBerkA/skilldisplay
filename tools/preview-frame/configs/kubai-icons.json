@@ -1,0 +1,20 @@
+{
+  "skill": "Kubai Icons",
+  "meta": "Claude skill · Motion",
+  "color": "#9079e6",
+  "request": "Eight icons for Delve, our dungeon game. Point at one and it does its thing. Mind the chest.",
+  "process": {
+    "files": ["src/icons.js", "check-out/rest.png", "check-out/hover.png"],
+    "codeTitle": "One object, one move of its own",
+    "code": [
+      "{ name: 'Gate', …  // the bars go up",
+      "  target: (h) => ({ y: h ? -9.4 : 0 }), … },",
+      "{ name: 'Loot', allow: { leaves:",
+      "    'the lid flies up: it is a mimic', … }, … }"
+    ],
+    "renderTitle": "Measure every icon",
+    "command": "$ node scripts/check.mjs",
+    "done": "Allowed on purpose: Loot (leaves, edgeGap)"
+  },
+  "timing": { "typeCps": 46, "hold": 1.6, "workFor": 2.2 }
+}
