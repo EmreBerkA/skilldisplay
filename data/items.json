@@ -1768,5 +1768,20 @@
     "installCommand": "git clone https://github.com/zenstory-ai/video-recap-skills.git ~/skills-src/video-recap-skills && git -C ~/skills-src/video-recap-skills checkout d52e6f6d6498503f13ae60861ce51587e015f872 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/video-recap-skills/skills/video-recap ~/skills-src/video-recap-skills/skills/video-reference ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "d52e6f6d6498503f13ae60861ce51587e015f872"
+  },
+  {
+    "id": "craft",
+    "title": "Craft",
+    "repo": "diego3g/craft",
+    "path": "skills",
+    "description": "Leads a screen design from first questions to final critique, with every state drawn, not only the pretty one.",
+    "about": "You ask for a page and Claude first asks you: who is it for, how should it feel, what should it never look like? It writes the answers into a short design brief that every later screen follows. Then it lists the states most designs forget, such as empty, loading, error and very long names, offers three different directions when the way is open, draws with your own colours and parts, and criticises its work before you see it. It works with plain web pages or with Figma, Paper, Penpot and pen.dev. No API key needed.",
+    "category": "design",
+    "tags": ["ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/diego3g/craft.git ~/skills-src/craft && git -C ~/skills-src/craft checkout a61231f83f6c299663858a25369681643aa14a6e && mkdir -p ~/.claude/skills && cp -R ~/skills-src/craft/skills/* ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "a61231f83f6c299663858a25369681643aa14a6e"
   }
 ]

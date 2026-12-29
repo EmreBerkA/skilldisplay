@@ -4894,3 +4894,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Drama Skills write a new short drama; Cutaway and Clipify cut one talk. This one tells a long film in minutes, with narration, and checks the cut for flash frames.
 - **Notes:** for a preview: an old public-domain film told in 20 seconds. Only with footage from the allowed sources; the published preview stays silent, so captions carry it.
 - **Verdict:** pass. Added to `data/items.json` (video; tags `editing`, `captions`; path `skills`; dependencies Python, ffmpeg; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `d52e6f6d6498503f13ae60861ce51587e015f872`; install pinned to that commit).
+
+### #222 Craft: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #150).
+- **Commit:** `a61231f83f6c299663858a25369681643aa14a6e` (diego3g/craft, 2026-11-23, "0.8.0"); 554 stars (longlist, not re-checked). Pushed five weeks ago.
+- **Folder:** `skills/` holds eight Agent Skills, 56 Markdown files, 372 KB. The rest is a plugin with a start hook, tests and the author's plans. 101 files, 680 KB. No binaries, archives or symlinks.
+- **Files read:** In full: `craft`, `craft-setup`, `using-craft` and the HTML guide; most of `craft-sync`; `hooks.json`, `run-hook.cmd`, `session-start`, `plugin.json`, `package.json`. Searched only (links, commands, home folder, agent-directed text): the other four skills and the guides for Figma, Paper, Penpot and pen.dev. Nothing was run.
+- **Runs automatically:** in our install, nothing. The plugin's hook only prints its own `using-craft` text into each new session: no network, no file written.
+- **Install and packages:** none.
+- **Network, processes:** none of its own. It can take a picture of its page with the browser already on the computer.
+- **Files written:** `DESIGN.md` and, for a design system, `design-sync.json` in the user's project. Changes to code are shown as a list first and need a yes.
+- **Agent text:** clean and unusually respectful: it never decides an open question for the person, never invents a brand, and marks every guess. `using-craft` is pushy about using these skills first and preferring them over others with the same name. No promotion, no hidden Unicode.
+- **License:** MIT in the file (GitHub shows "other" because the notice names a second author: the hook comes from Superpowers, MIT).
+- **Our install command:** full commit number, and copies only the eight skill folders, without the hook.
+- **Points of attention (minor):**
+  - **(1) It asks a lot before it draws.** The first run is an interview, one question at a time. "Skip" shortens it.
+  - **(2) It wants to come first.** With other design skills installed, `using-craft` may win. Deleting that one folder makes it quieter; the rest still works.
+- **Compared with listed skills:** UI Craft (#203) and Interface Skills judge or polish. This one leads the work: brief, every state of a screen (empty, error, too long), three real alternatives, then its own critique.
+- **Notes:** for a preview: one screen of an invented night-train app and all the states nobody draws: no seat left, no signal, a very long name.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `a61231f83f6c299663858a25369681643aa14a6e`; install pinned to that commit).
