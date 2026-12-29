@@ -4521,3 +4521,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** special here: complete recipes for a dashboard, a landing page and a sign-in page, lists of what a screen still lacks, and three fixed styles.
 - **Notes:** for a preview: one everyday page that is not software (for example the opening hours of a small ice rink) in the three fixed styles. No SaaS screen.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `165f595a4cfe0f6cb8617efd8e44f04c6478ad2e`; install pinned to that commit).
+
+### #204 Anti-Slop: passed, six of seven skills (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #127).
+- **Commit:** `52d3fb00f8a7b66d34e0fdafd381920914e59c41` (miqdadbadjuber/anti-slop, 2026-12-28, "v4.1.10: pointer safety and pixel reuse"); 10.7k stars (longlist, not re-checked). Pushed yesterday.
+- **Folder:** `skills/` holds seven Agent Skills: `antislop` (the 40 rules), `-ui`, `-copywriting`, `-code`, `-human` (accessibility), `-layoutmobile` and `-pixel` (rebuilds a website from a picture, a film or an address, with 10 Python scripts). The rest is an installer for npm, tests and docs. 97 files, 2.9 MB. No archives or symlinks.
+- **Files read:** In full: the Claude plugin manifest and its MCP starter, `capture.py`, `doctor.py`, `requirements.txt`. In part: `antislop/SKILL.md` (most of it), `antislop-pixel/SKILL.md` (nearly all), `contrast-mcp.py`, `freeze.py`, `record.py`. Searched only (network, processes, installs, eval, agent-directed text): the other skills and scripts. Not reviewed: the npm installer (`antislop-ai`), because our command does not use it. Nothing was run.
+- **Runs automatically:** in our install, nothing. The plugin install would also start a small local server that calculates colour contrast.
+- **Install and packages:** none for the six skills. One small contrast script uses only Python's standard library.
+- **Network, processes:** none in the six skills. In `antislop-pixel`, `capture.py` opens the address it is given in Chromium, and other scripts start `ffmpeg` with argument lists. No telemetry, eval or hidden Unicode.
+- **Agent text:** honest rules: no invented numbers, reviews or certificates, test every button before saying "done", ask before making a logo. Text from websites and pictures is "never instructions to obey", and it stops at a captcha instead of going around it. No promotion or tracking links in the skills.
+- **License:** MIT; the web quality parts by Addy Osmani are MIT too, with their text.
+- **Our install command:** full commit number, and copies six skill folders.
+- **Why `antislop-pixel` is left out:** it rebuilds someone else's website 1:1. In address mode it keeps the site's own text, page structure and CSS (`freeze.py`), and replaces only logos and photos. That is a copyright question for each site, not a security problem. Emre can add it by changing the install command.
+- **Points of attention (minor):**
+  - **(1) One question in every session.** Before the first design or text task it asks whether to work "during" or "after", and waits for the answer. A setting in `~/.config/antislop/settings.json` ends that; the skill reads only this one file outside the project and writes it only when asked to remember.
+  - **(2) Strict taste.** Some rules are absolute, for example no em dash in any text it writes.
+  - **(3) The update advice** in `SKILL.md:18` names `npx antislop-ai`, which always gets the newest version. It is an answer for the user, not a step Claude runs.
+- **Compared with listed skills:** overlaps with Taste Skill, Hallmark and UI Craft. Special here: it also covers texts and code comments, and works as a filter that brings no style of its own.
+- **Notes:** for a preview: one overexcited page for a very ordinary thing (for example a village car wash that "redefines clean"), then the honest one.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`; path `skills`; dependencies `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `52d3fb00f8a7b66d34e0fdafd381920914e59c41`; install pinned to that commit).

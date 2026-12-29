@@ -1619,5 +1619,20 @@
     "installCommand": "git clone https://github.com/educlopez/ui-craft.git ~/skills-src/ui-craft && git -C ~/skills-src/ui-craft checkout 165f595a4cfe0f6cb8617efd8e44f04c6478ad2e && mkdir -p ~/.claude/skills && cp -R ~/skills-src/ui-craft/skills/* ~/.claude/skills/",
     "previewStatus": "none",
     "reviewedCommit": "165f595a4cfe0f6cb8617efd8e44f04c6478ad2e"
+  },
+  {
+    "id": "anti-slop",
+    "title": "Anti-Slop",
+    "repo": "miqdadbadjuber/anti-slop",
+    "path": "skills",
+    "description": "A filter against the typical AI look: no made-up numbers, dead buttons, empty phrases or template pages.",
+    "about": "You ask for a page, a text or an app, and these rules keep out what makes it look machine-made: purple gradients, identical cards, invented customer quotes, buttons that do nothing. It brings no style of its own and asks for your direction first. You can use it while Claude builds, or afterwards as a check: you get a numbered list of findings and choose which ones to fix. Extra parts cover wording, code comments, phones and accessibility. It asks once per session which way you want to work. We leave out its seventh skill, which copies existing websites. No API key needed.",
+    "category": "design",
+    "tags": ["ui", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["python"],
+    "installCommand": "git clone https://github.com/miqdadbadjuber/anti-slop.git ~/skills-src/anti-slop && git -C ~/skills-src/anti-slop checkout 52d3fb00f8a7b66d34e0fdafd381920914e59c41 && mkdir -p ~/.claude/skills && cd ~/skills-src/anti-slop/skills && cp -R antislop antislop-ui antislop-copywriting antislop-code antislop-human antislop-layoutmobile ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41"
   }
 ]
