@@ -4709,3 +4709,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Three.js Game Skills and melonJS Skills (#211) go deep into one engine. This one is the wide map: many engines, plus game design and publishing.
 - **Notes:** for a preview: `game-loop` with a short, odd idea in a single HTML file, first playable version against the last one. No outside pictures needed.
 - **Verdict:** pass. Added to `data/items.json` (3d; tags `generation`, `animation`, `web`; no path, because the router lies outside `skills/`; dependencies `python`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1`; install pinned to that commit).
+
+### #213 OfficeCLI: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #93).
+- **Concern in one line:** a capable tool for Word, Excel and PowerPoint, but it installs with `curl | bash`, then replaces itself every day with the newest version and rewrites its own skills in the agent's folder.
+- **Commit:** `0a437dd50df5e4dd31fed61e217f1cb006cc1e38` (iofficeai/officecli, 2026-12-26, "chore(release): bump version to 1.0.167"); 33.8k stars (longlist, not re-checked). Pushed 3 days ago.
+- **Folder:** a main `SKILL.md` and 11 more Agent Skills, among them animated PowerPoint slides with 3D models. They all need the program `officecli`, written in C#; the finished program is not in the repo but in its releases. 1,220 files, 94 MB, mostly examples. No symlinks.
+- **Files read:** In full: `install.sh`. In part: `SKILL.md`, `UpdateChecker.cs` (first 140 lines). Searched only (network, updates, installs): the other skills and the source. The finished program was not downloaded or compared. Nothing was run.
+- **License:** Apache-2.0.
+- **The concern (security):**
+  - **(1) `curl | bash` in every skill.** `SKILL.md:16` and ten more skills tell Claude to run `curl -fsSL https://d.officecli.ai/install.sh | bash` when the program is missing. The script comes from the author's own server, not from GitHub, and loads the newest version.
+  - **(2) The check does not protect.** The program and its checksum list come from the same server, and if the list is missing, `install.sh` says "skipping verification" and installs anyway.
+  - **(3) It updates itself.** `src/officecli/Core/UpdateChecker.cs` looks for a new version once a day in the background and puts it in place of the old one, switched on by default. The version we review would be gone the next day. Off with `OFFICECLI_SKIP_UPDATE=1`.
+  - **(4) It rewrites instructions for the agent.** After each new version, `SkillInstaller.RefreshInstalled()` copies new skill texts into the installed agent folders. The installer already does this for ten agents, Claude Code among them, and also adds a line to `~/.zshrc` or `~/.bashrc`. `officecli load_skill` prints further rules that Claude must follow.
+  - **(5) Version numbers to the author.** The daily check sends the running version to the author's server; a comment in the source says this is meant to show how versions are spread.
+- **Points in its favour:** open source, a protection against requests to internal addresses (`SsrfGuard.cs`), and honest comments about all of this in the code.
+- **Compared with listed skills:** none makes real Office files. Slides Maker (#207, waiting for Emre) does it with Python and is easier to check.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) ask the author for an install with a fixed version and checksum and for updates that are off by default.
+- **Verdict:** concern. Not listed; waiting for Emre.
