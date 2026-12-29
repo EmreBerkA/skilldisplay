@@ -4791,3 +4791,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (a) do not list it (recommended);
   - (b) tell the author privately about (1) first, since it affects people who already use it, and review again after a fix. This job contacted nobody.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #217 Vibe Knowledge Film: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #27).
+- **Concern in one line:** clean code and an excellent way of explaining things, but the repo contains texts and picture designs from other people's films, and its README says so.
+- **Commit:** `f3e65d397fb7b2d43af7cf809f9befb1b4148f10` (HeyChengC/vibe-knowledge-film, 2026-12-02, "docs: remove header banner from README"); 1.8k stars (longlist, not re-checked). Pushed this month.
+- **Folder:** the repo root is the Agent Skill (Chinese): `SKILL.md`, 7 reference files, a small drawing and film engine, five example projects. 48 files, 47 MB, almost all two example films as GIF. No archives, symlinks or executables.
+- **Files read:** In full: `render.py`, `get_fonts.py`, `new_film.py`, `index.html`, `requirements.txt`. In part: `SKILL.md`, `audio.py`, the README, `references/analysis.md`. Searched only: the drawing scripts, the other references, the examples. Nothing was run.
+- **License:** MIT, but see the concern.
+- **Red flags (security):** none. No hooks, telemetry, eval or hidden Unicode; programs get argument lists. The fonts come from Google's GitHub folder, from the moving `main` branch and without a checksum; they are data, not programs. `pip install` for four well-known packages without fixed versions. The preview server listens only on this computer.
+- **API key:** none.
+- **The concern (whose work is it):**
+  - **(1) Material of other film makers.** The skill rebuilds the style of four short films that were popular on Douyin (#vibe知识大赏). `README.md:122` and `examples/README.md:39` say that the texts, titles and picture design in `examples/stim_B` and `examples/info_C`, and the filled-in briefs in `references/analysis.md` and `references/prompts.md`, come from those films, belong to their makers and are for study only. The MIT licence of the repo cannot cover them. No permission is mentioned.
+  - **(2) They guide the result.** `SKILL.md` tells Claude to read a line-by-line breakdown of these films first and to use them as the measure. It also forbids copying scenes, which is good, but the aim is a film that looks like that series.
+- **Compared with listed skills:** Animated explanations are covered by Algorithmic Art, HyperFrames and Anidoodle. Special here: the rule that every spoken thing must be recognisable on the screen ("a line of dots is not a protein").
+- **Options for Emre:**
+  - (a) do not list it (recommended, under the licence rule in `CLAUDE.md`);
+  - (b) list it with an install command that leaves out the two copied examples; the breakdowns in the references would still be there.
+- **Verdict:** concern. Not listed; waiting for Emre.
