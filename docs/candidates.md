@@ -5227,7 +5227,7 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Files read:** In full: both `SKILL.md`, `.mcp.json`, `plugin.json`, `package.json`, the MCP server `server.mjs`, `frames.sh`. In part: `capture.ts`, the guides for video and matching. Searched only: the library, the examples, `clip.ts`, the other guides. Nothing was run.
 - **Runs automatically:** in our install, nothing. The plugin starts a tiny MCP server that can only list and read the skill's own files.
 - **Install and packages:** the drawings need none. To see and check them: Vite and TypeScript, with a lock file. To film them: the browser already on the computer and ffmpeg.
-- **Network:** none, except the tool's own connection to the browser on the same computer. No telemetry, no eval, no hidden Unicode.
+- **Network:** none in the programs, except the tool's own connection to the browser on the same computer. One guide (`references/matching.md:8`) shows the public address from which a clip in an X post can be fetched when the user wants to match it. No telemetry, no hidden Unicode.
 - **Files written:** the user's project and the pictures of a recording.
 - **Agent text:** short and strict in the right way: show one good figure before building twenty, measure a walk instead of guessing it, and if the wish is "like this but new", invent new characters. No promotion.
 - **License:** MIT.
