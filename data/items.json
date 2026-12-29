@@ -1558,7 +1558,7 @@
     "requiresApiKey": false,
     "dependencies": ["python", "ffmpeg"],
     "installCommand": "git clone https://github.com/oil-oil/beautify-github-readme.git ~/skills-src/beautify-github-readme && git -C ~/skills-src/beautify-github-readme checkout dbd18b6070ccbed50cd4d9d31fc051f6b4641a65 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/beautify-github-readme/skills/beautify-github-readme ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "dbd18b6070ccbed50cd4d9d31fc051f6b4641a65"
   }
 ]

@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>mayday: the page</title>
+<style>
+@font-face{font-family:Plain;src:url(plain.ttf)}@font-face{font-family:PlainB;src:url(plainb.ttf)}@font-face{font-family:Mono;src:url(mono.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#cfcbc2}
+#w{position:absolute;left:0;top:0;transform-origin:0 0}
+.sheet{position:absolute;top:0;width:1320px;background:#fff;border-radius:6px;box-shadow:0 2px 4px #0002,0 26px 60px -20px #2a241a55;padding:60px;font:27px/1.55 Plain;color:#23272b;overflow:hidden}
+#new{left:0;height:1706px}#old{left:-1420px;height:1150px}
+.plain h1{font:400 58px/1.2 PlainB;padding-bottom:16px}.plain hr,#rule{height:2px;border:0;background:#c9cdd1}.plain h2{font:400 38px/1.3 PlainB;margin:38px 0 12px;padding-bottom:9px;border-bottom:2px solid #d9dcdf}.plain p{margin:22px 0}.plain li{margin:3px 0}
+pre{font:25px/1.5 Mono;background:#eef0f2;border-radius:8px;padding:24px 28px;margin:20px 0}
+#plain,#nu{position:absolute;left:60px;top:60px;width:1200px}#nu>*{position:absolute;left:0;width:1200px}svg{display:block}
+.lab{position:absolute;top:-74px;font:400 40px/1 PlainB;color:#3b372f}
+</style><body><div id="w"><div class="sheet plain" id="old"></div><div class="lab" id="lo" style="left:-1420px">Before</div><div class="sheet" id="new"><div class="plain" id="plain"></div><div id="nu"></div></div><div class="lab" id="ln" style="left:0">After</div></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.min(1,Math.max(0,x)),sm=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*x*(x*(6*x-15)+10)},out=(a,b,t)=>1-Math.pow(1-cl((t-a)/(b-a)),4),mix=(a,b,k)=>a+(b-a)*k,back=(a,b,t)=>{const x=cl((t-a)/(b-a))-1;return x<=-1?0:1+2.1*x*x*x+1.1*x*x};
+const TOP='<h1>mayday</h1>',REST='<p>A Python script that records function calls while your program runs. If the program crashes, the last 30 seconds are written to a text file. If it does not crash, nothing is written.</p><h2>Usage</h2><p>Copy <code>mayday.py</code> next to your program and run:</p><pre>python mayday.py your_program.py</pre><h2>What is recorded</h2><ul><li>function names</li><li>the values passed in</li><li>the time of each call</li><li>the error at the end</li></ul><h2>License</h2><p>MIT</p>';
+const RY=86;                                                      // where the plain title's rule sits
+async function start(){
+  const get=async n=>(await (await fetch('assets/'+n+'.svg')).text()).replace(/id="r"/,`id="r${n}"`).replace('url(#r)',`url(#r${n})`);
+  $('old').innerHTML=TOP+'<hr>'+REST;$('plain').innerHTML=`<div id="pt" style="position:relative;z-index:0">${TOP}</div><div id="pr" style="position:absolute;top:${RY}px;left:0;width:1200px">${REST}</div>`;
+  $('nu').innerHTML=`<div id="hero" style="top:0">${await get('hero')}</div><p id="p1" style="top:626px"><b style="font-family:PlainB;font-weight:400">mayday</b> listens while your Python program runs. No crash, no file. After a crash, open <code style="font-family:Mono;font-size:25px">mayday.txt</code>.</p><div id="tp" style="top:712px">${await get('tape')}</div><div id="rn" style="top:1212px">${await get('run')}</div><p id="p2" style="top:1368px">Copy <code style="font-family:Mono;font-size:25px">mayday.py</code> next to your program, then run:</p><pre id="p3" style="top:1412px">python mayday.py your_program.py</pre><p id="p4" style="top:1540px;color:#6a7076">MIT license</p><div id="rule" style="top:${RY}px;height:3px"></div>`;
+  await document.fonts.ready;const tr=document.querySelector('#hero #trace');window.L=tr.getTotalLength();window.ready=true;seek(0)
+}
+function seek(t){
+  // the rule under the title comes alive, opens into night above and falls to where the tape begins
+  const h=document.querySelector('#hero'),q=s=>h.querySelector(s),live=out(1.9,2.3,t),up=sm(2.45,3.25,t),dn=sm(2.45,3.35,t),yT=mix(RY,0,up),yB=mix(RY,430,dn),tp=sm(3.2,3.75,t),bot=mix(yB,600,tp);
+  h.style.clipPath=`inset(${yT}px 0 ${600-bot}px 0)`;h.style.visibility=up>0?'visible':'hidden';
+  const r=$('rule'),jit=(t>1.9&&t<2.5)?Math.sin(t*95)*5*(1-cl((t-2.25)/.25))*cl((t-1.9)/.1):0;r.style.top=(yB-1+jit)+'px';r.style.height=mix(2,6,live)*(1-tp)+'px';r.style.background=live>0?`rgb(${mix(201,255,live)},${mix(205,91,live)},${mix(209,28,live)})`:'#c9cdd1';r.style.opacity=1-tp;
+  const pr=$('pr');pr.style.transform=`translateY(${(yB-RY)*1.02+tp*170}px)`;pr.style.opacity=1-sm(2.9,3.5,t);$('pt').style.opacity=t>3.4?0:1;
+  q('#ttl').setAttribute('transform',`translate(0 ${mix(150,0,out(2.75,3.6,t))})`);q('#ttl').setAttribute('opacity',cl((t-2.75)/.12));
+  const b=back(3.45,4.35,t);q('#rec').setAttribute('transform',`translate(0 ${mix(330,0,b)})`);q('#rec').setAttribute('opacity',t>3.45?1:0);
+  const s=out(3.75,4.4,t);q('#sub').setAttribute('transform',`translate(${mix(-40,0,s)} 0)`);q('#sub').setAttribute('opacity',s);
+  const k=mix(0,1,sm(3.7,5.1,t)),tr=q('#trace');tr.setAttribute('stroke-dasharray',L+' '+L);tr.setAttribute('stroke-dashoffset',L*(1-k));const e=back(5.08,5.4,t);q('#end').setAttribute('transform',`translate(1082 535) scale(${Math.max(.001,e)}) translate(-1082 -535)`);
+  for(const [i,a,b0] of [['p1',3.7,4.3],['tp',4.2,4.8],['rn',4.4,5],['p2',4.4,5],['p3',4.4,5],['p4',4.4,5]]){const z=out(a,b0,t);$(i).style.opacity=z;$(i).style.transform=`translateY(${mix(60,0,z)}px)`}
+  document.querySelectorAll('#tp .row').forEach((g,i)=>{const z=cl((t-(6.75+i*.24+(i==5?.35:0)))/.14);g.setAttribute('opacity',z);g.setAttribute('transform',`translate(0 ${mix(10,0,z)})`)});
+  // camera: reading distance, down the page, then far enough to see both
+  const s1=sm(5.95,6.85,t),s2=sm(8.75,9.45,t),s3=sm(10.05,11.05,t);let z=mix(1.36,1.30,sm(2.4,3.6,t)),cx=660,cy=mix(60+318,60+352,sm(2.4,3.6,t));cy=mix(cy,60+946,s1);cy=mix(cy,60+1296,s2);z=mix(z,1.36,s2);const Z=.548;z=z*Math.pow(Z/z,s3);cx=mix(cx,-50,s3);cy=mix(cy,822,s3);z*=1+.004*Math.sin(t*.7);
+  $('w').style.transform=`translate(${960-cx*z}px,${540-cy*z}px) scale(${z})`;$('lo').style.opacity=$('ln').style.opacity=sm(10.6,11.1,t);$('old').style.opacity=t>10?1:0;
+}
+start()
+</script>

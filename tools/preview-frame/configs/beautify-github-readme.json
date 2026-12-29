@@ -1,0 +1,28 @@
+{
+  "skill": "Beautify README",
+  "meta": "Claude skill · Design",
+  "color": "#d0659c",
+  "request": "This is mayday, a flight recorder for Python programs. Its page is dull. Redesign the whole page.",
+  "process": {
+    "files": [
+      "README.md",
+      "assets/readme/hero.svg",
+      "assets/readme/tape.svg",
+      "assets/readme/run.svg"
+    ],
+    "codeTitle": "README.md",
+    "code": [
+      "<img src=\"assets/readme/hero.svg\" width=\"100%\" alt=\"mayday. Your program…\">",
+      "**mayday** listens while your Python program runs. No crash, no file. …",
+      "<img src=\"assets/readme/tape.svg\" width=\"100%\" alt=\"What is on the tape…\">"
+    ],
+    "renderTitle": "Check the page",
+    "command": "$ python3 scripts/audit_readme.py mayday/README.md",
+    "done": "OK: image references and SVG basics passed"
+  },
+  "timing": {
+    "typeCps": 46,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}
