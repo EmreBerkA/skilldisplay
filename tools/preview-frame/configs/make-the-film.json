@@ -2,19 +2,20 @@
   "skill": "Make the Film",
   "meta": "Claude skill · Video",
   "color": "#e07b45",
-  "request": "Make a twelve-second film with a twist: “A snail hurries home before the rain.”",
+  "request": "Make a twelve-second film with a twist: a battle on an old embroidered tapestry, and the king is losing.",
   "process": {
-    "files": ["film.py", "sound.py", "film.mp4"],
+    "files": ["film.py", "props.py", "film.mp4"],
     "codeTitle": "film.py",
     "code": [
-      "def snail(c, x, f, walk, tuck, look, fear, lamp): …",
-      "def frog(c, x, y, air, rot): …",
-      "def rain(c, f, k, near): …",
-      "if lamp > 0:          # it was home all along"
+      "def horse(c, col, far, ph, …): …",
+      "def archer(c, x, y, i, f, draw): …",
+      "def king(c, f): …",
+      "def needle(im, f, n, cv_): …",
+      "# ---------- the dragon, sewn from the tail to the teeth"
     ],
     "renderTitle": "Check the finished file",
     "command": "$ ffprobe -show_entries stream=codec_type,duration -of csv=p=0 film.mp4",
-    "done": "video,12.400000   audio,12.400000"
+    "done": "video,12.400000"
   },
-  "timing": { "typeCps": 45, "hold": 1.6, "workFor": 2.2 }
+  "timing": { "typeCps": 50, "hold": 1.6, "workFor": 2.2 }
 }
