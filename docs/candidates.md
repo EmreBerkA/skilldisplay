@@ -4958,3 +4958,26 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** nothing listed lays out articles for WeChat.
 - **Notes:** for a preview: one plain text, then the same text in three themes. An invented article; Chinese on screen is fine here (as with Drama Skills).
 - **Verdict:** pass. Added to `data/items.json` (design; tags `conversion`, `web`; no `path`, the skill is the repo root; dependency Python; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `750a50dffdc4abb5e853b98136dad13a57e64ce3`; install pinned to that commit).
+
+### #225 Luobo PPT: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #151).
+- **Commit:** `5bc279e2e0729a7d13956b360c206338eb9c7c74` (zhouwei713/luobo-ppt, 2026-10-23, "支持在公司自己的 PPT 模板上出稿 (#22) (#23)"); 542 stars (longlist, not re-checked). Pushed nine weeks ago.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, 12 guides, 14 styles and about 30 Python programs. 114 files, 12 MB, mostly pictures. No binaries, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, `install.sh`, `setup_check.py`. In part: `imagegen.py` (settings, all network calls, the command option). Searched only: `photo_assets.py`, the other programs and guides, the Windows installers. Nothing was run.
+- **Runs automatically:** no hooks or MCP server. But step 2 of every job is `python3 setup_check.py --quick --install` (`SKILL.md`, "开工前", step 2).
+- **The concern: it installs system software without asking.** If something is missing, that one command goes ahead by itself:
+  - Python packages in their newest version. If the computer refuses because the system manages its Python, it repeats with `--break-system-packages` (`setup_check.py`, `pip_install`). That switch exists to protect the computer.
+  - LibreOffice and fonts through `sudo -n apt-get install -y`, `dnf`, `pacman`, `brew install --cask` or `winget --silent`, accepting the licence terms for the user (`sys_install`).
+  - The text only tells Claude that missing parts are installed "automatically". The user is not asked. LibreOffice is not even needed: the skill has its own simple preview.
+- **Smaller points:**
+  - **(1) The author's installer** deletes folders called `ppt-studio` and `ppt-beautify` from the skills folder as "old names", without checking whose they are (`install.sh`). Our command would not use it.
+  - **(2) The image settings may hold a command** that is run through the shell (`imagegen.py`, `_gen_command`). It is also read from `luobo-ppt.config.json` in the current folder, so a downloaded project could bring one.
+- **Network:** only for optional pictures: image services with the user's key, or free photo libraries. No telemetry, no hidden Unicode.
+- **Agent text:** otherwise very good: never invents numbers, never changes the user's words, keys never go into files, photo credits are kept.
+- **License:** MIT; icons from Lucide (ISC, licence file included).
+- **Options for Emre:**
+  - **(a) Leave it out** (recommended): Guizang PPT is listed for decks, though not as editable PowerPoint files.
+  - **(b) List it with a note** to install the four Python packages first and to tell Claude to leave out `--install`.
+  - **(c) Ask the author** to ask before installing and to drop `--break-system-packages` and `sudo`. The rest is good; it would then pass.
+- **Verdict:** concern. Not added to `data/items.json`.
