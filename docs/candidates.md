@@ -4564,3 +4564,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - (b) list it with a sentence on (1) and (2);
   - (c) ask the author to ask before the first part from each registry, and to correct `SECURITY.md`.
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #206 Markdown Viewer Visuals: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #129). The skill is now called `documd-visuals`.
+- **Concern in one line:** harmless text guides, but the pictures show only in the author's own viewer, and turning them into normal files runs the newest version of a 24 MB package from npm.
+- **Commit:** `25078049ce043b0e5890c605b98e56bd5f925e79` (markdown-viewer/skills, 2026-12-22, "Add an interface-showcase goal domain with nine HTML/CSS screen demos; ..."); 3.4k stars (longlist, not re-checked). Pushed this month.
+- **Folder:** `documd-visuals` is the Agent Skill: `SKILL.md`, 32 topic guides, references for five drawing engines, about 250 examples. Text only; the repo's scripts are for the author's checks. 412 files, 3.4 MB. No binaries, archives or symlinks.
+- **Files read:** In full: `converting.md`. In part: `SKILL.md` (all but the last two topic tables), `LICENSE.md`, the README. Searched only: the guides and examples. The npm package was not downloaded, only its public record was read. Nothing was run.
+- **License:** CC BY 4.0 for the skill: commercial use allowed, with a credit when the skill itself is shared. The npm tool is GPL-3.0.
+- **Red flags (security):** none in the skill folder: no hooks, scripts, network calls, telemetry or hidden Unicode.
+- **The concern:**
+  - **(1) It leads to one product.** The figures are text blocks (PlantUML, Vega, ECharts, "infographic") or bare HTML inside a Markdown file. An ordinary Markdown page, GitHub included, shows most of them as code. `SKILL.md`, "Reading a document", names only the author's "docu.md Markdown Viewer", an add-on for the browser and VS Code. A user without it does not see a picture.
+  - **(2) An unversioned program for the way out.** To get a PNG, PDF or Word file, or to check a figure, `SKILL.md:142` and `:150` and `converting.md:14` to `:17` tell Claude to run `npx @markdown-viewer/documd` without a version. That is a 24 MB package (6.2.0 today) from another repo, which was not reviewed. The text calls it optional and "nothing to install", although `npx` downloads and runs it.
+  - In its favour: the text warns clearly about a different npm package with a similar name.
+- **Compared with listed skills:** Diagram Design, Archify, Draw.io Skill and AVA (#201) deliver pictures or pages that open everywhere.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) review the npm package too, and list both with a fixed version and a sentence about the viewer.
+- **Verdict:** concern. Not listed; waiting for Emre.
