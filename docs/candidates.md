@@ -4626,3 +4626,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Obsidian Visual Skills (#199) lets Claude place every box by hand. Here a program does the layout, so arrows and boxes do not collide, and it can also make PNG and SVG. The other Excalidraw skill (#200) is waiting for Emre.
 - **Notes:** for a preview: a decision tree everybody knows and nobody has drawn (for example "Should I answer the phone?"), growing from four lines of text.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `conversion`; path `skills/excalidraw-cli`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `aba27e9995f5821881914255b5fe9948be6c1e84`; install pinned to that commit and to npm 1.7.0).
+
+### #209 Tinte: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #147).
+- **Concern in one line:** two of its skills work through the author's servers, and send the user's code and screenshots there without telling Claude to ask or the user to know.
+- **Commit:** `b30e72b9eafc2d3f4dcb53c15dfd9afdcdc144fa` (railly/tinte, 2026-11-17, "fix: point personal links to railly.dev (#88)"); 637 stars (longlist, not re-checked). Pushed within the last 3 months (42 days).
+- **Folder:** `skills/ray` (pictures of code) and `skills/tinte` (colour themes) are Agent Skills, one `SKILL.md` each. A third one, `tinte-landing`, is only for the author's own website. The rest is that website and a command-line tool. 748 files, 6.9 MB. No archives or symlinks.
+- **Files read:** In full: `skills/ray/SKILL.md`, `skills/tinte/SKILL.md`. In part: `tinte-landing`. Not reviewed: the website, the command-line tool and the server's code. Nothing was run and no address was called.
+- **License:** MIT.
+- **Red flags (security):** no hooks, scripts or hidden Unicode in the two skills.
+- **The concern:**
+  - **(1) The user's code goes to an outside server.** `skills/ray/SKILL.md`, "Workflow", steps 1 to 4: take the code from a file or the clipboard and send it with `curl` to `https://ray.tinte.dev/api/v1/screenshot`. There is no word about private code, keys inside the code, or asking first. The description does name the address.
+  - **(2) So do screenshots.** `skills/tinte/SKILL.md`, "Extract Theme from Image", uploads a design picture to the same server; its "AI mode" passes it on to an AI model. Again without a warning. What the server keeps is not stated in the skills.
+  - **(3) Themes without a fixed version.** They are installed with `npx shadcn@latest add https://tinte.dev/api/preset/{slug}`. The address can change what it delivers at any time.
+- **Compared with listed skills:** Theme Factory and Brand Identity set colours and fonts without an outside server.
+- **Options for Emre:**
+  - (a) do not list it (recommended);
+  - (b) ask the author to add a warning and a question before each upload, then review again.
+- **Verdict:** concern. Not listed; waiting for Emre.
