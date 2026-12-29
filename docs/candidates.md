@@ -4394,3 +4394,22 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** Awesome DESIGN.md has the same guides; Interface Skills already shows several versions to choose from. Nice here: four real directions side by side, and cover pictures checked for each platform.
 - **Options for Emre:** (a) do not list it (recommended); (b) list it with a sentence on (1) and (3).
 - **Verdict:** concern. Not listed; waiting for Emre.
+
+### #198 Make Interfaces Feel Better: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #105).
+- **Commit:** `9aa32c09fcc396e1bbcab01ab43eb25a7434f12d` (jakubkrehel/make-interfaces-feel-better, 2026-12-25, "docs: update what the skill covers in the README (#13)"); 4.5k stars (longlist, not re-checked). Pushed 4 days ago.
+- **Folder:** `skills/make-interfaces-feel-better` is the Agent Skill: `SKILL.md`, 8 reference files and one small settings file for Codex. 18 files in the whole repo, 112 KB. No scripts, binaries, archives or symlinks.
+- **Files read:** In full: every file in the skill folder, plus the README, `AGENTS.md`, `CLAUDE.md` and the GitHub workflow (not installed). Not opened: the README picture and the licence text. Nothing was run.
+- **Runs automatically:** nothing. No hooks, plugin manifest, MCP server, settings or install script.
+- **Install and packages:** none.
+- **Network, processes, files:** none. The skill holds only text and short CSS, HTML and React samples. No hidden Unicode.
+- **Agent text:** clean: make the smallest change that fixes the problem, keep a review read-only unless changes are asked for, keep the project's own style, and say what could not be checked. No promotion in the skill; the README has one link with a tracking mark to the author's site, which our command does not install.
+- **License:** MIT.
+- **Our install command:** full commit number, and copies only the skill folder.
+- **Points of attention (minor):**
+  - **(1) Overlap.** The same author's Interface Skills (#174) also has a polish skill. This one is smaller and covers only the fine details.
+  - **(2) A guide, not a tool.** It has no test script; the result depends on Claude and on whether a browser is at hand.
+- **Compared with listed skills:** Interface Skills is the big set of 17; Emil Kowalski Skills is about motion. This is one light skill for the last few percent.
+- **Notes:** for a preview: one everyday object with a small screen (for example a ticket machine), the same action before and after: the button that jumps, the timer that shakes, the menu that opens from nowhere.
+- **Verdict:** pass. Added to `data/items.json` (design; tags `ui`, `web`, `animation`; path `skills/make-interfaces-feel-better`; no dependencies; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `9aa32c09fcc396e1bbcab01ab43eb25a7434f12d`; install pinned to that commit).

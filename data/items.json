@@ -1560,5 +1560,20 @@
     "installCommand": "git clone https://github.com/oil-oil/beautify-github-readme.git ~/skills-src/beautify-github-readme && git -C ~/skills-src/beautify-github-readme checkout dbd18b6070ccbed50cd4d9d31fc051f6b4641a65 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/beautify-github-readme/skills/beautify-github-readme ~/.claude/skills/",
     "previewStatus": "done",
     "reviewedCommit": "dbd18b6070ccbed50cd4d9d31fc051f6b4641a65"
+  },
+  {
+    "id": "make-interfaces-feel-better",
+    "title": "Make Interfaces Feel Better",
+    "repo": "jakubkrehel/make-interfaces-feel-better",
+    "path": "skills/make-interfaces-feel-better",
+    "description": "Fixes the small things that make an app feel off: jumping buttons, shaky timers, uneven corners, stiff menus.",
+    "about": "You point Claude at a screen that works but feels wrong. It tries the action like a user would, looks for what jumps, clips, flashes or sits a pixel off, and makes the smallest change that fixes it in your project's own style. It covers button and hover states, menus and motion, corners and shadows, text, icons and smoothness. You can also ask for a review only: a short table with each problem, its place in the code, the fix and the reason. It is one small text guide, so it adds no tools. The same author's Interface Skills is the larger set. No API key needed.",
+    "category": "design",
+    "tags": ["ui", "web", "animation"],
+    "requiresApiKey": false,
+    "dependencies": [],
+    "installCommand": "git clone https://github.com/jakubkrehel/make-interfaces-feel-better.git ~/skills-src/make-interfaces-feel-better && git -C ~/skills-src/make-interfaces-feel-better checkout 9aa32c09fcc396e1bbcab01ab43eb25a7434f12d && mkdir -p ~/.claude/skills && cp -R ~/skills-src/make-interfaces-feel-better/skills/make-interfaces-feel-better ~/.claude/skills/",
+    "previewStatus": "none",
+    "reviewedCommit": "9aa32c09fcc396e1bbcab01ab43eb25a7434f12d"
   }
 ]
