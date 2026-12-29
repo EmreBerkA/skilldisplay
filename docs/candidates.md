@@ -5218,3 +5218,23 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(b) Tell the author:** narrow the patterns to the exact script path, as Huashu Design (#235) does. Then it would probably pass.
   - **(c) Look at `oil-ux` and `oil-motion-effect` alone;** they need their own short review.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #237 Line Art Animation: passed (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #180). It was a runner-up in an earlier job and never reviewed.
+- **Commit:** `f9be468823ce9efa763be038dca1a90077d2404e` (jdhruv14/line-art-animation, 2026-11-28, "Merge pull request #5 from sealad886/feat/line-art-animation-plugin"); 1.5k stars (longlist, not re-checked). Pushed a month ago. Version 0.1.0.
+- **Folder:** the repo root is the Agent Skill with six guides, a drawing library of four small TypeScript files, two finished examples (a walker and a whole village) and three tools. 51 files, 7.5 MB, mostly README pictures. No binaries, archives or symlinks.
+- **Files read:** In full: both `SKILL.md`, `.mcp.json`, `plugin.json`, `package.json`, the MCP server `server.mjs`, `frames.sh`. In part: `capture.ts`, the guides for video and matching. Searched only: the library, the examples, `clip.ts`, the other guides. Nothing was run.
+- **Runs automatically:** in our install, nothing. The plugin starts a tiny MCP server that can only list and read the skill's own files.
+- **Install and packages:** the drawings need none. To see and check them: Vite and TypeScript, with a lock file. To film them: the browser already on the computer and ffmpeg.
+- **Network:** none, except the tool's own connection to the browser on the same computer. No telemetry, no eval, no hidden Unicode.
+- **Files written:** the user's project and the pictures of a recording.
+- **Agent text:** short and strict in the right way: show one good figure before building twenty, measure a walk instead of guessing it, and if the wish is "like this but new", invent new characters. No promotion.
+- **License:** MIT.
+- **Our install command:** full commit number, and copies the skill, guides, library, examples and tools without the README pictures.
+- **Points of attention (minor):**
+  - **(1) Imitating a clip.** One guide shows how to measure timing and poses from someone else's film. The skill itself says not to take over its characters.
+  - **(2) Node.js 22.18 or newer** is needed for the filming tools.
+- **Compared with listed skills:** the only one that draws living figures with a thin pen: people who walk with planted feet, coats that follow the stride, a village that goes from day to night.
+- **Notes:** for a preview: a very strong candidate. One invented place drawn in ink, for example a harbour at five in the morning that wakes up and lights its windows. Can be made in a cloud job without a key.
+- **Verdict:** pass. Added to `data/items.json` (motion; tags `animation`, `generation`, `web`; no `path`, the skill is the repo root; dependencies Node.js, ffmpeg; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `f9be468823ce9efa763be038dca1a90077d2404e`; install pinned to that commit).

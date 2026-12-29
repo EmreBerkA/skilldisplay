@@ -1872,5 +1872,19 @@
     "licenseNote": "22 demo bird stickers are under PolyForm Shield; replace them in your own work.",
     "previewStatus": "none",
     "reviewedCommit": "ba83cc2e3b6554b353edda6bc1cf2254a1c697f7"
+  },
+  {
+    "id": "line-art-animation",
+    "title": "Line Art Animation",
+    "repo": "jdhruv14/line-art-animation",
+    "description": "Draws living ink scenes: people who really walk, cats that wake up, windows that light when evening comes.",
+    "about": "You describe a small world, for example a fishing village at dawn, and Claude draws it with one thin pen on paper. The figures have a skeleton under the coat, so feet stay on the ground and sleeves swing. Wind moves the lanterns, birds scatter when you point at them, and the day turns into night. It is built live in the browser, stays sharp at any size and can sit in a web page or be recorded as a video. Claude shows you one figure first and goes on only when you like it. Needs Node.js, and ffmpeg for videos. No API key needed.",
+    "category": "motion",
+    "tags": ["animation", "generation", "web"],
+    "requiresApiKey": false,
+    "dependencies": ["nodejs", "ffmpeg"],
+    "installCommand": "git clone https://github.com/JDhruv14/line-art-animation.git ~/skills-src/line-art-animation && git -C ~/skills-src/line-art-animation checkout f9be468823ce9efa763be038dca1a90077d2404e && mkdir -p ~/.claude/skills/line-art-animation && git -C ~/skills-src/line-art-animation archive HEAD SKILL.md LICENSE skills references lib examples scripts index.html package.json package-lock.json tsconfig.json vite.config.ts | tar -x -C ~/.claude/skills/line-art-animation",
+    "previewStatus": "none",
+    "reviewedCommit": "f9be468823ce9efa763be038dca1a90077d2404e"
   }
 ]
