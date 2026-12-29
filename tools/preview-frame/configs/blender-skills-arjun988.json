@@ -1,0 +1,29 @@
+{
+  "skill": "Blender Skills by arjun988",
+  "meta": "Claude skill · 3D",
+  "color": "#3f9fcc",
+  "request": "Knight against dragon, one duel. Show it as an old console game, then as blocks, then as a comic.",
+  "process": {
+    "files": [
+      "psx-horror-style",
+      "voxel-style",
+      "comic-book-style",
+      "model.py",
+      "looks.py"
+    ],
+    "codeTitle": "looks.py",
+    "code": [
+      "console: few polygons, 64 px textures …, corners that snap to the pixel grid, fog",
+      "blocks: every shape filled into one 0.13 m grid, …",
+      "comic: colour, light and shape as separate plates; ink.py prints them."
+    ],
+    "renderTitle": "Render the same duel three times",
+    "command": "$ blender -b -P looks.py -- blk blocks 120-258/2",
+    "done": "Saved: 'blk/0258.png'"
+  },
+  "timing": {
+    "typeCps": 46,
+    "hold": 1.6,
+    "workFor": 2.2
+  }
+}

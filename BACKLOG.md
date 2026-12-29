@@ -101,7 +101,7 @@ Emre (2026-12-28), for every redo below and every new preview: each video is mad
 - [x] 37. Riso Window Seat v2 (Emre, 2026-12-28): the cloud haircut with a flamingo is too childish. New, professional, gripping subject in the same riso print look. Commit `Preview v2: Riso Window Seat`.
   - Done 2026-12-29 (night job, commit 178d072): a gunfight at sundown in three inks: the men stand still, their shadows draw first, and the loser walks off into the sun without his shadow.
 - [x] 38. Showtime v2 (Emre, 2026-12-28): the dishwasher-husband trailer is not interesting or inventive enough (no domestic squabbles). New trailer subject with real pull, e.g. medieval: knights, dragons, a siege; epic, original, no real brands or films. Commit `Preview v2: Showtime`.
-  - Done 2026-12-29 (night job, commit pending): "Ninety-Nine": 99 swords in the snow before a dragon's cave, one knight walks out with fire behind his visor, and his cloak opens into wings.
+  - Done 2026-12-29 (night job, commit 4d11a1a): "Ninety-Nine": 99 swords in the snow before a dragon's cave, one knight walks out with fire behind his visor, and his cloak opens into wings.
 
 - [x] 25. Take One v2: Emre felt the skill's potential was not used. It is a visual skill: use everything available (longer, richer film, more scenes and detail, its music and sound tools, Blender where it helps, real assets where reachable) for a detailed, high-quality film. Commit `Preview v2: Take One`.
   - Done (2026-12-21 night job): Blender night skate-deck ad with Poly Haven assets, own score and cues. Emre approved (2026-12-21).

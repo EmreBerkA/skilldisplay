@@ -1543,7 +1543,7 @@
     "requiresApiKey": false,
     "dependencies": ["blender"],
     "installCommand": "git clone https://github.com/arjun988/blender-skills.git ~/skills-src/arjun988-blender-skills && git -C ~/skills-src/arjun988-blender-skills checkout 7738b6a02d974a4c6c40ae071ac9e5976b104f26 && mkdir -p ~/.claude/skills && cp -R ~/skills-src/arjun988-blender-skills/.claude/skills/* ~/.claude/skills/",
-    "previewStatus": "none",
+    "previewStatus": "done",
     "reviewedCommit": "7738b6a02d974a4c6c40ae071ac9e5976b104f26"
   },
   {
