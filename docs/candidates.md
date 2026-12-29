@@ -4478,3 +4478,25 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
 - **Compared with listed skills:** none does this job.
 - **Notes:** for a preview: a small, funny set of invented numbers with a wrong first impression (for example "the cat café earns more on rainy days") that the report then corrects.
 - **Verdict:** pass. Added to `data/items.json` (design; tags `generation`, `conversion`, `web`; path `skills/ava`; dependencies `nodejs`; `requiresApiKey` false; `previewStatus` `none`; `reviewedCommit` `1a7b925e636c8a08ea6a444792440b6966f9df2c`; install pinned to that commit and to npm 4.0.9).
+
+### #202 Guizang Game Skill: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #217). Same author as the listed Guizang PPT (#87, #168) and as Guizang Social Card (#183, waiting for Emre).
+- **Concern in one line:** nothing harmful in the code, but one build script writes the author's own copyright line, "no commercial use without permission", into the user's game, and the game contains AGPL code from the skill.
+- **Commit:** `6001e56e1eaa60be49e5aa4ef81d08b746a1b4e2` (op7418/guizang-game-skill, 2026-11-12 01:57 +08:00, "README in Chinese and English with demo footage; ..."); 549 stars (longlist, not re-checked). Pushed within the last 3 months (47 days).
+- **Folder:** the repo root is the Agent Skill (Chinese): `SKILL.md`, 6 reference files, four scripts, demo pictures. 21 files, 7.9 MB. No executables, archives or symlinks.
+- **Files read:** In full: `SKILL.md`, all 6 references, all four scripts. In part: `README.en.md` (from "Three builds" to the end). Searched only: `README.md`. Nothing was run, except a small copy of one path check in our own script.
+- **License:** AGPL-3.0 for the skill. The author's demo game is "all rights reserved" and is on another branch.
+- **Red flags (security):** none that stop it. No hooks, packages of its own, downloads, telemetry or hidden Unicode. The build scripts call `ffmpeg` and `zip` with argument lists and empty only their own `dist` folders.
+- **Agent text:** clean and useful: ask for references first, quote the price before spending, say honestly what was tested. No promotion or tracking links.
+- **The concern (whose game is it):**
+  - **(1) The author's copyright in the user's game.** `scripts/build_minitool.mjs:66` holds the line "雾锁山门 · 歸藏作品 · © 2026 歸藏 Guizang · 未经许可不得转载、改名再发布或商用" (a work by Guizang; do not repost, rename or use commercially without permission), and `:87` puts it at the top of every `game.js` it builds. It is left over from the author's own game. `SKILL.md` does not name this script, so it runs only if Claude finds it in the folder, but then the user gets a false notice without being told.
+  - **(2) AGPL inside the game.** `SKILL.md` tells Claude to use `scripts/input.js` in the game from the start. That file is AGPL-3.0, so someone who publishes or sells the game may have to publish its source. The skill does not say so.
+  - **(3) The open question about listing fees** from #183, point (2), is about this author's skills in general. This repo has no price list.
+- **Small things:** the local test server (`scripts/serve.mjs:7`) checks the folder by the start of its name, so with a crafted address it also serves a neighbour folder such as `game-secret` next to `game` (checked with a small test of the same lines). It listens only on this computer. The build scripts are written for one game and need changes for any other.
+- **API key:** not required, but the skill is built around paid tools (Tripo, an image model, Suno); without them it uses free models and plain shapes, which the author says look worse.
+- **Compared with listed skills:** Three.js Game Skills also builds browser 3D games. Special here: the chapter on how hits feel, and one file as the result.
+- **Options for Emre:**
+  - (a) do not list it for now (recommended), and ask the author about (1), (2) and (3) in one message;
+  - (b) list it without `build_minitool.mjs` in our install command, with a licence note about `input.js`.
+- **Verdict:** concern. Not listed; waiting for Emre.
