@@ -4981,3 +4981,24 @@ After the pick, each chosen repo is reviewed in a nightly run, one repo per run 
   - **(b) List it with a note** to install the four Python packages first and to tell Claude to leave out `--install`.
   - **(c) Ask the author** to ask before installing and to drop `--break-system-packages` and `sudo`. The rest is good; it would then pass.
 - **Verdict:** concern. Not added to `data/items.json`.
+
+### #226 Consulting PPT Design: concern, needs Emre (2026-12-29)
+
+- **Found by:** discovery longlist (longlist #160).
+- **Commit:** `49221997c05e0013c6d4f6ec4d9923e936ad058f` (likaku/mck-ppt-design-skill, 2026-11-03, "v2.4.1: README rebuilt with real output, hero, GIF; claims aligned with verified behavior; freeform example"); 360 stars (longlist, not re-checked). Pushed eight weeks ago.
+- **Folder:** the repo root is the Agent Skill: `SKILL.md`, guides, and the Python engine `mck_ppt` that draws the slides. 93 files, 2.9 MB. One example PowerPoint file, no programs in binary form, no symlinks.
+- **Files read:** In full: `SKILL.md`, `cover_image.py`, `pyproject.toml`, `NOTICE`, `gh_setup.sh` (author's own tool, not for users). In part: `gate_check.py`, the cover part of `engine.py`. Searched only: the rest. Nothing was run.
+- **Runs automatically:** nothing. No hooks or MCP server.
+- **The concern: it names a Python package that does not exist, and drives Claude towards it.**
+  - `SKILL.md` says twice that the engine comes with `pip install mck-ppt` ("HARD RULES" 6, and the quick template). PyPI answers 404 for `mck-ppt` (checked 2026-12-29); the README lists publishing it as still to do.
+  - **Anybody can register that name today.** From then on, `pip install mck-ppt` would run a stranger's code with the user's rights.
+  - It is likely to happen: the required check after every deck looks for the engine only in `~/.workbuddy/skills/`, the folder of another program (`references/scripts/gate_check.py:58`). In Claude Code it fails with "cannot import mck_ppt", and the text has just named the package as the fix.
+- **Smaller points:**
+  - **(1) It rewrites itself.** "HARD RULE" 5 tells Claude to write lessons into the skill's own `experiences/` folder and to read them on every later deck. A wrong or planted line stays for good.
+  - **(2) A real brand:** the look is called "McKinsey-style" throughout. The licence notice says trademarks belong to their owners; a preview could not use the name.
+- **Network:** only the optional cover picture (Tencent, with the user's key). No telemetry, no hidden Unicode, no eval.
+- **License:** Apache-2.0 with a notice that must be kept.
+- **Options for Emre:**
+  - **(a) Leave it out** (recommended).
+  - **(b) Tell the author:** register the name on PyPI or remove it from `SKILL.md`, and look for the engine next to the script. Two small changes; then a new review would probably pass.
+- **Verdict:** concern. Not added to `data/items.json`.
